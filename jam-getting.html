@@ -68,16 +68,38 @@ document.addEventListener('DOMContentLoaded', codefold.init);
   <div class="headertitle"><div class="title">Getting Jam </div></div>
 </div><!--header-->
 <div class="contents">
-<div class="textblock"><p>The Jam distribution provides a self-contained jam based build system. It can be included and distributed with your project's source files, so you are not required to install any other tools on your build build host(s), besides the native toolchain (compiler, linker etc.). You can download the files here: <a href="http://svn.code.sf.net/p/pt-framework/svn/trunk/">http://svn.code.sf.net/p/pt-framework/svn/trunk/</a></p>
-<p>The Jam distribution contains the following files, which should be placed in your projects root directory as provided:</p>
-<pre class="fragment">- [jam]
-    - Jambase
-    - ... (jam implementation files)
-- Jambase
-- jam.sh
+<div class="textblock"><p>Platinum versions a complete Jam snapshot in this repository. Other projects copy the entry scripts and run <code>init</code>, which installs the snapshot from the distribution.</p>
+<pre class="fragment">- jam.sh
 - jam.bat
-</pre><p>The file Jambase in the project root references the files in the jam support directory and both are also referred to as the Jambase. The jam support directory includes the implementation details of the jam-based build system and the jam sources used for bootstrapping the build tool.</p>
-<p>Two scripts come with the jam distribution that simplify boostrapping the build process. One script named jam.sh runs on posix compatible build hosts, the other one named jam.bat runs on windows based build hosts. These scripts bootstrap and run the jam executable, so that jam executables do not have to be included for all possible build hosts, but rather built on demand. A precompiled jam.exe for Windows hosts is checked in under jam/. jam.bat rebuilds it with cl if it is missing. Other hosts build jam/jam from jam/src with cc on first use. </p>
+- [jam]
+    - Jambase
+    - [meta]
+    - [lib]
+    - [src]
+    - [bin]
+</pre><p><code>jam/</code> is the versioned runtime: the Jambase, Jam libraries, sources for the host binary, packaged binaries, and snapshot metadata. Project modules live in the project, outside that tree.</p>
+<h1 class="doxsection"><a class="anchor" id="jam-getting-scripts"></a>
+Entry Scripts</h1>
+<p>Two scripts start Jam. <code>jam.sh</code> runs on POSIX hosts. <code>jam.bat</code> runs on Windows. They select the installed Jambase and the host binary, so the project working directory stays the current directory of the invocation. <code>Jamconfigure</code> and <code>Jamfile</code> are therefore found in the project.</p>
+<p>When <code>JAM_ROOT</code> is unset, it defaults to <code>jam</code> below the directory that contains the entry script. An external <code>JAM_ROOT</code> is any directory the user sets. The scripts embed a snapshot pin and a default <code>JAM_DIST_ROOT</code> of <code><a href="https://github.com/Pt-Framework/Pt/releases/download">https://github.com/Pt-Framework/Pt/releases/download</a></code>. Setting <code>JAM_DIST_ROOT</code> selects a mirror that serves the same <code>jam-</code> &lt;version&gt;/jam.tar.gz layout.</p>
+<p>The scripts select a host ID and start the host binary under <code>JAM_ROOT/bin</code>, in the subdirectory named by that host ID, passing <code>-f</code> with <code>JAM_ROOT/Jambase</code>. The initial host IDs are <code>windows-x64</code>, <code>linux-x64</code>, and <code>macos-universal</code>. macOS always selects <code>macos-universal</code>.</p>
+<h1 class="doxsection"><a class="anchor" id="jam-getting-init"></a>
+Initialization</h1>
+<p>The entry scripts own the <code>init</code> command and consume it before they invoke the Jam executable. <code>init</code> exits without running a project build. It ignores arguments that follow the command and does not create or modify project files.</p>
+<p>The pin is the snapshot version the scripts require. It matches <code>meta/version</code> under <code>JAM_ROOT</code>. A newer snapshot is taken by replacing both scripts with the pair from that release, then running <code>init</code>.</p>
+<p>When the snapshot is absent, or when it is valid and its version differs from the pin, <code>init</code> downloads the pinned archive, checks the format revision, the version, and the <code>contents</code> size inventory, and installs it as <code>JAM_ROOT</code>. When the snapshot is present, valid, and already at the pin, <code>init</code> only builds the selected host binary if that binary is missing. When the snapshot is present but invalid, <code>init</code> fails and leaves the tree. Remove <code>JAM_ROOT</code> and run <code>init</code> to install a new snapshot.</p>
+<p>A normal invocation never downloads. It requires a snapshot whose version matches the pin and whose format revision is supported. If the selected host binary is missing, the script may build that binary from <code>src/</code> under <code>JAM_ROOT</code>. If no compiler is available, it fails with an error that identifies the missing host binary and the compiler requirement. If the snapshot is absent, invalid, or names a different snapshot than the pin, it fails with an instruction to run <code>init</code>.</p>
+<p>On Windows a packaged <code>windows-x64</code> binary is checked in under <code>jam/bin/windows-x64/</code>. Other hosts build the host binary under <code>jam/bin/</code> from <code>jam/src/</code> with <code>cc</code> on first use. A published snapshot includes binaries for <code>windows-x64</code>, <code>linux-x64</code>, and <code>macos-universal</code>.</p>
+<h1 class="doxsection"><a class="anchor" id="jam-getting-load"></a>
+Loading Modules</h1>
+<p><code>Load</code> is the rule that loads Jam runtime files. A relative name is resolved through the search path. The first entry is <code>lib/</code> under <code>JAM_ROOT</code>. <code>JamModuleDir</code> appends directories behind that entry. A project file supplements the runtime and does not override a same-named snapshot file.</p>
+<p>An optional <code>Jamlocal</code> in the project root is included once before the phase branch. A project registers directories there so every phase sees them. For example:</p>
+<div class="fragment"><div class="line">JamModuleDir Jamlib ;</div>
+<div class="line">Load company-tools.jam ;</div>
+</div><!-- fragment --><p>first tests:</p>
+<pre class="fragment">&lt;JAM_ROOT&gt;/lib/company-tools.jam
+Jamlib/company-tools.jam
+</pre><p>The first existing file is loaded. If no file exists, the error identifies the requested name and the checked locations. A missing <code>Jamlocal</code> is not an error. </p>
 </div></div><!-- contents -->
 </div><!-- PageDoc -->
 <!-- HTML footer for doxygen 1.18.0-->

@@ -90,7 +90,7 @@ Public Member Functions</h2></td></tr>
 bool&#160;</td><td class="memItemRight"><b>isOpen</b> () const</td></tr>
 <tr class="memdesc:a002ed331862370f434b7befe331b5a0b"><td class="mdescLeft">&#160;</td><td class="mdescRight">Returns true when a stream is bound. <br /></td></tr>
 <tr class="memitem:a5ae591df94fc66ccb85cbb6565368bca" id="r_a5ae591df94fc66ccb85cbb6565368bca"><td class="memItemLeft">void&#160;</td><td class="memItemRight"><a class="el" href="#a5ae591df94fc66ccb85cbb6565368bca">close</a> ()</td></tr>
-<tr class="memdesc:a5ae591df94fc66ccb85cbb6565368bca"><td class="mdescLeft">&#160;</td><td class="mdescRight">Releases the bound stream.  <br /></td></tr>
+<tr class="memdesc:a5ae591df94fc66ccb85cbb6565368bca"><td class="mdescLeft">&#160;</td><td class="mdescRight">Closes the bound stream.  <br /></td></tr>
 </table><table class="memberdecls">
 <tr class="heading"><td colspan="2"><h2 id="header-pro-methods" class="groupheader"><a id="pro-methods" name="pro-methods"></a>
 Protected Member Functions</h2></td></tr>
@@ -109,13 +109,15 @@ Stream *&#160;</td><td class="memItemRight"><b>stream</b> () const</td></tr>
 <tr class="memdesc:a138a100bf8e1447c19358265e35b8366"><td class="mdescLeft">&#160;</td><td class="mdescRight">Returns the bound stream, or null. <br /></td></tr>
 <tr class="memitem:ac7bcbc359b4c4681377d2376fd60298f" id="r_ac7bcbc359b4c4681377d2376fd60298f"><td class="memItemLeft">virtual void&#160;</td><td class="memItemRight"><a class="el" href="#ac7bcbc359b4c4681377d2376fd60298f">onClose</a> ()</td></tr>
 <tr class="memdesc:ac7bcbc359b4c4681377d2376fd60298f"><td class="mdescLeft">&#160;</td><td class="mdescRight">Cleans up before the stream pointer is dropped.  <br /></td></tr>
+<tr class="memitem:af6c503311da0e4d99e829f4ea2451d66" id="r_af6c503311da0e4d99e829f4ea2451d66"><td class="memItemLeft">virtual void&#160;</td><td class="memItemRight"><a class="el" href="#af6c503311da0e4d99e829f4ea2451d66">onRelease</a> ()</td></tr>
+<tr class="memdesc:af6c503311da0e4d99e829f4ea2451d66"><td class="mdescLeft">&#160;</td><td class="mdescRight">Notifies that the stream has ended the bind.  <br /></td></tr>
 </table>
 <a name="details" id="details"></a><h2 id="header-details" class="groupheader">Detailed Description</h2>
 <div class="textblock"><p>Channel is the external peer of one Stream. The server or the client owns the connection, and the connection owns the stream. A channel does not own either. It stores a pointer to the stream, and the stream stores a pointer back. One stream has one channel. A second open() throws std::logic_error.</p>
-<p>Binding is how an upgrade is accepted. On the server, Service::onUpgrade() receives the stream the server already owns, with the request and the reply of the finished 101. A derived channel constructs itself with that stream, or calls open() from its own accept method. After onUpgrade() returns, a stream with no channel is declined and the server closes it. On the client, Client::upgrade() returns the stream the client already owns, and the derived channel opens that stream after the 101 reply.</p>
+<p>Binding is how an upgrade is accepted. On the server, Service::onUpgrade() receives the stream the server already owns, with the request and the reply of the finished 101. A derived channel constructs itself with that stream, or calls open() from its own accept method. onUpgrade() returns false to decline the stream, and the server closes it. On the client, Client::upgrade() returns the stream the client already owns, and the derived channel opens that stream after the 101 reply.</p>
 <p>This base does not transfer bytes. The derived type uses the stream it holds: Stream::buffer(), beginInput(), beginOutput(), and the ready signals of that stream. A framed protocol formats into the stream buffer and connects its own slots to the stream. Application code does not derive this base for <a class="el" href="classPt_1_1Http_1_1WebSocket.html" title="Client handshake and messages on an upgraded stream.">WebSocket</a>. The client uses WebSocket, and the server uses WebSocketSession.</p>
-<p>open() is protected because the derived type owns the handshake. shutdown() on that type writes the shutdown frame. close() is public. It releases the stream and does not write a frame. A close that starts here calls Stream::close(). A close that starts at the stream calls onDetachStream(). That call runs onClose() and drops the stream pointer. It does not close the stream. Neither path emits a protocol signal.</p>
-<p>The destructor calls close(). Destroying the stream calls onDetachStream(). The channel object stays, and stream() is null. isOpen() is false after either side ends. </p>
+<p>open() is protected because the derived type owns the handshake. shutdown() on that type writes the shutdown frame. close() is public. It closes the bound stream and does not write a frame. The connection deletes that stream. The stream destructor releases this channel through detachStream(). That call runs onClose(), drops the stream pointer, and calls onRelease(). It does not close the stream. Neither call emits a protocol signal.</p>
+<p>The destructor calls close(). Destroying the stream calls detachStream(). The channel object stays, and stream() is null. isOpen() is false after either side ends. </p>
 </div><a name="doc-constructors" id="doc-constructors"></a><h2 id="header-doc-constructors" class="groupheader">Constructor &amp; Destructor Documentation</h2>
 <a id="a0a12edd04d8574223c36c513f2984a42" name="a0a12edd04d8574223c36c513f2984a42"></a>
 <h2 class="memtitle"><span class="permalink"><a href="#a0a12edd04d8574223c36c513f2984a42">&#9670;&#160;</a></span>Channel()</h2>
@@ -163,7 +165,7 @@ Stream *&#160;</td><td class="memItemRight"><b>stream</b> () const</td></tr>
         </tr>
       </table>
 </div><div class="memdoc">
-<p>Does nothing when no stream is bound. Closes the stream. Does not write a protocol frame. </p>
+<p>Does nothing when no stream is bound. Does not write a protocol frame. The stream ends the bind. </p>
 
 </div>
 </div>
@@ -220,7 +222,33 @@ Stream *&#160;</td><td class="memItemRight"><b>stream</b> () const</td></tr>
   </tr>
 </table>
 </div><div class="memdoc">
-<p>Called by onDetachStream() while this channel still holds the stream pointer. Not called when no stream is bound. The stream is still attached to its connection. </p>
+<p>Called by detachStream() while this channel still holds the stream pointer. Not called when no stream is bound. The stream is still attached to its connection. </p>
+
+</div>
+</div>
+<a id="af6c503311da0e4d99e829f4ea2451d66" name="af6c503311da0e4d99e829f4ea2451d66"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#af6c503311da0e4d99e829f4ea2451d66">&#9670;&#160;</a></span>onRelease()</h2>
+
+<div class="memitem">
+<div class="memproto">
+<table class="mlabels">
+  <tr>
+  <td class="mlabels-left">
+      <table class="memname">
+        <tr>
+          <td class="memname">virtual void onRelease </td>
+          <td>(</td>
+          <td class="paramname"><span class="paramname"><em></em></span></td><td>)</td>
+          <td></td>
+        </tr>
+      </table>
+  </td>
+  <td class="mlabels-right">
+<span class="mlabels"><span class="mlabel protected">protected</span><span class="mlabel virtual">virtual</span></span>  </td>
+  </tr>
+</table>
+</div><div class="memdoc">
+<p>Called by detachStream() after the stream pointer has been dropped. Not called when no stream was bound. Does not close the stream. </p>
 
 </div>
 </div>

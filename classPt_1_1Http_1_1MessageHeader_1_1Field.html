@@ -72,36 +72,121 @@ document.addEventListener('DOMContentLoaded', codefold.init);
   <div class="summary">
 <a href="#pub-methods">Public Member Functions</a> &#124;
 <a href="classPt_1_1Http_1_1MessageHeader_1_1Field-members.html">List of all members</a>  </div>
-  <div class="headertitle"><div class="title">MessageHeader::Field Class Reference</div></div>
+  <div class="headertitle"><div class="title">MessageHeader::Field Class Reference<div class="ingroups"><a class="el" href="group__Pt-Http.html">HTTP Clients and Servers</a> &raquo; <a class="el" href="group__Pt-Http-Messages.html">HTTP Messages</a></div></div></div>
 </div><!--header-->
 <div class="contents">
 
 <p><code>#include &lt;<a class="el" href="Message_8h_source.html">Pt/Http/Message.h</a>&gt;</code></p>
 
-<p>Field of a HTTP header.  
-</p>
+<p>One field of an HTTP message header.  
+ <a href="#details">More...</a></p>
 <table class="memberdecls">
 <tr class="heading"><td colspan="2"><h2 id="header-pub-methods" class="groupheader"><a id="pub-methods" name="pub-methods"></a>
 Public Member Functions</h2></td></tr>
 <tr class="memitem:a37d975a33e390747a97a453bc0455107" id="r_a37d975a33e390747a97a453bc0455107"><td class="memItemLeft"><a id="a37d975a33e390747a97a453bc0455107" name="a37d975a33e390747a97a453bc0455107"></a>
 &#160;</td><td class="memItemRight"><b>Field</b> ()</td></tr>
-<tr class="memdesc:a37d975a33e390747a97a453bc0455107"><td class="mdescLeft">&#160;</td><td class="mdescRight">Default constructor. <br /></td></tr>
-<tr class="memitem:a774b29763ed0a1f378c33ded77ead7d4" id="r_a774b29763ed0a1f378c33ded77ead7d4"><td class="memItemLeft"><a id="a774b29763ed0a1f378c33ded77ead7d4" name="a774b29763ed0a1f378c33ded77ead7d4"></a>
-&#160;</td><td class="memItemRight"><b>Field</b> (const char *f, const char *s)</td></tr>
-<tr class="memdesc:a774b29763ed0a1f378c33ded77ead7d4"><td class="mdescLeft">&#160;</td><td class="mdescRight">Construct with field name and value. <br /></td></tr>
-<tr class="memitem:a860a900733b4494b77121df7259a064f" id="r_a860a900733b4494b77121df7259a064f"><td class="memItemLeft"><a id="a860a900733b4494b77121df7259a064f" name="a860a900733b4494b77121df7259a064f"></a>
-const char *&#160;</td><td class="memItemRight"><b>name</b> () const</td></tr>
-<tr class="memdesc:a860a900733b4494b77121df7259a064f"><td class="mdescLeft">&#160;</td><td class="mdescRight">Returns the field name. <br /></td></tr>
-<tr class="memitem:ab3a256e7d9fad73fa57de7c1fedf51c5" id="r_ab3a256e7d9fad73fa57de7c1fedf51c5"><td class="memItemLeft"><a id="ab3a256e7d9fad73fa57de7c1fedf51c5" name="ab3a256e7d9fad73fa57de7c1fedf51c5"></a>
-void&#160;</td><td class="memItemRight"><b>setName</b> (const char *name)</td></tr>
-<tr class="memdesc:ab3a256e7d9fad73fa57de7c1fedf51c5"><td class="mdescLeft">&#160;</td><td class="mdescRight">Sets the field name. <br /></td></tr>
-<tr class="memitem:a4aebade9b6438c1eec91d696dc60a66b" id="r_a4aebade9b6438c1eec91d696dc60a66b"><td class="memItemLeft"><a id="a4aebade9b6438c1eec91d696dc60a66b" name="a4aebade9b6438c1eec91d696dc60a66b"></a>
-const char *&#160;</td><td class="memItemRight"><b>value</b> () const</td></tr>
-<tr class="memdesc:a4aebade9b6438c1eec91d696dc60a66b"><td class="mdescLeft">&#160;</td><td class="mdescRight">Returns the field value. <br /></td></tr>
-<tr class="memitem:a4576bd0dc9301755fe5ddb96b28785f7" id="r_a4576bd0dc9301755fe5ddb96b28785f7"><td class="memItemLeft"><a id="a4576bd0dc9301755fe5ddb96b28785f7" name="a4576bd0dc9301755fe5ddb96b28785f7"></a>
-void&#160;</td><td class="memItemRight"><b>setValue</b> (const char *value)</td></tr>
-<tr class="memdesc:a4576bd0dc9301755fe5ddb96b28785f7"><td class="mdescLeft">&#160;</td><td class="mdescRight">Sets the field value. <br /></td></tr>
+<tr class="memdesc:a37d975a33e390747a97a453bc0455107"><td class="mdescLeft">&#160;</td><td class="mdescRight">Creates an empty field. <br /></td></tr>
+<tr class="memitem:a860a900733b4494b77121df7259a064f" id="r_a860a900733b4494b77121df7259a064f"><td class="memItemLeft">const char *&#160;</td><td class="memItemRight"><a class="el" href="#a860a900733b4494b77121df7259a064f">name</a> () const</td></tr>
+<tr class="memdesc:a860a900733b4494b77121df7259a064f"><td class="mdescLeft">&#160;</td><td class="mdescRight">Returns the field name.  <br /></td></tr>
+<tr class="memitem:ab78ae67fd700435754c8d9bdeab97536" id="r_ab78ae67fd700435754c8d9bdeab97536"><td class="memItemLeft"><a id="ab78ae67fd700435754c8d9bdeab97536" name="ab78ae67fd700435754c8d9bdeab97536"></a>
+std::size_t&#160;</td><td class="memItemRight"><b>nameSize</b> () const</td></tr>
+<tr class="memdesc:ab78ae67fd700435754c8d9bdeab97536"><td class="mdescLeft">&#160;</td><td class="mdescRight">Returns the number of bytes in the field name. <br /></td></tr>
+<tr class="memitem:aebe2f203020d696880a8a12c56488427" id="r_aebe2f203020d696880a8a12c56488427"><td class="memItemLeft">bool&#160;</td><td class="memItemRight"><a class="el" href="#aebe2f203020d696880a8a12c56488427">equals</a> (const char *name) const</td></tr>
+<tr class="memdesc:aebe2f203020d696880a8a12c56488427"><td class="mdescLeft">&#160;</td><td class="mdescRight">Returns true if the field name equals <em class="arg">name</em>.  <br /></td></tr>
+<tr class="memitem:ae39afab60bf6cae812cd56ca837778ec" id="r_ae39afab60bf6cae812cd56ca837778ec"><td class="memItemLeft">bool&#160;</td><td class="memItemRight"><a class="el" href="#ae39afab60bf6cae812cd56ca837778ec">matches</a> (const char *name) const</td></tr>
+<tr class="memdesc:ae39afab60bf6cae812cd56ca837778ec"><td class="mdescLeft">&#160;</td><td class="mdescRight">Returns true if the field name matches <em class="arg">name</em>.  <br /></td></tr>
+<tr class="memitem:a4aebade9b6438c1eec91d696dc60a66b" id="r_a4aebade9b6438c1eec91d696dc60a66b"><td class="memItemLeft">const char *&#160;</td><td class="memItemRight"><a class="el" href="#a4aebade9b6438c1eec91d696dc60a66b">value</a> () const</td></tr>
+<tr class="memdesc:a4aebade9b6438c1eec91d696dc60a66b"><td class="mdescLeft">&#160;</td><td class="mdescRight">Returns the stored field value.  <br /></td></tr>
+<tr class="memitem:ac2803c1e15583c77496af283ce1a0e10" id="r_ac2803c1e15583c77496af283ce1a0e10"><td class="memItemLeft"><a id="ac2803c1e15583c77496af283ce1a0e10" name="ac2803c1e15583c77496af283ce1a0e10"></a>
+std::size_t&#160;</td><td class="memItemRight"><b>valueSize</b> () const</td></tr>
+<tr class="memdesc:ac2803c1e15583c77496af283ce1a0e10"><td class="mdescLeft">&#160;</td><td class="mdescRight">Returns the number of bytes in the stored value. <br /></td></tr>
+<tr class="memitem:a644718bb2fb240de962dc3c9a1fdf0dc" id="r_a644718bb2fb240de962dc3c9a1fdf0dc"><td class="memItemLeft"><a id="a644718bb2fb240de962dc3c9a1fdf0dc" name="a644718bb2fb240de962dc3c9a1fdf0dc"></a>
+bool&#160;</td><td class="memItemRight"><b>empty</b> () const</td></tr>
+<tr class="memdesc:a644718bb2fb240de962dc3c9a1fdf0dc"><td class="mdescLeft">&#160;</td><td class="mdescRight">Returns true if this field contains no list value. <br /></td></tr>
+<tr class="memitem:aaf19d6e87c42bc492ecf9f52bb791043" id="r_aaf19d6e87c42bc492ecf9f52bb791043"><td class="memItemLeft"><a id="aaf19d6e87c42bc492ecf9f52bb791043" name="aaf19d6e87c42bc492ecf9f52bb791043"></a>
+<a class="el" href="classPt_1_1Http_1_1MessageHeader_1_1ValueIterator.html">ValueIterator</a>&#160;</td><td class="memItemRight"><b>begin</b> () const</td></tr>
+<tr class="memdesc:aaf19d6e87c42bc492ecf9f52bb791043"><td class="mdescLeft">&#160;</td><td class="mdescRight">Returns the first value of this field. <br /></td></tr>
+<tr class="memitem:ad00934fcf71f5b0902bd2ba61d2bae1e" id="r_ad00934fcf71f5b0902bd2ba61d2bae1e"><td class="memItemLeft"><a id="ad00934fcf71f5b0902bd2ba61d2bae1e" name="ad00934fcf71f5b0902bd2ba61d2bae1e"></a>
+<a class="el" href="classPt_1_1Http_1_1MessageHeader_1_1ValueIterator.html">ValueIterator</a>&#160;</td><td class="memItemRight"><b>end</b> () const</td></tr>
+<tr class="memdesc:ad00934fcf71f5b0902bd2ba61d2bae1e"><td class="mdescLeft">&#160;</td><td class="mdescRight">Returns the end of the value sequence. <br /></td></tr>
 </table>
+<a name="details" id="details"></a><h2 id="header-details" class="groupheader">Detailed Description</h2>
+<div class="textblock"><p>Field is a name and one stored value. It is a view into the header that holds it. The view is valid until that header is modified. Callers obtain it from MessageHeader::field() or from a FieldIterator, and use it through that iterator. They do not keep it across a change of the header.</p>
+<p>name() is the field name. equals() compares that name exactly, and matches() compares it while ignoring ASCII case. A null pointer never matches. value() is the whole stored value, including commas and optional whitespace. A comma-separated list is one stored value. begin() and end() walk that stored value as list values. A Value is a view into the same stored bytes. Reading it does not allocate. Empty values are skipped. A value that is not a token ends the sequence.</p>
+<p>A token is one or more visible ASCII characters other than the separators <span class="tt">( ) &lt; &gt; @ , ; : \\ " / [ ] ? = { }</span> and other than space, controls, and DEL. MessageHeader::isToken() reports that classification. A field name is a token. A pseudo-header name begins with <span class="tt">:</span> and is not a token. </p>
+</div><a name="doc-func-members" id="doc-func-members"></a><h2 id="header-doc-func-members" class="groupheader">Member Function Documentation</h2>
+<a id="a860a900733b4494b77121df7259a064f" name="a860a900733b4494b77121df7259a064f"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#a860a900733b4494b77121df7259a064f">&#9670;&#160;</a></span>name()</h2>
+
+<div class="memitem">
+<div class="memproto">
+      <table class="memname">
+        <tr>
+          <td class="memname">const char * name </td>
+          <td>(</td>
+          <td class="paramname"><span class="paramname"><em></em></span></td><td>)</td>
+          <td> const</td>
+        </tr>
+      </table>
+</div><div class="memdoc">
+<p>A missing field returns a null pointer. </p>
+
+</div>
+</div>
+<a id="aebe2f203020d696880a8a12c56488427" name="aebe2f203020d696880a8a12c56488427"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#aebe2f203020d696880a8a12c56488427">&#9670;&#160;</a></span>equals()</h2>
+
+<div class="memitem">
+<div class="memproto">
+      <table class="memname">
+        <tr>
+          <td class="memname">bool equals </td>
+          <td>(</td>
+          <td class="paramtype">const char *</td>          <td class="paramname"><span class="paramname"><em>name</em></span></td><td>)</td>
+          <td> const</td>
+        </tr>
+      </table>
+</div><div class="memdoc">
+<p>The comparison is case-sensitive. A null pointer never matches. </p>
+
+</div>
+</div>
+<a id="ae39afab60bf6cae812cd56ca837778ec" name="ae39afab60bf6cae812cd56ca837778ec"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#ae39afab60bf6cae812cd56ca837778ec">&#9670;&#160;</a></span>matches()</h2>
+
+<div class="memitem">
+<div class="memproto">
+      <table class="memname">
+        <tr>
+          <td class="memname">bool matches </td>
+          <td>(</td>
+          <td class="paramtype">const char *</td>          <td class="paramname"><span class="paramname"><em>name</em></span></td><td>)</td>
+          <td> const</td>
+        </tr>
+      </table>
+</div><div class="memdoc">
+<p>The comparison ignores ASCII case. A null pointer never matches. </p>
+
+</div>
+</div>
+<a id="a4aebade9b6438c1eec91d696dc60a66b" name="a4aebade9b6438c1eec91d696dc60a66b"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#a4aebade9b6438c1eec91d696dc60a66b">&#9670;&#160;</a></span>value()</h2>
+
+<div class="memitem">
+<div class="memproto">
+      <table class="memname">
+        <tr>
+          <td class="memname">const char * value </td>
+          <td>(</td>
+          <td class="paramname"><span class="paramname"><em></em></span></td><td>)</td>
+          <td> const</td>
+        </tr>
+      </table>
+</div><div class="memdoc">
+<p>The value includes commas and optional whitespace. A missing field returns a null pointer. </p>
+
+</div>
+</div>
 </div><!-- contents -->
 <!-- HTML footer for doxygen 1.18.0-->
 <!-- start footer part -->

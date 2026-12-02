@@ -94,11 +94,13 @@ Classes</h2></td></tr>
 <tr class="memdesc:"><td class="mdescLeft">&#160;</td><td class="mdescRight">Interval timeout notifications.  <a href="classPt_1_1System_1_1Timer.html#details">More...</a><br /></td></tr>
 <tr class="memitem:AsyncWait" id="r_AsyncWait"><td class="memItemLeft">class &#160;</td><td class="memItemRight"><a class="el" href="classPt_1_1System_1_1AsyncWait.html">AsyncWait</a></td></tr>
 <tr class="memdesc:"><td class="mdescLeft">&#160;</td><td class="mdescRight">Awaitable for async one-shot timer delay.  <a href="classPt_1_1System_1_1AsyncWait.html#details">More...</a><br /></td></tr>
+<tr class="memitem:Yield" id="r_Yield"><td class="memItemLeft">class &#160;</td><td class="memItemRight"><a class="el" href="classPt_1_1System_1_1Yield.html">Yield</a></td></tr>
+<tr class="memdesc:"><td class="mdescLeft">&#160;</td><td class="mdescRight">Defers a signal to a later turn of an event loop.  <a href="classPt_1_1System_1_1Yield.html#details">More...</a><br /></td></tr>
 </table>
 <a name="details" id="details"></a><h2 id="header-details" class="groupheader">Detailed Description</h2>
 <div class="textblock"><p>Application is the console process root. There is one instance. It uses an EventLoop. run() enters that loop. exit() leaves it. Command line arguments, environment variables, the working directory, and C signals are Application services.</p>
 <p>EventLoop is the dispatch core of a thread or process. It is an EventSink. commitEvent() queues an event and wakes the loop. queueEvent() queues without waking. wake() starts processing. Events are delivered on eventReceived in the thread that called run(). MainLoop is the platform EventLoop.</p>
-<p>A Selectable attaches with setActive so the loop can wait for it. detach() removes it and cancels outstanding operations. Timer is not a Selectable. It registers with setActive and emits timeout at an interval.</p>
+<p>A Selectable attaches with setActive so the loop can wait for it. detach() removes it and cancels outstanding operations. Timer is not a Selectable. It registers with setActive and emits timeout at an interval. Yield is a Selectable that emits a signal in a later turn of the loop, so a handler can defer work until its own stack has unwound. AsyncYield does the same for a coroutine.</p>
 <p>EventSource sends events to EventSink objects in other threads. Signal is not thread-safe. EventSource is. </p>
 </div></div><!-- contents -->
 <!-- HTML footer for doxygen 1.18.0-->

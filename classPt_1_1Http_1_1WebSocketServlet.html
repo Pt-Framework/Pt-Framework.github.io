@@ -81,7 +81,7 @@ document.addEventListener('DOMContentLoaded', codefold.init);
 <p>Owner of the sessions one <a class="el" href="classPt_1_1Http_1_1WebSocket.html" title="Client handshake and messages on an upgraded stream.">WebSocket</a> service creates.  
  <a href="#details">More...</a></p>
 
-<p>Inherits <a class="el" href="classPt_1_1NonCopyable.html">NonCopyable</a>.</p>
+<p>Inherits <a class="el" href="classPt_1_1Connectable.html">Connectable</a>, and <a class="el" href="classPt_1_1NonCopyable.html">NonCopyable</a>.</p>
 <table class="memberdecls">
 <tr class="heading"><td colspan="2"><h2 id="header-pub-methods" class="groupheader"><a id="pub-methods" name="pub-methods"></a>
 Public Member Functions</h2></td></tr>
@@ -90,6 +90,11 @@ Public Member Functions</h2></td></tr>
 <tr class="memitem:ad01f9c02d8fcbe46b7767be75b3b11b0" id="r_ad01f9c02d8fcbe46b7767be75b3b11b0"><td class="memItemLeft"><a id="ad01f9c02d8fcbe46b7767be75b3b11b0" name="ad01f9c02d8fcbe46b7767be75b3b11b0"></a>
 &#160;</td><td class="memItemRight"><b>~WebSocketServlet</b> ()</td></tr>
 <tr class="memdesc:ad01f9c02d8fcbe46b7767be75b3b11b0"><td class="mdescLeft">&#160;</td><td class="mdescRight">Detaches this servlet and releases its remaining sessions. <br /></td></tr>
+<tr class="memitem:a94ed638fd522d2c066da74e1d2e61927" id="r_a94ed638fd522d2c066da74e1d2e61927"><td class="memItemLeft"><a id="a94ed638fd522d2c066da74e1d2e61927" name="a94ed638fd522d2c066da74e1d2e61927"></a>
+<a class="el" href="classPt_1_1System_1_1EventLoop.html">System::EventLoop</a> *&#160;</td><td class="memItemRight"><b>loop</b> () const</td></tr>
+<tr class="memdesc:a94ed638fd522d2c066da74e1d2e61927"><td class="mdescLeft">&#160;</td><td class="mdescRight">Returns the event loop taken from the first upgrade, or null. <br /></td></tr>
+<tr class="memitem:ac295bade8aee589f6718dfa79edc2a34" id="r_ac295bade8aee589f6718dfa79edc2a34"><td class="memItemLeft">void&#160;</td><td class="memItemRight"><a class="el" href="#ac295bade8aee589f6718dfa79edc2a34">detach</a> ()</td></tr>
+<tr class="memdesc:ac295bade8aee589f6718dfa79edc2a34"><td class="mdescLeft">&#160;</td><td class="mdescRight">Releases the sessions and forgets the event loop.  <br /></td></tr>
 <tr class="memitem:a5c51b70a02c05b5702b11fc1bddb4689" id="r_a5c51b70a02c05b5702b11fc1bddb4689"><td class="memItemLeft"><a id="a5c51b70a02c05b5702b11fc1bddb4689" name="a5c51b70a02c05b5702b11fc1bddb4689"></a>
 WebSocketService &amp;&#160;</td><td class="memItemRight"><b>service</b> ()</td></tr>
 <tr class="memdesc:a5c51b70a02c05b5702b11fc1bddb4689"><td class="mdescLeft">&#160;</td><td class="mdescRight">Returns the service this servlet was constructed with. <br /></td></tr>
@@ -102,7 +107,7 @@ std::size_t&#160;</td><td class="memItemRight"><b>size</b> () const</td></tr>
 </table>
 <a name="details" id="details"></a><h2 id="header-details" class="groupheader">Detailed Description</h2>
 <div class="textblock"><p>WebSocketServlet owns the live sessions of one WebSocketService. The service owns the endpoint policy and the allocator, and stays the mapped HTTP service and the factory. Destroy this servlet before the service, so each remaining session is released while the derived service, its virtual release call, and its allocator are still available. It is not a server and does not map a URL. A URL mapping is still required so the handshake reaches the service.</p>
-<p>The example registers the servlet before the server starts taking upgrades. The three setters are endpoint policy of the service. They apply before this servlet is constructed. Destroy the servlet before the service.</p>
+<p>The example registers the servlet before the server starts taking upgrades. The three setters are endpoint policy of the service. Destroy the servlet before the service.</p>
 <div class="fragment"><div class="line">EchoService <a class="code hl_function" href="#a5c51b70a02c05b5702b11fc1bddb4689">service</a>;</div>
 <div class="line"><a class="code hl_function" href="#a5c51b70a02c05b5702b11fc1bddb4689">service</a>.<a class="code hl_function" href="classPt_1_1Http_1_1WebSocketService.html#a482542923f006197b1b8abfcf2584e70">setMaxSockets</a>(100);</div>
 <div class="line"><a class="code hl_function" href="#a5c51b70a02c05b5702b11fc1bddb4689">service</a>.<a class="code hl_function" href="classPt_1_1Http_1_1WebSocketService.html#a9e2b9df2e7d967690920963bb14ef5c1">setIdleTimeout</a>(60000);</div>
@@ -111,13 +116,14 @@ std::size_t&#160;</td><td class="memItemRight"><b>size</b> () const</td></tr>
 <div class="line"><a class="code hl_class" href="classPt_1_1Http_1_1MapUrl.html">Pt::Http::MapUrl</a> mapUrl(<span class="stringliteral">&quot;/ws&quot;</span>, <a class="code hl_function" href="#a5c51b70a02c05b5702b11fc1bddb4689">service</a>);</div>
 <div class="line">server.addServlet(mapUrl);</div>
 <div class="ttc" id="aclassPt_1_1Http_1_1MapUrl_html"><div class="ttname"><a href="classPt_1_1Http_1_1MapUrl.html">Pt::Http::MapUrl</a></div><div class="ttdoc">Maps requests to a service by URL.</div><div class="ttdef"><b>Definition</b> Servlet.h:147</div></div>
-<div class="ttc" id="aclassPt_1_1Http_1_1WebSocketService_html_a482542923f006197b1b8abfcf2584e70"><div class="ttname"><a href="classPt_1_1Http_1_1WebSocketService.html#a482542923f006197b1b8abfcf2584e70">Pt::Http::WebSocketService::setMaxSockets</a></div><div class="ttdeci">void setMaxSockets(std::size_t n)</div><div class="ttdoc">Sets the maximum number of live sessions.</div><div class="ttdef"><b>Definition</b> WebSocketService.h:182</div></div>
-<div class="ttc" id="aclassPt_1_1Http_1_1WebSocketService_html_a701e35ac0f47838d22ed0fc4c4e033ea"><div class="ttname"><a href="classPt_1_1Http_1_1WebSocketService.html#a701e35ac0f47838d22ed0fc4c4e033ea">Pt::Http::WebSocketService::setMaxMessageSize</a></div><div class="ttdeci">void setMaxMessageSize(std::size_t n)</div><div class="ttdoc">Sets the maximum data message size in bytes.</div><div class="ttdef"><b>Definition</b> WebSocketService.h:278</div></div>
-<div class="ttc" id="aclassPt_1_1Http_1_1WebSocketService_html_a9e2b9df2e7d967690920963bb14ef5c1"><div class="ttname"><a href="classPt_1_1Http_1_1WebSocketService.html#a9e2b9df2e7d967690920963bb14ef5c1">Pt::Http::WebSocketService::setIdleTimeout</a></div><div class="ttdeci">void setIdleTimeout(std::size_t ms)</div><div class="ttdoc">Sets the idle timeout in milliseconds.</div><div class="ttdef"><b>Definition</b> WebSocketService.h:202</div></div>
-<div class="ttc" id="aclassPt_1_1Http_1_1WebSocketServlet_html"><div class="ttname"><a href="classPt_1_1Http_1_1WebSocketServlet.html">Pt::Http::WebSocketServlet</a></div><div class="ttdoc">Owner of the sessions one WebSocket service creates.</div><div class="ttdef"><b>Definition</b> WebSocketServlet.h:72</div></div>
-<div class="ttc" id="aclassPt_1_1Http_1_1WebSocketServlet_html_a5c51b70a02c05b5702b11fc1bddb4689"><div class="ttname"><a href="#a5c51b70a02c05b5702b11fc1bddb4689">Pt::Http::WebSocketServlet::service</a></div><div class="ttdeci">WebSocketService &amp; service()</div><div class="ttdoc">Returns the service this servlet was constructed with.</div><div class="ttdef"><b>Definition</b> WebSocketServlet.h:89</div></div>
-</div><!-- fragment --><p>Construct it with the WebSocketService and destroy it before that service. The constructor attaches this servlet, so the handshake can accept upgrades. The destructor detaches it and releases every remaining session through releaseSession(). That order is required. The service destructor cannot release sessions, because by then the derived object is already gone.</p>
-<p>One service has one active servlet. Constructing a second WebSocketServlet for the same service throws std::logic_error. With no servlet, the handshake answers the upgrade with 503 and opens no stream. The service owns setMaxSockets(), setIdleTimeout(), setPingInterval(), setPingTimeout(), setCloseTimeout() and setMaxMessageSize(). The handshake reads the session limit and socketCount() from the service. socketCount() is the number of sessions getSession() returned and releaseSession() has not yet released. The session base copies the idle, ping-interval, ping and close timeouts and the data-message limit from the service onto the connection before the derived constructor runs. </p>
+<div class="ttc" id="aclassPt_1_1Http_1_1WebSocketService_html_a482542923f006197b1b8abfcf2584e70"><div class="ttname"><a href="classPt_1_1Http_1_1WebSocketService.html#a482542923f006197b1b8abfcf2584e70">Pt::Http::WebSocketService::setMaxSockets</a></div><div class="ttdeci">void setMaxSockets(std::size_t n)</div><div class="ttdoc">Sets the maximum number of live sessions.</div></div>
+<div class="ttc" id="aclassPt_1_1Http_1_1WebSocketService_html_a701e35ac0f47838d22ed0fc4c4e033ea"><div class="ttname"><a href="classPt_1_1Http_1_1WebSocketService.html#a701e35ac0f47838d22ed0fc4c4e033ea">Pt::Http::WebSocketService::setMaxMessageSize</a></div><div class="ttdeci">void setMaxMessageSize(std::size_t n)</div><div class="ttdoc">Sets the maximum data message size in bytes.</div></div>
+<div class="ttc" id="aclassPt_1_1Http_1_1WebSocketService_html_a9e2b9df2e7d967690920963bb14ef5c1"><div class="ttname"><a href="classPt_1_1Http_1_1WebSocketService.html#a9e2b9df2e7d967690920963bb14ef5c1">Pt::Http::WebSocketService::setIdleTimeout</a></div><div class="ttdeci">void setIdleTimeout(std::size_t ms)</div><div class="ttdoc">Sets the idle timeout in milliseconds.</div></div>
+<div class="ttc" id="aclassPt_1_1Http_1_1WebSocketServlet_html"><div class="ttname"><a href="classPt_1_1Http_1_1WebSocketServlet.html">Pt::Http::WebSocketServlet</a></div><div class="ttdoc">Owner of the sessions one WebSocket service creates.</div><div class="ttdef"><b>Definition</b> WebSocketServlet.h:88</div></div>
+<div class="ttc" id="aclassPt_1_1Http_1_1WebSocketServlet_html_a5c51b70a02c05b5702b11fc1bddb4689"><div class="ttname"><a href="#a5c51b70a02c05b5702b11fc1bddb4689">Pt::Http::WebSocketServlet::service</a></div><div class="ttdeci">WebSocketService &amp; service()</div><div class="ttdoc">Returns the service this servlet was constructed with.</div><div class="ttdef"><b>Definition</b> WebSocketServlet.h:116</div></div>
+</div><!-- fragment --><p>Construct it with the WebSocketService, and destroy it before that service. The constructor attaches this servlet, so the handshake can accept upgrades. The destructor detaches it and releases every remaining session. That order is required. The service destructor cannot release sessions, because by then the derived object is already gone.</p>
+<p>A session that closes is released later on the event loop, after the slot that closed it has returned. The servlet takes that loop from the stream of its first upgrade, which is the loop of the Server, and does not own it. An upgrade whose stream runs on another loop is declined. When the loop is destroyed first, <a class="el" href="#a94ed638fd522d2c066da74e1d2e61927" title="Returns the event loop taken from the first upgrade, or null.">loop()</a> is null and the servlet keeps its sessions until <a class="el" href="#ac295bade8aee589f6718dfa79edc2a34" title="Releases the sessions and forgets the event loop.">detach()</a> or the destructor releases them. The next upgrade binds the servlet again.</p>
+<p>One service has one active servlet. Constructing a second WebSocketServlet for the same service throws std::logic_error. With no servlet, the handshake answers the upgrade with 503 and opens no stream. The service owns setMaxSockets(), setIdleTimeout(), setPingInterval(), setPingTimeout(), setCloseTimeout() and setMaxMessageSize(). The handshake takes a place from the session limit of the service only after all other checks have passed. The limit covers socketCount() and the handshakes that hold a place. socketCount() is the number of sessions getSession() returned and releaseSession() has not yet released. The session base copies the idle, ping-interval, ping and close timeouts and the data-message limit from the service onto the connection before the derived constructor runs. </p>
 </div><a name="doc-constructors" id="doc-constructors"></a><h2 id="header-doc-constructors" class="groupheader">Constructor &amp; Destructor Documentation</h2>
 <a id="ad94a3bb1ff1e8ae3fd3b08df563c9fb9" name="ad94a3bb1ff1e8ae3fd3b08df563c9fb9"></a>
 <h2 class="memtitle"><span class="permalink"><a href="#ad94a3bb1ff1e8ae3fd3b08df563c9fb9">&#9670;&#160;</a></span>WebSocketServlet()</h2>
@@ -147,6 +153,25 @@ std::size_t&#160;</td><td class="memItemRight"><b>size</b> () const</td></tr>
   </table>
   </dd>
 </dl>
+
+</div>
+</div>
+<a name="doc-func-members" id="doc-func-members"></a><h2 id="header-doc-func-members" class="groupheader">Member Function Documentation</h2>
+<a id="ac295bade8aee589f6718dfa79edc2a34" name="ac295bade8aee589f6718dfa79edc2a34"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#ac295bade8aee589f6718dfa79edc2a34">&#9670;&#160;</a></span>detach()</h2>
+
+<div class="memitem">
+<div class="memproto">
+      <table class="memname">
+        <tr>
+          <td class="memname">void detach </td>
+          <td>(</td>
+          <td class="paramname"><span class="paramname"><em></em></span></td><td>)</td>
+          <td></td>
+        </tr>
+      </table>
+</div><div class="memdoc">
+<p>The next upgrade binds the servlet again. Must not be called from a slot of one of its sessions. </p>
 
 </div>
 </div>

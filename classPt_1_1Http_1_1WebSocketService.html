@@ -93,14 +93,20 @@ Public Member Functions</h2></td></tr>
 <tr class="memdesc:a7361bc88a2a3f6dcddff5ddb5e4849fe"><td class="mdescLeft">&#160;</td><td class="mdescRight">Default constructor. <br /></td></tr>
 <tr class="memitem:adcc09da5f4cec09431ddead0330e80e5" id="r_adcc09da5f4cec09431ddead0330e80e5"><td class="memItemLeft">&#160;</td><td class="memItemRight"><a class="el" href="#adcc09da5f4cec09431ddead0330e80e5">~WebSocketService</a> ()</td></tr>
 <tr class="memdesc:adcc09da5f4cec09431ddead0330e80e5"><td class="mdescLeft">&#160;</td><td class="mdescRight">Destructor.  <br /></td></tr>
-<tr class="memitem:aa465483d1ca513ba78668fbfe65c18c3" id="r_aa465483d1ca513ba78668fbfe65c18c3"><td class="memItemLeft"><a id="aa465483d1ca513ba78668fbfe65c18c3" name="aa465483d1ca513ba78668fbfe65c18c3"></a>
-const std::vector&lt; std::string &gt; &amp;&#160;</td><td class="memItemRight"><b>protocols</b> () const</td></tr>
-<tr class="memdesc:aa465483d1ca513ba78668fbfe65c18c3"><td class="mdescLeft">&#160;</td><td class="mdescRight">Returns accepted Sec-WebSocket-Protocol names in preference order. <br /></td></tr>
+<tr class="memitem:a7fd86b5d77716596ed0f884208e1e504" id="r_a7fd86b5d77716596ed0f884208e1e504"><td class="memItemLeft">std::vector&lt; std::string &gt;&#160;</td><td class="memItemRight"><a class="el" href="#a7fd86b5d77716596ed0f884208e1e504">protocols</a> () const</td></tr>
+<tr class="memdesc:a7fd86b5d77716596ed0f884208e1e504"><td class="mdescLeft">&#160;</td><td class="mdescRight">Returns the accepted Sec-WebSocket-Protocol names.  <br /></td></tr>
 <tr class="memitem:acb6c9bf9d2ee4de85f8cf7e507f3d4e8" id="r_acb6c9bf9d2ee4de85f8cf7e507f3d4e8"><td class="memItemLeft">void&#160;</td><td class="memItemRight"><a class="el" href="#acb6c9bf9d2ee4de85f8cf7e507f3d4e8">addProtocol</a> (const std::string &amp;name)</td></tr>
 <tr class="memdesc:acb6c9bf9d2ee4de85f8cf7e507f3d4e8"><td class="mdescLeft">&#160;</td><td class="mdescRight">Adds one accepted Sec-WebSocket-Protocol name.  <br /></td></tr>
 <tr class="memitem:afe675637bcdbeb2139c7088be95b0e2e" id="r_afe675637bcdbeb2139c7088be95b0e2e"><td class="memItemLeft"><a id="afe675637bcdbeb2139c7088be95b0e2e" name="afe675637bcdbeb2139c7088be95b0e2e"></a>
 void&#160;</td><td class="memItemRight"><b>clearProtocols</b> ()</td></tr>
 <tr class="memdesc:afe675637bcdbeb2139c7088be95b0e2e"><td class="mdescLeft">&#160;</td><td class="mdescRight">Drops every accepted protocol name. <br /></td></tr>
+<tr class="memitem:aac995274a3bd7f57539f43e175f5ca0f" id="r_aac995274a3bd7f57539f43e175f5ca0f"><td class="memItemLeft">std::vector&lt; std::string &gt;&#160;</td><td class="memItemRight"><a class="el" href="#aac995274a3bd7f57539f43e175f5ca0f">origins</a> () const</td></tr>
+<tr class="memdesc:aac995274a3bd7f57539f43e175f5ca0f"><td class="mdescLeft">&#160;</td><td class="mdescRight">Returns accepted Origin values.  <br /></td></tr>
+<tr class="memitem:ae764fc80922ee62ac5b5de4fb46d5b02" id="r_ae764fc80922ee62ac5b5de4fb46d5b02"><td class="memItemLeft">void&#160;</td><td class="memItemRight"><a class="el" href="#ae764fc80922ee62ac5b5de4fb46d5b02">addOrigin</a> (const std::string &amp;origin)</td></tr>
+<tr class="memdesc:ae764fc80922ee62ac5b5de4fb46d5b02"><td class="mdescLeft">&#160;</td><td class="mdescRight">Adds one accepted Origin value.  <br /></td></tr>
+<tr class="memitem:a7c31190eb7c60faa335662e8afbb151d" id="r_a7c31190eb7c60faa335662e8afbb151d"><td class="memItemLeft"><a id="a7c31190eb7c60faa335662e8afbb151d" name="a7c31190eb7c60faa335662e8afbb151d"></a>
+void&#160;</td><td class="memItemRight"><b>clearOrigins</b> ()</td></tr>
+<tr class="memdesc:a7c31190eb7c60faa335662e8afbb151d"><td class="mdescLeft">&#160;</td><td class="mdescRight">Drops every accepted Origin value. <br /></td></tr>
 <tr class="memitem:ae7c7acaf45230ae562568cdb3cf6991c" id="r_ae7c7acaf45230ae562568cdb3cf6991c"><td class="memItemLeft">std::size_t&#160;</td><td class="memItemRight"><a class="el" href="#ae7c7acaf45230ae562568cdb3cf6991c">maxSockets</a> () const</td></tr>
 <tr class="memdesc:ae7c7acaf45230ae562568cdb3cf6991c"><td class="mdescLeft">&#160;</td><td class="mdescRight">Returns the maximum number of live sessions.  <br /></td></tr>
 <tr class="memitem:a482542923f006197b1b8abfcf2584e70" id="r_a482542923f006197b1b8abfcf2584e70"><td class="memItemLeft">void&#160;</td><td class="memItemRight"><a class="el" href="#a482542923f006197b1b8abfcf2584e70">setMaxSockets</a> (std::size_t n)</td></tr>
@@ -148,8 +154,10 @@ virtual <a class="el" href="classPt_1_1Http_1_1Responder.html">Responder</a> *&#
 <tr class="memitem:a162ab2a3150e1ae39ce92f4059402f95" id="r_a162ab2a3150e1ae39ce92f4059402f95"><td class="memItemLeft"><a id="a162ab2a3150e1ae39ce92f4059402f95" name="a162ab2a3150e1ae39ce92f4059402f95"></a>
 virtual void&#160;</td><td class="memItemRight"><b>onReleaseResponder</b> (<a class="el" href="classPt_1_1Http_1_1Responder.html">Responder</a> *responder)</td></tr>
 <tr class="memdesc:a162ab2a3150e1ae39ce92f4059402f95"><td class="mdescLeft">&#160;</td><td class="mdescRight">Destroys the handshake responder. <br /></td></tr>
-<tr class="memitem:a32a1de6e6b21cbf057ba2358e4f48361" id="r_a32a1de6e6b21cbf057ba2358e4f48361"><td class="memItemLeft">virtual void&#160;</td><td class="memItemRight"><a class="el" href="#a32a1de6e6b21cbf057ba2358e4f48361">onUpgrade</a> (<a class="el" href="classPt_1_1Http_1_1Stream.html">Stream</a> &amp;stream, const <a class="el" href="classPt_1_1Http_1_1Request.html">Request</a> &amp;request, const <a class="el" href="classPt_1_1Http_1_1Reply.html">Reply</a> &amp;reply) final</td></tr>
-<tr class="memdesc:a32a1de6e6b21cbf057ba2358e4f48361"><td class="mdescLeft">&#160;</td><td class="mdescRight">Accepts or declines the upgraded stream.  <br /></td></tr>
+<tr class="memitem:a89b76c90e4c21284e1e083aa2c326b9b" id="r_a89b76c90e4c21284e1e083aa2c326b9b"><td class="memItemLeft">virtual bool&#160;</td><td class="memItemRight"><a class="el" href="#a89b76c90e4c21284e1e083aa2c326b9b">onUpgrade</a> (<a class="el" href="classPt_1_1Http_1_1Stream.html">Stream</a> &amp;stream, const <a class="el" href="classPt_1_1Http_1_1Request.html">Request</a> &amp;request, const <a class="el" href="classPt_1_1Http_1_1Reply.html">Reply</a> &amp;reply) final</td></tr>
+<tr class="memdesc:a89b76c90e4c21284e1e083aa2c326b9b"><td class="mdescLeft">&#160;</td><td class="mdescRight">Accepts or declines the upgraded stream.  <br /></td></tr>
+<tr class="memitem:ae478ea635e5acbfb6c5f50d18cb6545e" id="r_ae478ea635e5acbfb6c5f50d18cb6545e"><td class="memItemLeft">virtual bool&#160;</td><td class="memItemRight"><a class="el" href="#ae478ea635e5acbfb6c5f50d18cb6545e">onHandshake</a> (const <a class="el" href="classPt_1_1Http_1_1Request.html">Request</a> &amp;request, <a class="el" href="classPt_1_1Http_1_1Reply.html">Reply</a> &amp;reply)</td></tr>
+<tr class="memdesc:ae478ea635e5acbfb6c5f50d18cb6545e"><td class="mdescLeft">&#160;</td><td class="mdescRight">Accepts or rejects the opening handshake.  <br /></td></tr>
 <tr class="memitem:af8aebeb45f4870e0e8e9aff579b49ecc" id="r_af8aebeb45f4870e0e8e9aff579b49ecc"><td class="memItemLeft">virtual WebSocketSession *&#160;</td><td class="memItemRight"><a class="el" href="#af8aebeb45f4870e0e8e9aff579b49ecc">onGetSession</a> (<a class="el" href="classPt_1_1Http_1_1Stream.html">Stream</a> &amp;stream, const <a class="el" href="classPt_1_1Http_1_1Request.html">Request</a> &amp;request, const <a class="el" href="classPt_1_1Http_1_1Reply.html">Reply</a> &amp;reply)=0</td></tr>
 <tr class="memdesc:af8aebeb45f4870e0e8e9aff579b49ecc"><td class="mdescLeft">&#160;</td><td class="mdescRight">Creates the session for <em class="arg">stream</em>.  <br /></td></tr>
 <tr class="memitem:a668418855ec719f6781ca978d5ea4a1c" id="r_a668418855ec719f6781ca978d5ea4a1c"><td class="memItemLeft">virtual void&#160;</td><td class="memItemRight"><a class="el" href="#a668418855ec719f6781ca978d5ea4a1c">onReleaseSession</a> (WebSocketSession *session)=0</td></tr>
@@ -157,7 +165,7 @@ virtual void&#160;</td><td class="memItemRight"><b>onReleaseResponder</b> (<a cl
 </table>
 <a name="details" id="details"></a><h2 id="header-details" class="groupheader">Detailed Description</h2>
 <div class="textblock"><p>WebSocketService is the server-side factory. Map it with an HTTP servlet like any other service, so the handshake request reaches it. This service owns the endpoint policy and the allocator. A separate WebSocketServlet owns the live sessions. Destroy that servlet before this service. Its destruction releases every remaining session while the derived service is still fully constructed. This destructor does not release sessions. By then the derived destructor has already run, and the virtual release call and the allocator are gone. This service keeps a non-owning pointer to its one active servlet.</p>
-<p>The example is the usual server setup. The mapping servlet and the session owner are different objects. The setters are endpoint policy of this service. They apply before a servlet is constructed.</p>
+<p>The example is the usual server setup. The mapping servlet and the session owner are different objects. The setters are endpoint policy of this service.</p>
 <div class="fragment"><div class="line"><span class="keyword">typedef</span> <a class="code hl_class" href="classPt_1_1Http_1_1BasicWebSocketService.html">Pt::Http::BasicWebSocketService&lt;EchoSession&gt;</a> EchoService;</div>
 <div class="line"> </div>
 <div class="line">EchoService service;</div>
@@ -167,11 +175,11 @@ virtual void&#160;</td><td class="memItemRight"><b>onReleaseResponder</b> (<a cl
 <div class="line"><a class="code hl_class" href="classPt_1_1Http_1_1WebSocketServlet.html">Pt::Http::WebSocketServlet</a> sockets(service);</div>
 <div class="line"><a class="code hl_class" href="classPt_1_1Http_1_1MapUrl.html">Pt::Http::MapUrl</a> mapUrl(<span class="stringliteral">&quot;/ws&quot;</span>, service);</div>
 <div class="line">server.addServlet(mapUrl);</div>
-<div class="ttc" id="aclassPt_1_1Http_1_1BasicWebSocketService_html"><div class="ttname"><a href="classPt_1_1Http_1_1BasicWebSocketService.html">Pt::Http::BasicWebSocketService</a></div><div class="ttdoc">WebSocket service for one session type.</div><div class="ttdef"><b>Definition</b> WebSocketService.h:390</div></div>
+<div class="ttc" id="aclassPt_1_1Http_1_1BasicWebSocketService_html"><div class="ttname"><a href="classPt_1_1Http_1_1BasicWebSocketService.html">Pt::Http::BasicWebSocketService</a></div><div class="ttdoc">WebSocket service for one session type.</div><div class="ttdef"><b>Definition</b> WebSocketService.h:499</div></div>
 <div class="ttc" id="aclassPt_1_1Http_1_1MapUrl_html"><div class="ttname"><a href="classPt_1_1Http_1_1MapUrl.html">Pt::Http::MapUrl</a></div><div class="ttdoc">Maps requests to a service by URL.</div><div class="ttdef"><b>Definition</b> Servlet.h:147</div></div>
-<div class="ttc" id="aclassPt_1_1Http_1_1WebSocketService_html_a482542923f006197b1b8abfcf2584e70"><div class="ttname"><a href="#a482542923f006197b1b8abfcf2584e70">Pt::Http::WebSocketService::setMaxSockets</a></div><div class="ttdeci">void setMaxSockets(std::size_t n)</div><div class="ttdoc">Sets the maximum number of live sessions.</div><div class="ttdef"><b>Definition</b> WebSocketService.h:182</div></div>
-<div class="ttc" id="aclassPt_1_1Http_1_1WebSocketServlet_html"><div class="ttname"><a href="classPt_1_1Http_1_1WebSocketServlet.html">Pt::Http::WebSocketServlet</a></div><div class="ttdoc">Owner of the sessions one WebSocket service creates.</div><div class="ttdef"><b>Definition</b> WebSocketServlet.h:72</div></div>
-</div><!-- fragment --><p>The handshake responder answers a <a class="el" href="classPt_1_1Http_1_1WebSocket.html" title="Client handshake and messages on an upgraded stream.">WebSocket</a> upgrade with 101, with 503 when no servlet is attached or the accepted-session limit is already reached, or with 404 when the request is not a <a class="el" href="classPt_1_1Http_1_1WebSocket.html" title="Client handshake and messages on an upgraded stream.">WebSocket</a> upgrade. The responder is released before the server opens the stream. It is not the session. addProtocol() names one Sec-WebSocket-Protocol value this endpoint accepts. Several calls name several values, in preference order. An empty list accepts the upgrade and selects no name. A non-empty list selects the first offered name that is also accepted, and a request that offers none of them is answered with 400. setMaxSockets(), setIdleTimeout(), setPingInterval(), setPingTimeout(), setCloseTimeout() and setMaxMessageSize() are endpoint policy of this service. They apply before a servlet is constructed. The handshake reads the session limit here. The session base copies the idle, ping-interval, ping and close timeouts and the data-message limit onto the connection before the derived constructor runs. A missing servlet is still 503 when maxSockets() is zero. One service has one active WebSocketServlet. Constructing a second servlet throws std::logic_error.</p>
+<div class="ttc" id="aclassPt_1_1Http_1_1WebSocketService_html_a482542923f006197b1b8abfcf2584e70"><div class="ttname"><a href="#a482542923f006197b1b8abfcf2584e70">Pt::Http::WebSocketService::setMaxSockets</a></div><div class="ttdeci">void setMaxSockets(std::size_t n)</div><div class="ttdoc">Sets the maximum number of live sessions.</div></div>
+<div class="ttc" id="aclassPt_1_1Http_1_1WebSocketServlet_html"><div class="ttname"><a href="classPt_1_1Http_1_1WebSocketServlet.html">Pt::Http::WebSocketServlet</a></div><div class="ttdoc">Owner of the sessions one WebSocket service creates.</div><div class="ttdef"><b>Definition</b> WebSocketServlet.h:88</div></div>
+</div><!-- fragment --><p>The handshake responder answers a <a class="el" href="classPt_1_1Http_1_1WebSocket.html" title="Client handshake and messages on an upgraded stream.">WebSocket</a> upgrade with 101, with 405 and Allow: GET when the method is not GET, with 400 when the HTTP version is below 1.1, with 426 when the request neither lists upgrade in <a class="el" href="classPt_1_1Connection.html" title="Represents a connection between a Signal/Delegate and a slot.">Connection</a> nor has an Upgrade value, with 400 when only one of the two is present or Upgrade does not list websocket, with 503 when no servlet is attached or the session limit is reached, with 400 when Sec-WebSocket-Key is missing or invalid, with 426 and Sec-WebSocket-Version: 13 when Sec-WebSocket-Version is not 13, with 400 when Origin is empty, or with 403 when a configured Origin list rejects the Origin value. The responder is not the session. addProtocol() names one Sec-WebSocket-Protocol value this endpoint accepts. Several calls name several accepted values. An empty list accepts the upgrade and selects no name. A non-empty list selects the first offered name that is also accepted, and a request that offers none of them is answered with 400. addOrigin() names one Origin this endpoint accepts. Several calls name several values. An empty list does not check Origin. A non-empty list accepts one Origin value that matches an entry. The comparison ignores ASCII case and uses the whole stored value. The literal null is accepted only when it is an entry. A missing value or a value that matches no entry is answered with 403. An empty Origin value is answered with 400. setMaxSockets(), setIdleTimeout(), setPingInterval(), setPingTimeout(), setCloseTimeout() and setMaxMessageSize() are endpoint policy of this service. The handshake takes a place from the session limit only after all other checks have passed, so an invalid handshake never takes a place and is answered with its own status. The handshake responder holds that place until the server releases it, which is after the server has handed over the stream. Between getSession() and that release the upgrade is counted twice, so the limit is reached early and never late. The counters, the servlet, the protocol list, the Origin list and the policy values are guarded by a mutex, because the handshake may run in a server thread while getSession() and releaseSession() run in the thread of the server loop. The session base copies the idle, ping-interval, ping and close timeouts and the data-message limit onto the connection before the derived constructor runs. A missing servlet is still 503 when maxSockets() is zero. One service has one active WebSocketServlet. Constructing a second servlet throws std::logic_error.</p>
 <p>After a finished 101 the HTTP server keeps the connection and delivers the upgraded stream to this service. This class implements that delivery and asks the servlet to create a session through getSession() with the stream, the opening request, and the opening reply. getSession() calls onGetSession() and counts a non-null session. The session binds the stream in its constructor, which accepts the upgrade. A null session leaves the stream unbound, and the HTTP server closes it. A null return is not counted. No attached servlet is a 503 from the handshake. The null check here covers only the window after a finished 101 and before the stream is delivered.</p>
 <p>BasicWebSocketService is this factory for one session type. Derive this class when the session type depends on the upgrade, or when the session constructor needs more than the service, the stream, and the opening reply.</p>
 <div class="fragment"><div class="line"><a class="code hl_class" href="classPt_1_1Http_1_1WebSocketSession.html">Pt::Http::WebSocketSession</a>* ChatService::onGetSession(</div>
@@ -189,12 +197,13 @@ virtual void&#160;</td><td class="memItemRight"><b>onReleaseResponder</b> (<a cl
 <div class="line">    <span class="keyword">delete</span> session;</div>
 <div class="line">}</div>
 <div class="ttc" id="aclassPt_1_1Http_1_1MessageHeader_html_a0931f43c5c8e638311426b25b3d21b43"><div class="ttname"><a href="classPt_1_1Http_1_1MessageHeader.html#a0931f43c5c8e638311426b25b3d21b43">Pt::Http::MessageHeader::get</a></div><div class="ttdeci">const char * get(const char *key) const</div><div class="ttdoc">Returns a field value.</div></div>
-<div class="ttc" id="aclassPt_1_1Http_1_1Message_html_a80184e6957e8e9e0f13d6bdaf8196dd3"><div class="ttname"><a href="classPt_1_1Http_1_1Message.html#a80184e6957e8e9e0f13d6bdaf8196dd3">Pt::Http::Message::header</a></div><div class="ttdeci">MessageHeader &amp; header()</div><div class="ttdoc">Returns the header of the message.</div><div class="ttdef"><b>Definition</b> Message.h:472</div></div>
+<div class="ttc" id="aclassPt_1_1Http_1_1Message_html_a80184e6957e8e9e0f13d6bdaf8196dd3"><div class="ttname"><a href="classPt_1_1Http_1_1Message.html#a80184e6957e8e9e0f13d6bdaf8196dd3">Pt::Http::Message::header</a></div><div class="ttdeci">MessageHeader &amp; header()</div><div class="ttdoc">Returns the header of the message.</div><div class="ttdef"><b>Definition</b> Message.h:732</div></div>
 <div class="ttc" id="aclassPt_1_1Http_1_1Reply_html"><div class="ttname"><a href="classPt_1_1Http_1_1Reply.html">Pt::Http::Reply</a></div><div class="ttdoc">HTTP reply message.</div><div class="ttdef"><b>Definition</b> Reply.h:64</div></div>
 <div class="ttc" id="aclassPt_1_1Http_1_1Request_html"><div class="ttname"><a href="classPt_1_1Http_1_1Request.html">Pt::Http::Request</a></div><div class="ttdoc">HTTP request message.</div><div class="ttdef"><b>Definition</b> Request.h:65</div></div>
-<div class="ttc" id="aclassPt_1_1Http_1_1Stream_html"><div class="ttname"><a href="classPt_1_1Http_1_1Stream.html">Pt::Http::Stream</a></div><div class="ttdoc">One HTTP stream on a connection.</div><div class="ttdef"><b>Definition</b> Stream.h:92</div></div>
-<div class="ttc" id="aclassPt_1_1Http_1_1WebSocketSession_html"><div class="ttname"><a href="classPt_1_1Http_1_1WebSocketSession.html">Pt::Http::WebSocketSession</a></div><div class="ttdoc">Server facade of one accepted WebSocket stream.</div><div class="ttdef"><b>Definition</b> WebSocketSession.h:157</div></div>
-</div><!-- fragment --><p>getSession() is the factory call. It calls onGetSession() and counts a non-null session. releaseSession() calls onReleaseSession() and drops that count. onGetSession() creates the session and onReleaseSession() destroys it. The request argument is the opening request. The reply argument is the opening reply. Both are valid for that call. Copy any header the session must keep. The session does not store the request or the reply. The two methods must use the same allocator. A pool, or any other detach, lives in the derived service. Return null from onGetSession() to decline the upgrade. The servlet owns the live sessions only. This service owns the endpoint policy, the allocator, and the count of sessions getSession() returned and releaseSession() has not yet released. This service does not keep a session list. socketCount() is that count. </p>
+<div class="ttc" id="aclassPt_1_1Http_1_1Stream_html"><div class="ttname"><a href="classPt_1_1Http_1_1Stream.html">Pt::Http::Stream</a></div><div class="ttdoc">One HTTP stream on a connection.</div><div class="ttdef"><b>Definition</b> Stream.h:93</div></div>
+<div class="ttc" id="aclassPt_1_1Http_1_1WebSocketSession_html"><div class="ttname"><a href="classPt_1_1Http_1_1WebSocketSession.html">Pt::Http::WebSocketSession</a></div><div class="ttdoc">Server facade of one accepted WebSocket stream.</div><div class="ttdef"><b>Definition</b> WebSocketSession.h:169</div></div>
+</div><!-- fragment --><p>onHandshake() runs before the 101 is written. Return false there to reject the opening request with an HTTP status. The handshake responder sends that reply and closes the connection. No stream is opened. onGetSession() does not run.</p>
+<p>getSession() is the factory call. It calls onGetSession() and counts a non-null session. releaseSession() calls onReleaseSession() and drops that count. onGetSession() creates the session and onReleaseSession() destroys it. The request argument is the opening request. The reply argument is the opening reply. Both are valid for that call. Copy any header the session must keep. The session does not store the request or the reply. The two methods must use the same allocator. A pool, or any other detach, lives in the derived service. A null return from onGetSession() closes the stream after the 101 and carries no HTTP status. A rejection that needs a status uses onHandshake(). The servlet owns the live sessions only. This service owns the endpoint policy, the allocator, and the count of sessions getSession() returned and releaseSession() has not yet released. This service does not keep a session list. socketCount() is that count. </p>
 </div><a name="doc-constructors" id="doc-constructors"></a><h2 id="header-doc-constructors" class="groupheader">Constructor &amp; Destructor Documentation</h2>
 <a id="adcc09da5f4cec09431ddead0330e80e5" name="adcc09da5f4cec09431ddead0330e80e5"></a>
 <h2 class="memtitle"><span class="permalink"><a href="#adcc09da5f4cec09431ddead0330e80e5">&#9670;&#160;</a></span>~WebSocketService()</h2>
@@ -215,6 +224,24 @@ virtual void&#160;</td><td class="memItemRight"><b>onReleaseResponder</b> (<a cl
 </div>
 </div>
 <a name="doc-func-members" id="doc-func-members"></a><h2 id="header-doc-func-members" class="groupheader">Member Function Documentation</h2>
+<a id="a7fd86b5d77716596ed0f884208e1e504" name="a7fd86b5d77716596ed0f884208e1e504"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#a7fd86b5d77716596ed0f884208e1e504">&#9670;&#160;</a></span>protocols()</h2>
+
+<div class="memitem">
+<div class="memproto">
+      <table class="memname">
+        <tr>
+          <td class="memname">std::vector&lt; std::string &gt; protocols </td>
+          <td>(</td>
+          <td class="paramname"><span class="paramname"><em></em></span></td><td>)</td>
+          <td> const</td>
+        </tr>
+      </table>
+</div><div class="memdoc">
+<p>Returns a copy, because the list may change in another thread while a handshake reads it. </p>
+
+</div>
+</div>
 <a id="acb6c9bf9d2ee4de85f8cf7e507f3d4e8" name="acb6c9bf9d2ee4de85f8cf7e507f3d4e8"></a>
 <h2 class="memtitle"><span class="permalink"><a href="#acb6c9bf9d2ee4de85f8cf7e507f3d4e8">&#9670;&#160;</a></span>addProtocol()</h2>
 
@@ -229,10 +256,52 @@ virtual void&#160;</td><td class="memItemRight"><b>onReleaseResponder</b> (<a cl
         </tr>
       </table>
 </div><div class="memdoc">
-<p>Names are matched in the order they were added. An empty list accepts the upgrade and selects no name.</p>
+<p>An empty list accepts the upgrade and selects no name.</p>
 <dl class="exception"><dt>Exceptions</dt><dd>
   <table class="exception">
     <tr><td class="paramname">%std::invalid_argument</td><td>if <em class="arg">name</em> is empty or is not a single protocol token. </td></tr>
+  </table>
+  </dd>
+</dl>
+
+</div>
+</div>
+<a id="aac995274a3bd7f57539f43e175f5ca0f" name="aac995274a3bd7f57539f43e175f5ca0f"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#aac995274a3bd7f57539f43e175f5ca0f">&#9670;&#160;</a></span>origins()</h2>
+
+<div class="memitem">
+<div class="memproto">
+      <table class="memname">
+        <tr>
+          <td class="memname">std::vector&lt; std::string &gt; origins </td>
+          <td>(</td>
+          <td class="paramname"><span class="paramname"><em></em></span></td><td>)</td>
+          <td> const</td>
+        </tr>
+      </table>
+</div><div class="memdoc">
+<p>Returns a copy, because the list may change in another thread while a handshake reads it. An empty list does not check Origin. </p>
+
+</div>
+</div>
+<a id="ae764fc80922ee62ac5b5de4fb46d5b02" name="ae764fc80922ee62ac5b5de4fb46d5b02"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#ae764fc80922ee62ac5b5de4fb46d5b02">&#9670;&#160;</a></span>addOrigin()</h2>
+
+<div class="memitem">
+<div class="memproto">
+      <table class="memname">
+        <tr>
+          <td class="memname">void addOrigin </td>
+          <td>(</td>
+          <td class="paramtype">const std::string &amp;</td>          <td class="paramname"><span class="paramname"><em>origin</em></span></td><td>)</td>
+          <td></td>
+        </tr>
+      </table>
+</div><div class="memdoc">
+<p>The handshake compares <em class="arg">origin</em> to the stored Origin value and ignores ASCII case. An empty list does not check Origin. A missing value is rejected. The literal null is accepted only when it was added.</p>
+<dl class="exception"><dt>Exceptions</dt><dd>
+  <table class="exception">
+    <tr><td class="paramname">%std::invalid_argument</td><td>if <em class="arg">origin</em> is empty. </td></tr>
   </table>
   </dd>
 </dl>
@@ -253,7 +322,7 @@ virtual void&#160;</td><td class="memItemRight"><b>onReleaseResponder</b> (<a cl
         </tr>
       </table>
 </div><div class="memdoc">
-<p>Zero means no limit. This is endpoint policy of this service. It applies before a servlet is constructed. </p>
+<p>Zero means no limit. The limit covers live sessions and handshakes that are about to become one. </p>
 
 </div>
 </div>
@@ -271,7 +340,7 @@ virtual void&#160;</td><td class="memItemRight"><b>onReleaseResponder</b> (<a cl
         </tr>
       </table>
 </div><div class="memdoc">
-<p>A handshake above this limit is answered with 503. Zero means no limit. A missing servlet is still 503 when this limit is zero. This is endpoint policy of this service. It applies before a servlet is constructed. </p>
+<p>A handshake above this limit is answered with 503. The limit covers live sessions and handshakes that are about to become one. Zero means no limit. A missing servlet is still 503 when this limit is zero. </p>
 
 </div>
 </div>
@@ -289,7 +358,7 @@ virtual void&#160;</td><td class="memItemRight"><b>onReleaseResponder</b> (<a cl
         </tr>
       </table>
 </div><div class="memdoc">
-<p>Zero means the idle timeout is disabled. This is endpoint policy of this service. It applies before a servlet is constructed. </p>
+<p>Zero means the idle timeout is disabled. </p>
 
 </div>
 </div>
@@ -307,7 +376,7 @@ virtual void&#160;</td><td class="memItemRight"><b>onReleaseResponder</b> (<a cl
         </tr>
       </table>
 </div><div class="memdoc">
-<p>An accepted socket is closed after <em class="arg">ms</em> without an incoming frame. Incoming data, a received ping, and a received pong restart it. Sending does not. Zero disables it. This is endpoint policy of this service. It applies before a servlet is constructed. </p>
+<p>An accepted socket is closed after <em class="arg">ms</em> without an incoming frame. Incoming data, a received ping, and a received pong restart it. Sending does not. Zero disables it. </p>
 
 </div>
 </div>
@@ -325,7 +394,7 @@ virtual void&#160;</td><td class="memItemRight"><b>onReleaseResponder</b> (<a cl
         </tr>
       </table>
 </div><div class="memdoc">
-<p>Zero means the engine does not write keepalive pings. This is endpoint policy of this service. It applies before a servlet is constructed. </p>
+<p>Zero means the engine does not write keepalive pings. </p>
 
 </div>
 </div>
@@ -343,7 +412,7 @@ virtual void&#160;</td><td class="memItemRight"><b>onReleaseResponder</b> (<a cl
         </tr>
       </table>
 </div><div class="memdoc">
-<p>An accepted socket writes a keepalive ping after <em class="arg">ms</em> without an incoming frame. Incoming data, a received ping, and a received pong restart it. Sending does not. Zero disables it. This is endpoint policy of this service. It applies before a servlet is constructed. </p>
+<p>An accepted socket writes a keepalive ping after <em class="arg">ms</em> without an incoming frame. Incoming data, a received ping, and a received pong restart it. Sending does not. Zero disables it. </p>
 
 </div>
 </div>
@@ -361,7 +430,7 @@ virtual void&#160;</td><td class="memItemRight"><b>onReleaseResponder</b> (<a cl
         </tr>
       </table>
 </div><div class="memdoc">
-<p>Zero means an unanswered ping has no deadline. This is endpoint policy of this service. It applies before a servlet is constructed. </p>
+<p>Zero means an unanswered ping has no deadline. </p>
 
 </div>
 </div>
@@ -379,7 +448,7 @@ virtual void&#160;</td><td class="memItemRight"><b>onReleaseResponder</b> (<a cl
         </tr>
       </table>
 </div><div class="memdoc">
-<p>An accepted socket is closed if a ping is unanswered for <em class="arg">ms</em>. The wait starts at beginPing() and at a keepalive ping. Zero disables it. This is endpoint policy of this service. It applies before a servlet is constructed. </p>
+<p>An accepted socket is closed if a ping is unanswered for <em class="arg">ms</em>. The wait starts at beginPing() and at a keepalive ping. Zero disables it. </p>
 
 </div>
 </div>
@@ -397,7 +466,7 @@ virtual void&#160;</td><td class="memItemRight"><b>onReleaseResponder</b> (<a cl
         </tr>
       </table>
 </div><div class="memdoc">
-<p>Zero leaves a close handshake unbounded. The default is ten seconds. This is endpoint policy of this service. It applies before a servlet is constructed. </p>
+<p>Zero leaves a close handshake unbounded. The default is ten seconds. </p>
 
 </div>
 </div>
@@ -415,7 +484,7 @@ virtual void&#160;</td><td class="memItemRight"><b>onReleaseResponder</b> (<a cl
         </tr>
       </table>
 </div><div class="memdoc">
-<p>An accepted socket is closed if a close handshake is unanswered for <em class="arg">ms</em>. Zero leaves the wait unbounded. The default is ten seconds. This is endpoint policy of this service. It applies before a servlet is constructed. </p>
+<p>An accepted socket is closed if a close handshake is unanswered for <em class="arg">ms</em>. Zero leaves the wait unbounded. The default is ten seconds. </p>
 
 </div>
 </div>
@@ -433,7 +502,7 @@ virtual void&#160;</td><td class="memItemRight"><b>onReleaseResponder</b> (<a cl
         </tr>
       </table>
 </div><div class="memdoc">
-<p>Zero means the limit is disabled. This is endpoint policy of this service. It applies before a servlet is constructed. </p>
+<p>Zero means the limit is disabled. </p>
 
 </div>
 </div>
@@ -451,7 +520,7 @@ virtual void&#160;</td><td class="memItemRight"><b>onReleaseResponder</b> (<a cl
         </tr>
       </table>
 </div><div class="memdoc">
-<p>A larger data message closes the socket. Zero disables the limit. The count is the declared payload from the first data opcode to FIN. This is endpoint policy of this service. It applies before a servlet is constructed. </p>
+<p>A larger received data message closes the socket. Zero disables the limit. The count is the declared payload from the first data opcode to FIN. The limit applies to received messages only. Sent messages are not limited. </p>
 
 </div>
 </div>
@@ -487,7 +556,7 @@ virtual void&#160;</td><td class="memItemRight"><b>onReleaseResponder</b> (<a cl
         </tr>
       </table>
 </div><div class="memdoc">
-<p>A session is counted when getSession() returns it, and dropped when releaseSession() releases it. A null return is not counted. Zero is not a reached limit. A missing servlet is a separate state, read with hasServlet(). </p>
+<p>A session is counted when getSession() returns it, and dropped when releaseSession() releases it. A null return is not counted. A handshake that has not yet become a session is not counted. Zero is not a reached limit. A missing servlet is a separate state, read with hasServlet(). </p>
 
 </div>
 </div>
@@ -536,8 +605,8 @@ virtual void&#160;</td><td class="memItemRight"><b>onReleaseResponder</b> (<a cl
 
 </div>
 </div>
-<a id="a32a1de6e6b21cbf057ba2358e4f48361" name="a32a1de6e6b21cbf057ba2358e4f48361"></a>
-<h2 class="memtitle"><span class="permalink"><a href="#a32a1de6e6b21cbf057ba2358e4f48361">&#9670;&#160;</a></span>onUpgrade()</h2>
+<a id="a89b76c90e4c21284e1e083aa2c326b9b" name="a89b76c90e4c21284e1e083aa2c326b9b"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#a89b76c90e4c21284e1e083aa2c326b9b">&#9670;&#160;</a></span>onUpgrade()</h2>
 
 <div class="memitem">
 <div class="memproto">
@@ -546,7 +615,7 @@ virtual void&#160;</td><td class="memItemRight"><b>onReleaseResponder</b> (<a cl
   <td class="mlabels-left">
       <table class="memname">
         <tr>
-          <td class="memname">virtual void onUpgrade </td>
+          <td class="memname">virtual bool onUpgrade </td>
           <td>(</td>
           <td class="paramtype"><a class="el" href="classPt_1_1Http_1_1Stream.html">Stream</a> &amp;</td>          <td class="paramname"><span class="paramname"><em>stream</em></span>, </td>
         </tr>
@@ -569,7 +638,42 @@ virtual void&#160;</td><td class="memItemRight"><b>onReleaseResponder</b> (<a cl
 </div><div class="memdoc">
 <p>Implemented by this class. A derived service uses onGetSession() instead. </p>
 
-<p>Reimplemented from <a class="el" href="classPt_1_1Http_1_1Service.html#ae3c8927d6a8259fc4ac4020bbfe56d93">Service</a>.</p>
+<p>Reimplemented from <a class="el" href="classPt_1_1Http_1_1Service.html#a1d0770be2a0d19c1191fb11e7c8caa07">Service</a>.</p>
+
+</div>
+</div>
+<a id="ae478ea635e5acbfb6c5f50d18cb6545e" name="ae478ea635e5acbfb6c5f50d18cb6545e"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#ae478ea635e5acbfb6c5f50d18cb6545e">&#9670;&#160;</a></span>onHandshake()</h2>
+
+<div class="memitem">
+<div class="memproto">
+<table class="mlabels">
+  <tr>
+  <td class="mlabels-left">
+      <table class="memname">
+        <tr>
+          <td class="memname">virtual bool onHandshake </td>
+          <td>(</td>
+          <td class="paramtype">const <a class="el" href="classPt_1_1Http_1_1Request.html">Request</a> &amp;</td>          <td class="paramname"><span class="paramname"><em>request</em></span>, </td>
+        </tr>
+        <tr>
+          <td class="paramkey"></td>
+          <td></td>
+          <td class="paramtype"><a class="el" href="classPt_1_1Http_1_1Reply.html">Reply</a> &amp;</td>          <td class="paramname"><span class="paramname"><em>reply</em></span>&#160;)</td>
+        </tr>
+      </table>
+  </td>
+  <td class="mlabels-right">
+<span class="mlabels"><span class="mlabel protected">protected</span><span class="mlabel virtual">virtual</span></span>  </td>
+  </tr>
+</table>
+</div><div class="memdoc">
+<p>Runs on a server thread, before the 101 is written, and only after the field checks have passed and a place has been taken from the session limit. It does not run on the loop of the server. It is synchronous and must not block. A check that needs I/O has no place here. The responder does not hold the service mutex during this call. Protect shared state the way the Origin list and the socket count are protected.</p>
+<p><em class="arg">request</em> and <em class="arg">reply</em> are valid until this call returns. There is no stream, no event loop, and no servlet. The reply starts at status 200 with an empty header and an empty body.</p>
+<p>Return true to accept. Extra header fields, such as Set-Cookie, are kept. A status or a body set here is discarded. The responder writes status 101, Upgrade, <a class="el" href="classPt_1_1Connection.html" title="Represents a connection between a Signal/Delegate and a slot.">Connection</a>, and Sec-WebSocket-Accept afterwards.</p>
+<p>Return false to reject. Describe the reply completely: status, reason, header, and body. A status of 300 or higher is sent, and the connection is closed. No stream is opened. A status below 300, including the default 200 and a 101 set here, is a broken contract and is sent as 500 without the header or body set here. The writer determines Content-Length and Transfer-Encoding. A value set here is not sent.</p>
+<p>An exception does not send the reply prepared here. HttpError becomes 400. <a class="el" href="classPt_1_1Any.html" title="Value of any copyable type.">Any</a> other exception ends the exchange without that reply. The reserved place is released when the responder is destroyed. Return false to send a status.</p>
+<p>The default returns true and leaves <em class="arg">reply</em> unchanged. </p>
 
 </div>
 </div>
@@ -604,7 +708,7 @@ virtual void&#160;</td><td class="memItemRight"><b>onReleaseResponder</b> (<a cl
   </tr>
 </table>
 </div><div class="memdoc">
-<p>Called by getSession(). The active WebSocketServlet owns a non-null result. <em class="arg">request</em> is the opening request and <em class="arg">reply</em> is the opening reply. Both are valid for this call. Copy any header the session must keep. Return null to decline the upgrade. A null return is not counted. </p>
+<p>Called by getSession() after a finished 101. The active WebSocketServlet owns a non-null result. <em class="arg">request</em> is the opening request and <em class="arg">reply</em> is the opening reply. Both are valid for this call. Copy any header the session must keep. Return null to close the stream. A null return carries no HTTP status and is not counted. A rejection that needs a status uses onHandshake() before the 101 is written. </p>
 
 <p>Implemented in <a class="el" href="classPt_1_1Http_1_1BasicWebSocketService.html#a4988ad3f42920b0b1c66cfbe6ad64f5d">BasicWebSocketService&lt; S, Alloc &gt;</a>.</p>
 

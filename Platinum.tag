@@ -5195,10 +5195,10 @@
       <arglist>(Responder *r)</arglist>
     </member>
     <member kind="function" protection="protected" virtualness="virtual">
-      <type>virtual void</type>
+      <type>virtual bool</type>
       <name>onUpgrade</name>
       <anchorfile>classPt_1_1Http_1_1Service.html</anchorfile>
-      <anchor>ae3c8927d6a8259fc4ac4020bbfe56d93</anchor>
+      <anchor>a1d0770be2a0d19c1191fb11e7c8caa07</anchor>
       <arglist>(Stream &amp;stream, const Request &amp;request, const Reply &amp;reply)</arglist>
     </member>
   </compound>
@@ -6158,10 +6158,10 @@
       <arglist>()</arglist>
     </member>
     <member kind="function">
-      <type>const std::vector&lt; std::string &gt; &amp;</type>
+      <type>std::vector&lt; std::string &gt;</type>
       <name>protocols</name>
       <anchorfile>classPt_1_1Http_1_1WebSocketService.html</anchorfile>
-      <anchor>aa465483d1ca513ba78668fbfe65c18c3</anchor>
+      <anchor>a7fd86b5d77716596ed0f884208e1e504</anchor>
       <arglist>() const</arglist>
     </member>
     <member kind="function">
@@ -6176,6 +6176,27 @@
       <name>clearProtocols</name>
       <anchorfile>classPt_1_1Http_1_1WebSocketService.html</anchorfile>
       <anchor>afe675637bcdbeb2139c7088be95b0e2e</anchor>
+      <arglist>()</arglist>
+    </member>
+    <member kind="function">
+      <type>std::vector&lt; std::string &gt;</type>
+      <name>origins</name>
+      <anchorfile>classPt_1_1Http_1_1WebSocketService.html</anchorfile>
+      <anchor>aac995274a3bd7f57539f43e175f5ca0f</anchor>
+      <arglist>() const</arglist>
+    </member>
+    <member kind="function">
+      <type>void</type>
+      <name>addOrigin</name>
+      <anchorfile>classPt_1_1Http_1_1WebSocketService.html</anchorfile>
+      <anchor>ae764fc80922ee62ac5b5de4fb46d5b02</anchor>
+      <arglist>(const std::string &amp;origin)</arglist>
+    </member>
+    <member kind="function">
+      <type>void</type>
+      <name>clearOrigins</name>
+      <anchorfile>classPt_1_1Http_1_1WebSocketService.html</anchorfile>
+      <anchor>a7c31190eb7c60faa335662e8afbb151d</anchor>
       <arglist>()</arglist>
     </member>
     <member kind="function">
@@ -6333,11 +6354,18 @@
       <arglist>(Responder *responder)</arglist>
     </member>
     <member kind="function" protection="protected" virtualness="virtual">
-      <type>virtual void</type>
+      <type>virtual bool</type>
       <name>onUpgrade</name>
       <anchorfile>classPt_1_1Http_1_1WebSocketService.html</anchorfile>
-      <anchor>a32a1de6e6b21cbf057ba2358e4f48361</anchor>
+      <anchor>a89b76c90e4c21284e1e083aa2c326b9b</anchor>
       <arglist>(Stream &amp;stream, const Request &amp;request, const Reply &amp;reply) final</arglist>
+    </member>
+    <member kind="function" protection="protected" virtualness="virtual">
+      <type>virtual bool</type>
+      <name>onHandshake</name>
+      <anchorfile>classPt_1_1Http_1_1WebSocketService.html</anchorfile>
+      <anchor>ae478ea635e5acbfb6c5f50d18cb6545e</anchor>
+      <arglist>(const Request &amp;request, Reply &amp;reply)</arglist>
     </member>
   </compound>
   <compound kind="class">
@@ -11006,6 +11034,13 @@
       <name>onClose</name>
       <anchorfile>classPt_1_1Http_1_1Channel.html</anchorfile>
       <anchor>ac7bcbc359b4c4681377d2376fd60298f</anchor>
+      <arglist>()</arglist>
+    </member>
+    <member kind="function" protection="protected" virtualness="virtual">
+      <type>virtual void</type>
+      <name>onRelease</name>
+      <anchorfile>classPt_1_1Http_1_1Channel.html</anchorfile>
+      <anchor>af6c503311da0e4d99e829f4ea2451d66</anchor>
       <arglist>()</arglist>
     </member>
   </compound>
@@ -17973,59 +18008,6 @@
   <compound kind="class">
     <name>Pt::Db::Row::ConstIterator</name>
     <filename>classPt_1_1Db_1_1Row_1_1ConstIterator.html</filename>
-  </compound>
-  <compound kind="class">
-    <name>Pt::Http::MessageHeader::ConstIterator</name>
-    <filename>classPt_1_1Http_1_1MessageHeader_1_1ConstIterator.html</filename>
-    <member kind="function">
-      <type></type>
-      <name>ConstIterator</name>
-      <anchorfile>classPt_1_1Http_1_1MessageHeader_1_1ConstIterator.html</anchorfile>
-      <anchor>aef44228e669dcefd36cced5bb991720c</anchor>
-      <arglist>()</arglist>
-    </member>
-    <member kind="function">
-      <type>bool</type>
-      <name>operator==</name>
-      <anchorfile>classPt_1_1Http_1_1MessageHeader_1_1ConstIterator.html</anchorfile>
-      <anchor>a090ced061a6552f79fa0b06c77c011b5</anchor>
-      <arglist>(const ConstIterator &amp;it) const</arglist>
-    </member>
-    <member kind="function">
-      <type>bool</type>
-      <name>operator!=</name>
-      <anchorfile>classPt_1_1Http_1_1MessageHeader_1_1ConstIterator.html</anchorfile>
-      <anchor>a9f0a2ff4590762fcf080eb0bc76e80bb</anchor>
-      <arglist>(const ConstIterator &amp;it) const</arglist>
-    </member>
-    <member kind="function">
-      <type>ConstIterator &amp;</type>
-      <name>operator++</name>
-      <anchorfile>classPt_1_1Http_1_1MessageHeader_1_1ConstIterator.html</anchorfile>
-      <anchor>ad86312875e2e2c01c3cddb8252db9ac6</anchor>
-      <arglist>()</arglist>
-    </member>
-    <member kind="function">
-      <type>ConstIterator</type>
-      <name>operator++</name>
-      <anchorfile>classPt_1_1Http_1_1MessageHeader_1_1ConstIterator.html</anchorfile>
-      <anchor>ab7eab0ba59cfdc636f6acdd4c86ed8f8</anchor>
-      <arglist>(int)</arglist>
-    </member>
-    <member kind="function">
-      <type>const Field &amp;</type>
-      <name>operator*</name>
-      <anchorfile>classPt_1_1Http_1_1MessageHeader_1_1ConstIterator.html</anchorfile>
-      <anchor>a85e229d616cd945da8214e8491a08318</anchor>
-      <arglist>() const</arglist>
-    </member>
-    <member kind="function">
-      <type>const Field *</type>
-      <name>operator-&gt;</name>
-      <anchorfile>classPt_1_1Http_1_1MessageHeader_1_1ConstIterator.html</anchorfile>
-      <anchor>ab7b84aab19bf0666b89f62ed8ae362b1</anchor>
-      <arglist>() const</arglist>
-    </member>
   </compound>
   <compound kind="class">
     <name>Pt::SerializationInfo::ConstIterator</name>
@@ -25535,13 +25517,6 @@
       <arglist>()</arglist>
     </member>
     <member kind="function">
-      <type></type>
-      <name>Field</name>
-      <anchorfile>classPt_1_1Http_1_1MessageHeader_1_1Field.html</anchorfile>
-      <anchor>a774b29763ed0a1f378c33ded77ead7d4</anchor>
-      <arglist>(const char *f, const char *s)</arglist>
-    </member>
-    <member kind="function">
       <type>const char *</type>
       <name>name</name>
       <anchorfile>classPt_1_1Http_1_1MessageHeader_1_1Field.html</anchorfile>
@@ -25549,11 +25524,25 @@
       <arglist>() const</arglist>
     </member>
     <member kind="function">
-      <type>void</type>
-      <name>setName</name>
+      <type>std::size_t</type>
+      <name>nameSize</name>
       <anchorfile>classPt_1_1Http_1_1MessageHeader_1_1Field.html</anchorfile>
-      <anchor>ab3a256e7d9fad73fa57de7c1fedf51c5</anchor>
-      <arglist>(const char *name)</arglist>
+      <anchor>ab78ae67fd700435754c8d9bdeab97536</anchor>
+      <arglist>() const</arglist>
+    </member>
+    <member kind="function">
+      <type>bool</type>
+      <name>equals</name>
+      <anchorfile>classPt_1_1Http_1_1MessageHeader_1_1Field.html</anchorfile>
+      <anchor>aebe2f203020d696880a8a12c56488427</anchor>
+      <arglist>(const char *name) const</arglist>
+    </member>
+    <member kind="function">
+      <type>bool</type>
+      <name>matches</name>
+      <anchorfile>classPt_1_1Http_1_1MessageHeader_1_1Field.html</anchorfile>
+      <anchor>ae39afab60bf6cae812cd56ca837778ec</anchor>
+      <arglist>(const char *name) const</arglist>
     </member>
     <member kind="function">
       <type>const char *</type>
@@ -25563,11 +25552,85 @@
       <arglist>() const</arglist>
     </member>
     <member kind="function">
-      <type>void</type>
-      <name>setValue</name>
+      <type>std::size_t</type>
+      <name>valueSize</name>
       <anchorfile>classPt_1_1Http_1_1MessageHeader_1_1Field.html</anchorfile>
-      <anchor>a4576bd0dc9301755fe5ddb96b28785f7</anchor>
-      <arglist>(const char *value)</arglist>
+      <anchor>ac2803c1e15583c77496af283ce1a0e10</anchor>
+      <arglist>() const</arglist>
+    </member>
+    <member kind="function">
+      <type>bool</type>
+      <name>empty</name>
+      <anchorfile>classPt_1_1Http_1_1MessageHeader_1_1Field.html</anchorfile>
+      <anchor>a644718bb2fb240de962dc3c9a1fdf0dc</anchor>
+      <arglist>() const</arglist>
+    </member>
+    <member kind="function">
+      <type>ValueIterator</type>
+      <name>begin</name>
+      <anchorfile>classPt_1_1Http_1_1MessageHeader_1_1Field.html</anchorfile>
+      <anchor>aaf19d6e87c42bc492ecf9f52bb791043</anchor>
+      <arglist>() const</arglist>
+    </member>
+    <member kind="function">
+      <type>ValueIterator</type>
+      <name>end</name>
+      <anchorfile>classPt_1_1Http_1_1MessageHeader_1_1Field.html</anchorfile>
+      <anchor>ad00934fcf71f5b0902bd2ba61d2bae1e</anchor>
+      <arglist>() const</arglist>
+    </member>
+  </compound>
+  <compound kind="class">
+    <name>Pt::Http::MessageHeader::FieldIterator</name>
+    <filename>classPt_1_1Http_1_1MessageHeader_1_1FieldIterator.html</filename>
+    <member kind="function">
+      <type></type>
+      <name>FieldIterator</name>
+      <anchorfile>classPt_1_1Http_1_1MessageHeader_1_1FieldIterator.html</anchorfile>
+      <anchor>add2f0c132e932f528a4908d8efb23ded</anchor>
+      <arglist>()</arglist>
+    </member>
+    <member kind="function">
+      <type>bool</type>
+      <name>operator==</name>
+      <anchorfile>classPt_1_1Http_1_1MessageHeader_1_1FieldIterator.html</anchorfile>
+      <anchor>a93b61bfdae47cbe630ad28a1c374f79d</anchor>
+      <arglist>(const FieldIterator &amp;it) const</arglist>
+    </member>
+    <member kind="function">
+      <type>bool</type>
+      <name>operator!=</name>
+      <anchorfile>classPt_1_1Http_1_1MessageHeader_1_1FieldIterator.html</anchorfile>
+      <anchor>a58c418006c6fd3b9516d1b249f2270c7</anchor>
+      <arglist>(const FieldIterator &amp;it) const</arglist>
+    </member>
+    <member kind="function">
+      <type>FieldIterator &amp;</type>
+      <name>operator++</name>
+      <anchorfile>classPt_1_1Http_1_1MessageHeader_1_1FieldIterator.html</anchorfile>
+      <anchor>a90acdbeffab8a678c72ec71a12afd9fe</anchor>
+      <arglist>()</arglist>
+    </member>
+    <member kind="function">
+      <type>FieldIterator</type>
+      <name>operator++</name>
+      <anchorfile>classPt_1_1Http_1_1MessageHeader_1_1FieldIterator.html</anchorfile>
+      <anchor>a989663f141b4f931eb2b48c1274f544f</anchor>
+      <arglist>(int)</arglist>
+    </member>
+    <member kind="function">
+      <type>const Field &amp;</type>
+      <name>operator*</name>
+      <anchorfile>classPt_1_1Http_1_1MessageHeader_1_1FieldIterator.html</anchorfile>
+      <anchor>a85e229d616cd945da8214e8491a08318</anchor>
+      <arglist>() const</arglist>
+    </member>
+    <member kind="function">
+      <type>const Field *</type>
+      <name>operator-&gt;</name>
+      <anchorfile>classPt_1_1Http_1_1MessageHeader_1_1FieldIterator.html</anchorfile>
+      <anchor>ab7b84aab19bf0666b89f62ed8ae362b1</anchor>
+      <arglist>() const</arglist>
     </member>
   </compound>
   <compound kind="class">
@@ -25862,12 +25925,6 @@
       <anchor>a1d1cfd8ffb84e947f82999c682b666a7a1ab5ebbd194ab0b95e5697aca9ba274f</anchor>
       <arglist></arglist>
     </member>
-    <member kind="enumvalue">
-      <name>Link</name>
-      <anchorfile>classPt_1_1System_1_1FileInfo.html</anchorfile>
-      <anchor>a1d1cfd8ffb84e947f82999c682b666a7ad288cb65204ac772551b27769451efc2</anchor>
-      <arglist></arglist>
-    </member>
     <member kind="enumeration">
       <type></type>
       <name>Perms</name>
@@ -26036,12 +26093,6 @@
       <name>File</name>
       <anchorfile>classPt_1_1System_1_1FileInfo.html</anchorfile>
       <anchor>a1d1cfd8ffb84e947f82999c682b666a7a1ab5ebbd194ab0b95e5697aca9ba274f</anchor>
-      <arglist></arglist>
-    </member>
-    <member kind="enumvalue">
-      <name>Link</name>
-      <anchorfile>classPt_1_1System_1_1FileInfo.html</anchorfile>
-      <anchor>a1d1cfd8ffb84e947f82999c682b666a7ad288cb65204ac772551b27769451efc2</anchor>
       <arglist></arglist>
     </member>
     <member kind="enumvalue">
@@ -26246,6 +26297,27 @@
       <arglist>() const</arglist>
     </member>
     <member kind="function">
+      <type>bool</type>
+      <name>isLink</name>
+      <anchorfile>classPt_1_1System_1_1FileInfo.html</anchorfile>
+      <anchor>ae5de5a3bc937b7a2efb005b819f6823e</anchor>
+      <arglist>() const</arglist>
+    </member>
+    <member kind="function">
+      <type>bool</type>
+      <name>exists</name>
+      <anchorfile>classPt_1_1System_1_1FileInfo.html</anchorfile>
+      <anchor>aa7d8623150e6d43ab4bf7493aa8cbc1a</anchor>
+      <arglist>() const</arglist>
+    </member>
+    <member kind="function">
+      <type>DateTime</type>
+      <name>lastModified</name>
+      <anchorfile>classPt_1_1System_1_1FileInfo.html</anchorfile>
+      <anchor>a016600a6fe250ef0cf474cc67ec5a73b</anchor>
+      <arglist>() const</arglist>
+    </member>
+    <member kind="function">
       <type>Perms</type>
       <name>permissions</name>
       <anchorfile>classPt_1_1System_1_1FileInfo.html</anchorfile>
@@ -26257,6 +26329,13 @@
       <name>type</name>
       <anchorfile>classPt_1_1System_1_1FileInfo.html</anchorfile>
       <anchor>a64212e53bd27db44750b635da79a490a</anchor>
+      <arglist>(const Path &amp;path)</arglist>
+    </member>
+    <member kind="function" static="yes">
+      <type>static bool</type>
+      <name>isLink</name>
+      <anchorfile>classPt_1_1System_1_1FileInfo.html</anchorfile>
+      <anchor>af9a3ab34f42368172189467af8673bcb</anchor>
       <arglist>(const Path &amp;path)</arglist>
     </member>
     <member kind="function" static="yes">
@@ -33519,10 +33598,10 @@
       <arglist>(Http::Responder *resp)</arglist>
     </member>
     <member kind="function" protection="protected" virtualness="virtual">
-      <type>virtual void</type>
+      <type>virtual bool</type>
       <name>onUpgrade</name>
       <anchorfile>classPt_1_1Http_1_1Service.html</anchorfile>
-      <anchor>ae3c8927d6a8259fc4ac4020bbfe56d93</anchor>
+      <anchor>a1d0770be2a0d19c1191fb11e7c8caa07</anchor>
       <arglist>(Stream &amp;stream, const Request &amp;request, const Reply &amp;reply)</arglist>
     </member>
   </compound>
@@ -33573,10 +33652,10 @@
       <arglist>(Http::Responder *resp)</arglist>
     </member>
     <member kind="function" protection="protected" virtualness="virtual">
-      <type>virtual void</type>
+      <type>virtual bool</type>
       <name>onUpgrade</name>
       <anchorfile>classPt_1_1Http_1_1Service.html</anchorfile>
-      <anchor>ae3c8927d6a8259fc4ac4020bbfe56d93</anchor>
+      <anchor>a1d0770be2a0d19c1191fb11e7c8caa07</anchor>
       <arglist>(Stream &amp;stream, const Request &amp;request, const Reply &amp;reply)</arglist>
     </member>
   </compound>
@@ -33627,10 +33706,10 @@
       <arglist>(Http::Responder *resp)</arglist>
     </member>
     <member kind="function" protection="protected" virtualness="virtual">
-      <type>virtual void</type>
+      <type>virtual bool</type>
       <name>onUpgrade</name>
       <anchorfile>classPt_1_1Http_1_1Service.html</anchorfile>
-      <anchor>ae3c8927d6a8259fc4ac4020bbfe56d93</anchor>
+      <anchor>a1d0770be2a0d19c1191fb11e7c8caa07</anchor>
       <arglist>(Stream &amp;stream, const Request &amp;request, const Reply &amp;reply)</arglist>
     </member>
   </compound>
@@ -60542,8 +60621,10 @@
     <name>Pt::Http::MessageHeader</name>
     <filename>classPt_1_1Http_1_1MessageHeader.html</filename>
     <base protection="private">NonCopyable</base>
+    <class kind="class">Pt::Http::MessageHeader::Value</class>
+    <class kind="class">Pt::Http::MessageHeader::ValueIterator</class>
     <class kind="class">Pt::Http::MessageHeader::Field</class>
-    <class kind="class">Pt::Http::MessageHeader::ConstIterator</class>
+    <class kind="class">Pt::Http::MessageHeader::FieldIterator</class>
     <member kind="function">
       <type></type>
       <name>MessageHeader</name>
@@ -60602,24 +60683,45 @@
     </member>
     <member kind="function">
       <type>bool</type>
+      <name>matches</name>
+      <anchorfile>classPt_1_1Http_1_1MessageHeader.html</anchorfile>
+      <anchor>a48aa9c2f3eb817ab56d7f5b758338e73</anchor>
+      <arglist>(const char *key, const char *value) const</arglist>
+    </member>
+    <member kind="function">
+      <type>bool</type>
+      <name>contains</name>
+      <anchorfile>classPt_1_1Http_1_1MessageHeader.html</anchorfile>
+      <anchor>a3ac9454b0bf98228832a5691e94dba0b</anchor>
+      <arglist>(const char *key, const char *value) const</arglist>
+    </member>
+    <member kind="function">
+      <type>bool</type>
       <name>isSet</name>
       <anchorfile>classPt_1_1Http_1_1MessageHeader.html</anchorfile>
       <anchor>a88203aaa538a73d3bc4b7a1dcaa1c40d</anchor>
       <arglist>(const char *key, const char *value) const</arglist>
     </member>
     <member kind="function">
-      <type>ConstIterator</type>
+      <type>FieldIterator</type>
       <name>begin</name>
       <anchorfile>classPt_1_1Http_1_1MessageHeader.html</anchorfile>
-      <anchor>ad5fee900c7aee90671038c79225bf8ec</anchor>
+      <anchor>a09f0696e68d90aa0438142c86d2a7957</anchor>
       <arglist>() const</arglist>
     </member>
     <member kind="function">
-      <type>ConstIterator</type>
+      <type>FieldIterator</type>
       <name>end</name>
       <anchorfile>classPt_1_1Http_1_1MessageHeader.html</anchorfile>
-      <anchor>a69b6e2a03c835ca5d658a1f16acbaa9c</anchor>
+      <anchor>a333fbe82d36132f6199d0b1856554cbb</anchor>
       <arglist>() const</arglist>
+    </member>
+    <member kind="function">
+      <type>FieldIterator</type>
+      <name>field</name>
+      <anchorfile>classPt_1_1Http_1_1MessageHeader.html</anchorfile>
+      <anchor>a8a59a40ba85b9793cc468396155ec3ad</anchor>
+      <arglist>(const char *name) const</arglist>
     </member>
     <member kind="function">
       <type>unsigned</type>
@@ -60690,6 +60792,48 @@
       <anchorfile>classPt_1_1Http_1_1MessageHeader.html</anchorfile>
       <anchor>a8e7e896874f1cba12fc9974ba20e824d</anchor>
       <arglist>(char *buffer)</arglist>
+    </member>
+    <member kind="function" static="yes">
+      <type>static bool</type>
+      <name>isToken</name>
+      <anchorfile>classPt_1_1Http_1_1MessageHeader.html</anchorfile>
+      <anchor>ac8076c3f94d9c1a16e7b591d87d20c09</anchor>
+      <arglist>(const char *value)</arglist>
+    </member>
+    <member kind="function" static="yes">
+      <type>static bool</type>
+      <name>isDigits</name>
+      <anchorfile>classPt_1_1Http_1_1MessageHeader.html</anchorfile>
+      <anchor>aa7d5836ed19dedce71d0de2fda6cf69a</anchor>
+      <arglist>(const char *value)</arglist>
+    </member>
+    <member kind="function" static="yes">
+      <type>static bool</type>
+      <name>isMatch</name>
+      <anchorfile>classPt_1_1Http_1_1MessageHeader.html</anchorfile>
+      <anchor>aec7e3e69afcd5a842e80007fe6394eb0</anchor>
+      <arglist>(const char *a, const char *b)</arglist>
+    </member>
+    <member kind="function" static="yes">
+      <type>static bool</type>
+      <name>isOws</name>
+      <anchorfile>classPt_1_1Http_1_1MessageHeader.html</anchorfile>
+      <anchor>a3de539f213c6d9bba0945701c8feea0d</anchor>
+      <arglist>(char ch)</arglist>
+    </member>
+    <member kind="function" static="yes">
+      <type>static bool</type>
+      <name>isTokenChar</name>
+      <anchorfile>classPt_1_1Http_1_1MessageHeader.html</anchorfile>
+      <anchor>a6df797379bd4827e914647db602e37d9</anchor>
+      <arglist>(char ch)</arglist>
+    </member>
+    <member kind="variable" static="yes">
+      <type>static const std::size_t</type>
+      <name>MaxHeaderSize</name>
+      <anchorfile>classPt_1_1Http_1_1MessageHeader.html</anchorfile>
+      <anchor>a0236447a74d2eac3f2a5f3a2eb72bc53</anchor>
+      <arglist></arglist>
     </member>
   </compound>
   <compound kind="class">
@@ -66299,6 +66443,27 @@
       <anchorfile>classPt_1_1System_1_1Path.html</anchorfile>
       <anchor>ac8bb3912a3ce86b15842e79d0b421204</anchor>
       <arglist>()</arglist>
+    </member>
+    <member kind="function">
+      <type>Path &amp;</type>
+      <name>setFileName</name>
+      <anchorfile>classPt_1_1System_1_1Path.html</anchorfile>
+      <anchor>a411f71f64e0f039a7c4bd7512020806d</anchor>
+      <arglist>(const Pt::String &amp;s)</arglist>
+    </member>
+    <member kind="function">
+      <type>Path &amp;</type>
+      <name>setFileName</name>
+      <anchorfile>classPt_1_1System_1_1Path.html</anchorfile>
+      <anchor>ae161e368eb6a1afb8968ad82ac3227c0</anchor>
+      <arglist>(const char *s)</arglist>
+    </member>
+    <member kind="function">
+      <type>Path &amp;</type>
+      <name>setFileName</name>
+      <anchorfile>classPt_1_1System_1_1Path.html</anchorfile>
+      <anchor>aef5150d570aca609be31f0d1effcb753</anchor>
+      <arglist>(const char *s, std::size_t n)</arglist>
     </member>
     <member kind="function">
       <type>bool</type>
@@ -73228,6 +73393,46 @@
     </member>
   </compound>
   <compound kind="class">
+    <name>Pt::System::Random</name>
+    <filename>classPt_1_1System_1_1Random.html</filename>
+    <base protection="private">NonCopyable</base>
+    <member kind="function">
+      <type></type>
+      <name>Random</name>
+      <anchorfile>classPt_1_1System_1_1Random.html</anchorfile>
+      <anchor>aa0cd23a16025cfeef7b8810eeb2a5d36</anchor>
+      <arglist>()</arglist>
+    </member>
+    <member kind="function">
+      <type></type>
+      <name>~Random</name>
+      <anchorfile>classPt_1_1System_1_1Random.html</anchorfile>
+      <anchor>a70c16ca0bcf0c1d2b4fdbc8b0948af9b</anchor>
+      <arglist>()</arglist>
+    </member>
+    <member kind="function">
+      <type>void</type>
+      <name>get</name>
+      <anchorfile>classPt_1_1System_1_1Random.html</anchorfile>
+      <anchor>a313ca4d639d655ecef2098403e59ac3e</anchor>
+      <arglist>(Pt::uint8_t *buffer, std::size_t n)</arglist>
+    </member>
+    <member kind="function">
+      <type>T</type>
+      <name>get</name>
+      <anchorfile>classPt_1_1System_1_1Random.html</anchorfile>
+      <anchor>a91e586a2f699351839e2fe40c8ec7e42</anchor>
+      <arglist>()</arglist>
+    </member>
+    <member kind="function">
+      <type>T</type>
+      <name>get</name>
+      <anchorfile>classPt_1_1System_1_1Random.html</anchorfile>
+      <anchor>a8002af7d8f71ed9c19f8c493de7a8281</anchor>
+      <arglist>(T n)</arglist>
+    </member>
+  </compound>
+  <compound kind="class">
     <name>Pt::System::ReadLock</name>
     <filename>classPt_1_1System_1_1ReadLock.html</filename>
     <base protection="private">NonCopyable</base>
@@ -73967,6 +74172,12 @@
       <arglist></arglist>
     </member>
     <member kind="enumvalue">
+      <name>SwitchingProtocols</name>
+      <anchorfile>classPt_1_1Http_1_1Reply.html</anchorfile>
+      <anchor>ae98a46f4ea1a43ca48acaf15d2eb7113aa732faddde4fd23965c03767e04f5eeb</anchor>
+      <arglist></arglist>
+    </member>
+    <member kind="enumvalue">
       <name>OK</name>
       <anchorfile>classPt_1_1Http_1_1Reply.html</anchorfile>
       <anchor>ae98a46f4ea1a43ca48acaf15d2eb7113a2bc49ec37d6a5715dd23e85f1ff5bb59</anchor>
@@ -73991,15 +74202,45 @@
       <arglist></arglist>
     </member>
     <member kind="enumvalue">
+      <name>Forbidden</name>
+      <anchorfile>classPt_1_1Http_1_1Reply.html</anchorfile>
+      <anchor>ae98a46f4ea1a43ca48acaf15d2eb7113a45fe4c1eef662553af7556ac4f226c50</anchor>
+      <arglist></arglist>
+    </member>
+    <member kind="enumvalue">
+      <name>NotFound</name>
+      <anchorfile>classPt_1_1Http_1_1Reply.html</anchorfile>
+      <anchor>ae98a46f4ea1a43ca48acaf15d2eb7113a70e76b0dfeca4f7119d1da36d948697f</anchor>
+      <arglist></arglist>
+    </member>
+    <member kind="enumvalue">
+      <name>MethodNotAllowed</name>
+      <anchorfile>classPt_1_1Http_1_1Reply.html</anchorfile>
+      <anchor>ae98a46f4ea1a43ca48acaf15d2eb7113a68b97fe254e6f91810322f89846fe012</anchor>
+      <arglist></arglist>
+    </member>
+    <member kind="enumvalue">
       <name>RequestEntityTooLarge</name>
       <anchorfile>classPt_1_1Http_1_1Reply.html</anchorfile>
       <anchor>ae98a46f4ea1a43ca48acaf15d2eb7113a946d0bd1f9e800bdbcd3b59000f7b7b9</anchor>
       <arglist></arglist>
     </member>
     <member kind="enumvalue">
+      <name>UpgradeRequired</name>
+      <anchorfile>classPt_1_1Http_1_1Reply.html</anchorfile>
+      <anchor>ae98a46f4ea1a43ca48acaf15d2eb7113a68fff832e9942821c1d93124264e679a</anchor>
+      <arglist></arglist>
+    </member>
+    <member kind="enumvalue">
       <name>InternalServerError</name>
       <anchorfile>classPt_1_1Http_1_1Reply.html</anchorfile>
       <anchor>ae98a46f4ea1a43ca48acaf15d2eb7113ab8ac81cb3f7ed04522aa93ecc40f38eb</anchor>
+      <arglist></arglist>
+    </member>
+    <member kind="enumvalue">
+      <name>ServiceUnavailable</name>
+      <anchorfile>classPt_1_1Http_1_1Reply.html</anchorfile>
+      <anchor>ae98a46f4ea1a43ca48acaf15d2eb7113a328a7059b412101fad2f9e2ba154073c</anchor>
       <arglist></arglist>
     </member>
     <member kind="enumvalue">
@@ -74009,6 +74250,12 @@
       <arglist></arglist>
     </member>
     <member kind="enumvalue">
+      <name>SwitchingProtocols</name>
+      <anchorfile>classPt_1_1Http_1_1Reply.html</anchorfile>
+      <anchor>ae98a46f4ea1a43ca48acaf15d2eb7113aa732faddde4fd23965c03767e04f5eeb</anchor>
+      <arglist></arglist>
+    </member>
+    <member kind="enumvalue">
       <name>OK</name>
       <anchorfile>classPt_1_1Http_1_1Reply.html</anchorfile>
       <anchor>ae98a46f4ea1a43ca48acaf15d2eb7113a2bc49ec37d6a5715dd23e85f1ff5bb59</anchor>
@@ -74033,15 +74280,45 @@
       <arglist></arglist>
     </member>
     <member kind="enumvalue">
+      <name>Forbidden</name>
+      <anchorfile>classPt_1_1Http_1_1Reply.html</anchorfile>
+      <anchor>ae98a46f4ea1a43ca48acaf15d2eb7113a45fe4c1eef662553af7556ac4f226c50</anchor>
+      <arglist></arglist>
+    </member>
+    <member kind="enumvalue">
+      <name>NotFound</name>
+      <anchorfile>classPt_1_1Http_1_1Reply.html</anchorfile>
+      <anchor>ae98a46f4ea1a43ca48acaf15d2eb7113a70e76b0dfeca4f7119d1da36d948697f</anchor>
+      <arglist></arglist>
+    </member>
+    <member kind="enumvalue">
+      <name>MethodNotAllowed</name>
+      <anchorfile>classPt_1_1Http_1_1Reply.html</anchorfile>
+      <anchor>ae98a46f4ea1a43ca48acaf15d2eb7113a68b97fe254e6f91810322f89846fe012</anchor>
+      <arglist></arglist>
+    </member>
+    <member kind="enumvalue">
       <name>RequestEntityTooLarge</name>
       <anchorfile>classPt_1_1Http_1_1Reply.html</anchorfile>
       <anchor>ae98a46f4ea1a43ca48acaf15d2eb7113a946d0bd1f9e800bdbcd3b59000f7b7b9</anchor>
       <arglist></arglist>
     </member>
     <member kind="enumvalue">
+      <name>UpgradeRequired</name>
+      <anchorfile>classPt_1_1Http_1_1Reply.html</anchorfile>
+      <anchor>ae98a46f4ea1a43ca48acaf15d2eb7113a68fff832e9942821c1d93124264e679a</anchor>
+      <arglist></arglist>
+    </member>
+    <member kind="enumvalue">
       <name>InternalServerError</name>
       <anchorfile>classPt_1_1Http_1_1Reply.html</anchorfile>
       <anchor>ae98a46f4ea1a43ca48acaf15d2eb7113ab8ac81cb3f7ed04522aa93ecc40f38eb</anchor>
+      <arglist></arglist>
+    </member>
+    <member kind="enumvalue">
+      <name>ServiceUnavailable</name>
+      <anchorfile>classPt_1_1Http_1_1Reply.html</anchorfile>
+      <anchor>ae98a46f4ea1a43ca48acaf15d2eb7113a328a7059b412101fad2f9e2ba154073c</anchor>
       <arglist></arglist>
     </member>
     <member kind="function">
@@ -84194,10 +84471,10 @@
       <arglist>(Responder *)=0</arglist>
     </member>
     <member kind="function" protection="protected" virtualness="virtual">
-      <type>virtual void</type>
+      <type>virtual bool</type>
       <name>onUpgrade</name>
       <anchorfile>classPt_1_1Http_1_1Service.html</anchorfile>
-      <anchor>ae3c8927d6a8259fc4ac4020bbfe56d93</anchor>
+      <anchor>a1d0770be2a0d19c1191fb11e7c8caa07</anchor>
       <arglist>(Stream &amp;stream, const Request &amp;request, const Reply &amp;reply)</arglist>
     </member>
   </compound>
@@ -103801,6 +104078,98 @@
     </member>
   </compound>
   <compound kind="class">
+    <name>Pt::Http::MessageHeader::Value</name>
+    <filename>classPt_1_1Http_1_1MessageHeader_1_1Value.html</filename>
+    <member kind="function">
+      <type></type>
+      <name>Value</name>
+      <anchorfile>classPt_1_1Http_1_1MessageHeader_1_1Value.html</anchorfile>
+      <anchor>abe8b5f7eee6b178c99c13b92f7ce85d4</anchor>
+      <arglist>()</arglist>
+    </member>
+    <member kind="function">
+      <type>const char *</type>
+      <name>data</name>
+      <anchorfile>classPt_1_1Http_1_1MessageHeader_1_1Value.html</anchorfile>
+      <anchor>aa3affb1becdd976aba1036a161a3134d</anchor>
+      <arglist>() const</arglist>
+    </member>
+    <member kind="function">
+      <type>std::size_t</type>
+      <name>size</name>
+      <anchorfile>classPt_1_1Http_1_1MessageHeader_1_1Value.html</anchorfile>
+      <anchor>ade1601ccf1fa3bcf050867f0852ca4e5</anchor>
+      <arglist>() const</arglist>
+    </member>
+    <member kind="function">
+      <type>bool</type>
+      <name>empty</name>
+      <anchorfile>classPt_1_1Http_1_1MessageHeader_1_1Value.html</anchorfile>
+      <anchor>a644718bb2fb240de962dc3c9a1fdf0dc</anchor>
+      <arglist>() const</arglist>
+    </member>
+    <member kind="function">
+      <type>bool</type>
+      <name>equals</name>
+      <anchorfile>classPt_1_1Http_1_1MessageHeader_1_1Value.html</anchorfile>
+      <anchor>a64f1f47a5ed59738ddd289f64a8d4e38</anchor>
+      <arglist>(const char *value) const</arglist>
+    </member>
+    <member kind="function">
+      <type>bool</type>
+      <name>matches</name>
+      <anchorfile>classPt_1_1Http_1_1MessageHeader_1_1Value.html</anchorfile>
+      <anchor>ae01285d023549d88b944011bcf43eb36</anchor>
+      <arglist>(const char *value) const</arglist>
+    </member>
+  </compound>
+  <compound kind="class">
+    <name>Pt::Http::MessageHeader::ValueIterator</name>
+    <filename>classPt_1_1Http_1_1MessageHeader_1_1ValueIterator.html</filename>
+    <member kind="function">
+      <type></type>
+      <name>ValueIterator</name>
+      <anchorfile>classPt_1_1Http_1_1MessageHeader_1_1ValueIterator.html</anchorfile>
+      <anchor>a4bbe7d74dd73d1aeb04e801323a5e7ee</anchor>
+      <arglist>()</arglist>
+    </member>
+    <member kind="function">
+      <type>bool</type>
+      <name>operator==</name>
+      <anchorfile>classPt_1_1Http_1_1MessageHeader_1_1ValueIterator.html</anchorfile>
+      <anchor>ad649886ba5fc8a559f5d4bb90417db91</anchor>
+      <arglist>(const ValueIterator &amp;other) const</arglist>
+    </member>
+    <member kind="function">
+      <type>bool</type>
+      <name>operator!=</name>
+      <anchorfile>classPt_1_1Http_1_1MessageHeader_1_1ValueIterator.html</anchorfile>
+      <anchor>a378e3ece1e6006a68ce20b6794b17fae</anchor>
+      <arglist>(const ValueIterator &amp;other) const</arglist>
+    </member>
+    <member kind="function">
+      <type>ValueIterator &amp;</type>
+      <name>operator++</name>
+      <anchorfile>classPt_1_1Http_1_1MessageHeader_1_1ValueIterator.html</anchorfile>
+      <anchor>a22bb930626999416e1b516d87f61a7d9</anchor>
+      <arglist>()</arglist>
+    </member>
+    <member kind="function">
+      <type>Value</type>
+      <name>operator*</name>
+      <anchorfile>classPt_1_1Http_1_1MessageHeader_1_1ValueIterator.html</anchorfile>
+      <anchor>aefdbf98009f949748663399b36d2ef94</anchor>
+      <arglist>() const</arglist>
+    </member>
+    <member kind="function">
+      <type>const Value *</type>
+      <name>operator-&gt;</name>
+      <anchorfile>classPt_1_1Http_1_1MessageHeader_1_1ValueIterator.html</anchorfile>
+      <anchor>a29bd8efbd0ea300a97fb0314e4de56d5</anchor>
+      <arglist>() const</arglist>
+    </member>
+  </compound>
+  <compound kind="class">
     <name>Pt::Forms::View</name>
     <filename>classPt_1_1Forms_1_1View.html</filename>
     <base>Widget</base>
@@ -104818,6 +105187,27 @@
       <arglist>()</arglist>
     </member>
     <member kind="function">
+      <type>MessageHeader &amp;</type>
+      <name>header</name>
+      <anchorfile>classPt_1_1Http_1_1WebSocket.html</anchorfile>
+      <anchor>a80184e6957e8e9e0f13d6bdaf8196dd3</anchor>
+      <arglist>()</arglist>
+    </member>
+    <member kind="function">
+      <type>const MessageHeader &amp;</type>
+      <name>header</name>
+      <anchorfile>classPt_1_1Http_1_1WebSocket.html</anchorfile>
+      <anchor>a04fa94af67c8b2983fc9813f86105835</anchor>
+      <arglist>() const</arglist>
+    </member>
+    <member kind="function">
+      <type>const Reply &amp;</type>
+      <name>reply</name>
+      <anchorfile>classPt_1_1Http_1_1WebSocket.html</anchorfile>
+      <anchor>a045e1f9c4d7bda3c86194ec12d601701</anchor>
+      <arglist>() const</arglist>
+    </member>
+    <member kind="function">
       <type>void</type>
       <name>beginConnect</name>
       <anchorfile>classPt_1_1Http_1_1WebSocket.html</anchorfile>
@@ -104830,6 +105220,13 @@
       <anchorfile>classPt_1_1Http_1_1WebSocket.html</anchorfile>
       <anchor>acb6c9bf9d2ee4de85f8cf7e507f3d4e8</anchor>
       <arglist>(const std::string &amp;name)</arglist>
+    </member>
+    <member kind="function">
+      <type>void</type>
+      <name>clearProtocols</name>
+      <anchorfile>classPt_1_1Http_1_1WebSocket.html</anchorfile>
+      <anchor>afe675637bcdbeb2139c7088be95b0e2e</anchor>
+      <arglist>()</arglist>
     </member>
     <member kind="function">
       <type>const std::string &amp;</type>
@@ -104874,10 +105271,10 @@
       <arglist>(bool finished=true)</arglist>
     </member>
     <member kind="function">
-      <type>MessageProgress</type>
+      <type>WebSocketProgress</type>
       <name>endSend</name>
       <anchorfile>classPt_1_1Http_1_1WebSocket.html</anchorfile>
-      <anchor>abd47018d0d4fbae7e1a15807bb728662</anchor>
+      <anchor>af80403be730cc7349af84302cb63245a</anchor>
       <arglist>()</arglist>
     </member>
     <member kind="function">
@@ -104888,10 +105285,10 @@
       <arglist>()</arglist>
     </member>
     <member kind="function">
-      <type>MessageProgress</type>
+      <type>WebSocketProgress</type>
       <name>endReceive</name>
       <anchorfile>classPt_1_1Http_1_1WebSocket.html</anchorfile>
-      <anchor>aa4e20e6fcca8f2a5079e2027f5b364cd</anchor>
+      <anchor>abe0dc92fd484c642704c74dde8f83b48</anchor>
       <arglist>()</arglist>
     </member>
     <member kind="function">
@@ -105022,6 +105419,25 @@
     </member>
   </compound>
   <compound kind="class">
+    <name>Pt::Http::WebSocketError</name>
+    <filename>classPt_1_1Http_1_1WebSocketError.html</filename>
+    <base>IOError</base>
+    <member kind="function">
+      <type></type>
+      <name>WebSocketError</name>
+      <anchorfile>classPt_1_1Http_1_1WebSocketError.html</anchorfile>
+      <anchor>a3bca98d644be82347ec97c78f7a88105</anchor>
+      <arglist>(unsigned code)</arglist>
+    </member>
+    <member kind="function">
+      <type>unsigned</type>
+      <name>code</name>
+      <anchorfile>classPt_1_1Http_1_1WebSocketError.html</anchorfile>
+      <anchor>a90fa313b5f0052656b2111f9683fdae0</anchor>
+      <arglist>() const</arglist>
+    </member>
+  </compound>
+  <compound kind="class">
     <name>Pt::Http::WebSocketMessage</name>
     <filename>classPt_1_1Http_1_1WebSocketMessage.html</filename>
     <base protection="private">NonCopyable</base>
@@ -105140,99 +105556,42 @@
     </member>
   </compound>
   <compound kind="class">
-    <name>Pt::Http::WebSocketResponder</name>
-    <filename>classPt_1_1Http_1_1WebSocketResponder.html</filename>
-    <base>Responder</base>
+    <name>Pt::Http::WebSocketProgress</name>
+    <filename>classPt_1_1Http_1_1WebSocketProgress.html</filename>
     <member kind="function">
       <type></type>
-      <name>WebSocketResponder</name>
-      <anchorfile>classPt_1_1Http_1_1WebSocketResponder.html</anchorfile>
-      <anchor>a6c20bf60a08ca736a240d7f9b79855e1</anchor>
-      <arglist>(Pt::Http::WebSocketService &amp;s)</arglist>
-    </member>
-    <member kind="function">
-      <type>Service &amp;</type>
-      <name>service</name>
-      <anchorfile>classPt_1_1Http_1_1Responder.html</anchorfile>
-      <anchor>a4a11e6f5b30df1b8f56dad2cb3b2609e</anchor>
+      <name>WebSocketProgress</name>
+      <anchorfile>classPt_1_1Http_1_1WebSocketProgress.html</anchorfile>
+      <anchor>ae87b9dc1ff280fecf4c3cc47232e1f04</anchor>
       <arglist>()</arglist>
     </member>
     <member kind="function">
-      <type>const Service &amp;</type>
-      <name>service</name>
-      <anchorfile>classPt_1_1Http_1_1Responder.html</anchorfile>
-      <anchor>ac342e5bc02e45945c5116cb43d3eb557</anchor>
+      <type>bool</type>
+      <name>header</name>
+      <anchorfile>classPt_1_1Http_1_1WebSocketProgress.html</anchorfile>
+      <anchor>aad4b55a916dbc809ea6f08ad1517e8bf</anchor>
       <arglist>() const</arglist>
     </member>
     <member kind="function">
-      <type>void</type>
-      <name>beginRequest</name>
-      <anchorfile>classPt_1_1Http_1_1Responder.html</anchorfile>
-      <anchor>a97056dc7df3e5bc37d10603d28101713</anchor>
-      <arglist>(Request &amp;request, Reply &amp;reply, System::EventLoop &amp;loop)</arglist>
+      <type>bool</type>
+      <name>continuation</name>
+      <anchorfile>classPt_1_1Http_1_1WebSocketProgress.html</anchorfile>
+      <anchor>aec95f842db3a6a2ca38b0fdb05799300</anchor>
+      <arglist>() const</arglist>
     </member>
     <member kind="function">
-      <type>void</type>
-      <name>readRequest</name>
-      <anchorfile>classPt_1_1Http_1_1Responder.html</anchorfile>
-      <anchor>aef52340b29d6530411dad468ada8efee</anchor>
-      <arglist>(Request &amp;request, Reply &amp;reply, System::EventLoop &amp;loop)</arglist>
+      <type>bool</type>
+      <name>body</name>
+      <anchorfile>classPt_1_1Http_1_1WebSocketProgress.html</anchorfile>
+      <anchor>a4f77062fc013d7c504165011b7e0cedc</anchor>
+      <arglist>() const</arglist>
     </member>
     <member kind="function">
-      <type>void</type>
-      <name>beginReply</name>
-      <anchorfile>classPt_1_1Http_1_1Responder.html</anchorfile>
-      <anchor>a94e875b430e1b8a8adad42cb064597c9</anchor>
-      <arglist>(const Request &amp;request, Reply &amp;reply, System::EventLoop &amp;loop)</arglist>
-    </member>
-    <member kind="function">
-      <type>void</type>
-      <name>writeReply</name>
-      <anchorfile>classPt_1_1Http_1_1Responder.html</anchorfile>
-      <anchor>a0608ccbb527654f59a73556c70475491</anchor>
-      <arglist>(const Request &amp;request, Reply &amp;reply, System::EventLoop &amp;loop)</arglist>
-    </member>
-    <member kind="function" protection="protected" virtualness="virtual">
-      <type>virtual void</type>
-      <name>onBeginRequest</name>
-      <anchorfile>classPt_1_1Http_1_1WebSocketResponder.html</anchorfile>
-      <anchor>ae34e742a5cb96b98fbf84a6a6ba4625f</anchor>
-      <arglist>(Pt::Http::Request &amp;request, Pt::Http::Reply &amp;reply, Pt::System::EventLoop &amp;loop)</arglist>
-    </member>
-    <member kind="function" protection="protected" virtualness="virtual">
-      <type>virtual void</type>
-      <name>onReadRequest</name>
-      <anchorfile>classPt_1_1Http_1_1WebSocketResponder.html</anchorfile>
-      <anchor>a7ac7f882883cc80665e89c48958902cb</anchor>
-      <arglist>(Pt::Http::Request &amp;request, Pt::Http::Reply &amp;reply, Pt::System::EventLoop &amp;loop)</arglist>
-    </member>
-    <member kind="function" protection="protected" virtualness="virtual">
-      <type>virtual void</type>
-      <name>onBeginReply</name>
-      <anchorfile>classPt_1_1Http_1_1WebSocketResponder.html</anchorfile>
-      <anchor>a2ef023fb0e010bcfd6daba1ff7d2cbc7</anchor>
-      <arglist>(const Pt::Http::Request &amp;request, Pt::Http::Reply &amp;reply, Pt::System::EventLoop &amp;loop)</arglist>
-    </member>
-    <member kind="function" protection="protected" virtualness="virtual">
-      <type>virtual void</type>
-      <name>onWriteReply</name>
-      <anchorfile>classPt_1_1Http_1_1WebSocketResponder.html</anchorfile>
-      <anchor>a0a0576a8f27b7aedcc7242a0b5be8934</anchor>
-      <arglist>(const Pt::Http::Request &amp;request, Pt::Http::Reply &amp;reply, Pt::System::EventLoop &amp;loop)</arglist>
-    </member>
-    <member kind="function" protection="protected">
-      <type>void</type>
-      <name>setReady</name>
-      <anchorfile>classPt_1_1Http_1_1Responder.html</anchorfile>
-      <anchor>a96b5d78979926c5e49f496f40e47ba45</anchor>
-      <arglist>(bool isFinished)</arglist>
-    </member>
-    <member kind="function" protection="protected">
-      <type>void</type>
-      <name>setFinished</name>
-      <anchorfile>classPt_1_1Http_1_1Responder.html</anchorfile>
-      <anchor>a52cabd84243d606a36fcd993a7350c83</anchor>
-      <arglist>(bool isFinished)</arglist>
+      <type>bool</type>
+      <name>finished</name>
+      <anchorfile>classPt_1_1Http_1_1WebSocketProgress.html</anchorfile>
+      <anchor>aebaed0be88cbcf45f1985b819c9dabb7</anchor>
+      <arglist>() const</arglist>
     </member>
   </compound>
   <compound kind="class">
@@ -105255,10 +105614,10 @@
       <arglist>()</arglist>
     </member>
     <member kind="function">
-      <type>const std::vector&lt; std::string &gt; &amp;</type>
+      <type>std::vector&lt; std::string &gt;</type>
       <name>protocols</name>
       <anchorfile>classPt_1_1Http_1_1WebSocketService.html</anchorfile>
-      <anchor>aa465483d1ca513ba78668fbfe65c18c3</anchor>
+      <anchor>a7fd86b5d77716596ed0f884208e1e504</anchor>
       <arglist>() const</arglist>
     </member>
     <member kind="function">
@@ -105273,6 +105632,27 @@
       <name>clearProtocols</name>
       <anchorfile>classPt_1_1Http_1_1WebSocketService.html</anchorfile>
       <anchor>afe675637bcdbeb2139c7088be95b0e2e</anchor>
+      <arglist>()</arglist>
+    </member>
+    <member kind="function">
+      <type>std::vector&lt; std::string &gt;</type>
+      <name>origins</name>
+      <anchorfile>classPt_1_1Http_1_1WebSocketService.html</anchorfile>
+      <anchor>aac995274a3bd7f57539f43e175f5ca0f</anchor>
+      <arglist>() const</arglist>
+    </member>
+    <member kind="function">
+      <type>void</type>
+      <name>addOrigin</name>
+      <anchorfile>classPt_1_1Http_1_1WebSocketService.html</anchorfile>
+      <anchor>ae764fc80922ee62ac5b5de4fb46d5b02</anchor>
+      <arglist>(const std::string &amp;origin)</arglist>
+    </member>
+    <member kind="function">
+      <type>void</type>
+      <name>clearOrigins</name>
+      <anchorfile>classPt_1_1Http_1_1WebSocketService.html</anchorfile>
+      <anchor>a7c31190eb7c60faa335662e8afbb151d</anchor>
       <arglist>()</arglist>
     </member>
     <member kind="function">
@@ -105416,11 +105796,18 @@
       <arglist>(Responder *responder)</arglist>
     </member>
     <member kind="function" protection="protected" virtualness="virtual">
-      <type>virtual void</type>
+      <type>virtual bool</type>
       <name>onUpgrade</name>
       <anchorfile>classPt_1_1Http_1_1WebSocketService.html</anchorfile>
-      <anchor>a32a1de6e6b21cbf057ba2358e4f48361</anchor>
+      <anchor>a89b76c90e4c21284e1e083aa2c326b9b</anchor>
       <arglist>(Stream &amp;stream, const Request &amp;request, const Reply &amp;reply) final</arglist>
+    </member>
+    <member kind="function" protection="protected" virtualness="virtual">
+      <type>virtual bool</type>
+      <name>onHandshake</name>
+      <anchorfile>classPt_1_1Http_1_1WebSocketService.html</anchorfile>
+      <anchor>ae478ea635e5acbfb6c5f50d18cb6545e</anchor>
+      <arglist>(const Request &amp;request, Reply &amp;reply)</arglist>
     </member>
     <member kind="function" protection="protected" virtualness="pure">
       <type>virtual WebSocketSession *</type>
@@ -105440,6 +105827,7 @@
   <compound kind="class">
     <name>Pt::Http::WebSocketServlet</name>
     <filename>classPt_1_1Http_1_1WebSocketServlet.html</filename>
+    <base>Connectable</base>
     <base protection="private">NonCopyable</base>
     <member kind="function">
       <type></type>
@@ -105453,6 +105841,20 @@
       <name>~WebSocketServlet</name>
       <anchorfile>classPt_1_1Http_1_1WebSocketServlet.html</anchorfile>
       <anchor>ad01f9c02d8fcbe46b7767be75b3b11b0</anchor>
+      <arglist>()</arglist>
+    </member>
+    <member kind="function">
+      <type>System::EventLoop *</type>
+      <name>loop</name>
+      <anchorfile>classPt_1_1Http_1_1WebSocketServlet.html</anchorfile>
+      <anchor>a94ed638fd522d2c066da74e1d2e61927</anchor>
+      <arglist>() const</arglist>
+    </member>
+    <member kind="function">
+      <type>void</type>
+      <name>detach</name>
+      <anchorfile>classPt_1_1Http_1_1WebSocketServlet.html</anchorfile>
+      <anchor>ac295bade8aee589f6718dfa79edc2a34</anchor>
       <arglist>()</arglist>
     </member>
     <member kind="function">
@@ -105538,10 +105940,10 @@
       <arglist>(bool finished=true)</arglist>
     </member>
     <member kind="function">
-      <type>MessageProgress</type>
+      <type>WebSocketProgress</type>
       <name>endSend</name>
       <anchorfile>classPt_1_1Http_1_1WebSocketSession.html</anchorfile>
-      <anchor>abd47018d0d4fbae7e1a15807bb728662</anchor>
+      <anchor>af80403be730cc7349af84302cb63245a</anchor>
       <arglist>()</arglist>
     </member>
     <member kind="function">
@@ -105552,10 +105954,10 @@
       <arglist>()</arglist>
     </member>
     <member kind="function">
-      <type>MessageProgress</type>
+      <type>WebSocketProgress</type>
       <name>endReceive</name>
       <anchorfile>classPt_1_1Http_1_1WebSocketSession.html</anchorfile>
-      <anchor>aa4e20e6fcca8f2a5079e2027f5b364cd</anchor>
+      <anchor>abe0dc92fd484c642704c74dde8f83b48</anchor>
       <arglist>()</arglist>
     </member>
     <member kind="function">
@@ -105607,47 +106009,61 @@
       <anchor>a3c61b036c223386231c6e9acdea5664e</anchor>
       <arglist>() const</arglist>
     </member>
-    <member kind="function" protection="protected" virtualness="pure">
-      <type>virtual void</type>
-      <name>onInput</name>
+    <member kind="function">
+      <type>bool</type>
+      <name>isOpen</name>
       <anchorfile>classPt_1_1Http_1_1WebSocketSession.html</anchorfile>
-      <anchor>a0826fcd8f001bdff6173078d431b886e</anchor>
-      <arglist>()=0</arglist>
+      <anchor>a002ed331862370f434b7befe331b5a0b</anchor>
+      <arglist>() const</arglist>
     </member>
-    <member kind="function" protection="protected" virtualness="pure">
-      <type>virtual void</type>
-      <name>onOutput</name>
+    <member kind="function">
+      <type>Pt::Signal&lt; WebSocketSession &amp; &gt; &amp;</type>
+      <name>inputReady</name>
       <anchorfile>classPt_1_1Http_1_1WebSocketSession.html</anchorfile>
-      <anchor>a1b121630961807cd5df5df33a6860016</anchor>
-      <arglist>()=0</arglist>
-    </member>
-    <member kind="function" protection="protected" virtualness="virtual">
-      <type>virtual void</type>
-      <name>onPingReady</name>
-      <anchorfile>classPt_1_1Http_1_1WebSocketSession.html</anchorfile>
-      <anchor>a7c4f4644d616a708bffdff0e5fb3860c</anchor>
+      <anchor>a3705c2ca9d605a177e1b2d4697e62d9d</anchor>
       <arglist>()</arglist>
     </member>
-    <member kind="function" protection="protected" virtualness="virtual">
-      <type>virtual void</type>
-      <name>onShutdownReady</name>
+    <member kind="function">
+      <type>Pt::Signal&lt; WebSocketSession &amp; &gt; &amp;</type>
+      <name>outputReady</name>
       <anchorfile>classPt_1_1Http_1_1WebSocketSession.html</anchorfile>
-      <anchor>a08cb1d3f74658518acf512dc91d5d1da</anchor>
+      <anchor>a61a61c277883f2eb2187d9db6aeecdc2</anchor>
       <arglist>()</arglist>
     </member>
-    <member kind="function" protection="protected" virtualness="virtual">
-      <type>virtual void</type>
-      <name>onClosed</name>
+    <member kind="function">
+      <type>Pt::Signal&lt; WebSocketSession &amp; &gt; &amp;</type>
+      <name>pingReady</name>
       <anchorfile>classPt_1_1Http_1_1WebSocketSession.html</anchorfile>
-      <anchor>a78c5b3e0f35705a0940df077a1382820</anchor>
+      <anchor>aea8d31875b610635e6d8c6fc21d02d8b</anchor>
       <arglist>()</arglist>
     </member>
-    <member kind="function" protection="protected" virtualness="virtual">
-      <type>virtual void</type>
-      <name>onPong</name>
+    <member kind="function">
+      <type>Pt::Signal&lt; WebSocketSession &amp; &gt; &amp;</type>
+      <name>shutdownReady</name>
       <anchorfile>classPt_1_1Http_1_1WebSocketSession.html</anchorfile>
-      <anchor>a13b107d6beab9251f7b04ce69d8274bb</anchor>
-      <arglist>(const std::string &amp;payload)</arglist>
+      <anchor>a81d0ce352905e2c11997a567b3db94f6</anchor>
+      <arglist>()</arglist>
+    </member>
+    <member kind="function">
+      <type>Pt::Signal&lt; WebSocketSession &amp; &gt; &amp;</type>
+      <name>peerClosed</name>
+      <anchorfile>classPt_1_1Http_1_1WebSocketSession.html</anchorfile>
+      <anchor>aef49cd2e448f70a64d2198af419b4a17</anchor>
+      <arglist>()</arglist>
+    </member>
+    <member kind="function">
+      <type>Pt::Signal&lt; WebSocketSession &amp; &gt; &amp;</type>
+      <name>released</name>
+      <anchorfile>classPt_1_1Http_1_1WebSocketSession.html</anchorfile>
+      <anchor>a7b7603fe5a3534fb9cb61e1ee88de9bb</anchor>
+      <arglist>()</arglist>
+    </member>
+    <member kind="function">
+      <type>Pt::Signal&lt; WebSocketSession &amp;, const std::string &amp; &gt; &amp;</type>
+      <name>pong</name>
+      <anchorfile>classPt_1_1Http_1_1WebSocketSession.html</anchorfile>
+      <anchor>ac0e135d7540a8084d2e8f662bd7a3f31</anchor>
+      <arglist>()</arglist>
     </member>
   </compound>
   <compound kind="class">
@@ -112984,6 +113400,81 @@
     </member>
   </compound>
   <compound kind="class">
+    <name>Pt::System::Yield</name>
+    <filename>classPt_1_1System_1_1Yield.html</filename>
+    <base protection="private">Selectable</base>
+    <member kind="function">
+      <type></type>
+      <name>Yield</name>
+      <anchorfile>classPt_1_1System_1_1Yield.html</anchorfile>
+      <anchor>a59c74d65182b771004a299a127e6600c</anchor>
+      <arglist>()</arglist>
+    </member>
+    <member kind="function">
+      <type></type>
+      <name>~Yield</name>
+      <anchorfile>classPt_1_1System_1_1Yield.html</anchorfile>
+      <anchor>ab95caf594c3b73daf059f9112f1d24e4</anchor>
+      <arglist>()</arglist>
+    </member>
+    <member kind="function">
+      <type>void</type>
+      <name>setActive</name>
+      <anchorfile>classPt_1_1System_1_1Yield.html</anchorfile>
+      <anchor>a1d0ec20a053d1eb6d987d1741e31e7b6</anchor>
+      <arglist>(EventLoop &amp;loop)</arglist>
+    </member>
+    <member kind="function">
+      <type>void</type>
+      <name>detach</name>
+      <anchorfile>classPt_1_1System_1_1Yield.html</anchorfile>
+      <anchor>ac295bade8aee589f6718dfa79edc2a34</anchor>
+      <arglist>()</arglist>
+    </member>
+    <member kind="function">
+      <type>void</type>
+      <name>cancel</name>
+      <anchorfile>classPt_1_1System_1_1Yield.html</anchorfile>
+      <anchor>a02d5fa6b14e221f3012a794b905be166</anchor>
+      <arglist>()</arglist>
+    </member>
+    <member kind="function">
+      <type>EventLoop *</type>
+      <name>loop</name>
+      <anchorfile>classPt_1_1System_1_1Yield.html</anchorfile>
+      <anchor>ae3bbf5e839c2571e323e7908b1095c00</anchor>
+      <arglist>() const</arglist>
+    </member>
+    <member kind="function">
+      <type>void</type>
+      <name>run</name>
+      <anchorfile>classPt_1_1System_1_1Yield.html</anchorfile>
+      <anchor>a13a43e6d814de94978c515cb084873b1</anchor>
+      <arglist>()</arglist>
+    </member>
+    <member kind="function">
+      <type>Signal &amp;</type>
+      <name>ready</name>
+      <anchorfile>classPt_1_1System_1_1Yield.html</anchorfile>
+      <anchor>a598e6b549a0f39d9dcd177f2efa4dee3</anchor>
+      <arglist>()</arglist>
+    </member>
+    <member kind="function" protection="protected" virtualness="virtual">
+      <type>virtual void</type>
+      <name>onCancel</name>
+      <anchorfile>classPt_1_1System_1_1Yield.html</anchorfile>
+      <anchor>a493685a908b7d52b3d8a0ccc98c53b0c</anchor>
+      <arglist>()</arglist>
+    </member>
+    <member kind="function" protection="protected" virtualness="virtual">
+      <type>virtual bool</type>
+      <name>onRun</name>
+      <anchorfile>classPt_1_1System_1_1Yield.html</anchorfile>
+      <anchor>a7fe59135336edd8f09a32b668217688b</anchor>
+      <arglist>()</arglist>
+    </member>
+  </compound>
+  <compound kind="class">
     <name>Pt::Gfx::Yuv12</name>
     <filename>classPt_1_1Gfx_1_1Yuv12.html</filename>
     <base>ImageFormat</base>
@@ -114570,8 +115061,9 @@
     <class kind="class">Pt::Http::Servlet</class>
     <class kind="class">Pt::Http::Stream</class>
     <class kind="class">Pt::Http::WebSocket</class>
+    <class kind="class">Pt::Http::WebSocketError</class>
     <class kind="class">Pt::Http::WebSocketMessage</class>
-    <class kind="class">Pt::Http::WebSocketResponder</class>
+    <class kind="class">Pt::Http::WebSocketProgress</class>
     <class kind="class">Pt::Http::WebSocketService</class>
     <class kind="class">Pt::Http::WebSocketServlet</class>
     <class kind="class">Pt::Http::WebSocketSession</class>
@@ -114887,6 +115379,7 @@
     <class kind="class">Pt::System::ProcessFailed</class>
     <class kind="class">Pt::System::ProcessInfo</class>
     <class kind="class">Pt::System::Queue</class>
+    <class kind="class">Pt::System::Random</class>
     <class kind="class">Pt::System::ReadLock</class>
     <class kind="class">Pt::System::ReadWriteMutex</class>
     <class kind="class">Pt::System::RecursiveLock</class>
@@ -114905,6 +115398,7 @@
     <class kind="class">Pt::System::Thread</class>
     <class kind="class">Pt::System::Timer</class>
     <class kind="class">Pt::System::WriteLock</class>
+    <class kind="class">Pt::System::Yield</class>
     <member kind="enumeration">
       <type></type>
       <name>LogLevel</name>
@@ -115827,6 +116321,7 @@
     <class kind="class">Pt::Http::Credential</class>
     <class kind="class">Pt::Http::HttpError</class>
     <class kind="class">Pt::Http::MessageHeader</class>
+    <class kind="class">Pt::Http::MessageHeader::Field</class>
     <class kind="class">Pt::Http::MessageProgress</class>
     <class kind="class">Pt::Http::Message</class>
     <class kind="class">Pt::Http::Reply</class>
@@ -115866,6 +116361,8 @@
     <subgroup>Pt-Http-WebSocket-Client</subgroup>
     <subgroup>Pt-Http-WebSocket-Server</subgroup>
     <class kind="class">Pt::Http::Channel</class>
+    <class kind="class">Pt::Http::WebSocketError</class>
+    <class kind="class">Pt::Http::WebSocketProgress</class>
     <class kind="class">Pt::Http::WebSocketMessage</class>
   </compound>
   <compound kind="group">
@@ -115878,7 +116375,6 @@
     <name>Pt-Http-WebSocket-Server</name>
     <title>Server Sessions</title>
     <filename>group__Pt-Http-WebSocket-Server.html</filename>
-    <class kind="class">Pt::Http::WebSocketResponder</class>
     <class kind="class">Pt::Http::WebSocketService</class>
     <class kind="class">Pt::Http::BasicWebSocketService</class>
     <class kind="class">Pt::Http::WebSocketServlet</class>
@@ -116189,6 +116685,7 @@
     <subgroup>Pt-System-Plugins</subgroup>
     <subgroup>Pt-System-Tar</subgroup>
     <class kind="class">Pt::System::Clock</class>
+    <class kind="class">Pt::System::Random</class>
     <class kind="class">Pt::System::SystemError</class>
   </compound>
   <compound kind="group">
@@ -116301,6 +116798,7 @@
     <class kind="class">Pt::System::Selectable</class>
     <class kind="class">Pt::System::Timer</class>
     <class kind="class">Pt::System::AsyncWait</class>
+    <class kind="class">Pt::System::Yield</class>
   </compound>
   <compound kind="group">
     <name>Pt-System-IO</name>
@@ -116492,6 +116990,9 @@
     <name>jam-getting</name>
     <title>Getting Jam</title>
     <filename>jam-getting.html</filename>
+    <docanchor file="jam-getting.html" title="Entry Scripts">jam-getting-scripts</docanchor>
+    <docanchor file="jam-getting.html" title="Initialization">jam-getting-init</docanchor>
+    <docanchor file="jam-getting.html" title="Loading Modules">jam-getting-load</docanchor>
   </compound>
   <compound kind="page">
     <name>jam-intro</name>
@@ -116519,11 +117020,19 @@
     <filename>jam-prebuilt-page.html</filename>
     <docanchor file="jam-prebuilt-page.html" title="Using Prebuilt Dependencies">jam-prebuilt-page-Using</docanchor>
     <docanchor file="jam-prebuilt-page.html" title="Bundle Directory Layout">jam-prebuilt-page-Layout</docanchor>
-    <docanchor file="jam-prebuilt-page.html" title="The packages.jam Manifest">jam-prebuilt-page-Manifest</docanchor>
+    <docanchor file="jam-prebuilt-page.html" title="The prebuilt.jam Manifest">jam-prebuilt-page-Manifest</docanchor>
     <docanchor file="jam-prebuilt-page.html" title="Configure Integration">jam-prebuilt-page-Configure</docanchor>
     <docanchor file="jam-prebuilt-page.html" title="Jam Rules">jam-prebuilt-page-API</docanchor>
     <docanchor file="jam-prebuilt-page.html" title="Deployment">jam-prebuilt-page-Deploy</docanchor>
     <docanchor file="jam-prebuilt-page.html" title="Creating Prebuilt Dependencies">jam-prebuilt-page-Produce</docanchor>
+  </compound>
+  <compound kind="page">
+    <name>jam-tutorial</name>
+    <title>Jam Tutorial</title>
+    <filename>jam-tutorial.html</filename>
+    <docanchor file="jam-tutorial.html" title="Adding Jam Support">jam-tutorial-setup</docanchor>
+    <docanchor file="jam-tutorial.html" title="Building Programs">jam-tutorial-programs</docanchor>
+    <docanchor file="jam-tutorial.html" title="Cleaning the Build">jam-tutorial-clean</docanchor>
   </compound>
   <compound kind="page">
     <name>jam-usage</name>
@@ -116813,6 +117322,7 @@
     <docanchor file="Pt-System-Page.html" title="Event Loop">Pt-System-Page-EventLoopClass</docanchor>
     <docanchor file="Pt-System-Page.html" title="Selectables">Pt-System-Page-Selectable</docanchor>
     <docanchor file="Pt-System-Page.html" title="Timers">Pt-System-Page-Timer</docanchor>
+    <docanchor file="Pt-System-Page.html" title="Deferred Execution">Pt-System-Page-Yield</docanchor>
     <docanchor file="Pt-System-Page.html" title="Event Sources">Pt-System-Page-EventSource</docanchor>
     <docanchor file="Pt-System-Page.html" title="I/O">Pt-System-Page-IO</docanchor>
     <docanchor file="Pt-System-Page.html" title="I/O Devices">Pt-System-Page-IODevice</docanchor>
@@ -116846,14 +117356,6 @@
     <docanchor file="Pt-Unit-Page.html" title="Automatic Test Registration">Pt-Unit-Page-RegisterTest</docanchor>
     <docanchor file="Pt-Unit-Page.html" title="Running Test Applications">Pt-Unit-Page-Application</docanchor>
     <docanchor file="Pt-Unit-Page.html" title="Reporting Test Results">Pt-Unit-Page-Reporter</docanchor>
-  </compound>
-  <compound kind="page">
-    <name>tutorial</name>
-    <title>Jam Tutorial</title>
-    <filename>tutorial.html</filename>
-    <docanchor file="tutorial.html" title="Adding Jam Support">JamTutorialJambase</docanchor>
-    <docanchor file="tutorial.html" title="Building Programs">JamTutorialBuildPrograms</docanchor>
-    <docanchor file="tutorial.html" title="Cleaning the Build">JamTutorialClean</docanchor>
   </compound>
   <compound kind="page">
     <name>xmlrpc</name>

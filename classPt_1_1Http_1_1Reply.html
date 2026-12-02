@@ -89,6 +89,8 @@ Public Types</h2></td></tr>
 <tr class="memitem:ae98a46f4ea1a43ca48acaf15d2eb7113" id="r_ae98a46f4ea1a43ca48acaf15d2eb7113"><td class="memItemLeft">enum &#160;</td><td class="memItemRight"><a class="el" href="#ae98a46f4ea1a43ca48acaf15d2eb7113">StatusCode</a> { <br />
 &#160;&#160;<a class="el" href="#ae98a46f4ea1a43ca48acaf15d2eb7113a45a66636ecd16b869e4aadd738813583">Continue</a> = 100
 , <br />
+&#160;&#160;<a class="el" href="#ae98a46f4ea1a43ca48acaf15d2eb7113aa732faddde4fd23965c03767e04f5eeb">SwitchingProtocols</a> = 101
+, <br />
 &#160;&#160;<a class="el" href="#ae98a46f4ea1a43ca48acaf15d2eb7113a2bc49ec37d6a5715dd23e85f1ff5bb59">OK</a> = 200
 , <br />
 &#160;&#160;<a class="el" href="#ae98a46f4ea1a43ca48acaf15d2eb7113a1254a90a7cb9661d6e346c4b10f6c0fc">MultipleChoices</a> = 300
@@ -97,9 +99,19 @@ Public Types</h2></td></tr>
 , <br />
 &#160;&#160;<a class="el" href="#ae98a46f4ea1a43ca48acaf15d2eb7113a2fe64bfd638b82b9eb34f78aee4732f0">Unauthorized</a> = 401
 , <br />
+&#160;&#160;<a class="el" href="#ae98a46f4ea1a43ca48acaf15d2eb7113a45fe4c1eef662553af7556ac4f226c50">Forbidden</a> = 403
+, <br />
+&#160;&#160;<a class="el" href="#ae98a46f4ea1a43ca48acaf15d2eb7113a70e76b0dfeca4f7119d1da36d948697f">NotFound</a> = 404
+, <br />
+&#160;&#160;<a class="el" href="#ae98a46f4ea1a43ca48acaf15d2eb7113a68b97fe254e6f91810322f89846fe012">MethodNotAllowed</a> = 405
+, <br />
 &#160;&#160;<a class="el" href="#ae98a46f4ea1a43ca48acaf15d2eb7113a946d0bd1f9e800bdbcd3b59000f7b7b9">RequestEntityTooLarge</a> = 413
 , <br />
+&#160;&#160;<a class="el" href="#ae98a46f4ea1a43ca48acaf15d2eb7113a68fff832e9942821c1d93124264e679a">UpgradeRequired</a> = 426
+, <br />
 &#160;&#160;<a class="el" href="#ae98a46f4ea1a43ca48acaf15d2eb7113ab8ac81cb3f7ed04522aa93ecc40f38eb">InternalServerError</a> = 500
+, <br />
+&#160;&#160;<a class="el" href="#ae98a46f4ea1a43ca48acaf15d2eb7113a328a7059b412101fad2f9e2ba154073c">ServiceUnavailable</a> = 503
 <br />
  }</td></tr>
 <tr class="memdesc:ae98a46f4ea1a43ca48acaf15d2eb7113"><td class="mdescLeft">&#160;</td><td class="mdescRight">HTTP reply status code.  <a href="#ae98a46f4ea1a43ca48acaf15d2eb7113">More...</a><br /></td></tr>
@@ -167,6 +179,8 @@ void&#160;</td><td class="memItemRight"><b>discard</b> ()</td></tr>
 <table class="fieldtable">
 <tr><th colspan="2">Enumerator</th></tr><tr><td class="fieldname"><a id="ae98a46f4ea1a43ca48acaf15d2eb7113a45a66636ecd16b869e4aadd738813583" name="ae98a46f4ea1a43ca48acaf15d2eb7113a45a66636ecd16b869e4aadd738813583"></a>Continue&#160;</td><td class="fielddoc"><p>Continue. </p>
 </td></tr>
+<tr><td class="fieldname"><a id="ae98a46f4ea1a43ca48acaf15d2eb7113aa732faddde4fd23965c03767e04f5eeb" name="ae98a46f4ea1a43ca48acaf15d2eb7113aa732faddde4fd23965c03767e04f5eeb"></a>SwitchingProtocols&#160;</td><td class="fielddoc"><p><a class="el" href="classPt_1_1Connection.html" title="Represents a connection between a Signal/Delegate and a slot.">Connection</a> switches to another protocol. </p>
+</td></tr>
 <tr><td class="fieldname"><a id="ae98a46f4ea1a43ca48acaf15d2eb7113a2bc49ec37d6a5715dd23e85f1ff5bb59" name="ae98a46f4ea1a43ca48acaf15d2eb7113a2bc49ec37d6a5715dd23e85f1ff5bb59"></a>OK&#160;</td><td class="fielddoc"><p>OK. </p>
 </td></tr>
 <tr><td class="fieldname"><a id="ae98a46f4ea1a43ca48acaf15d2eb7113a1254a90a7cb9661d6e346c4b10f6c0fc" name="ae98a46f4ea1a43ca48acaf15d2eb7113a1254a90a7cb9661d6e346c4b10f6c0fc"></a>MultipleChoices&#160;</td><td class="fielddoc"><p>Multiple choices for request. </p>
@@ -175,9 +189,19 @@ void&#160;</td><td class="memItemRight"><b>discard</b> ()</td></tr>
 </td></tr>
 <tr><td class="fieldname"><a id="ae98a46f4ea1a43ca48acaf15d2eb7113a2fe64bfd638b82b9eb34f78aee4732f0" name="ae98a46f4ea1a43ca48acaf15d2eb7113a2fe64bfd638b82b9eb34f78aee4732f0"></a>Unauthorized&#160;</td><td class="fielddoc"><p>Unauthorized access. </p>
 </td></tr>
+<tr><td class="fieldname"><a id="ae98a46f4ea1a43ca48acaf15d2eb7113a45fe4c1eef662553af7556ac4f226c50" name="ae98a46f4ea1a43ca48acaf15d2eb7113a45fe4c1eef662553af7556ac4f226c50"></a>Forbidden&#160;</td><td class="fielddoc"><p>Access to the resource is forbidden. </p>
+</td></tr>
+<tr><td class="fieldname"><a id="ae98a46f4ea1a43ca48acaf15d2eb7113a70e76b0dfeca4f7119d1da36d948697f" name="ae98a46f4ea1a43ca48acaf15d2eb7113a70e76b0dfeca4f7119d1da36d948697f"></a>NotFound&#160;</td><td class="fielddoc"><p>Resource not found. </p>
+</td></tr>
+<tr><td class="fieldname"><a id="ae98a46f4ea1a43ca48acaf15d2eb7113a68b97fe254e6f91810322f89846fe012" name="ae98a46f4ea1a43ca48acaf15d2eb7113a68b97fe254e6f91810322f89846fe012"></a>MethodNotAllowed&#160;</td><td class="fielddoc"><p><a class="el" href="classPt_1_1Method.html" title="Adapter for class methods.">Method</a> not allowed for the resource. </p>
+</td></tr>
 <tr><td class="fieldname"><a id="ae98a46f4ea1a43ca48acaf15d2eb7113a946d0bd1f9e800bdbcd3b59000f7b7b9" name="ae98a46f4ea1a43ca48acaf15d2eb7113a946d0bd1f9e800bdbcd3b59000f7b7b9"></a>RequestEntityTooLarge&#160;</td><td class="fielddoc"><p>Request entity too large </p>
 </td></tr>
+<tr><td class="fieldname"><a id="ae98a46f4ea1a43ca48acaf15d2eb7113a68fff832e9942821c1d93124264e679a" name="ae98a46f4ea1a43ca48acaf15d2eb7113a68fff832e9942821c1d93124264e679a"></a>UpgradeRequired&#160;</td><td class="fielddoc"><p>Another protocol is required. </p>
+</td></tr>
 <tr><td class="fieldname"><a id="ae98a46f4ea1a43ca48acaf15d2eb7113ab8ac81cb3f7ed04522aa93ecc40f38eb" name="ae98a46f4ea1a43ca48acaf15d2eb7113ab8ac81cb3f7ed04522aa93ecc40f38eb"></a>InternalServerError&#160;</td><td class="fielddoc"><p>Internal server error occured. </p>
+</td></tr>
+<tr><td class="fieldname"><a id="ae98a46f4ea1a43ca48acaf15d2eb7113a328a7059b412101fad2f9e2ba154073c" name="ae98a46f4ea1a43ca48acaf15d2eb7113a328a7059b412101fad2f9e2ba154073c"></a>ServiceUnavailable&#160;</td><td class="fielddoc"><p><a class="el" href="classPt_1_1Http_1_1Service.html" title="Factory for request responders.">Service</a> is temporarily unavailable. </p>
 </td></tr>
 </table>
 

@@ -87,13 +87,22 @@ document.addEventListener('DOMContentLoaded', codefold.init);
 Public Member Functions</h2></td></tr>
 <tr class="memitem:adf9d3d04491f29039b813537178e5734" id="r_adf9d3d04491f29039b813537178e5734"><td class="memItemLeft">&#160;</td><td class="memItemRight"><a class="el" href="#adf9d3d04491f29039b813537178e5734">WebSocket</a> (<a class="el" href="classPt_1_1Http_1_1Client.html">Client</a> &amp;client)</td></tr>
 <tr class="memdesc:adf9d3d04491f29039b813537178e5734"><td class="mdescLeft">&#160;</td><td class="mdescRight">Creates a <a class="el" href="classPt_1_1Http_1_1WebSocket.html" title="Client handshake and messages on an upgraded stream.">WebSocket</a> that handshakes through <em class="arg">client</em>.  <br /></td></tr>
-<tr class="memitem:ab4580ff1c09aa4b2401d626d33e4584f" id="r_ab4580ff1c09aa4b2401d626d33e4584f"><td class="memItemLeft"><a id="ab4580ff1c09aa4b2401d626d33e4584f" name="ab4580ff1c09aa4b2401d626d33e4584f"></a>
-&#160;</td><td class="memItemRight"><b>~WebSocket</b> ()</td></tr>
-<tr class="memdesc:ab4580ff1c09aa4b2401d626d33e4584f"><td class="mdescLeft">&#160;</td><td class="mdescRight">Calls close(). <br /></td></tr>
+<tr class="memitem:ab4580ff1c09aa4b2401d626d33e4584f" id="r_ab4580ff1c09aa4b2401d626d33e4584f"><td class="memItemLeft">&#160;</td><td class="memItemRight"><a class="el" href="#ab4580ff1c09aa4b2401d626d33e4584f">~WebSocket</a> ()</td></tr>
+<tr class="memdesc:ab4580ff1c09aa4b2401d626d33e4584f"><td class="mdescLeft">&#160;</td><td class="mdescRight">Calls close().  <br /></td></tr>
+<tr class="memitem:a80184e6957e8e9e0f13d6bdaf8196dd3" id="r_a80184e6957e8e9e0f13d6bdaf8196dd3"><td class="memItemLeft"><a class="el" href="classPt_1_1Http_1_1MessageHeader.html">MessageHeader</a> &amp;&#160;</td><td class="memItemRight"><a class="el" href="#a80184e6957e8e9e0f13d6bdaf8196dd3">header</a> ()</td></tr>
+<tr class="memdesc:a80184e6957e8e9e0f13d6bdaf8196dd3"><td class="mdescLeft">&#160;</td><td class="mdescRight">Returns the handshake header of the client's request.  <br /></td></tr>
+<tr class="memitem:a04fa94af67c8b2983fc9813f86105835" id="r_a04fa94af67c8b2983fc9813f86105835"><td class="memItemLeft"><a id="a04fa94af67c8b2983fc9813f86105835" name="a04fa94af67c8b2983fc9813f86105835"></a>
+const <a class="el" href="classPt_1_1Http_1_1MessageHeader.html">MessageHeader</a> &amp;&#160;</td><td class="memItemRight"><b>header</b> () const</td></tr>
+<tr class="memdesc:a04fa94af67c8b2983fc9813f86105835"><td class="mdescLeft">&#160;</td><td class="mdescRight">Returns the handshake header of the client's request. <br /></td></tr>
+<tr class="memitem:a045e1f9c4d7bda3c86194ec12d601701" id="r_a045e1f9c4d7bda3c86194ec12d601701"><td class="memItemLeft">const <a class="el" href="classPt_1_1Http_1_1Reply.html">Reply</a> &amp;&#160;</td><td class="memItemRight"><a class="el" href="#a045e1f9c4d7bda3c86194ec12d601701">reply</a> () const</td></tr>
+<tr class="memdesc:a045e1f9c4d7bda3c86194ec12d601701"><td class="mdescLeft">&#160;</td><td class="mdescRight">Returns the reply of the client's handshake.  <br /></td></tr>
 <tr class="memitem:ae26548d592b451c870cf7b71fad30777" id="r_ae26548d592b451c870cf7b71fad30777"><td class="memItemLeft">void&#160;</td><td class="memItemRight"><a class="el" href="#ae26548d592b451c870cf7b71fad30777">beginConnect</a> (const std::string &amp;url, const std::string &amp;origin=std::string())</td></tr>
 <tr class="memdesc:ae26548d592b451c870cf7b71fad30777"><td class="mdescLeft">&#160;</td><td class="mdescRight">Begins a client handshake for <em class="arg">url</em>.  <br /></td></tr>
 <tr class="memitem:acb6c9bf9d2ee4de85f8cf7e507f3d4e8" id="r_acb6c9bf9d2ee4de85f8cf7e507f3d4e8"><td class="memItemLeft">void&#160;</td><td class="memItemRight"><a class="el" href="#acb6c9bf9d2ee4de85f8cf7e507f3d4e8">addProtocol</a> (const std::string &amp;name)</td></tr>
 <tr class="memdesc:acb6c9bf9d2ee4de85f8cf7e507f3d4e8"><td class="mdescLeft">&#160;</td><td class="mdescRight">Offers one Sec-WebSocket-Protocol name.  <br /></td></tr>
+<tr class="memitem:afe675637bcdbeb2139c7088be95b0e2e" id="r_afe675637bcdbeb2139c7088be95b0e2e"><td class="memItemLeft"><a id="afe675637bcdbeb2139c7088be95b0e2e" name="afe675637bcdbeb2139c7088be95b0e2e"></a>
+void&#160;</td><td class="memItemRight"><b>clearProtocols</b> ()</td></tr>
+<tr class="memdesc:afe675637bcdbeb2139c7088be95b0e2e"><td class="mdescLeft">&#160;</td><td class="mdescRight">Drops every offered protocol name. <br /></td></tr>
 <tr class="memitem:a429c44128a371ec5f6bcf86ed044cec6" id="r_a429c44128a371ec5f6bcf86ed044cec6"><td class="memItemLeft">const std::string &amp;&#160;</td><td class="memItemRight"><a class="el" href="#a429c44128a371ec5f6bcf86ed044cec6">protocol</a> () const</td></tr>
 <tr class="memdesc:a429c44128a371ec5f6bcf86ed044cec6"><td class="mdescLeft">&#160;</td><td class="mdescRight">Returns the protocol name echoed by the server.  <br /></td></tr>
 <tr class="memitem:a5f127e10469b629cc0cb35a7c75707c3" id="r_a5f127e10469b629cc0cb35a7c75707c3"><td class="memItemLeft"><a id="a5f127e10469b629cc0cb35a7c75707c3" name="a5f127e10469b629cc0cb35a7c75707c3"></a>
@@ -109,12 +118,12 @@ Public Member Functions</h2></td></tr>
 <tr class="memdesc:a9c75f2b0e02a68d89f12bcdebe7a7474"><td class="mdescLeft">&#160;</td><td class="mdescRight">Returns the outgoing message. <br /></td></tr>
 <tr class="memitem:a51f5e3c115973b763ec7ced957bc7c7c" id="r_a51f5e3c115973b763ec7ced957bc7c7c"><td class="memItemLeft">void&#160;</td><td class="memItemRight"><a class="el" href="#a51f5e3c115973b763ec7ced957bc7c7c">beginSend</a> (bool finished=true)</td></tr>
 <tr class="memdesc:a51f5e3c115973b763ec7ced957bc7c7c"><td class="mdescLeft">&#160;</td><td class="mdescRight">Begins sending outgoing().  <br /></td></tr>
-<tr class="memitem:abd47018d0d4fbae7e1a15807bb728662" id="r_abd47018d0d4fbae7e1a15807bb728662"><td class="memItemLeft"><a class="el" href="classPt_1_1Http_1_1MessageProgress.html">MessageProgress</a>&#160;</td><td class="memItemRight"><a class="el" href="#abd47018d0d4fbae7e1a15807bb728662">endSend</a> ()</td></tr>
-<tr class="memdesc:abd47018d0d4fbae7e1a15807bb728662"><td class="mdescLeft">&#160;</td><td class="mdescRight">Completes the send started by beginSend().  <br /></td></tr>
+<tr class="memitem:af80403be730cc7349af84302cb63245a" id="r_af80403be730cc7349af84302cb63245a"><td class="memItemLeft"><a class="el" href="classPt_1_1Http_1_1WebSocketProgress.html">WebSocketProgress</a>&#160;</td><td class="memItemRight"><a class="el" href="#af80403be730cc7349af84302cb63245a">endSend</a> ()</td></tr>
+<tr class="memdesc:af80403be730cc7349af84302cb63245a"><td class="mdescLeft">&#160;</td><td class="mdescRight">Completes the send started by beginSend().  <br /></td></tr>
 <tr class="memitem:a91151db77a69a3a7a4c3ae3cabd304b7" id="r_a91151db77a69a3a7a4c3ae3cabd304b7"><td class="memItemLeft">void&#160;</td><td class="memItemRight"><a class="el" href="#a91151db77a69a3a7a4c3ae3cabd304b7">beginReceive</a> ()</td></tr>
 <tr class="memdesc:a91151db77a69a3a7a4c3ae3cabd304b7"><td class="mdescLeft">&#160;</td><td class="mdescRight">Begins receiving into incoming().  <br /></td></tr>
-<tr class="memitem:aa4e20e6fcca8f2a5079e2027f5b364cd" id="r_aa4e20e6fcca8f2a5079e2027f5b364cd"><td class="memItemLeft"><a class="el" href="classPt_1_1Http_1_1MessageProgress.html">MessageProgress</a>&#160;</td><td class="memItemRight"><a class="el" href="#aa4e20e6fcca8f2a5079e2027f5b364cd">endReceive</a> ()</td></tr>
-<tr class="memdesc:aa4e20e6fcca8f2a5079e2027f5b364cd"><td class="mdescLeft">&#160;</td><td class="mdescRight">Completes the receive started by beginReceive().  <br /></td></tr>
+<tr class="memitem:abe0dc92fd484c642704c74dde8f83b48" id="r_abe0dc92fd484c642704c74dde8f83b48"><td class="memItemLeft"><a class="el" href="classPt_1_1Http_1_1WebSocketProgress.html">WebSocketProgress</a>&#160;</td><td class="memItemRight"><a class="el" href="#abe0dc92fd484c642704c74dde8f83b48">endReceive</a> ()</td></tr>
+<tr class="memdesc:abe0dc92fd484c642704c74dde8f83b48"><td class="mdescLeft">&#160;</td><td class="mdescRight">Completes the receive started by beginReceive().  <br /></td></tr>
 <tr class="memitem:a6d66e8ae606149af2db0565c4b7db40f" id="r_a6d66e8ae606149af2db0565c4b7db40f"><td class="memItemLeft">void&#160;</td><td class="memItemRight"><a class="el" href="#a6d66e8ae606149af2db0565c4b7db40f">beginPing</a> (const char *payload=0, std::size_t n=0)</td></tr>
 <tr class="memdesc:a6d66e8ae606149af2db0565c4b7db40f"><td class="mdescLeft">&#160;</td><td class="mdescRight">Begins writing a ping with an optional payload of at most 125 bytes.  <br /></td></tr>
 <tr class="memitem:a1d5f8e3c5e693aadf7c42016761ce987" id="r_a1d5f8e3c5e693aadf7c42016761ce987"><td class="memItemLeft">void&#160;</td><td class="memItemRight"><a class="el" href="#a1d5f8e3c5e693aadf7c42016761ce987">endPing</a> ()</td></tr>
@@ -125,12 +134,10 @@ Public Member Functions</h2></td></tr>
 <tr class="memdesc:aafa25c54a2e03205877efafa43f6307e"><td class="mdescLeft">&#160;</td><td class="mdescRight">Completes the shutdown started by beginShutdown().  <br /></td></tr>
 <tr class="memitem:a5ae591df94fc66ccb85cbb6565368bca" id="r_a5ae591df94fc66ccb85cbb6565368bca"><td class="memItemLeft">void&#160;</td><td class="memItemRight"><a class="el" href="#a5ae591df94fc66ccb85cbb6565368bca">close</a> ()</td></tr>
 <tr class="memdesc:a5ae591df94fc66ccb85cbb6565368bca"><td class="mdescLeft">&#160;</td><td class="mdescRight">Releases the stream and writes no frame.  <br /></td></tr>
-<tr class="memitem:a0d1009a2dc9fdb903e8ab01c95393784" id="r_a0d1009a2dc9fdb903e8ab01c95393784"><td class="memItemLeft"><a id="a0d1009a2dc9fdb903e8ab01c95393784" name="a0d1009a2dc9fdb903e8ab01c95393784"></a>
-unsigned&#160;</td><td class="memItemRight"><b>closeCode</b> () const</td></tr>
-<tr class="memdesc:a0d1009a2dc9fdb903e8ab01c95393784"><td class="mdescLeft">&#160;</td><td class="mdescRight">Returns the close status code of the handshake that ended the stream. <br /></td></tr>
-<tr class="memitem:a3c61b036c223386231c6e9acdea5664e" id="r_a3c61b036c223386231c6e9acdea5664e"><td class="memItemLeft"><a id="a3c61b036c223386231c6e9acdea5664e" name="a3c61b036c223386231c6e9acdea5664e"></a>
-const std::string &amp;&#160;</td><td class="memItemRight"><b>closeReason</b> () const</td></tr>
-<tr class="memdesc:a3c61b036c223386231c6e9acdea5664e"><td class="mdescLeft">&#160;</td><td class="mdescRight">Returns the close reason of the handshake that ended the stream. <br /></td></tr>
+<tr class="memitem:a0d1009a2dc9fdb903e8ab01c95393784" id="r_a0d1009a2dc9fdb903e8ab01c95393784"><td class="memItemLeft">unsigned&#160;</td><td class="memItemRight"><a class="el" href="#a0d1009a2dc9fdb903e8ab01c95393784">closeCode</a> () const</td></tr>
+<tr class="memdesc:a0d1009a2dc9fdb903e8ab01c95393784"><td class="mdescLeft">&#160;</td><td class="mdescRight">Returns the close status code of the handshake that ended the stream.  <br /></td></tr>
+<tr class="memitem:a3c61b036c223386231c6e9acdea5664e" id="r_a3c61b036c223386231c6e9acdea5664e"><td class="memItemLeft">const std::string &amp;&#160;</td><td class="memItemRight"><a class="el" href="#a3c61b036c223386231c6e9acdea5664e">closeReason</a> () const</td></tr>
+<tr class="memdesc:a3c61b036c223386231c6e9acdea5664e"><td class="mdescLeft">&#160;</td><td class="mdescRight">Returns the close reason of the handshake that ended the stream.  <br /></td></tr>
 <tr class="memitem:aa7d5e7467d444d57c86ea90e1a80c010" id="r_aa7d5e7467d444d57c86ea90e1a80c010"><td class="memItemLeft"><a id="aa7d5e7467d444d57c86ea90e1a80c010" name="aa7d5e7467d444d57c86ea90e1a80c010"></a>
 <a class="el" href="classPt_1_1Signal.html">Pt::Signal</a>&lt; <a class="el" href="#adf9d3d04491f29039b813537178e5734">WebSocket</a> &amp; &gt; &amp;&#160;</td><td class="memItemRight"><b>inputReady</b> ()</td></tr>
 <tr class="memdesc:aa7d5e7467d444d57c86ea90e1a80c010"><td class="mdescLeft">&#160;</td><td class="mdescRight">Returns the signal emitted when data bytes were received. <br /></td></tr>
@@ -146,7 +153,7 @@ const std::string &amp;&#160;</td><td class="memItemRight"><b>closeReason</b> ()
 <tr class="memitem:ae3d4fe650b91ddae9921c739e33338de" id="r_ae3d4fe650b91ddae9921c739e33338de"><td class="memItemLeft"><a class="el" href="classPt_1_1Signal.html">Pt::Signal</a>&lt; <a class="el" href="#adf9d3d04491f29039b813537178e5734">WebSocket</a> &amp;, const std::string &amp; &gt; &amp;&#160;</td><td class="memItemRight"><a class="el" href="#ae3d4fe650b91ddae9921c739e33338de">pong</a> ()</td></tr>
 <tr class="memdesc:ae3d4fe650b91ddae9921c739e33338de"><td class="mdescLeft">&#160;</td><td class="mdescRight">Returns the signal emitted for a received pong.  <br /></td></tr>
 <tr class="memitem:a5f5b5450c6eed3b6a2171bc9cb14c286" id="r_a5f5b5450c6eed3b6a2171bc9cb14c286"><td class="memItemLeft">void&#160;</td><td class="memItemRight"><a class="el" href="#a5f5b5450c6eed3b6a2171bc9cb14c286">setMaxMessageSize</a> (std::size_t maxSize)</td></tr>
-<tr class="memdesc:a5f5b5450c6eed3b6a2171bc9cb14c286"><td class="mdescLeft">&#160;</td><td class="mdescRight">Closes the stream when a data message exceeds <em class="arg">maxSize</em>.  <br /></td></tr>
+<tr class="memdesc:a5f5b5450c6eed3b6a2171bc9cb14c286"><td class="mdescLeft">&#160;</td><td class="mdescRight">Closes the stream when a received data message exceeds <em class="arg">maxSize</em>.  <br /></td></tr>
 <tr class="memitem:a9e2b9df2e7d967690920963bb14ef5c1" id="r_a9e2b9df2e7d967690920963bb14ef5c1"><td class="memItemLeft">void&#160;</td><td class="memItemRight"><a class="el" href="#a9e2b9df2e7d967690920963bb14ef5c1">setIdleTimeout</a> (std::size_t ms)</td></tr>
 <tr class="memdesc:a9e2b9df2e7d967690920963bb14ef5c1"><td class="mdescLeft">&#160;</td><td class="mdescRight">Closes the stream after <em class="arg">ms</em> without an incoming frame.  <br /></td></tr>
 <tr class="memitem:a3049838253bbbd7f437a8debe8493350" id="r_a3049838253bbbd7f437a8debe8493350"><td class="memItemLeft">void&#160;</td><td class="memItemRight"><a class="el" href="#a3049838253bbbd7f437a8debe8493350">setPingInterval</a> (std::size_t ms)</td></tr>
@@ -161,15 +168,15 @@ const std::string &amp;&#160;</td><td class="memItemRight"><b>closeReason</b> ()
 <p>The example completes the handshake and then writes a text message.</p>
 <div class="fragment"><div class="line"><span class="keywordtype">void</span> onOutputReady(<a class="code hl_class" href="classPt_1_1Http_1_1WebSocket.html">Pt::Http::WebSocket</a>&amp; socket)</div>
 <div class="line">{</div>
-<div class="line">    <a class="code hl_class" href="classPt_1_1Http_1_1MessageProgress.html">Pt::Http::MessageProgress</a> progress = socket.<a class="code hl_function" href="#abd47018d0d4fbae7e1a15807bb728662">endSend</a>();</div>
-<div class="line">    <span class="keywordflow">if</span>( ! progress.<a class="code hl_function" href="classPt_1_1Http_1_1MessageProgress.html#aebaed0be88cbcf45f1985b819c9dabb7">finished</a>() )</div>
+<div class="line">    <a class="code hl_class" href="classPt_1_1Http_1_1WebSocketProgress.html">Pt::Http::WebSocketProgress</a> progress = socket.<a class="code hl_function" href="#af80403be730cc7349af84302cb63245a">endSend</a>();</div>
+<div class="line">    <span class="keywordflow">if</span>( ! progress.<a class="code hl_function" href="classPt_1_1Http_1_1WebSocketProgress.html#aebaed0be88cbcf45f1985b819c9dabb7">finished</a>() )</div>
 <div class="line">        socket.<a class="code hl_function" href="#a51f5e3c115973b763ec7ced957bc7c7c">beginSend</a>();</div>
 <div class="line">}</div>
 <div class="line"> </div>
 <div class="line"><span class="keywordtype">void</span> onInputReady(<a class="code hl_class" href="classPt_1_1Http_1_1WebSocket.html">Pt::Http::WebSocket</a>&amp; socket)</div>
 <div class="line">{</div>
-<div class="line">    <a class="code hl_class" href="classPt_1_1Http_1_1MessageProgress.html">Pt::Http::MessageProgress</a> progress = socket.<a class="code hl_function" href="#aa4e20e6fcca8f2a5079e2027f5b364cd">endReceive</a>();</div>
-<div class="line">    <span class="keywordflow">if</span>( ! progress.<a class="code hl_function" href="classPt_1_1Http_1_1MessageProgress.html#aebaed0be88cbcf45f1985b819c9dabb7">finished</a>() )</div>
+<div class="line">    <a class="code hl_class" href="classPt_1_1Http_1_1WebSocketProgress.html">Pt::Http::WebSocketProgress</a> progress = socket.<a class="code hl_function" href="#abe0dc92fd484c642704c74dde8f83b48">endReceive</a>();</div>
+<div class="line">    <span class="keywordflow">if</span>( ! progress.<a class="code hl_function" href="classPt_1_1Http_1_1WebSocketProgress.html#aebaed0be88cbcf45f1985b819c9dabb7">finished</a>() )</div>
 <div class="line">    {</div>
 <div class="line">        socket.<a class="code hl_function" href="#abdb55a070341c321499f3d31cf0232d6">incoming</a>().<a class="code hl_function" href="classPt_1_1Http_1_1WebSocketMessage.html#a482de369e242eac519fd5e208a37320c">discard</a>();</div>
 <div class="line">        socket.<a class="code hl_function" href="#a91151db77a69a3a7a4c3ae3cabd304b7">beginReceive</a>();</div>
@@ -198,29 +205,31 @@ const std::string &amp;&#160;</td><td class="memItemRight"><b>closeReason</b> ()
 <div class="line">socket.<a class="code hl_function" href="#aa7d5e7467d444d57c86ea90e1a80c010">inputReady</a>() += <a class="code hl_function" href="classPt_1_1Slot.html#a6fe36105ca29dc11b2f8ffb98cfffcf5">Pt::slot</a>(onInputReady);</div>
 <div class="line">socket.<a class="code hl_function" href="#ae26548d592b451c870cf7b71fad30777">beginConnect</a>(<span class="stringliteral">&quot;/ws&quot;</span>);</div>
 <div class="line">loop.<a class="code hl_function" href="classPt_1_1System_1_1EventLoop.html#a13a43e6d814de94978c515cb084873b1">run</a>();</div>
-<div class="ttc" id="aclassPt_1_1Http_1_1MessageProgress_html"><div class="ttname"><a href="classPt_1_1Http_1_1MessageProgress.html">Pt::Http::MessageProgress</a></div><div class="ttdoc">Progress of an asynchronous HTTP send or receive.</div><div class="ttdef"><b>Definition</b> Message.h:337</div></div>
-<div class="ttc" id="aclassPt_1_1Http_1_1MessageProgress_html_aebaed0be88cbcf45f1985b819c9dabb7"><div class="ttname"><a href="classPt_1_1Http_1_1MessageProgress.html#aebaed0be88cbcf45f1985b819c9dabb7">Pt::Http::MessageProgress::finished</a></div><div class="ttdeci">bool finished() const</div><div class="ttdoc">Returns true if message is complete.</div><div class="ttdef"><b>Definition</b> Message.h:373</div></div>
-<div class="ttc" id="aclassPt_1_1Http_1_1WebSocketMessage_html_a1d1cfd8ffb84e947f82999c682b666a7a35d0dd9a40755601b657244976bfc14b"><div class="ttname"><a href="classPt_1_1Http_1_1WebSocketMessage.html#a1d1cfd8ffb84e947f82999c682b666a7a35d0dd9a40755601b657244976bfc14b">Pt::Http::WebSocketMessage::Text</a></div><div class="ttdeci">@ Text</div><div class="ttdoc">UTF-8 text.</div><div class="ttdef"><b>Definition</b> WebSocketMessage.h:127</div></div>
+<div class="ttc" id="aclassPt_1_1Http_1_1WebSocketMessage_html_a1d1cfd8ffb84e947f82999c682b666a7a35d0dd9a40755601b657244976bfc14b"><div class="ttname"><a href="classPt_1_1Http_1_1WebSocketMessage.html#a1d1cfd8ffb84e947f82999c682b666a7a35d0dd9a40755601b657244976bfc14b">Pt::Http::WebSocketMessage::Text</a></div><div class="ttdeci">@ Text</div><div class="ttdoc">UTF-8 text.</div><div class="ttdef"><b>Definition</b> WebSocketMessage.h:211</div></div>
 <div class="ttc" id="aclassPt_1_1Http_1_1WebSocketMessage_html_a482de369e242eac519fd5e208a37320c"><div class="ttname"><a href="classPt_1_1Http_1_1WebSocketMessage.html#a482de369e242eac519fd5e208a37320c">Pt::Http::WebSocketMessage::discard</a></div><div class="ttdeci">void discard()</div><div class="ttdoc">Drops the buffered body and leaves the type.</div></div>
 <div class="ttc" id="aclassPt_1_1Http_1_1WebSocketMessage_html_a608e58a2f9fb7e497f91662a6e9ae4cc"><div class="ttname"><a href="classPt_1_1Http_1_1WebSocketMessage.html#a608e58a2f9fb7e497f91662a6e9ae4cc">Pt::Http::WebSocketMessage::setType</a></div><div class="ttdeci">void setType(Type type)</div><div class="ttdoc">Sets the data type of an outgoing message.</div></div>
-<div class="ttc" id="aclassPt_1_1Http_1_1WebSocketMessage_html_a7284f6bfc0de35e1fa016b5bed381356"><div class="ttname"><a href="classPt_1_1Http_1_1WebSocketMessage.html#a7284f6bfc0de35e1fa016b5bed381356">Pt::Http::WebSocketMessage::body</a></div><div class="ttdeci">std::iostream &amp; body()</div><div class="ttdoc">Returns the payload stream.</div><div class="ttdef"><b>Definition</b> WebSocketMessage.h:144</div></div>
+<div class="ttc" id="aclassPt_1_1Http_1_1WebSocketMessage_html_a7284f6bfc0de35e1fa016b5bed381356"><div class="ttname"><a href="classPt_1_1Http_1_1WebSocketMessage.html#a7284f6bfc0de35e1fa016b5bed381356">Pt::Http::WebSocketMessage::body</a></div><div class="ttdeci">std::iostream &amp; body()</div><div class="ttdoc">Returns the payload stream.</div><div class="ttdef"><b>Definition</b> WebSocketMessage.h:228</div></div>
 <div class="ttc" id="aclassPt_1_1Http_1_1WebSocketMessage_html_ac8bb3912a3ce86b15842e79d0b421204"><div class="ttname"><a href="classPt_1_1Http_1_1WebSocketMessage.html#ac8bb3912a3ce86b15842e79d0b421204">Pt::Http::WebSocketMessage::clear</a></div><div class="ttdeci">void clear()</div><div class="ttdoc">Drops the buffered body and sets the type to Unknown.</div></div>
-<div class="ttc" id="aclassPt_1_1Http_1_1WebSocket_html"><div class="ttname"><a href="classPt_1_1Http_1_1WebSocket.html">Pt::Http::WebSocket</a></div><div class="ttdoc">Client handshake and messages on an upgraded stream.</div><div class="ttdef"><b>Definition</b> WebSocket.h:164</div></div>
+<div class="ttc" id="aclassPt_1_1Http_1_1WebSocketProgress_html"><div class="ttname"><a href="classPt_1_1Http_1_1WebSocketProgress.html">Pt::Http::WebSocketProgress</a></div><div class="ttdoc">Progress of one WebSocket send or receive step.</div><div class="ttdef"><b>Definition</b> WebSocketMessage.h:83</div></div>
+<div class="ttc" id="aclassPt_1_1Http_1_1WebSocketProgress_html_aebaed0be88cbcf45f1985b819c9dabb7"><div class="ttname"><a href="classPt_1_1Http_1_1WebSocketProgress.html#aebaed0be88cbcf45f1985b819c9dabb7">Pt::Http::WebSocketProgress::finished</a></div><div class="ttdeci">bool finished() const</div><div class="ttdoc">Returns true if the data message is complete.</div><div class="ttdef"><b>Definition</b> WebSocketMessage.h:118</div></div>
+<div class="ttc" id="aclassPt_1_1Http_1_1WebSocket_html"><div class="ttname"><a href="classPt_1_1Http_1_1WebSocket.html">Pt::Http::WebSocket</a></div><div class="ttdoc">Client handshake and messages on an upgraded stream.</div><div class="ttdef"><b>Definition</b> WebSocket.h:203</div></div>
 <div class="ttc" id="aclassPt_1_1Http_1_1WebSocket_html_a18ddd0ea533304dc70208ee7a00a8e0a"><div class="ttname"><a href="#a18ddd0ea533304dc70208ee7a00a8e0a">Pt::Http::WebSocket::endConnect</a></div><div class="ttdeci">void endConnect()</div><div class="ttdoc">Completes the client handshake.</div></div>
-<div class="ttc" id="aclassPt_1_1Http_1_1WebSocket_html_a33f94d9b65546ead3264779babf7c804"><div class="ttname"><a href="#a33f94d9b65546ead3264779babf7c804">Pt::Http::WebSocket::outputReady</a></div><div class="ttdeci">Pt::Signal&lt; WebSocket &amp; &gt; &amp; outputReady()</div><div class="ttdoc">Returns the signal emitted when data bytes were sent.</div><div class="ttdef"><b>Definition</b> WebSocket.h:332</div></div>
+<div class="ttc" id="aclassPt_1_1Http_1_1WebSocket_html_a33f94d9b65546ead3264779babf7c804"><div class="ttname"><a href="#a33f94d9b65546ead3264779babf7c804">Pt::Http::WebSocket::outputReady</a></div><div class="ttdeci">Pt::Signal&lt; WebSocket &amp; &gt; &amp; outputReady()</div><div class="ttdoc">Returns the signal emitted when data bytes were sent.</div><div class="ttdef"><b>Definition</b> WebSocket.h:440</div></div>
 <div class="ttc" id="aclassPt_1_1Http_1_1WebSocket_html_a51f5e3c115973b763ec7ced957bc7c7c"><div class="ttname"><a href="#a51f5e3c115973b763ec7ced957bc7c7c">Pt::Http::WebSocket::beginSend</a></div><div class="ttdeci">void beginSend(bool finished=true)</div><div class="ttdoc">Begins sending outgoing().</div></div>
-<div class="ttc" id="aclassPt_1_1Http_1_1WebSocket_html_a5f127e10469b629cc0cb35a7c75707c3"><div class="ttname"><a href="#a5f127e10469b629cc0cb35a7c75707c3">Pt::Http::WebSocket::connected</a></div><div class="ttdeci">Pt::Signal&lt; WebSocket &amp; &gt; &amp; connected()</div><div class="ttdoc">Returns the signal emitted when the handshake finishes.</div><div class="ttdef"><b>Definition</b> WebSocket.h:206</div></div>
+<div class="ttc" id="aclassPt_1_1Http_1_1WebSocket_html_a5f127e10469b629cc0cb35a7c75707c3"><div class="ttname"><a href="#a5f127e10469b629cc0cb35a7c75707c3">Pt::Http::WebSocket::connected</a></div><div class="ttdeci">Pt::Signal&lt; WebSocket &amp; &gt; &amp; connected()</div><div class="ttdoc">Returns the signal emitted when the handshake finishes.</div><div class="ttdef"><b>Definition</b> WebSocket.h:287</div></div>
 <div class="ttc" id="aclassPt_1_1Http_1_1WebSocket_html_a91151db77a69a3a7a4c3ae3cabd304b7"><div class="ttname"><a href="#a91151db77a69a3a7a4c3ae3cabd304b7">Pt::Http::WebSocket::beginReceive</a></div><div class="ttdeci">void beginReceive()</div><div class="ttdoc">Begins receiving into incoming().</div></div>
 <div class="ttc" id="aclassPt_1_1Http_1_1WebSocket_html_a9c75f2b0e02a68d89f12bcdebe7a7474"><div class="ttname"><a href="#a9c75f2b0e02a68d89f12bcdebe7a7474">Pt::Http::WebSocket::outgoing</a></div><div class="ttdeci">WebSocketMessage &amp; outgoing()</div><div class="ttdoc">Returns the outgoing message.</div></div>
-<div class="ttc" id="aclassPt_1_1Http_1_1WebSocket_html_aa4e20e6fcca8f2a5079e2027f5b364cd"><div class="ttname"><a href="#aa4e20e6fcca8f2a5079e2027f5b364cd">Pt::Http::WebSocket::endReceive</a></div><div class="ttdeci">MessageProgress endReceive()</div><div class="ttdoc">Completes the receive started by beginReceive().</div></div>
-<div class="ttc" id="aclassPt_1_1Http_1_1WebSocket_html_aa7d5e7467d444d57c86ea90e1a80c010"><div class="ttname"><a href="#aa7d5e7467d444d57c86ea90e1a80c010">Pt::Http::WebSocket::inputReady</a></div><div class="ttdeci">Pt::Signal&lt; WebSocket &amp; &gt; &amp; inputReady()</div><div class="ttdoc">Returns the signal emitted when data bytes were received.</div><div class="ttdef"><b>Definition</b> WebSocket.h:327</div></div>
-<div class="ttc" id="aclassPt_1_1Http_1_1WebSocket_html_abd47018d0d4fbae7e1a15807bb728662"><div class="ttname"><a href="#abd47018d0d4fbae7e1a15807bb728662">Pt::Http::WebSocket::endSend</a></div><div class="ttdeci">MessageProgress endSend()</div><div class="ttdoc">Completes the send started by beginSend().</div></div>
+<div class="ttc" id="aclassPt_1_1Http_1_1WebSocket_html_aa7d5e7467d444d57c86ea90e1a80c010"><div class="ttname"><a href="#aa7d5e7467d444d57c86ea90e1a80c010">Pt::Http::WebSocket::inputReady</a></div><div class="ttdeci">Pt::Signal&lt; WebSocket &amp; &gt; &amp; inputReady()</div><div class="ttdoc">Returns the signal emitted when data bytes were received.</div><div class="ttdef"><b>Definition</b> WebSocket.h:435</div></div>
 <div class="ttc" id="aclassPt_1_1Http_1_1WebSocket_html_abdb55a070341c321499f3d31cf0232d6"><div class="ttname"><a href="#abdb55a070341c321499f3d31cf0232d6">Pt::Http::WebSocket::incoming</a></div><div class="ttdeci">WebSocketMessage &amp; incoming()</div><div class="ttdoc">Returns the incoming message.</div></div>
+<div class="ttc" id="aclassPt_1_1Http_1_1WebSocket_html_abe0dc92fd484c642704c74dde8f83b48"><div class="ttname"><a href="#abe0dc92fd484c642704c74dde8f83b48">Pt::Http::WebSocket::endReceive</a></div><div class="ttdeci">WebSocketProgress endReceive()</div><div class="ttdoc">Completes the receive started by beginReceive().</div></div>
 <div class="ttc" id="aclassPt_1_1Http_1_1WebSocket_html_ae26548d592b451c870cf7b71fad30777"><div class="ttname"><a href="#ae26548d592b451c870cf7b71fad30777">Pt::Http::WebSocket::beginConnect</a></div><div class="ttdeci">void beginConnect(const std::string &amp;url, const std::string &amp;origin=std::string())</div><div class="ttdoc">Begins a client handshake for url.</div></div>
+<div class="ttc" id="aclassPt_1_1Http_1_1WebSocket_html_af80403be730cc7349af84302cb63245a"><div class="ttname"><a href="#af80403be730cc7349af84302cb63245a">Pt::Http::WebSocket::endSend</a></div><div class="ttdeci">WebSocketProgress endSend()</div><div class="ttdoc">Completes the send started by beginSend().</div></div>
 <div class="ttc" id="aclassPt_1_1Slot_html_a6fe36105ca29dc11b2f8ffb98cfffcf5"><div class="ttname"><a href="classPt_1_1Slot.html#a6fe36105ca29dc11b2f8ffb98cfffcf5">Pt::Slot::slot</a></div><div class="ttdeci">ConstMethodSlot&lt; R, ClassT, As... &gt; slot(ClassT &amp;object, R(BaseT::*method)(As...) const)</div><div class="ttdoc">Returns a slot object for the given object/member pair.</div><div class="ttdef"><b>Definition</b> ConstMethod.h:172</div></div>
 <div class="ttc" id="aclassPt_1_1System_1_1EventLoop_html_a13a43e6d814de94978c515cb084873b1"><div class="ttname"><a href="classPt_1_1System_1_1EventLoop.html#a13a43e6d814de94978c515cb084873b1">Pt::System::EventLoop::run</a></div><div class="ttdeci">void run()</div><div class="ttdoc">Starts the loop.</div></div>
-</div><!-- fragment --><p>Construct the socket with the Client that performs the handshake. Connect connected() and call beginConnect() with a request path, or with a ws:// URL whose host and port are already the client's endpoint. The path and query of that URL become the request URL; the client does not take the host from the URL. The optional second argument is the Origin header. endConnect() completes the handshake and throws if it failed. addProtocol() offers one Sec-WebSocket-Protocol name before beginConnect(). Several calls offer several names, in order. After a finished handshake protocol() is the single name the server echoed, or empty when the server selected none. An echo that was not offered fails the handshake. After that success the socket no longer uses the client for messages.</p>
-<p>The socket owns two WebSocketMessage objects, incoming() and outgoing(), the way a client owns a request and a reply. Set the type, write the body, and call beginSend(). Call beginSend(false) while more body will be written, then beginSend(true) for the last part. outputReady() reports that data bytes were sent. endSend() returns MessageProgress. If the send step is not finished, beginSend() continues it with the same completion flag. beginReceive() fills incoming(). inputReady() reports that data bytes were received. endReceive() returns progress. After finished(), clear() drops the body so the same object can carry the next message. beginReceive() starts frame processing. Until then, incoming frames stay in the stream. Control frames are processed while a receive is outstanding. A local beginShutdown() also keeps input running until the peer replies with its close frame. The two are independent: a receive started before or during a shutdown still delivers what the peer sent before that reply.</p>
+</div><!-- fragment --><p>Construct the socket with the Client that performs the handshake. Connect connected() and call beginConnect() with a request path, or with a ws:// URL whose host and port are already the client's endpoint. The path and query of that URL become the request URL; the client does not take the host from the URL. The optional second argument is the Origin header.</p>
+<p>header() accesses the client's request header directly. Set <a class="el" href="classPt_1_1Http_1_1Authorization.html" title="Asynchronous HTTP authorization operation.">Authorization</a>, Cookie or other application fields there before beginConnect(), while the client is idle. No separate header copy is held by the socket. reply() likewise refers to the client's reply. beginConnect() preserves these fields, discards a prepared body, and sends an empty HTTP/1.1 GET. It resets body-framing fields and sets the Upgrade fields, version, key and protocol offer itself. A nonempty Origin argument replaces an existing Origin field; otherwise that field is preserved. Do not edit the header during a handshake.</p>
+<p>connected() reports the handshake's completion, including a failure. endConnect() accepts only status 101 with the Sec-WebSocket-Accept value for the key this socket sent. The reply must also list Upgrade in <a class="el" href="classPt_1_1Connection.html" title="Represents a connection between a Signal/Delegate and a slot.">Connection</a> and websocket in Upgrade, ignoring case. A Sec-WebSocket-Extensions field in the reply, even an empty one, fails the handshake, because the socket offers no extension. A missing, empty or different Accept fails before any stream is opened. HTTP whitespace around the value is ignored; the value itself is case-sensitive. endConnect() throws HttpError if the handshake failed. The error does not carry the reply. reply() is the reply of the client, with the status and the header fields such as Retry-After or Set-Cookie. Read it from the connected() slot, before or after endConnect(). It belongs to the client and is not copied. It is the reply of this handshake once connected() reports a finished receive. If the handshake failed earlier, it is the last finished reply of this client, or status 200 with an empty header if there was none. Another request on the same client replaces it. addProtocol() offers one Sec-WebSocket-Protocol name before beginConnect(). Several calls offer several names, in order. The names remain until clearProtocols(). After a finished handshake protocol() is the single name the server echoed, or empty when the server selected none. An echo that was not offered fails the handshake. After that success the socket no longer uses the client for messages. close() unbinds the stream. A later beginConnect() starts a new handshake on the same socket. beginConnect() throws if a handshake is still pending or a stream is still bound.</p>
+<p>The socket owns two WebSocketMessage objects, incoming() and outgoing(), the way a client owns a request and a reply. Set the type, write the body, and call beginSend(). Call beginSend(false) while more body will be written, then beginSend(true) for the last part. outputReady() reports that data bytes were sent. endSend() returns WebSocketProgress. If the send step is not finished, beginSend() continues it with the same completion flag. beginReceive() fills incoming(). inputReady() reports that data bytes were received. endReceive() returns progress. After finished(), clear() drops the body so the same object can carry the next message. beginReceive() starts frame processing. Until then, incoming frames stay in the stream. Control frames are processed while a receive is outstanding. A local beginShutdown() also keeps input running until the peer replies with its close frame. The two are independent: a receive started before or during a shutdown still delivers what the peer sent before that reply.</p>
 <p>Ping, pong, shutdown and close are socket operations, not messages.</p>
 <div class="fragment"><div class="line">socket.<a class="code hl_function" href="#a6d66e8ae606149af2db0565c4b7db40f">beginPing</a>();</div>
 <div class="line">socket.<a class="code hl_function" href="#afe2bdfcbb534bfd081819bff65806345">beginShutdown</a>(1000, <span class="stringliteral">&quot;done&quot;</span>);</div>
@@ -228,8 +237,8 @@ const std::string &amp;&#160;</td><td class="memItemRight"><b>closeReason</b> ()
 <div class="ttc" id="aclassPt_1_1Http_1_1WebSocket_html_a5ae591df94fc66ccb85cbb6565368bca"><div class="ttname"><a href="#a5ae591df94fc66ccb85cbb6565368bca">Pt::Http::WebSocket::close</a></div><div class="ttdeci">void close()</div><div class="ttdoc">Releases the stream and writes no frame.</div></div>
 <div class="ttc" id="aclassPt_1_1Http_1_1WebSocket_html_a6d66e8ae606149af2db0565c4b7db40f"><div class="ttname"><a href="#a6d66e8ae606149af2db0565c4b7db40f">Pt::Http::WebSocket::beginPing</a></div><div class="ttdeci">void beginPing(const char *payload=0, std::size_t n=0)</div><div class="ttdoc">Begins writing a ping with an optional payload of at most 125 bytes.</div></div>
 <div class="ttc" id="aclassPt_1_1Http_1_1WebSocket_html_afe2bdfcbb534bfd081819bff65806345"><div class="ttname"><a href="#afe2bdfcbb534bfd081819bff65806345">Pt::Http::WebSocket::beginShutdown</a></div><div class="ttdeci">void beginShutdown(unsigned code=1000, const std::string &amp;reason=std::string())</div><div class="ttdoc">Begins a close handshake.</div></div>
-</div><!-- fragment --><p>beginPing() enqueues a ping. pingReady() reports that its frame was written; call endPing() from that signal to observe a write error. A received ping is answered by the engine. After a close frame is queued nothing further is written, so beginPing() throws and a received ping is no longer answered. A received pong is reported by pong(). Neither is delivered through incoming(). beginShutdown() enqueues a close frame with a status code and a reason, then keeps reading until the peer replies. shutdownReady() reports the completed handshake; call endShutdown() from that signal to observe an error. A peer that never starts a receive never replies, so setCloseTimeout() bounds that wait. It defaults to ten seconds. Zero leaves the wait unbounded. setPingInterval() writes a keepalive ping after inbound silence. setPingTimeout() bounds that ping and an unanswered beginPing(). Interval, ping and idle default to zero on this type. A received close is answered by the engine. When no local shutdown is outstanding, closed() reports that the protocol has ended. The stream stays bound. Call close() from that signal. An outstanding shutdown completes through shutdownReady(); call endShutdown() and then close(). beginReceive() and beginShutdown() then throw. closeCode() and closeReason() report the handshake that ended the stream. No close frame leaves the code at 1006. close() releases the stream and writes no frame. It does not block and emits nothing. The destructor calls it. Destruction of the stream detaches the channel. The owner deletes this socket.</p>
-<p>On the server the application does not construct this type. The server facade is WebSocketSession, which exposes the same message operations without a client handshake. </p>
+</div><!-- fragment --><p>beginPing() enqueues a ping. pingReady() reports that its frame was written; call endPing() from that signal to observe a write error. A received ping is answered by the engine. After a close frame is queued nothing further is written, so beginPing() throws and a received ping is no longer answered. A received pong is reported by pong(). Neither is delivered through incoming(). beginShutdown() enqueues a close frame with a status code and a reason, then keeps reading until the peer replies. shutdownReady() reports the completed handshake; call endShutdown() from that signal to observe an error. A peer that never starts a receive never replies, so setCloseTimeout() bounds that wait. It defaults to ten seconds. Zero leaves the wait unbounded. setPingInterval() writes a keepalive ping after inbound silence. setPingTimeout() bounds that ping and an unanswered beginPing(). Interval, ping and idle default to zero on this type. A received close is answered by the engine. When no local shutdown is outstanding, closed() reports that the protocol has ended. The stream stays bound. Call close() from that signal. An outstanding shutdown completes through shutdownReady(); call endShutdown() and then close(). beginReceive() and beginShutdown() then throw. closeCode() and closeReason() report the close frame received from the peer; the code and reason passed to beginShutdown() are only sent. No close frame leaves the code at 1006 and the reason empty. close() releases the stream and writes no frame. It does not block and emits nothing. The destructor calls it. A later beginConnect() starts a new handshake on this socket. Destruction of the stream detaches the channel. The owner deletes this socket. Destroying it from a ready slot is safe.</p>
+<p>On the server the application does not construct this type. The server facade is WebSocketSession, which exposes the same message operations and the same ready signals without a client handshake. </p>
 </div><a name="doc-constructors" id="doc-constructors"></a><h2 id="header-doc-constructors" class="groupheader">Constructor &amp; Destructor Documentation</h2>
 <a id="adf9d3d04491f29039b813537178e5734" name="adf9d3d04491f29039b813537178e5734"></a>
 <h2 class="memtitle"><span class="permalink"><a href="#adf9d3d04491f29039b813537178e5734">&#9670;&#160;</a></span>WebSocket()</h2>
@@ -257,7 +266,61 @@ const std::string &amp;&#160;</td><td class="memItemRight"><b>closeReason</b> ()
 
 </div>
 </div>
+<a id="ab4580ff1c09aa4b2401d626d33e4584f" name="ab4580ff1c09aa4b2401d626d33e4584f"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#ab4580ff1c09aa4b2401d626d33e4584f">&#9670;&#160;</a></span>~WebSocket()</h2>
+
+<div class="memitem">
+<div class="memproto">
+      <table class="memname">
+        <tr>
+          <td class="memname">~<a class="el" href="#adf9d3d04491f29039b813537178e5734">WebSocket</a> </td>
+          <td>(</td>
+          <td class="paramname"><span class="paramname"><em></em></span></td><td>)</td>
+          <td></td>
+        </tr>
+      </table>
+</div><div class="memdoc">
+<p>Safe to destroy this socket from a ready slot. </p>
+
+</div>
+</div>
 <a name="doc-func-members" id="doc-func-members"></a><h2 id="header-doc-func-members" class="groupheader">Member Function Documentation</h2>
+<a id="a80184e6957e8e9e0f13d6bdaf8196dd3" name="a80184e6957e8e9e0f13d6bdaf8196dd3"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#a80184e6957e8e9e0f13d6bdaf8196dd3">&#9670;&#160;</a></span>header()</h2>
+
+<div class="memitem">
+<div class="memproto">
+      <table class="memname">
+        <tr>
+          <td class="memname"><a class="el" href="classPt_1_1Http_1_1MessageHeader.html">MessageHeader</a> &amp; header </td>
+          <td>(</td>
+          <td class="paramname"><span class="paramname"><em></em></span></td><td>)</td>
+          <td></td>
+        </tr>
+      </table>
+</div><div class="memdoc">
+<p>Set application headers before beginConnect(), while the client is idle. The header belongs to the client and is not copied by the socket. Do not modify it while a handshake is pending. </p>
+
+</div>
+</div>
+<a id="a045e1f9c4d7bda3c86194ec12d601701" name="a045e1f9c4d7bda3c86194ec12d601701"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#a045e1f9c4d7bda3c86194ec12d601701">&#9670;&#160;</a></span>reply()</h2>
+
+<div class="memitem">
+<div class="memproto">
+      <table class="memname">
+        <tr>
+          <td class="memname">const <a class="el" href="classPt_1_1Http_1_1Reply.html">Reply</a> &amp; reply </td>
+          <td>(</td>
+          <td class="paramname"><span class="paramname"><em></em></span></td><td>)</td>
+          <td> const</td>
+        </tr>
+      </table>
+</div><div class="memdoc">
+<p>The reply belongs to the client and is not copied by the socket. It is the reply of this handshake once connected() reports a finished receive; read the status and header fields there, also after endConnect() threw. If the handshake failed before a reply was finished, it is the last finished reply of the client, or status 200 with an empty header if there was none. Another request on the same client replaces it. </p>
+
+</div>
+</div>
 <a id="ae26548d592b451c870cf7b71fad30777" name="ae26548d592b451c870cf7b71fad30777"></a>
 <h2 class="memtitle"><span class="permalink"><a href="#ae26548d592b451c870cf7b71fad30777">&#9670;&#160;</a></span>beginConnect()</h2>
 
@@ -276,7 +339,14 @@ const std::string &amp;&#160;</td><td class="memItemRight"><b>closeReason</b> ()
         </tr>
       </table>
 </div><div class="memdoc">
-<p><em class="arg">url</em> is a request path, or a ws:// URL whose host and port are the client's endpoint. <em class="arg">origin</em> is the Origin header. Host, port and TLS come from the client. </p>
+<p><em class="arg">url</em> is a request path, or a ws:// URL whose host and port are the client's endpoint. <em class="arg">origin</em> is the Origin header. Host, port and TLS come from the client.</p>
+<p>Preserves application headers and discards any prepared request body. A nonempty <em class="arg">origin</em> replaces an existing Origin header. Upgrade fields and the protocol offer are set by the socket; body-framing fields are reset for the empty GET. After a finished handshake call close() before this.</p>
+<dl class="exception"><dt>Exceptions</dt><dd>
+  <table class="exception">
+    <tr><td class="paramname">%std::logic_error</td><td>if a handshake is still pending or a stream is still bound. </td></tr>
+  </table>
+  </dd>
+</dl>
 
 </div>
 </div>
@@ -294,7 +364,7 @@ const std::string &amp;&#160;</td><td class="memItemRight"><b>closeReason</b> ()
         </tr>
       </table>
 </div><div class="memdoc">
-<p>Several calls offer several names, in order. The offer is sent by the next beginConnect().</p>
+<p>Several calls offer several names, in order. The names remain for later beginConnect() calls.</p>
 <dl class="exception"><dt>Exceptions</dt><dd>
   <table class="exception">
     <tr><td class="paramname">%std::invalid_argument</td><td>if <em class="arg">name</em> is empty or is not a single protocol token. </td></tr>
@@ -336,9 +406,13 @@ const std::string &amp;&#160;</td><td class="memItemRight"><b>closeReason</b> ()
         </tr>
       </table>
 </div><div class="memdoc">
+<p>Requires status 101, Upgrade and <a class="el" href="classPt_1_1Connection.html" title="Represents a connection between a Signal/Delegate and a slot.">Connection</a> naming the upgrade, no Sec-WebSocket-Extensions, and the Sec-WebSocket-Accept value for the key sent by this socket. A rejected response does not open a <a class="el" href="classPt_1_1Http_1_1WebSocket.html" title="Client handshake and messages on an upgraded stream.">WebSocket</a> stream. The reason is in reply().</p>
+<p>Rethrows the original asynchronous handshake error. The error remains available until the next beginConnect().</p>
 <dl class="exception"><dt>Exceptions</dt><dd>
   <table class="exception">
-    <tr><td class="paramname">%std::exception</td><td>if the handshake failed. </td></tr>
+    <tr><td class="paramname">%std::logic_error</td><td>if the handshake is still pending. </td></tr>
+    <tr><td class="paramname">%HttpError</td><td>if the reply, Accept or protocol was rejected. </td></tr>
+    <tr><td class="paramname">%IOError</td><td>if sending or receiving failed. </td></tr>
   </table>
   </dd>
 </dl>
@@ -369,22 +443,22 @@ const std::string &amp;&#160;</td><td class="memItemRight"><b>closeReason</b> ()
 <dl class="exception"><dt>Exceptions</dt><dd>
   <table class="exception">
     <tr><td class="paramname">%std::logic_error</td><td>if a send is outstanding, the handshake is not finished, or a shutdown is queued. </td></tr>
-    <tr><td class="paramname">%std::invalid_argument</td><td>if the type is Unknown, or the body is larger than setMaxMessageSize(). </td></tr>
-    <tr><td class="paramname">%std::exception</td><td>if a previous write failed. </td></tr>
+    <tr><td class="paramname">%std::invalid_argument</td><td>if the type is Unknown. </td></tr>
+    <tr><td class="paramname">%IOError</td><td>if a previous write failed. </td></tr>
   </table>
   </dd>
 </dl>
 
 </div>
 </div>
-<a id="abd47018d0d4fbae7e1a15807bb728662" name="abd47018d0d4fbae7e1a15807bb728662"></a>
-<h2 class="memtitle"><span class="permalink"><a href="#abd47018d0d4fbae7e1a15807bb728662">&#9670;&#160;</a></span>endSend()</h2>
+<a id="af80403be730cc7349af84302cb63245a" name="af80403be730cc7349af84302cb63245a"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#af80403be730cc7349af84302cb63245a">&#9670;&#160;</a></span>endSend()</h2>
 
 <div class="memitem">
 <div class="memproto">
       <table class="memname">
         <tr>
-          <td class="memname"><a class="el" href="classPt_1_1Http_1_1MessageProgress.html">MessageProgress</a> endSend </td>
+          <td class="memname"><a class="el" href="classPt_1_1Http_1_1WebSocketProgress.html">WebSocketProgress</a> endSend </td>
           <td>(</td>
           <td class="paramname"><span class="paramname"><em></em></span></td><td>)</td>
           <td></td>
@@ -395,6 +469,7 @@ const std::string &amp;&#160;</td><td class="memItemRight"><b>closeReason</b> ()
 <dl class="exception"><dt>Exceptions</dt><dd>
   <table class="exception">
     <tr><td class="paramname">%std::logic_error</td><td>if the send has not completed or the stream has ended. </td></tr>
+    <tr><td class="paramname">%IOError</td><td>if writing failed. </td></tr>
   </table>
   </dd>
 </dl>
@@ -419,21 +494,22 @@ const std::string &amp;&#160;</td><td class="memItemRight"><b>closeReason</b> ()
 <dl class="exception"><dt>Exceptions</dt><dd>
   <table class="exception">
     <tr><td class="paramname">%std::logic_error</td><td>if a receive is outstanding, the handshake is not finished, or the stream has ended. </td></tr>
-    <tr><td class="paramname">%std::exception</td><td>if a protocol violation ended the frame stream, or a previous read failed. </td></tr>
+    <tr><td class="paramname">%WebSocketError</td><td>if a protocol violation ended the frame stream. </td></tr>
+    <tr><td class="paramname">%IOError</td><td>if a previous read failed. </td></tr>
   </table>
   </dd>
 </dl>
 
 </div>
 </div>
-<a id="aa4e20e6fcca8f2a5079e2027f5b364cd" name="aa4e20e6fcca8f2a5079e2027f5b364cd"></a>
-<h2 class="memtitle"><span class="permalink"><a href="#aa4e20e6fcca8f2a5079e2027f5b364cd">&#9670;&#160;</a></span>endReceive()</h2>
+<a id="abe0dc92fd484c642704c74dde8f83b48" name="abe0dc92fd484c642704c74dde8f83b48"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#abe0dc92fd484c642704c74dde8f83b48">&#9670;&#160;</a></span>endReceive()</h2>
 
 <div class="memitem">
 <div class="memproto">
       <table class="memname">
         <tr>
-          <td class="memname"><a class="el" href="classPt_1_1Http_1_1MessageProgress.html">MessageProgress</a> endReceive </td>
+          <td class="memname"><a class="el" href="classPt_1_1Http_1_1WebSocketProgress.html">WebSocketProgress</a> endReceive </td>
           <td>(</td>
           <td class="paramname"><span class="paramname"><em></em></span></td><td>)</td>
           <td></td>
@@ -444,7 +520,8 @@ const std::string &amp;&#160;</td><td class="memItemRight"><b>closeReason</b> ()
 <dl class="exception"><dt>Exceptions</dt><dd>
   <table class="exception">
     <tr><td class="paramname">%std::logic_error</td><td>if the receive has not completed. </td></tr>
-    <tr><td class="paramname">%std::exception</td><td>if a protocol violation ended the frame stream, or a previous read failed. </td></tr>
+    <tr><td class="paramname">%WebSocketError</td><td>if a protocol violation ended the frame stream. </td></tr>
+    <tr><td class="paramname">%IOError</td><td>if a previous read failed. </td></tr>
   </table>
   </dd>
 </dl>
@@ -473,7 +550,7 @@ const std::string &amp;&#160;</td><td class="memItemRight"><b>closeReason</b> ()
   <table class="exception">
     <tr><td class="paramname">%std::invalid_argument</td><td>if <em class="arg">n</em> is greater than 125, or if <em class="arg">payload</em> is null and <em class="arg">n</em> is nonzero. </td></tr>
     <tr><td class="paramname">%std::logic_error</td><td>if a ping is outstanding, a close is queued, or the handshake is not finished. </td></tr>
-    <tr><td class="paramname">%std::exception</td><td>if a previous write failed. </td></tr>
+    <tr><td class="paramname">%IOError</td><td>if a previous write failed. </td></tr>
   </table>
   </dd>
 </dl>
@@ -497,7 +574,7 @@ const std::string &amp;&#160;</td><td class="memItemRight"><b>closeReason</b> ()
 <dl class="exception"><dt>Exceptions</dt><dd>
   <table class="exception">
     <tr><td class="paramname">%std::logic_error</td><td>if the ping is not ready. </td></tr>
-    <tr><td class="paramname">%std::exception</td><td>if writing the ping failed. </td></tr>
+    <tr><td class="paramname">%IOError</td><td>if writing the ping failed. </td></tr>
   </table>
   </dd>
 </dl>
@@ -524,9 +601,9 @@ const std::string &amp;&#160;</td><td class="memItemRight"><b>closeReason</b> ()
 </div><div class="memdoc">
 <dl class="exception"><dt>Exceptions</dt><dd>
   <table class="exception">
-    <tr><td class="paramname">%std::invalid_argument</td><td>if <em class="arg">code</em> is 1005, 1006 or 1015, if <em class="arg">reason</em> is longer than 123 bytes, or if <em class="arg">reason</em> is not valid UTF-8. </td></tr>
+    <tr><td class="paramname">%std::invalid_argument</td><td>if <em class="arg">code</em> is not in 1000 to 1003, 1007 to 1014 or 3000 to 4999, if <em class="arg">reason</em> is longer than 123 bytes, or if <em class="arg">reason</em> is not valid UTF-8. </td></tr>
     <tr><td class="paramname">%std::logic_error</td><td>if a shutdown is outstanding, the handshake is not finished, or a close is already queued. </td></tr>
-    <tr><td class="paramname">%std::exception</td><td>if a previous write failed. </td></tr>
+    <tr><td class="paramname">%IOError</td><td>if a previous write failed. </td></tr>
   </table>
   </dd>
 </dl>
@@ -550,7 +627,8 @@ const std::string &amp;&#160;</td><td class="memItemRight"><b>closeReason</b> ()
 <dl class="exception"><dt>Exceptions</dt><dd>
   <table class="exception">
     <tr><td class="paramname">%std::logic_error</td><td>if the shutdown is not ready. </td></tr>
-    <tr><td class="paramname">%std::exception</td><td>if the close handshake failed. </td></tr>
+    <tr><td class="paramname">%WebSocketError</td><td>if a protocol violation ended the handshake. </td></tr>
+    <tr><td class="paramname">%IOError</td><td>if the close handshake failed. </td></tr>
   </table>
   </dd>
 </dl>
@@ -571,7 +649,43 @@ const std::string &amp;&#160;</td><td class="memItemRight"><b>closeReason</b> ()
         </tr>
       </table>
 </div><div class="memdoc">
-<p>Does not block and emits nothing. The destructor calls this. beginSend() and beginReceive() then throw. No close frame leaves closeCode() at 1006. </p>
+<p>Does not block and emits nothing. The destructor calls this. Safe to call from a ready slot. beginSend() and beginReceive() then throw. No close frame leaves closeCode() at 1006. A later beginConnect() starts a new handshake on this socket. </p>
+
+</div>
+</div>
+<a id="a0d1009a2dc9fdb903e8ab01c95393784" name="a0d1009a2dc9fdb903e8ab01c95393784"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#a0d1009a2dc9fdb903e8ab01c95393784">&#9670;&#160;</a></span>closeCode()</h2>
+
+<div class="memitem">
+<div class="memproto">
+      <table class="memname">
+        <tr>
+          <td class="memname">unsigned closeCode </td>
+          <td>(</td>
+          <td class="paramname"><span class="paramname"><em></em></span></td><td>)</td>
+          <td> const</td>
+        </tr>
+      </table>
+</div><div class="memdoc">
+<p>This is the code of the close frame received from the peer, 1005 if it had none, and 1006 if the stream ended without one. The code of a local beginShutdown() is not reported. A protocol violation found while reading reports its own code. It is 0 until the code is known. </p>
+
+</div>
+</div>
+<a id="a3c61b036c223386231c6e9acdea5664e" name="a3c61b036c223386231c6e9acdea5664e"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#a3c61b036c223386231c6e9acdea5664e">&#9670;&#160;</a></span>closeReason()</h2>
+
+<div class="memitem">
+<div class="memproto">
+      <table class="memname">
+        <tr>
+          <td class="memname">const std::string &amp; closeReason </td>
+          <td>(</td>
+          <td class="paramname"><span class="paramname"><em></em></span></td><td>)</td>
+          <td> const</td>
+        </tr>
+      </table>
+</div><div class="memdoc">
+<p>This is the reason of the close frame received from the peer. It is empty if the stream ended without one, even when beginShutdown() sent a reason. </p>
 
 </div>
 </div>
@@ -661,7 +775,7 @@ const std::string &amp;&#160;</td><td class="memItemRight"><b>closeReason</b> ()
         </tr>
       </table>
 </div><div class="memdoc">
-<p>Zero disables the limit. The count is the declared payload of one data message from the first data opcode to FIN. </p>
+<p>Zero disables the limit. The count is the declared payload of one data message from the first data opcode to FIN. The limit applies to received messages only. Sent messages are not limited. </p>
 
 </div>
 </div>

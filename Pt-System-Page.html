@@ -68,7 +68,7 @@ document.addEventListener('DOMContentLoaded', codefold.init);
   <div class="headertitle"><div class="title">System </div></div>
 </div><!--header-->
 <div class="contents">
-<div class="textblock"><p>This module is the portable operating-system layer for a process. This chapter covers the file system, threads and processes, event loops, I/O devices, logging, shared libraries, plugins, tar archives, and the clock.   </p>
+<div class="textblock"><p>This module is the portable operating-system layer for a process. This chapter covers the file system, threads and processes, event loops, I/O devices, logging, shared libraries, plugins, tar archives, the clock, and random bytes.   </p>
 <p>This chapter covers:</p>
 <ul>
 <li><a class="el" href="#Pt-System-Page-FileSystem" title="File System Access">File System Access</a></li>
@@ -83,7 +83,7 @@ document.addEventListener('DOMContentLoaded', codefold.init);
 </ul>
 <h1 class="doxsection"><a class="anchor" id="Pt-System-Page-FileSystem"></a>
 File System Access</h1>
-<p>The systems programming library (<a class="el" href="namespacePt_1_1System.html" title="System programming">Pt::System</a>) provides functionality to identify, create, rename, move or remove files and directories. An iterator based API can be used to traverse through the entries in a directory. It can be used with the iterator based algorithms in the C++ standard library. The FileDevice is an implementation of the IODevice to read and write files.   </p>
+<p>The systems programming library (<a class="el" href="namespacePt_1_1System.html" title="System programming">Pt::System</a>) provides functionality to identify, create, rename, move or remove files and directories. A FileInfo identifies a node by path and queries or modifies that node. DirectoryIterator traverses a directory and yields a FileInfo for each entry, with the full path of that entry, so the same queries work during iteration. The iterator can be used with the iterator based algorithms in the C++ standard library. The FileDevice is an implementation of the IODevice to read and write files.   </p>
 <h2 class="doxsection"><a class="anchor" id="Pt-System-Page-FileInfo"></a>
 File Information</h2>
 <p>The <a class="el" href="classPt_1_1System_1_1FileInfo.html" title="Provides information about a node in the file-system.">Pt::System::FileInfo</a> class provides operations to query information about files and directories in the file system and to add, remove and modify them. FileInfo objects can be created with a path, are assignable, comparable and can be used as keys for e.g. std::map. The path needs not to refer to existing items in the file system, when a FileInfo object is constructed. It can be checked whether a file exists and what type of file it is, as shown in the following example:</p>
@@ -98,7 +98,8 @@ File Information</h2>
 <div class="line">{</div>
 <div class="line">    std::cout &lt;&lt; fi.path().toLocal() &lt;&lt; &quot; is invalid.\n&quot;;</div>
 <div class="line">}</div>
-</div><!-- fragment --><p>Most operations are available as non-member functions, so it is not neccessary to create temporary FileInfo objects. Only the paths to files or directories are required to perform file system operations. The next example illustrates some of the non-member functions for file operations:</p>
+</div><!-- fragment --><p>A FileInfo constructed with a path identifies that node. The same type is the directory entry of DirectoryIterator: the iterator stores a FileInfo whose path is the full path of the current entry, so the instance queries apply to that entry without joining the parent directory again. type() follows symbolic links and reports the kind of the target as Invalid, File or Directory. isLink() does not follow and reports whether the path itself names a symbolic link.</p>
+<p>Most operations are available as non-member functions, so it is not neccessary to create temporary FileInfo objects. Only the paths to files or directories are required to perform file system operations. The next example illustrates some of the non-member functions for file operations:</p>
 <div class="fragment"><div class="line">try</div>
 <div class="line">{</div>
 <div class="line">    Pt::System::Path tmp1(&quot;/tmp/tmpfile1&quot;);</div>
@@ -120,7 +121,7 @@ File Information</h2>
 </div><!-- fragment --><p>The code shown above creates a file, moves it to a new location and finally deletes it. If an operation fails, for example because the file could not be created, an exception of type AccessFailed is thrown. This is also the case for all other operations such as size(), createFile(), createDirectory(), resize() and remove(). The exception reports the name of the resource that could not be accessed.   </p>
 <h2 class="doxsection"><a class="anchor" id="Pt-System-Page-Directory"></a>
 Directory Contents</h2>
-<p>The <a class="el" href="classPt_1_1System_1_1DirectoryIterator.html" title="Iterates over entries of a directory.">Pt::System::DirectoryIterator</a> can be used to iterate over the contents of directories. It is created with a path to a directory and satisfies the requirements for a forward iterator. The iterator successivly reads the contents of the assoziated directory and returns a FileInfo when dereferenced. Like the stream iterators of the C++ standard library, it changes to a special state when the end of the directory is reached. This state is identical to a default constructed iterator, so instances thereof can serve as the iterator to the end of the directory.</p>
+<p>A DirectoryIterator walks through the entries of a directory and dereferences to a FileInfo for the current entry. That FileInfo is the directory entry: its path is the full path of the node, and the instance queries such as type(), size() and exists() refer to that node. The special names <span class="tt">.</span> and <span class="tt">..</span> are skipped, so a loop over the iterator yields only the actual contents of the directory.</p>
 <div class="fragment"><div class="line">try</div>
 <div class="line">{</div>
 <div class="line">    Pt::System::Path path = &quot;/tmp&quot;;</div>
@@ -129,14 +130,21 @@ Directory Contents</h2>
 <div class="line"> </div>
 <div class="line">    for( ; it != end; ++it)</div>
 <div class="line">    {</div>
-<div class="line">        std::cout &lt;&lt; &quot;name : &quot; &lt;&lt; it-&gt;path().toLocal() &lt;&lt; std::endl;</div>
+<div class="line">        const Pt::System::FileInfo&amp; entry = *it;</div>
+<div class="line">        std::cout &lt;&lt; entry.path().toLocal();</div>
+<div class="line"> </div>
+<div class="line">        if(entry.type() == Pt::System::FileInfo::Directory)</div>
+<div class="line">            std::cout &lt;&lt; &quot; [dir]\n&quot;;</div>
+<div class="line">        else</div>
+<div class="line">            std::cout &lt;&lt; &quot; &quot; &lt;&lt; entry.size() &lt;&lt; &quot; bytes\n&quot;;</div>
 <div class="line">    }</div>
 <div class="line">}</div>
 <div class="line">catch(const Pt::System::AccessFailed&amp; e)</div>
 <div class="line">{</div>
 <div class="line">    std::cerr &lt;&lt; &quot;failed to access directory&quot; &lt;&lt; std::endl;</div>
 <div class="line">}</div>
-</div><!-- fragment --><p>The constructor throws an AccessFailed exception if the path is not a valid directory. The exception can be avoided by checking the path with <a class="el" href="classPt_1_1System_1_1FileInfo.html#adf4a6727c689e0038cf2cdd158d5ed2c">FileInfo::type()</a> first, to make sure it is valid. The DirectoryIterator can then be advanced to get the FileInfo for the next file in the directory, until the end of the directory contents is reached.   </p>
+</div><!-- fragment --><p>The iterator meets the requirements of an input iterator. Copies share the iteration position; incrementing one copy moves the others as well. When no entries remain, the iterator takes on the same state as a default-constructed iterator, which therefore serves as the past-the-end iterator. A directory that contains no entries besides <span class="tt">.</span> and <span class="tt">..</span> compares equal to that end iterator immediately after construction.</p>
+<p>The constructor throws AccessFailed if the path is not an accessible directory. The exception can be avoided by checking the path with <a class="el" href="classPt_1_1System_1_1FileInfo.html#adf4a6727c689e0038cf2cdd158d5ed2c">FileInfo::type()</a> first.   </p>
 <h2 class="doxsection"><a class="anchor" id="Pt-System-Page-FileIO"></a>
 File I/O</h2>
 <p>A <a class="el" href="classPt_1_1System_1_1FileDevice.html" title="Read and write to files.">Pt::System::FileDevice</a> reads and writes files in the filesystem either synchronously or asynchronously. If used synchronously, it offers similar functionality like a std::fstream or the file I/O functions from the C library (fopen...). However, most applications need to perform input and output asynchronously, which makes using a FileDevice attractive. Since it inherits <a class="el" href="classPt_1_1System_1_1IODevice.html" title="Endpoint for I/O operations.">Pt::System::IODevice</a>, it can be used as the endpoint of an <a class="el" href="classPt_1_1System_1_1IOStream.html" title="Bidirectional stream for an IODevice.">Pt::System::IOStream</a> or <a class="el" href="classPt_1_1System_1_1IOBuffer.html" title="Stream buffer for an IODevice.">Pt::System::IOBuffer</a>, respectively. If no buffering is required, a FileDevice can be used on its own, as shown in the following example:</p>
@@ -250,7 +258,7 @@ Processes</h2>
 Event Loops</h1>
 <p>Application is the console process root. There is one instance. It uses an EventLoop. run() enters that loop. exit() leaves it. Command line arguments, environment variables, the working directory, and C signals are Application services.</p>
 <p>EventLoop is the dispatch core of a thread or process. It is an EventSink. commitEvent() queues an event and wakes the loop. queueEvent() queues without waking. wake() starts processing. Events are delivered on eventReceived in the thread that called run(). MainLoop is the platform EventLoop.</p>
-<p>A Selectable attaches with setActive so the loop can wait for it. detach() removes it and cancels outstanding operations. Timer is not a Selectable. It registers with setActive and emits timeout at an interval.</p>
+<p>A Selectable attaches with setActive so the loop can wait for it. detach() removes it and cancels outstanding operations. Timer is not a Selectable. It registers with setActive and emits timeout at an interval. Yield is a Selectable that emits a signal in a later turn of the loop, so a handler can defer work until its own stack has unwound. AsyncYield does the same for a coroutine.</p>
 <p>EventSource sends events to EventSink objects in other threads. Signal is not thread-safe. EventSource is.   </p>
 <h2 class="doxsection"><a class="anchor" id="Pt-System-Page-Application"></a>
 Console Applications</h2>
@@ -287,7 +295,22 @@ Timers</h2>
 <div class="line">timer.setActive(loop);</div>
 <div class="line">timer.start(1000);</div>
 <div class="line">loop.run();</div>
-</div><!-- fragment -->   <h2 class="doxsection"><a class="anchor" id="Pt-System-Page-EventSource"></a>
+</div><!-- fragment -->   <h2 class="doxsection"><a class="anchor" id="Pt-System-Page-Yield"></a>
+Deferred Execution</h2>
+<p>Yield is the callback counterpart of AsyncYield. Where AsyncYield resumes a coroutine in a later turn of the loop, Yield emits a signal there. It is a Selectable without an I/O endpoint. run() marks it ready, and the loop emits ready() the next time it runs ready selectables. The slot never runs inside run(), and it never runs before the code that called run() has returned.</p>
+<p>The typical use is an object that must not be destroyed or changed inside one of its own signal handlers. The handler calls run() and returns. The slot of ready() then does the work from a clean stack.</p>
+<div class="fragment"><div class="line">Pt::System::MainLoop loop;</div>
+<div class="line">Pt::System::Yield yield;</div>
+<div class="line">yield.ready() += Pt::slot(onLater);</div>
+<div class="line">yield.setActive(loop);</div>
+<div class="line">yield.run();</div>
+<div class="line">loop.run();</div>
+</div><!-- fragment --><p>run() is not the Selectable::run() the loop calls to execute a ready selectable. Yield does not expose that function. Its run() only requests the later emission.</p>
+<dl class="section user"><dt>Coalescing</dt><dd>The loop keeps one ready entry per selectable. Calling run() several times before the loop gets to run emits ready() once. A slot that needs a payload keeps its own list and drains it in the slot. Use an event with a payload instead when each request must arrive separately.</dd></dl>
+<dl class="section user"><dt>Lifetime</dt><dd>The object is attached with setActive() and does not own the loop. detach() removes it and drops a request that has not run. cancel() drops the request and stays attached. The destructor detaches, so no signal is emitted afterwards. When the loop is destroyed first, the loop detaches the object. loop() is then null.</dd></dl>
+<dl class="section user"><dt>Threads</dt><dd>ready() always runs in the thread of the loop. run() may be called from another thread, because the loop is woken the same way as for any other Selectable.</dd></dl>
+<dl class="section user"><dt>Event processing</dt><dd>The signal is emitted by the loop in EventLoop::run(). EventLoop::processEvents() delivers events only and does not emit it.   </dd></dl>
+<h2 class="doxsection"><a class="anchor" id="Pt-System-Page-EventSource"></a>
 Event Sources</h2>
 <p>Signal is not thread-safe and is for use inside one thread. EventSource sends a Event to connected EventSink objects and synchronizes connect, disconnect, and send. An EventLoop is an EventSink, so a source in one thread can queue events for a loop in another.</p>
 <p>connect() adds a sink. disconnect() removes it. subscribe() limits a sink to one event type. unsubscribe() removes that limit. send() delivers to every connected sink that accepts the type.   </p>

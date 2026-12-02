@@ -73,6 +73,7 @@ document.addEventListener('DOMContentLoaded', codefold.init);
 <a href="#nested-classes">Classes</a> &#124;
 <a href="#pub-methods">Public Member Functions</a> &#124;
 <a href="#pub-static-methods">Static Public Member Functions</a> &#124;
+<a href="#pub-static-attribs">Static Public Attributes</a> &#124;
 <a href="classPt_1_1Http_1_1MessageHeader-members.html">List of all members</a>  </div>
   <div class="headertitle"><div class="title">MessageHeader Class Reference<div class="ingroups"><a class="el" href="group__Pt-Http.html">HTTP Clients and Servers</a> &raquo; <a class="el" href="group__Pt-Http-Messages.html">HTTP Messages</a></div></div></div>
 </div><!--header-->
@@ -87,10 +88,14 @@ document.addEventListener('DOMContentLoaded', codefold.init);
 <table class="memberdecls">
 <tr class="heading"><td colspan="2"><h2 id="header-nested-classes" class="groupheader"><a id="nested-classes" name="nested-classes"></a>
 Classes</h2></td></tr>
+<tr class="memitem:Value" id="r_Value"><td class="memItemLeft">class &#160;</td><td class="memItemRight"><a class="el" href="classPt_1_1Http_1_1MessageHeader_1_1Value.html">Value</a></td></tr>
+<tr class="memdesc:"><td class="mdescLeft">&#160;</td><td class="mdescRight">One value of a list-based header field.  <a href="classPt_1_1Http_1_1MessageHeader_1_1Value.html#details">More...</a><br /></td></tr>
+<tr class="memitem:ValueIterator" id="r_ValueIterator"><td class="memItemLeft">class &#160;</td><td class="memItemRight"><a class="el" href="classPt_1_1Http_1_1MessageHeader_1_1ValueIterator.html">ValueIterator</a></td></tr>
+<tr class="memdesc:"><td class="mdescLeft">&#160;</td><td class="mdescRight">Iterator over the values of one header field.  <a href="classPt_1_1Http_1_1MessageHeader_1_1ValueIterator.html#details">More...</a><br /></td></tr>
 <tr class="memitem:Field" id="r_Field"><td class="memItemLeft">class &#160;</td><td class="memItemRight"><a class="el" href="classPt_1_1Http_1_1MessageHeader_1_1Field.html">Field</a></td></tr>
-<tr class="memdesc:"><td class="mdescLeft">&#160;</td><td class="mdescRight">Field of a HTTP header.  <a href="classPt_1_1Http_1_1MessageHeader_1_1Field.html#details">More...</a><br /></td></tr>
-<tr class="memitem:ConstIterator" id="r_ConstIterator"><td class="memItemLeft">class &#160;</td><td class="memItemRight"><a class="el" href="classPt_1_1Http_1_1MessageHeader_1_1ConstIterator.html">ConstIterator</a></td></tr>
-<tr class="memdesc:"><td class="mdescLeft">&#160;</td><td class="mdescRight">HTTP header field iterator.  <a href="classPt_1_1Http_1_1MessageHeader_1_1ConstIterator.html#details">More...</a><br /></td></tr>
+<tr class="memdesc:"><td class="mdescLeft">&#160;</td><td class="mdescRight">One field of an HTTP message header.  <a href="classPt_1_1Http_1_1MessageHeader_1_1Field.html#details">More...</a><br /></td></tr>
+<tr class="memitem:FieldIterator" id="r_FieldIterator"><td class="memItemLeft">class &#160;</td><td class="memItemRight"><a class="el" href="classPt_1_1Http_1_1MessageHeader_1_1FieldIterator.html">FieldIterator</a></td></tr>
+<tr class="memdesc:"><td class="mdescLeft">&#160;</td><td class="mdescRight">Iterator over the fields of a header.  <a href="classPt_1_1Http_1_1MessageHeader_1_1FieldIterator.html#details">More...</a><br /></td></tr>
 </table><table class="memberdecls">
 <tr class="heading"><td colspan="2"><h2 id="header-pub-methods" class="groupheader"><a id="pub-methods" name="pub-methods"></a>
 Public Member Functions</h2></td></tr>
@@ -118,15 +123,20 @@ const char *&#160;</td><td class="memItemRight"><b>get</b> (const char *key) con
 <tr class="memitem:a4a83259f0fde486518923a2b9df029c4" id="r_a4a83259f0fde486518923a2b9df029c4"><td class="memItemLeft"><a id="a4a83259f0fde486518923a2b9df029c4" name="a4a83259f0fde486518923a2b9df029c4"></a>
 bool&#160;</td><td class="memItemRight"><b>has</b> (const char *key) const</td></tr>
 <tr class="memdesc:a4a83259f0fde486518923a2b9df029c4"><td class="mdescLeft">&#160;</td><td class="mdescRight">Returns true if the field is present. <br /></td></tr>
-<tr class="memitem:a88203aaa538a73d3bc4b7a1dcaa1c40d" id="r_a88203aaa538a73d3bc4b7a1dcaa1c40d"><td class="memItemLeft"><a id="a88203aaa538a73d3bc4b7a1dcaa1c40d" name="a88203aaa538a73d3bc4b7a1dcaa1c40d"></a>
-bool&#160;</td><td class="memItemRight"><b>isSet</b> (const char *key, const char *value) const</td></tr>
-<tr class="memdesc:a88203aaa538a73d3bc4b7a1dcaa1c40d"><td class="mdescLeft">&#160;</td><td class="mdescRight">Returns true if the field is set to the value. <br /></td></tr>
-<tr class="memitem:ad5fee900c7aee90671038c79225bf8ec" id="r_ad5fee900c7aee90671038c79225bf8ec"><td class="memItemLeft"><a id="ad5fee900c7aee90671038c79225bf8ec" name="ad5fee900c7aee90671038c79225bf8ec"></a>
-<a class="el" href="classPt_1_1Http_1_1MessageHeader_1_1ConstIterator.html">ConstIterator</a>&#160;</td><td class="memItemRight"><b>begin</b> () const</td></tr>
-<tr class="memdesc:ad5fee900c7aee90671038c79225bf8ec"><td class="mdescLeft">&#160;</td><td class="mdescRight">Returns the begin of the header fields. <br /></td></tr>
-<tr class="memitem:a69b6e2a03c835ca5d658a1f16acbaa9c" id="r_a69b6e2a03c835ca5d658a1f16acbaa9c"><td class="memItemLeft"><a id="a69b6e2a03c835ca5d658a1f16acbaa9c" name="a69b6e2a03c835ca5d658a1f16acbaa9c"></a>
-<a class="el" href="classPt_1_1Http_1_1MessageHeader_1_1ConstIterator.html">ConstIterator</a>&#160;</td><td class="memItemRight"><b>end</b> () const</td></tr>
-<tr class="memdesc:a69b6e2a03c835ca5d658a1f16acbaa9c"><td class="mdescLeft">&#160;</td><td class="mdescRight">Returns the end of the header fields. <br /></td></tr>
+<tr class="memitem:a48aa9c2f3eb817ab56d7f5b758338e73" id="r_a48aa9c2f3eb817ab56d7f5b758338e73"><td class="memItemLeft">bool&#160;</td><td class="memItemRight"><a class="el" href="#a48aa9c2f3eb817ab56d7f5b758338e73">matches</a> (const char *key, const char *value) const</td></tr>
+<tr class="memdesc:a48aa9c2f3eb817ab56d7f5b758338e73"><td class="mdescLeft">&#160;</td><td class="mdescRight">Returns true if the first field has exactly <em class="arg">value</em>.  <br /></td></tr>
+<tr class="memitem:a3ac9454b0bf98228832a5691e94dba0b" id="r_a3ac9454b0bf98228832a5691e94dba0b"><td class="memItemLeft">bool&#160;</td><td class="memItemRight"><a class="el" href="#a3ac9454b0bf98228832a5691e94dba0b">contains</a> (const char *key, const char *value) const</td></tr>
+<tr class="memdesc:a3ac9454b0bf98228832a5691e94dba0b"><td class="mdescLeft">&#160;</td><td class="mdescRight">Returns true if a list value for <em class="arg">key</em> matches <em class="arg">value</em>.  <br /></td></tr>
+<tr class="memitem:a88203aaa538a73d3bc4b7a1dcaa1c40d" id="r_a88203aaa538a73d3bc4b7a1dcaa1c40d"><td class="memItemLeft">bool&#160;</td><td class="memItemRight"><a class="el" href="#a88203aaa538a73d3bc4b7a1dcaa1c40d">isSet</a> (const char *key, const char *value) const</td></tr>
+<tr class="memdesc:a88203aaa538a73d3bc4b7a1dcaa1c40d"><td class="mdescLeft">&#160;</td><td class="mdescRight">Returns true if the value equals <em class="arg">value</em>.  <br /></td></tr>
+<tr class="memitem:a09f0696e68d90aa0438142c86d2a7957" id="r_a09f0696e68d90aa0438142c86d2a7957"><td class="memItemLeft"><a id="a09f0696e68d90aa0438142c86d2a7957" name="a09f0696e68d90aa0438142c86d2a7957"></a>
+<a class="el" href="classPt_1_1Http_1_1MessageHeader_1_1FieldIterator.html">FieldIterator</a>&#160;</td><td class="memItemRight"><b>begin</b> () const</td></tr>
+<tr class="memdesc:a09f0696e68d90aa0438142c86d2a7957"><td class="mdescLeft">&#160;</td><td class="mdescRight">Returns the begin of the header fields. <br /></td></tr>
+<tr class="memitem:a333fbe82d36132f6199d0b1856554cbb" id="r_a333fbe82d36132f6199d0b1856554cbb"><td class="memItemLeft"><a id="a333fbe82d36132f6199d0b1856554cbb" name="a333fbe82d36132f6199d0b1856554cbb"></a>
+<a class="el" href="classPt_1_1Http_1_1MessageHeader_1_1FieldIterator.html">FieldIterator</a>&#160;</td><td class="memItemRight"><b>end</b> () const</td></tr>
+<tr class="memdesc:a333fbe82d36132f6199d0b1856554cbb"><td class="mdescLeft">&#160;</td><td class="mdescRight">Returns the end of the header fields. <br /></td></tr>
+<tr class="memitem:a8a59a40ba85b9793cc468396155ec3ad" id="r_a8a59a40ba85b9793cc468396155ec3ad"><td class="memItemLeft"><a class="el" href="classPt_1_1Http_1_1MessageHeader_1_1FieldIterator.html">FieldIterator</a>&#160;</td><td class="memItemRight"><a class="el" href="#a8a59a40ba85b9793cc468396155ec3ad">field</a> (const char *name) const</td></tr>
+<tr class="memdesc:a8a59a40ba85b9793cc468396155ec3ad"><td class="mdescLeft">&#160;</td><td class="mdescRight">Returns the first field named <em class="arg">name</em>.  <br /></td></tr>
 <tr class="memitem:a58009054ea4566b2e041bacc7c3d497a" id="r_a58009054ea4566b2e041bacc7c3d497a"><td class="memItemLeft"><a id="a58009054ea4566b2e041bacc7c3d497a" name="a58009054ea4566b2e041bacc7c3d497a"></a>
 unsigned&#160;</td><td class="memItemRight"><b>versionMajor</b> () const</td></tr>
 <tr class="memdesc:a58009054ea4566b2e041bacc7c3d497a"><td class="mdescLeft">&#160;</td><td class="mdescRight">Returns the major HTTP version number. <br /></td></tr>
@@ -136,12 +146,10 @@ unsigned&#160;</td><td class="memItemRight"><b>versionMinor</b> () const</td></t
 <tr class="memitem:a8c75c3732ff9e7f59de6e747c22da99c" id="r_a8c75c3732ff9e7f59de6e747c22da99c"><td class="memItemLeft"><a id="a8c75c3732ff9e7f59de6e747c22da99c" name="a8c75c3732ff9e7f59de6e747c22da99c"></a>
 void&#160;</td><td class="memItemRight"><b>setVersion</b> (unsigned major, unsigned minor)</td></tr>
 <tr class="memdesc:a8c75c3732ff9e7f59de6e747c22da99c"><td class="mdescLeft">&#160;</td><td class="mdescRight">Sets the HTTP version number. <br /></td></tr>
-<tr class="memitem:af81f6f087d2c6872156a1e5f925cceb1" id="r_af81f6f087d2c6872156a1e5f925cceb1"><td class="memItemLeft"><a id="af81f6f087d2c6872156a1e5f925cceb1" name="af81f6f087d2c6872156a1e5f925cceb1"></a>
-bool&#160;</td><td class="memItemRight"><b>isChunked</b> () const</td></tr>
-<tr class="memdesc:af81f6f087d2c6872156a1e5f925cceb1"><td class="mdescLeft">&#160;</td><td class="mdescRight">Returns true if chunked encoding is set. <br /></td></tr>
-<tr class="memitem:a43b0b6f15f2b740bb386a64ad8483f87" id="r_a43b0b6f15f2b740bb386a64ad8483f87"><td class="memItemLeft"><a id="a43b0b6f15f2b740bb386a64ad8483f87" name="a43b0b6f15f2b740bb386a64ad8483f87"></a>
-std::size_t&#160;</td><td class="memItemRight"><b>contentLength</b> () const</td></tr>
-<tr class="memdesc:a43b0b6f15f2b740bb386a64ad8483f87"><td class="mdescLeft">&#160;</td><td class="mdescRight">Returns the content length. <br /></td></tr>
+<tr class="memitem:af81f6f087d2c6872156a1e5f925cceb1" id="r_af81f6f087d2c6872156a1e5f925cceb1"><td class="memItemLeft">bool&#160;</td><td class="memItemRight"><a class="el" href="#af81f6f087d2c6872156a1e5f925cceb1">isChunked</a> () const</td></tr>
+<tr class="memdesc:af81f6f087d2c6872156a1e5f925cceb1"><td class="mdescLeft">&#160;</td><td class="mdescRight">Returns true if chunked encoding is set.  <br /></td></tr>
+<tr class="memitem:a43b0b6f15f2b740bb386a64ad8483f87" id="r_a43b0b6f15f2b740bb386a64ad8483f87"><td class="memItemLeft">std::size_t&#160;</td><td class="memItemRight"><a class="el" href="#a43b0b6f15f2b740bb386a64ad8483f87">contentLength</a> () const</td></tr>
+<tr class="memdesc:a43b0b6f15f2b740bb386a64ad8483f87"><td class="mdescLeft">&#160;</td><td class="mdescRight">Returns the content length.  <br /></td></tr>
 <tr class="memitem:ab62a57f3e970f6d3834f6b98fab7233a" id="r_ab62a57f3e970f6d3834f6b98fab7233a"><td class="memItemLeft"><a id="ab62a57f3e970f6d3834f6b98fab7233a" name="ab62a57f3e970f6d3834f6b98fab7233a"></a>
 bool&#160;</td><td class="memItemRight"><b>isKeepAlive</b> () const</td></tr>
 <tr class="memdesc:ab62a57f3e970f6d3834f6b98fab7233a"><td class="mdescLeft">&#160;</td><td class="mdescRight">Returns true if HTTP keep-alive is set. <br /></td></tr>
@@ -150,7 +158,7 @@ void&#160;</td><td class="memItemRight"><b>setKeepAlive</b> ()</td></tr>
 <tr class="memdesc:a0c5021ac5d779d2ef743c5e0a2712054"><td class="mdescLeft">&#160;</td><td class="mdescRight">Sets the HTTP keep-alive header. <br /></td></tr>
 <tr class="memitem:a0b8432e3164bdabd852e4a776921286c" id="r_a0b8432e3164bdabd852e4a776921286c"><td class="memItemLeft"><a id="a0b8432e3164bdabd852e4a776921286c" name="a0b8432e3164bdabd852e4a776921286c"></a>
 bool&#160;</td><td class="memItemRight"><b>isUpgrade</b> () const</td></tr>
-<tr class="memdesc:a0b8432e3164bdabd852e4a776921286c"><td class="mdescLeft">&#160;</td><td class="mdescRight">Returns true if <a class="el" href="classPt_1_1Connection.html" title="Represents a connection between a Signal/Delegate and a slot.">Connection</a> and Upgrade request a protocol switch. <br /></td></tr>
+<tr class="memdesc:a0b8432e3164bdabd852e4a776921286c"><td class="mdescLeft">&#160;</td><td class="mdescRight">Returns true if Upgrage header is set. <br /></td></tr>
 <tr class="memitem:a17fe16a9677ca853ddd7f1e304a09f12" id="r_a17fe16a9677ca853ddd7f1e304a09f12"><td class="memItemLeft"><a id="a17fe16a9677ca853ddd7f1e304a09f12" name="a17fe16a9677ca853ddd7f1e304a09f12"></a>
 void&#160;</td><td class="memItemRight"><b>setUpgrade</b> ()</td></tr>
 <tr class="memdesc:a17fe16a9677ca853ddd7f1e304a09f12"><td class="mdescLeft">&#160;</td><td class="mdescRight">Sets the Upgrade header. <br /></td></tr>
@@ -159,13 +167,151 @@ void&#160;</td><td class="memItemRight"><b>setUpgrade</b> ()</td></tr>
 Static Public Member Functions</h2></td></tr>
 <tr class="memitem:a8e7e896874f1cba12fc9974ba20e824d" id="r_a8e7e896874f1cba12fc9974ba20e824d"><td class="memItemLeft">static char *&#160;</td><td class="memItemRight"><a class="el" href="#a8e7e896874f1cba12fc9974ba20e824d">htdateCurrent</a> (char *buffer)</td></tr>
 <tr class="memdesc:a8e7e896874f1cba12fc9974ba20e824d"><td class="mdescLeft">&#160;</td><td class="mdescRight">Writes a current HTTP date into <em class="arg">buffer</em>.  <br /></td></tr>
+<tr class="memitem:ac8076c3f94d9c1a16e7b591d87d20c09" id="r_ac8076c3f94d9c1a16e7b591d87d20c09"><td class="memItemLeft"><a id="ac8076c3f94d9c1a16e7b591d87d20c09" name="ac8076c3f94d9c1a16e7b591d87d20c09"></a>
+static bool&#160;</td><td class="memItemRight"><b>isToken</b> (const char *value)</td></tr>
+<tr class="memdesc:ac8076c3f94d9c1a16e7b591d87d20c09"><td class="mdescLeft">&#160;</td><td class="mdescRight">Returns true if <em class="arg">value</em> is one token. <br /></td></tr>
+<tr class="memitem:aa7d5836ed19dedce71d0de2fda6cf69a" id="r_aa7d5836ed19dedce71d0de2fda6cf69a"><td class="memItemLeft"><a id="aa7d5836ed19dedce71d0de2fda6cf69a" name="aa7d5836ed19dedce71d0de2fda6cf69a"></a>
+static bool&#160;</td><td class="memItemRight"><b>isDigits</b> (const char *value)</td></tr>
+<tr class="memdesc:aa7d5836ed19dedce71d0de2fda6cf69a"><td class="mdescLeft">&#160;</td><td class="mdescRight">Returns true if <em class="arg">value</em> is 1*DIGIT without overflow. <br /></td></tr>
+<tr class="memitem:aec7e3e69afcd5a842e80007fe6394eb0" id="r_aec7e3e69afcd5a842e80007fe6394eb0"><td class="memItemLeft">static bool&#160;</td><td class="memItemRight"><a class="el" href="#aec7e3e69afcd5a842e80007fe6394eb0">isMatch</a> (const char *a, const char *b)</td></tr>
+<tr class="memdesc:aec7e3e69afcd5a842e80007fe6394eb0"><td class="mdescLeft">&#160;</td><td class="mdescRight">Returns true if <em class="arg">a</em> and <em class="arg">b</em> are equal.  <br /></td></tr>
+<tr class="memitem:a3de539f213c6d9bba0945701c8feea0d" id="r_a3de539f213c6d9bba0945701c8feea0d"><td class="memItemLeft"><a id="a3de539f213c6d9bba0945701c8feea0d" name="a3de539f213c6d9bba0945701c8feea0d"></a>
+static bool&#160;</td><td class="memItemRight"><b>isOws</b> (char ch)</td></tr>
+<tr class="memdesc:a3de539f213c6d9bba0945701c8feea0d"><td class="mdescLeft">&#160;</td><td class="mdescRight">Returns true if <em class="arg">ch</em> is SP or HTAB. <br /></td></tr>
+<tr class="memitem:a6df797379bd4827e914647db602e37d9" id="r_a6df797379bd4827e914647db602e37d9"><td class="memItemLeft">static bool&#160;</td><td class="memItemRight"><a class="el" href="#a6df797379bd4827e914647db602e37d9">isTokenChar</a> (char ch)</td></tr>
+<tr class="memdesc:a6df797379bd4827e914647db602e37d9"><td class="mdescLeft">&#160;</td><td class="mdescRight">Returns true if <em class="arg">ch</em> is one token character.  <br /></td></tr>
+</table><table class="memberdecls">
+<tr class="heading"><td colspan="2"><h2 id="header-pub-static-attribs" class="groupheader"><a id="pub-static-attribs" name="pub-static-attribs"></a>
+Static Public Attributes</h2></td></tr>
+<tr class="memitem:a0236447a74d2eac3f2a5f3a2eb72bc53" id="r_a0236447a74d2eac3f2a5f3a2eb72bc53"><td class="memItemLeft">static const std::size_t&#160;</td><td class="memItemRight"><a class="el" href="#a0236447a74d2eac3f2a5f3a2eb72bc53">MaxHeaderSize</a> = 4096</td></tr>
+<tr class="memdesc:a0236447a74d2eac3f2a5f3a2eb72bc53"><td class="mdescLeft">&#160;</td><td class="mdescRight">Maximum size of the start line plus the header block.  <br /></td></tr>
 </table>
 <a name="details" id="details"></a><h2 id="header-details" class="groupheader">Detailed Description</h2>
 <div class="textblock"><p>MessageHeader is the field list and HTTP version of a message. It is the header half of Message, and through that of Request and Reply. Callers do not usually construct a header on its own; they use header() on the message the client or responder already holds.</p>
-<p>Fields are names and values. set() replaces the value for a name, add() appends another value for the same name, and remove() deletes it. get() returns the value or a null pointer, has() reports presence, and isSet() tests that a name has a particular value. begin() and end() walk the fields as Field values, each with a name and a value pointer into the header's buffer.</p>
+<p>Fields are names and stored values. set() replaces the value for a name, add() appends another value for the same name, and remove() deletes it. get() returns the stored value or a null pointer. has(name) reports presence. contains(name, value) reports that a list token appears for that name, across every stored line and after comma-splitting. matches(name, value) reports that the first field of that name has exactly that one list value. Both comparisons ignore ASCII case. isSet() compares the whole first stored string exactly. field() returns an iterator to the first field of that name, or end() when the name is absent. begin() and end() walk the fields as FieldIterator. Each field is one stored value. A comma-separated list stays inside that value, and begin() and end() on the field walk it as list values.</p>
 <p>Keep-alive, chunked transfer coding, content length and Upgrade are not a second header model: they are derived from those fields. isKeepAlive(), isChunked(), contentLength() and isUpgrade() read them, while setKeepAlive() and setUpgrade() write the corresponding fields. HTTP version is versionMajor() and versionMinor(), set together with setVersion().</p>
 <p>The header has a fixed size, so the caller must not rely on filling it beyond that limit. clear() empties the fields so the same header can be used for another message. </p>
 </div><a name="doc-func-members" id="doc-func-members"></a><h2 id="header-doc-func-members" class="groupheader">Member Function Documentation</h2>
+<a id="a48aa9c2f3eb817ab56d7f5b758338e73" name="a48aa9c2f3eb817ab56d7f5b758338e73"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#a48aa9c2f3eb817ab56d7f5b758338e73">&#9670;&#160;</a></span>matches()</h2>
+
+<div class="memitem">
+<div class="memproto">
+      <table class="memname">
+        <tr>
+          <td class="memname">bool matches </td>
+          <td>(</td>
+          <td class="paramtype">const char *</td>          <td class="paramname"><span class="paramname"><em>key</em></span>, </td>
+        </tr>
+        <tr>
+          <td class="paramkey"></td>
+          <td></td>
+          <td class="paramtype">const char *</td>          <td class="paramname"><span class="paramname"><em>value</em></span>&#160;) const</td>
+        </tr>
+      </table>
+</div><div class="memdoc">
+<p>The first field named <em class="arg">key</em> must contain one list value, and that value must match <em class="arg">value</em>. The comparison ignores ASCII case. A list and a missing field return false. </p>
+
+</div>
+</div>
+<a id="a3ac9454b0bf98228832a5691e94dba0b" name="a3ac9454b0bf98228832a5691e94dba0b"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#a3ac9454b0bf98228832a5691e94dba0b">&#9670;&#160;</a></span>contains()</h2>
+
+<div class="memitem">
+<div class="memproto">
+      <table class="memname">
+        <tr>
+          <td class="memname">bool contains </td>
+          <td>(</td>
+          <td class="paramtype">const char *</td>          <td class="paramname"><span class="paramname"><em>key</em></span>, </td>
+        </tr>
+        <tr>
+          <td class="paramkey"></td>
+          <td></td>
+          <td class="paramtype">const char *</td>          <td class="paramname"><span class="paramname"><em>value</em></span>&#160;) const</td>
+        </tr>
+      </table>
+</div><div class="memdoc">
+<p>The search covers every stored line named <em class="arg">key</em>. A comma-separated list is split. The comparison ignores ASCII case. </p>
+
+</div>
+</div>
+<a id="a88203aaa538a73d3bc4b7a1dcaa1c40d" name="a88203aaa538a73d3bc4b7a1dcaa1c40d"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#a88203aaa538a73d3bc4b7a1dcaa1c40d">&#9670;&#160;</a></span>isSet()</h2>
+
+<div class="memitem">
+<div class="memproto">
+      <table class="memname">
+        <tr>
+          <td class="memname">bool isSet </td>
+          <td>(</td>
+          <td class="paramtype">const char *</td>          <td class="paramname"><span class="paramname"><em>key</em></span>, </td>
+        </tr>
+        <tr>
+          <td class="paramkey"></td>
+          <td></td>
+          <td class="paramtype">const char *</td>          <td class="paramname"><span class="paramname"><em>value</em></span>&#160;) const</td>
+        </tr>
+      </table>
+</div><div class="memdoc">
+<p>The comparison uses the whole stored string and is case-sensitive. </p>
+
+</div>
+</div>
+<a id="a8a59a40ba85b9793cc468396155ec3ad" name="a8a59a40ba85b9793cc468396155ec3ad"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#a8a59a40ba85b9793cc468396155ec3ad">&#9670;&#160;</a></span>field()</h2>
+
+<div class="memitem">
+<div class="memproto">
+      <table class="memname">
+        <tr>
+          <td class="memname"><a class="el" href="classPt_1_1Http_1_1MessageHeader_1_1FieldIterator.html">FieldIterator</a> field </td>
+          <td>(</td>
+          <td class="paramtype">const char *</td>          <td class="paramname"><span class="paramname"><em>name</em></span></td><td>)</td>
+          <td> const</td>
+        </tr>
+      </table>
+</div><div class="memdoc">
+<p>A missing field compares equal to end(). The iterator is valid until the next modifying operation on this header. </p>
+
+</div>
+</div>
+<a id="af81f6f087d2c6872156a1e5f925cceb1" name="af81f6f087d2c6872156a1e5f925cceb1"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#af81f6f087d2c6872156a1e5f925cceb1">&#9670;&#160;</a></span>isChunked()</h2>
+
+<div class="memitem">
+<div class="memproto">
+      <table class="memname">
+        <tr>
+          <td class="memname">bool isChunked </td>
+          <td>(</td>
+          <td class="paramname"><span class="paramname"><em></em></span></td><td>)</td>
+          <td> const</td>
+        </tr>
+      </table>
+</div><div class="memdoc">
+<p>True when chunked is the last transfer coding. A coding after chunked returns false. </p>
+
+</div>
+</div>
+<a id="a43b0b6f15f2b740bb386a64ad8483f87" name="a43b0b6f15f2b740bb386a64ad8483f87"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#a43b0b6f15f2b740bb386a64ad8483f87">&#9670;&#160;</a></span>contentLength()</h2>
+
+<div class="memitem">
+<div class="memproto">
+      <table class="memname">
+        <tr>
+          <td class="memname">std::size_t contentLength </td>
+          <td>(</td>
+          <td class="paramname"><span class="paramname"><em></em></span></td><td>)</td>
+          <td> const</td>
+        </tr>
+      </table>
+</div><div class="memdoc">
+<p>The first Content-Length field is read as 1*DIGIT. A missing or invalid field returns 0. </p>
+
+</div>
+</div>
 <a id="a8e7e896874f1cba12fc9974ba20e824d" name="a8e7e896874f1cba12fc9974ba20e824d"></a>
 <h2 class="memtitle"><span class="permalink"><a href="#a8e7e896874f1cba12fc9974ba20e824d">&#9670;&#160;</a></span>htdateCurrent()</h2>
 
@@ -189,6 +335,86 @@ Static Public Member Functions</h2></td></tr>
 </table>
 </div><div class="memdoc">
 <p><em class="arg">buffer</em> must have at least 30 bytes. </p>
+
+</div>
+</div>
+<a id="aec7e3e69afcd5a842e80007fe6394eb0" name="aec7e3e69afcd5a842e80007fe6394eb0"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#aec7e3e69afcd5a842e80007fe6394eb0">&#9670;&#160;</a></span>isMatch()</h2>
+
+<div class="memitem">
+<div class="memproto">
+<table class="mlabels">
+  <tr>
+  <td class="mlabels-left">
+      <table class="memname">
+        <tr>
+          <td class="memname">bool isMatch </td>
+          <td>(</td>
+          <td class="paramtype">const char *</td>          <td class="paramname"><span class="paramname"><em>a</em></span>, </td>
+        </tr>
+        <tr>
+          <td class="paramkey"></td>
+          <td></td>
+          <td class="paramtype">const char *</td>          <td class="paramname"><span class="paramname"><em>b</em></span>&#160;)</td>
+        </tr>
+      </table>
+  </td>
+  <td class="mlabels-right">
+<span class="mlabels"><span class="mlabel static">static</span></span>  </td>
+  </tr>
+</table>
+</div><div class="memdoc">
+<p>The comparison covers the whole strings and ignores ASCII case. A null pointer never matches. </p>
+
+</div>
+</div>
+<a id="a6df797379bd4827e914647db602e37d9" name="a6df797379bd4827e914647db602e37d9"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#a6df797379bd4827e914647db602e37d9">&#9670;&#160;</a></span>isTokenChar()</h2>
+
+<div class="memitem">
+<div class="memproto">
+<table class="mlabels">
+  <tr>
+  <td class="mlabels-left">
+      <table class="memname">
+        <tr>
+          <td class="memname">bool isTokenChar </td>
+          <td>(</td>
+          <td class="paramtype">char</td>          <td class="paramname"><span class="paramname"><em>ch</em></span></td><td>)</td>
+          <td></td>
+        </tr>
+      </table>
+  </td>
+  <td class="mlabels-right">
+<span class="mlabels"><span class="mlabel static">static</span></span>  </td>
+  </tr>
+</table>
+</div><div class="memdoc">
+<p>A token character is a visible ASCII character other than the separators <span class="tt">( ) &lt; &gt; @ , ; : \\ " / [ ] ? = { }</span> and other than space, controls, and DEL. </p>
+
+</div>
+</div>
+<a name="doc-variable-members" id="doc-variable-members"></a><h2 id="header-doc-variable-members" class="groupheader">Member Data Documentation</h2>
+<a id="a0236447a74d2eac3f2a5f3a2eb72bc53" name="a0236447a74d2eac3f2a5f3a2eb72bc53"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#a0236447a74d2eac3f2a5f3a2eb72bc53">&#9670;&#160;</a></span>MaxHeaderSize</h2>
+
+<div class="memitem">
+<div class="memproto">
+<table class="mlabels">
+  <tr>
+  <td class="mlabels-left">
+      <table class="memname">
+        <tr>
+          <td class="memname">const std::size_t MaxHeaderSize = 4096</td>
+        </tr>
+      </table>
+  </td>
+  <td class="mlabels-right">
+<span class="mlabels"><span class="mlabel static">static</span></span>  </td>
+  </tr>
+</table>
+</div><div class="memdoc">
+<p>The limit includes the trailing CRLF. The start line is the request line or the status line. </p>
 
 </div>
 </div>

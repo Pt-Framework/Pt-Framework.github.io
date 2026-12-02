@@ -89,7 +89,7 @@ process consists of the following four steps:
 </UL>
 <P>
 </p>
-<p>The jam tool must always be invoked in the project root, where the files named 'Jamconfigure', 'Jamrules' and 'Jamfile' are located. A batch script is provided for Windows platforms and a POSIX shell-script for all other platforms, which builds the jam executable the first time it is excuted. Most examples will use the posix shell script when commands are shown. On Windows hosts you can use the script 'jam.bat' with exactly the same arguments.</p>
+<p>The jam tool must always be invoked in the project root, where the files named 'Jamconfigure', 'Jamrules' and 'Jamfile' are located. The scripts jam.bat on Windows and jam.sh on POSIX hosts start the installed core binary and may build it the first time they run. Most examples will use the posix shell script when commands are shown. On Windows hosts you can use the script 'jam.bat' with exactly the same arguments.</p>
 <h1 class="doxsection"><a class="anchor" id="configuring"></a>
 Configuring the Build</h1>
 <p>The first thing that needs to be done is to configure the build. In this step, tests will be run to detect what features the target platform offers. Tests may fail if requirements are not met, in which case additional preparations must be taken like installing additional system headers or libraries. To configure the build with default build options, simply change to the project root directory and execute the appropriate build script with the 'configure' target. The command below configures the project on Windows when executed from a command shell:</p>
@@ -114,7 +114,15 @@ Configuring the Build</h1>
 <div class="fragment"><div class="line">./jam.sh configure -sTARGET_OS=emscripten -sEMSDK=path/to/emsdk</div>
 </div><!-- fragment --><p>After building, run the resulting program with <code>emrun</code>. Make sure the Emscripten environment is active first by sourcing <code>emsdk_env.sh</code> (or <code>emsdk_env.bat</code> on Windows) from the SDK directory.</p>
 <dl class="section note"><dt>Note</dt><dd>WebAssembly builds require all objects to be heap-allocated. SIDE modules and MAIN modules have separate stacks that are not properly synced, so objects must not be allocated on the stack across module boundaries. The Emscripten flags <code>-sASSERTIONS=2</code>, <code>-sSAFE_HEAP=1</code> and <code>-sSTACK_OVERFLOW_CHECK</code> are only supported with static linking.</dd></dl>
-<h1 class="doxsection"><a class="anchor" id="building"></a>
+<p>A configure run can be stored under a name with <code>-sCONFIG</code>. The name becomes the suffix of a saved Jamrules copy, for example Jamrules.debug. That copy can be made active later without running the configure tests again:</p>
+<div class="fragment"><div class="line">jam.bat configure -sCONFIG=debug --debug</div>
+<div class="line">jam.bat switch debug</div>
+</div><!-- fragment --><div class="fragment"><div class="line">./jam.sh configure -sCONFIG=debug --debug</div>
+<div class="line">./jam.sh switch debug</div>
+</div><!-- fragment --><p><code>jam</code> status prints the name of the configuration that is currently in Jamrules:</p>
+<div class="fragment"><div class="line">jam.bat status</div>
+</div><!-- fragment --><div class="fragment"><div class="line">./jam.sh status</div>
+</div><!-- fragment --><h1 class="doxsection"><a class="anchor" id="building"></a>
 Building</h1>
 <p>All artefacts that are created during the build process are refered to as 'targets'. A target can be a binary file, such as a executable, or a so-called pseudo-target, which usually references other targets. All targets form a dependency tree. If jam is invoked to build a target, all dependencies will be resolved automatically and be built first. If jam is invoked without any further options, all targets will be built:</p>
 <div class="fragment"><div class="line">./jam.sh</div>

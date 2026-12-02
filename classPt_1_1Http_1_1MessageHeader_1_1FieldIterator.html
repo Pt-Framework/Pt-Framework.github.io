@@ -8,7 +8,7 @@
 <meta name="viewport" content="width=device-width, initial-scale=1"/>
 <meta name="description" content="Platinum (Pt) C++ Framework"/>
 <meta name="author" content="The Pt Development Team"/>
-<title>Platinum: MessageHeader::ConstIterator Class Reference</title>
+<title>Platinum: MessageHeader::FieldIterator Class Reference</title>
 <link rel="icon" href="favicon.ico" type="image/x-icon"/>
 <link href="tabs.css" rel="stylesheet" type="text/css"/>
 <script type="text/javascript" src="codefolding.js"></script>
@@ -64,40 +64,40 @@ document.addEventListener('DOMContentLoaded', codefold.init);
 </script>
 <div id="nav-path" class="navpath">
   <ul>
-<li class="navelem"><a href="namespacePt.html">Pt</a></li><li class="navelem"><a href="namespacePt_1_1Http.html">Http</a></li><li class="navelem"><a href="classPt_1_1Http_1_1MessageHeader.html">MessageHeader</a></li><li class="navelem"><a href="classPt_1_1Http_1_1MessageHeader_1_1ConstIterator.html">ConstIterator</a></li>  </ul>
+<li class="navelem"><a href="namespacePt.html">Pt</a></li><li class="navelem"><a href="namespacePt_1_1Http.html">Http</a></li><li class="navelem"><a href="classPt_1_1Http_1_1MessageHeader.html">MessageHeader</a></li><li class="navelem"><a href="classPt_1_1Http_1_1MessageHeader_1_1FieldIterator.html">FieldIterator</a></li>  </ul>
 </div>
 </div><!-- top -->
 <div id="doc-content">
 <div class="header">
   <div class="summary">
 <a href="#pub-methods">Public Member Functions</a> &#124;
-<a href="classPt_1_1Http_1_1MessageHeader_1_1ConstIterator-members.html">List of all members</a>  </div>
-  <div class="headertitle"><div class="title">MessageHeader::ConstIterator Class Reference</div></div>
+<a href="classPt_1_1Http_1_1MessageHeader_1_1FieldIterator-members.html">List of all members</a>  </div>
+  <div class="headertitle"><div class="title">MessageHeader::FieldIterator Class Reference</div></div>
 </div><!--header-->
 <div class="contents">
 
 <p><code>#include &lt;<a class="el" href="Message_8h_source.html">Pt/Http/Message.h</a>&gt;</code></p>
 
-<p>HTTP header field iterator.  
+<p>Iterator over the fields of a header.  
 </p>
 <table class="memberdecls">
 <tr class="heading"><td colspan="2"><h2 id="header-pub-methods" class="groupheader"><a id="pub-methods" name="pub-methods"></a>
 Public Member Functions</h2></td></tr>
-<tr class="memitem:aef44228e669dcefd36cced5bb991720c" id="r_aef44228e669dcefd36cced5bb991720c"><td class="memItemLeft"><a id="aef44228e669dcefd36cced5bb991720c" name="aef44228e669dcefd36cced5bb991720c"></a>
-&#160;</td><td class="memItemRight"><b>ConstIterator</b> ()</td></tr>
-<tr class="memdesc:aef44228e669dcefd36cced5bb991720c"><td class="mdescLeft">&#160;</td><td class="mdescRight">Default constructor. <br /></td></tr>
-<tr class="memitem:a090ced061a6552f79fa0b06c77c011b5" id="r_a090ced061a6552f79fa0b06c77c011b5"><td class="memItemLeft"><a id="a090ced061a6552f79fa0b06c77c011b5" name="a090ced061a6552f79fa0b06c77c011b5"></a>
-bool&#160;</td><td class="memItemRight"><b>operator==</b> (const <a class="el" href="#aef44228e669dcefd36cced5bb991720c">ConstIterator</a> &amp;it) const</td></tr>
-<tr class="memdesc:a090ced061a6552f79fa0b06c77c011b5"><td class="mdescLeft">&#160;</td><td class="mdescRight">Equal comparison. <br /></td></tr>
-<tr class="memitem:a9f0a2ff4590762fcf080eb0bc76e80bb" id="r_a9f0a2ff4590762fcf080eb0bc76e80bb"><td class="memItemLeft"><a id="a9f0a2ff4590762fcf080eb0bc76e80bb" name="a9f0a2ff4590762fcf080eb0bc76e80bb"></a>
-bool&#160;</td><td class="memItemRight"><b>operator!=</b> (const <a class="el" href="#aef44228e669dcefd36cced5bb991720c">ConstIterator</a> &amp;it) const</td></tr>
-<tr class="memdesc:a9f0a2ff4590762fcf080eb0bc76e80bb"><td class="mdescLeft">&#160;</td><td class="mdescRight">Inequal comparison. <br /></td></tr>
-<tr class="memitem:ad86312875e2e2c01c3cddb8252db9ac6" id="r_ad86312875e2e2c01c3cddb8252db9ac6"><td class="memItemLeft"><a id="ad86312875e2e2c01c3cddb8252db9ac6" name="ad86312875e2e2c01c3cddb8252db9ac6"></a>
-<a class="el" href="#aef44228e669dcefd36cced5bb991720c">ConstIterator</a> &amp;&#160;</td><td class="memItemRight"><b>operator++</b> ()</td></tr>
-<tr class="memdesc:ad86312875e2e2c01c3cddb8252db9ac6"><td class="mdescLeft">&#160;</td><td class="mdescRight">Advance the iterator. <br /></td></tr>
-<tr class="memitem:ab7eab0ba59cfdc636f6acdd4c86ed8f8" id="r_ab7eab0ba59cfdc636f6acdd4c86ed8f8"><td class="memItemLeft"><a id="ab7eab0ba59cfdc636f6acdd4c86ed8f8" name="ab7eab0ba59cfdc636f6acdd4c86ed8f8"></a>
-<a class="el" href="#aef44228e669dcefd36cced5bb991720c">ConstIterator</a>&#160;</td><td class="memItemRight"><b>operator++</b> (int)</td></tr>
-<tr class="memdesc:ab7eab0ba59cfdc636f6acdd4c86ed8f8"><td class="mdescLeft">&#160;</td><td class="mdescRight">Advance the iterator. <br /></td></tr>
+<tr class="memitem:add2f0c132e932f528a4908d8efb23ded" id="r_add2f0c132e932f528a4908d8efb23ded"><td class="memItemLeft"><a id="add2f0c132e932f528a4908d8efb23ded" name="add2f0c132e932f528a4908d8efb23ded"></a>
+&#160;</td><td class="memItemRight"><b>FieldIterator</b> ()</td></tr>
+<tr class="memdesc:add2f0c132e932f528a4908d8efb23ded"><td class="mdescLeft">&#160;</td><td class="mdescRight">Creates the end iterator. <br /></td></tr>
+<tr class="memitem:a93b61bfdae47cbe630ad28a1c374f79d" id="r_a93b61bfdae47cbe630ad28a1c374f79d"><td class="memItemLeft"><a id="a93b61bfdae47cbe630ad28a1c374f79d" name="a93b61bfdae47cbe630ad28a1c374f79d"></a>
+bool&#160;</td><td class="memItemRight"><b>operator==</b> (const <a class="el" href="#add2f0c132e932f528a4908d8efb23ded">FieldIterator</a> &amp;it) const</td></tr>
+<tr class="memdesc:a93b61bfdae47cbe630ad28a1c374f79d"><td class="mdescLeft">&#160;</td><td class="mdescRight">Returns true if both iterators are at the same field. <br /></td></tr>
+<tr class="memitem:a58c418006c6fd3b9516d1b249f2270c7" id="r_a58c418006c6fd3b9516d1b249f2270c7"><td class="memItemLeft"><a id="a58c418006c6fd3b9516d1b249f2270c7" name="a58c418006c6fd3b9516d1b249f2270c7"></a>
+bool&#160;</td><td class="memItemRight"><b>operator!=</b> (const <a class="el" href="#add2f0c132e932f528a4908d8efb23ded">FieldIterator</a> &amp;it) const</td></tr>
+<tr class="memdesc:a58c418006c6fd3b9516d1b249f2270c7"><td class="mdescLeft">&#160;</td><td class="mdescRight">Returns true if the iterators are not at the same field. <br /></td></tr>
+<tr class="memitem:a90acdbeffab8a678c72ec71a12afd9fe" id="r_a90acdbeffab8a678c72ec71a12afd9fe"><td class="memItemLeft"><a id="a90acdbeffab8a678c72ec71a12afd9fe" name="a90acdbeffab8a678c72ec71a12afd9fe"></a>
+<a class="el" href="#add2f0c132e932f528a4908d8efb23ded">FieldIterator</a> &amp;&#160;</td><td class="memItemRight"><b>operator++</b> ()</td></tr>
+<tr class="memdesc:a90acdbeffab8a678c72ec71a12afd9fe"><td class="mdescLeft">&#160;</td><td class="mdescRight">Advances to the next field. <br /></td></tr>
+<tr class="memitem:a989663f141b4f931eb2b48c1274f544f" id="r_a989663f141b4f931eb2b48c1274f544f"><td class="memItemLeft"><a id="a989663f141b4f931eb2b48c1274f544f" name="a989663f141b4f931eb2b48c1274f544f"></a>
+<a class="el" href="#add2f0c132e932f528a4908d8efb23ded">FieldIterator</a>&#160;</td><td class="memItemRight"><b>operator++</b> (int)</td></tr>
+<tr class="memdesc:a989663f141b4f931eb2b48c1274f544f"><td class="mdescLeft">&#160;</td><td class="mdescRight">Advances to the next field. <br /></td></tr>
 <tr class="memitem:a85e229d616cd945da8214e8491a08318" id="r_a85e229d616cd945da8214e8491a08318"><td class="memItemLeft"><a id="a85e229d616cd945da8214e8491a08318" name="a85e229d616cd945da8214e8491a08318"></a>
 const <a class="el" href="classPt_1_1Http_1_1MessageHeader_1_1Field.html">Field</a> &amp;&#160;</td><td class="memItemRight"><b>operator*</b> () const</td></tr>
 <tr class="memdesc:a85e229d616cd945da8214e8491a08318"><td class="mdescLeft">&#160;</td><td class="mdescRight">Returns the header field. <br /></td></tr>
