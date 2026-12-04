@@ -370,7 +370,7 @@ template&lt;typename S, typename Alloc = Allocator&gt; </div>
   </tr>
 </table>
 </div><div class="memdoc">
-<p>Zero means no limit. The limit covers live sessions and handshakes that are about to become one. </p>
+<p>The default is 1024. Zero means no limit. The limit covers live sessions and handshakes that are about to become one. </p>
 
 </div>
 </div>
@@ -396,7 +396,7 @@ template&lt;typename S, typename Alloc = Allocator&gt; </div>
   </tr>
 </table>
 </div><div class="memdoc">
-<p>A handshake above this limit is answered with 503. The limit covers live sessions and handshakes that are about to become one. Zero means no limit. A missing servlet is still 503 when this limit is zero. </p>
+<p>The default is 1024. Zero means no limit. A handshake above this limit is answered with 503. The limit covers live sessions and handshakes that are about to become one. A missing servlet is still 503 when this limit is zero. </p>
 
 </div>
 </div>
@@ -422,7 +422,7 @@ template&lt;typename S, typename Alloc = Allocator&gt; </div>
   </tr>
 </table>
 </div><div class="memdoc">
-<p>Zero means the idle timeout is disabled. </p>
+<p>The default is zero. Zero means the idle timeout is disabled. </p>
 
 </div>
 </div>
@@ -448,7 +448,7 @@ template&lt;typename S, typename Alloc = Allocator&gt; </div>
   </tr>
 </table>
 </div><div class="memdoc">
-<p>An accepted socket is closed after <em class="arg">ms</em> without an incoming frame. Incoming data, a received ping, and a received pong restart it. Sending does not. Zero disables it. </p>
+<p>The default is zero. An accepted session is closed when its idle timer expires. Incoming data, a received ping, and a received pong restart the <em class="arg">ms</em> window. Before shutdown, each successful WebSocketSession::beginReceive() also restarts it. Sending does not. Zero disables it. The timer keeps running without an outstanding receive; even sending-only sessions must maintain a receive loop to process peer activity. </p>
 
 </div>
 </div>
@@ -474,7 +474,7 @@ template&lt;typename S, typename Alloc = Allocator&gt; </div>
   </tr>
 </table>
 </div><div class="memdoc">
-<p>Zero means the engine does not write keepalive pings. </p>
+<p>The default is 30000 ms. Zero means the engine does not write keepalive pings. </p>
 
 </div>
 </div>
@@ -500,7 +500,7 @@ template&lt;typename S, typename Alloc = Allocator&gt; </div>
   </tr>
 </table>
 </div><div class="memdoc">
-<p>An accepted socket writes a keepalive ping after <em class="arg">ms</em> without an incoming frame. Incoming data, a received ping, and a received pong restart it. Sending does not. Zero disables it. </p>
+<p>The default is 30000 ms. An accepted socket writes a keepalive ping after <em class="arg">ms</em> without an incoming frame. Incoming data, a received ping, and a received pong restart it. Neither sending nor starting a receive restarts the interval. Zero disables it. Pings are written even without an outstanding receive; the session must receive to process a pong. With a zero ping timeout, pings can repeat after preceding ping writes complete without replies or a failure deadline. An enabled idle timeout still applies. </p>
 
 </div>
 </div>
@@ -526,7 +526,7 @@ template&lt;typename S, typename Alloc = Allocator&gt; </div>
   </tr>
 </table>
 </div><div class="memdoc">
-<p>Zero means an unanswered ping has no deadline. </p>
+<p>The default is zero. Zero means an unanswered ping has no deadline. </p>
 
 </div>
 </div>
@@ -552,7 +552,7 @@ template&lt;typename S, typename Alloc = Allocator&gt; </div>
   </tr>
 </table>
 </div><div class="memdoc">
-<p>An accepted socket is closed if a ping is unanswered for <em class="arg">ms</em>. The wait starts at beginPing() and at a keepalive ping. Zero disables it. </p>
+<p>The default is zero. An accepted socket is closed if a ping is unanswered for <em class="arg">ms</em>. The wait starts at WebSocketSession::beginPing() and at a keepalive ping. Before shutdown, each successful WebSocketSession::beginReceive() renews an already running wait for another <em class="arg">ms</em>, which can delay detection of a silent peer. A receive alone does not start a wait. Only a processed pong stops it, so the session must maintain a receive loop. Without receives, the timer keeps running even if the reply is already in the stream. Zero disables it. </p>
 
 </div>
 </div>
@@ -630,7 +630,7 @@ template&lt;typename S, typename Alloc = Allocator&gt; </div>
   </tr>
 </table>
 </div><div class="memdoc">
-<p>Zero means the limit is disabled. </p>
+<p>The default is 1 MiB. Zero means the limit is disabled. </p>
 
 </div>
 </div>
@@ -656,7 +656,7 @@ template&lt;typename S, typename Alloc = Allocator&gt; </div>
   </tr>
 </table>
 </div><div class="memdoc">
-<p>A larger received data message closes the socket. Zero disables the limit. The count is the declared payload from the first data opcode to FIN. The limit applies to received messages only. Sent messages are not limited. </p>
+<p>The default is 1 MiB. A larger received data message closes the socket. Zero disables the limit. The count is the declared payload from the first data opcode to FIN. The limit applies to received messages only. Sent messages are not limited. </p>
 
 </div>
 </div>

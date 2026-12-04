@@ -109,9 +109,8 @@ Public Member Functions</h2></td></tr>
 <tr class="memdesc:adf4a6727c689e0038cf2cdd158d5ed2c"><td class="mdescLeft">&#160;</td><td class="mdescRight">Returns the data type of this message. <br /></td></tr>
 <tr class="memitem:a608e58a2f9fb7e497f91662a6e9ae4cc" id="r_a608e58a2f9fb7e497f91662a6e9ae4cc"><td class="memItemLeft">void&#160;</td><td class="memItemRight"><a class="el" href="#a608e58a2f9fb7e497f91662a6e9ae4cc">setType</a> (<a class="el" href="#a1d1cfd8ffb84e947f82999c682b666a7">Type</a> type)</td></tr>
 <tr class="memdesc:a608e58a2f9fb7e497f91662a6e9ae4cc"><td class="mdescLeft">&#160;</td><td class="mdescRight">Sets the data type of an outgoing message.  <br /></td></tr>
-<tr class="memitem:a7284f6bfc0de35e1fa016b5bed381356" id="r_a7284f6bfc0de35e1fa016b5bed381356"><td class="memItemLeft"><a id="a7284f6bfc0de35e1fa016b5bed381356" name="a7284f6bfc0de35e1fa016b5bed381356"></a>
-std::iostream &amp;&#160;</td><td class="memItemRight"><b>body</b> ()</td></tr>
-<tr class="memdesc:a7284f6bfc0de35e1fa016b5bed381356"><td class="mdescLeft">&#160;</td><td class="mdescRight">Returns the payload stream. <br /></td></tr>
+<tr class="memitem:a7284f6bfc0de35e1fa016b5bed381356" id="r_a7284f6bfc0de35e1fa016b5bed381356"><td class="memItemLeft">std::iostream &amp;&#160;</td><td class="memItemRight"><a class="el" href="#a7284f6bfc0de35e1fa016b5bed381356">body</a> ()</td></tr>
+<tr class="memdesc:a7284f6bfc0de35e1fa016b5bed381356"><td class="mdescLeft">&#160;</td><td class="mdescRight">Returns the payload stream.  <br /></td></tr>
 <tr class="memitem:ad5c9429b0801a1d185530cea161d4c3e" id="r_ad5c9429b0801a1d185530cea161d4c3e"><td class="memItemLeft"><a id="ad5c9429b0801a1d185530cea161d4c3e" name="ad5c9429b0801a1d185530cea161d4c3e"></a>
 std::size_t&#160;</td><td class="memItemRight"><b>available</b> () const</td></tr>
 <tr class="memdesc:ad5c9429b0801a1d185530cea161d4c3e"><td class="mdescLeft">&#160;</td><td class="mdescRight">Returns how many payload bytes can be read. <br /></td></tr>
@@ -190,12 +189,31 @@ void&#160;</td><td class="memItemRight"><b>clear</b> ()</td></tr>
         </tr>
       </table>
 </div><div class="memdoc">
+<p>For Text, the body must be valid UTF-8 over the whole message. Otherwise, the peer closes the connection with status code 1007.</p>
 <dl class="exception"><dt>Exceptions</dt><dd>
   <table class="exception">
     <tr><td class="paramname">%std::invalid_argument</td><td>if <em class="arg">type</em> is Unknown. </td></tr>
   </table>
   </dd>
 </dl>
+
+</div>
+</div>
+<a id="a7284f6bfc0de35e1fa016b5bed381356" name="a7284f6bfc0de35e1fa016b5bed381356"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#a7284f6bfc0de35e1fa016b5bed381356">&#9670;&#160;</a></span>body()</h2>
+
+<div class="memitem">
+<div class="memproto">
+      <table class="memname">
+        <tr>
+          <td class="memname">std::iostream &amp; body </td>
+          <td>(</td>
+          <td class="paramname"><span class="paramname"><em></em></span></td><td>)</td>
+          <td></td>
+        </tr>
+      </table>
+</div><div class="memdoc">
+<p>For Text, the body must be valid UTF-8 over the whole message. Otherwise, the peer closes the connection with status code 1007. </p>
 
 </div>
 </div>
