@@ -92,6 +92,12 @@ Public Member Functions</h2></td></tr>
 <tr class="memitem:a9c56c798075577200f139b3ccfbe0d1e" id="r_a9c56c798075577200f139b3ccfbe0d1e"><td class="memItemLeft"><a id="a9c56c798075577200f139b3ccfbe0d1e" name="a9c56c798075577200f139b3ccfbe0d1e"></a>
 &#160;</td><td class="memItemRight"><b>MapUrl</b> (const std::string &amp;url, <a class="el" href="classPt_1_1Http_1_1Service.html">Service</a> &amp;s, <a class="el" href="classPt_1_1Http_1_1Authorizer.html">Authorizer</a> &amp;a)</td></tr>
 <tr class="memdesc:a9c56c798075577200f139b3ccfbe0d1e"><td class="mdescLeft">&#160;</td><td class="mdescRight">Construct with url to map to a service. <br /></td></tr>
+<tr class="memitem:a7c993c56fe87ddfebeef171d0e79f329" id="r_a7c993c56fe87ddfebeef171d0e79f329"><td class="memTemplParams" colspan="2">template&lt;typename InputIterator&gt; </td></tr>
+<tr class="memitem:a7c993c56fe87ddfebeef171d0e79f329 template"><td class="memItemLeft">&#160;</td><td class="memItemRight"><a class="el" href="#a7c993c56fe87ddfebeef171d0e79f329">MapUrl</a> (const std::string &amp;url, <a class="el" href="classPt_1_1Http_1_1Service.html">Service</a> &amp;service, InputIterator first, InputIterator last)</td></tr>
+<tr class="memdesc:a7c993c56fe87ddfebeef171d0e79f329"><td class="mdescLeft">&#160;</td><td class="mdescRight">Creates a URL mapping with non-owning validators.  <br /></td></tr>
+<tr class="memitem:aa219bd62561dc83fa46620717ddf7c30" id="r_aa219bd62561dc83fa46620717ddf7c30"><td class="memTemplParams" colspan="2">template&lt;typename InputIterator&gt; </td></tr>
+<tr class="memitem:aa219bd62561dc83fa46620717ddf7c30 template"><td class="memItemLeft">&#160;</td><td class="memItemRight"><a class="el" href="#aa219bd62561dc83fa46620717ddf7c30">MapUrl</a> (const std::string &amp;url, <a class="el" href="classPt_1_1Http_1_1Service.html">Service</a> &amp;service, <a class="el" href="classPt_1_1Http_1_1Authorizer.html">Authorizer</a> &amp;authorizer, InputIterator first, InputIterator last)</td></tr>
+<tr class="memdesc:aa219bd62561dc83fa46620717ddf7c30"><td class="mdescLeft">&#160;</td><td class="mdescRight">Creates a URL mapping with an authorizer and validators.  <br /></td></tr>
 <tr class="memitem:a0162328fa404731d07ff5928fa393753" id="r_a0162328fa404731d07ff5928fa393753"><td class="memItemLeft"><a id="a0162328fa404731d07ff5928fa393753" name="a0162328fa404731d07ff5928fa393753"></a>
 void&#160;</td><td class="memItemRight"><b>setShutdown</b> (bool shutdown=true)</td></tr>
 <tr class="memdesc:a0162328fa404731d07ff5928fa393753"><td class="mdescLeft">&#160;</td><td class="mdescRight">Set shutdown flag. <br /></td></tr>
@@ -110,6 +116,8 @@ bool&#160;</td><td class="memItemRight"><b>isMapped</b> (const <a class="el" hre
 <tr class="memitem:a06ccf8746896deef720ef51fdb7b017a" id="r_a06ccf8746896deef720ef51fdb7b017a"><td class="memItemLeft"><a id="a06ccf8746896deef720ef51fdb7b017a" name="a06ccf8746896deef720ef51fdb7b017a"></a>
 <a class="el" href="classPt_1_1Http_1_1Authorizer.html">Authorizer</a> *&#160;</td><td class="memItemRight"><b>authorizer</b> ()</td></tr>
 <tr class="memdesc:a06ccf8746896deef720ef51fdb7b017a"><td class="mdescLeft">&#160;</td><td class="mdescRight">Returns the authorizer. <br /></td></tr>
+<tr class="memitem:a7899408b5d590d92233801cc325eb16d" id="r_a7899408b5d590d92233801cc325eb16d"><td class="memItemLeft">bool&#160;</td><td class="memItemRight"><a class="el" href="classPt_1_1Http_1_1Servlet.html#a7899408b5d590d92233801cc325eb16d">validate</a> (const <a class="el" href="classPt_1_1Http_1_1Request.html">Request</a> &amp;request, <a class="el" href="classPt_1_1Http_1_1Reply.html">Reply</a> &amp;reply) const</td></tr>
+<tr class="memdesc:a7899408b5d590d92233801cc325eb16d"><td class="mdescLeft">&#160;</td><td class="mdescRight">Returns true if all request validators accept.  <br /></td></tr>
 </table><table class="memberdecls">
 <tr class="heading"><td colspan="2"><h2 id="header-pro-methods" class="groupheader"><a id="pro-methods" name="pro-methods"></a>
 Protected Member Functions</h2></td></tr>
@@ -117,6 +125,123 @@ Protected Member Functions</h2></td></tr>
 bool&#160;</td><td class="memItemRight"><b>onRequest</b> (const <a class="el" href="classPt_1_1Http_1_1Request.html">Request</a> &amp;request) const</td></tr>
 <tr class="memdesc:a587b158720bccf853303fb6cf6ef10f4"><td class="mdescLeft">&#160;</td><td class="mdescRight">Returns true if the servlet should process the request. <br /></td></tr>
 </table>
+<a name="doc-constructors" id="doc-constructors"></a><h2 id="header-doc-constructors" class="groupheader">Constructor &amp; Destructor Documentation</h2>
+<a id="a7c993c56fe87ddfebeef171d0e79f329" name="a7c993c56fe87ddfebeef171d0e79f329"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#a7c993c56fe87ddfebeef171d0e79f329">&#9670;&#160;</a></span>MapUrl() <span class="overload">[1/2]</span></h2>
+
+<div class="memitem">
+<div class="memproto">
+<div class="memtemplate">
+template&lt;typename InputIterator&gt; </div>
+      <table class="memname">
+        <tr>
+          <td class="memname">MapUrl </td>
+          <td>(</td>
+          <td class="paramtype">const std::string &amp;</td>          <td class="paramname"><span class="paramname"><em>url</em></span>, </td>
+        </tr>
+        <tr>
+          <td class="paramkey"></td>
+          <td></td>
+          <td class="paramtype"><a class="el" href="classPt_1_1Http_1_1Service.html">Service</a> &amp;</td>          <td class="paramname"><span class="paramname"><em>service</em></span>, </td>
+        </tr>
+        <tr>
+          <td class="paramkey"></td>
+          <td></td>
+          <td class="paramtype">InputIterator</td>          <td class="paramname"><span class="paramname"><em>first</em></span>, </td>
+        </tr>
+        <tr>
+          <td class="paramkey"></td>
+          <td></td>
+          <td class="paramtype">InputIterator</td>          <td class="paramname"><span class="paramname"><em>last</em></span>&#160;)</td>
+        </tr>
+      </table>
+</div><div class="memdoc">
+<p>Copies [<em class="arg">first</em>, <em class="arg">last</em>), keeping the first occurrence of each pointer.</p>
+<dl class="exception"><dt>Exceptions</dt><dd>
+  <table class="exception">
+    <tr><td class="paramname">%std::invalid_argument</td><td>if the range contains a null pointer. </td></tr>
+  </table>
+  </dd>
+</dl>
+
+</div>
+</div>
+<a id="aa219bd62561dc83fa46620717ddf7c30" name="aa219bd62561dc83fa46620717ddf7c30"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#aa219bd62561dc83fa46620717ddf7c30">&#9670;&#160;</a></span>MapUrl() <span class="overload">[2/2]</span></h2>
+
+<div class="memitem">
+<div class="memproto">
+<div class="memtemplate">
+template&lt;typename InputIterator&gt; </div>
+      <table class="memname">
+        <tr>
+          <td class="memname">MapUrl </td>
+          <td>(</td>
+          <td class="paramtype">const std::string &amp;</td>          <td class="paramname"><span class="paramname"><em>url</em></span>, </td>
+        </tr>
+        <tr>
+          <td class="paramkey"></td>
+          <td></td>
+          <td class="paramtype"><a class="el" href="classPt_1_1Http_1_1Service.html">Service</a> &amp;</td>          <td class="paramname"><span class="paramname"><em>service</em></span>, </td>
+        </tr>
+        <tr>
+          <td class="paramkey"></td>
+          <td></td>
+          <td class="paramtype"><a class="el" href="classPt_1_1Http_1_1Authorizer.html">Authorizer</a> &amp;</td>          <td class="paramname"><span class="paramname"><em>authorizer</em></span>, </td>
+        </tr>
+        <tr>
+          <td class="paramkey"></td>
+          <td></td>
+          <td class="paramtype">InputIterator</td>          <td class="paramname"><span class="paramname"><em>first</em></span>, </td>
+        </tr>
+        <tr>
+          <td class="paramkey"></td>
+          <td></td>
+          <td class="paramtype">InputIterator</td>          <td class="paramname"><span class="paramname"><em>last</em></span>&#160;)</td>
+        </tr>
+      </table>
+</div><div class="memdoc">
+<p>Copies [<em class="arg">first</em>, <em class="arg">last</em>), keeping the first occurrence of each pointer.</p>
+<dl class="exception"><dt>Exceptions</dt><dd>
+  <table class="exception">
+    <tr><td class="paramname">%std::invalid_argument</td><td>if the range contains a null pointer. </td></tr>
+  </table>
+  </dd>
+</dl>
+
+</div>
+</div>
+<a name="doc-func-members" id="doc-func-members"></a><h2 id="header-doc-func-members" class="groupheader">Member Function Documentation</h2>
+<a id="a7899408b5d590d92233801cc325eb16d" name="a7899408b5d590d92233801cc325eb16d"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#a7899408b5d590d92233801cc325eb16d">&#9670;&#160;</a></span>validate()</h2>
+
+<div class="memitem">
+<div class="memproto">
+<table class="mlabels">
+  <tr>
+  <td class="mlabels-left">
+      <table class="memname">
+        <tr>
+          <td class="memname">bool validate </td>
+          <td>(</td>
+          <td class="paramtype">const <a class="el" href="classPt_1_1Http_1_1Request.html">Request</a> &amp;</td>          <td class="paramname"><span class="paramname"><em>request</em></span>, </td>
+        </tr>
+        <tr>
+          <td class="paramkey"></td>
+          <td></td>
+          <td class="paramtype"><a class="el" href="classPt_1_1Http_1_1Reply.html">Reply</a> &amp;</td>          <td class="paramname"><span class="paramname"><em>reply</em></span>&#160;) const</td>
+        </tr>
+      </table>
+  </td>
+  <td class="mlabels-right">
+<span class="mlabels"><span class="mlabel inherited">inherited</span></span>  </td>
+  </tr>
+</table>
+</div><div class="memdoc">
+<p>Checks in constructor range order and stops at the first false return, leaving <em class="arg">reply</em> prepared by that validator. An empty list returns true. Runs before authorization. </p>
+
+</div>
+</div>
 </div><!-- contents -->
 <!-- HTML footer for doxygen 1.18.0-->
 <!-- start footer part -->

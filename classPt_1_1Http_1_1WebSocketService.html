@@ -100,13 +100,6 @@ Public Member Functions</h2></td></tr>
 <tr class="memitem:afe675637bcdbeb2139c7088be95b0e2e" id="r_afe675637bcdbeb2139c7088be95b0e2e"><td class="memItemLeft"><a id="afe675637bcdbeb2139c7088be95b0e2e" name="afe675637bcdbeb2139c7088be95b0e2e"></a>
 void&#160;</td><td class="memItemRight"><b>clearProtocols</b> ()</td></tr>
 <tr class="memdesc:afe675637bcdbeb2139c7088be95b0e2e"><td class="mdescLeft">&#160;</td><td class="mdescRight">Drops every accepted protocol name. <br /></td></tr>
-<tr class="memitem:aac995274a3bd7f57539f43e175f5ca0f" id="r_aac995274a3bd7f57539f43e175f5ca0f"><td class="memItemLeft">std::vector&lt; std::string &gt;&#160;</td><td class="memItemRight"><a class="el" href="#aac995274a3bd7f57539f43e175f5ca0f">origins</a> () const</td></tr>
-<tr class="memdesc:aac995274a3bd7f57539f43e175f5ca0f"><td class="mdescLeft">&#160;</td><td class="mdescRight">Returns accepted Origin values.  <br /></td></tr>
-<tr class="memitem:ae764fc80922ee62ac5b5de4fb46d5b02" id="r_ae764fc80922ee62ac5b5de4fb46d5b02"><td class="memItemLeft">void&#160;</td><td class="memItemRight"><a class="el" href="#ae764fc80922ee62ac5b5de4fb46d5b02">addOrigin</a> (const std::string &amp;origin)</td></tr>
-<tr class="memdesc:ae764fc80922ee62ac5b5de4fb46d5b02"><td class="mdescLeft">&#160;</td><td class="mdescRight">Adds one accepted Origin value.  <br /></td></tr>
-<tr class="memitem:a7c31190eb7c60faa335662e8afbb151d" id="r_a7c31190eb7c60faa335662e8afbb151d"><td class="memItemLeft"><a id="a7c31190eb7c60faa335662e8afbb151d" name="a7c31190eb7c60faa335662e8afbb151d"></a>
-void&#160;</td><td class="memItemRight"><b>clearOrigins</b> ()</td></tr>
-<tr class="memdesc:a7c31190eb7c60faa335662e8afbb151d"><td class="mdescLeft">&#160;</td><td class="mdescRight">Drops every accepted Origin value. <br /></td></tr>
 <tr class="memitem:ae7c7acaf45230ae562568cdb3cf6991c" id="r_ae7c7acaf45230ae562568cdb3cf6991c"><td class="memItemLeft">std::size_t&#160;</td><td class="memItemRight"><a class="el" href="#ae7c7acaf45230ae562568cdb3cf6991c">maxSockets</a> () const</td></tr>
 <tr class="memdesc:ae7c7acaf45230ae562568cdb3cf6991c"><td class="mdescLeft">&#160;</td><td class="mdescRight">Returns the maximum number of live sessions.  <br /></td></tr>
 <tr class="memitem:a482542923f006197b1b8abfcf2584e70" id="r_a482542923f006197b1b8abfcf2584e70"><td class="memItemLeft">void&#160;</td><td class="memItemRight"><a class="el" href="#a482542923f006197b1b8abfcf2584e70">setMaxSockets</a> (std::size_t n)</td></tr>
@@ -172,14 +165,18 @@ virtual void&#160;</td><td class="memItemRight"><b>onReleaseResponder</b> (<a cl
 <div class="line">service.<a class="code hl_function" href="#a482542923f006197b1b8abfcf2584e70">setMaxSockets</a>(100);</div>
 <div class="line">service.setIdleTimeout(60000);</div>
 <div class="line">service.setMaxMessageSize(1 &lt;&lt; 20);</div>
+<div class="line"><a class="code hl_class" href="classPt_1_1Http_1_1OriginValidator.html">Pt::Http::OriginValidator</a> origin;</div>
 <div class="line"><a class="code hl_class" href="classPt_1_1Http_1_1WebSocketServlet.html">Pt::Http::WebSocketServlet</a> sockets(service);</div>
-<div class="line"><a class="code hl_class" href="classPt_1_1Http_1_1MapUrl.html">Pt::Http::MapUrl</a> mapUrl(<span class="stringliteral">&quot;/ws&quot;</span>, service);</div>
+<div class="line"><a class="code hl_class" href="classPt_1_1Http_1_1Validator.html">Pt::Http::Validator</a>* validators[] = {&amp;origin};</div>
+<div class="line"><a class="code hl_class" href="classPt_1_1Http_1_1MapUrl.html">Pt::Http::MapUrl</a> mapUrl(<span class="stringliteral">&quot;/ws&quot;</span>, service, validators, validators + 1);</div>
 <div class="line">server.addServlet(mapUrl);</div>
-<div class="ttc" id="aclassPt_1_1Http_1_1BasicWebSocketService_html"><div class="ttname"><a href="classPt_1_1Http_1_1BasicWebSocketService.html">Pt::Http::BasicWebSocketService</a></div><div class="ttdoc">WebSocket service for one session type.</div><div class="ttdef"><b>Definition</b> WebSocketService.h:531</div></div>
-<div class="ttc" id="aclassPt_1_1Http_1_1MapUrl_html"><div class="ttname"><a href="classPt_1_1Http_1_1MapUrl.html">Pt::Http::MapUrl</a></div><div class="ttdoc">Maps requests to a service by URL.</div><div class="ttdef"><b>Definition</b> Servlet.h:147</div></div>
+<div class="ttc" id="aclassPt_1_1Http_1_1BasicWebSocketService_html"><div class="ttname"><a href="classPt_1_1Http_1_1BasicWebSocketService.html">Pt::Http::BasicWebSocketService</a></div><div class="ttdoc">WebSocket service for one session type.</div><div class="ttdef"><b>Definition</b> WebSocketService.h:517</div></div>
+<div class="ttc" id="aclassPt_1_1Http_1_1MapUrl_html"><div class="ttname"><a href="classPt_1_1Http_1_1MapUrl.html">Pt::Http::MapUrl</a></div><div class="ttdoc">Maps requests to a service by URL.</div><div class="ttdef"><b>Definition</b> Servlet.h:200</div></div>
+<div class="ttc" id="aclassPt_1_1Http_1_1OriginValidator_html"><div class="ttname"><a href="classPt_1_1Http_1_1OriginValidator.html">Pt::Http::OriginValidator</a></div><div class="ttdoc">Checks the Origin of requests mapped to an HTTP servlet.</div><div class="ttdef"><b>Definition</b> OriginValidator.h:91</div></div>
+<div class="ttc" id="aclassPt_1_1Http_1_1Validator_html"><div class="ttname"><a href="classPt_1_1Http_1_1Validator.html">Pt::Http::Validator</a></div><div class="ttdoc">Synchronous request policy for an HTTP servlet.</div><div class="ttdef"><b>Definition</b> Validator.h:51</div></div>
 <div class="ttc" id="aclassPt_1_1Http_1_1WebSocketService_html_a482542923f006197b1b8abfcf2584e70"><div class="ttname"><a href="#a482542923f006197b1b8abfcf2584e70">Pt::Http::WebSocketService::setMaxSockets</a></div><div class="ttdeci">void setMaxSockets(std::size_t n)</div><div class="ttdoc">Sets the maximum number of live sessions.</div></div>
-<div class="ttc" id="aclassPt_1_1Http_1_1WebSocketServlet_html"><div class="ttname"><a href="classPt_1_1Http_1_1WebSocketServlet.html">Pt::Http::WebSocketServlet</a></div><div class="ttdoc">Owner of the sessions one WebSocket service creates.</div><div class="ttdef"><b>Definition</b> WebSocketServlet.h:88</div></div>
-</div><!-- fragment --><p>The handshake responder answers a <a class="el" href="classPt_1_1Http_1_1WebSocket.html" title="Client handshake and messages on an upgraded stream.">WebSocket</a> upgrade with 101, with 405 and Allow: GET when the method is not GET, with 400 when the HTTP version is below 1.1, with 426 when the request neither lists upgrade in <a class="el" href="classPt_1_1Connection.html" title="Represents a connection between a Signal/Delegate and a slot.">Connection</a> nor has an Upgrade value, with 400 when only one of the two is present or Upgrade does not list websocket, with 503 when no servlet is attached or the session limit is reached, with 400 when Sec-WebSocket-Key is missing or invalid, with 426 and Sec-WebSocket-Version: 13 when Sec-WebSocket-Version is not 13, with 400 when Origin is empty, or with 403 when a configured Origin list rejects the Origin value. The responder is not the session. addProtocol() names one Sec-WebSocket-Protocol value this endpoint accepts. Several calls name several accepted values. An empty list accepts the upgrade and selects no name. A non-empty list selects the first offered name that is also accepted, and a request that offers none of them is answered with 400. addOrigin() names one Origin this endpoint accepts. Several calls name several values. An empty list does not check Origin. A non-empty list accepts one Origin value that matches an entry. The comparison ignores ASCII case and uses the whole stored value. The literal null is accepted only when it is an entry. A missing value or a value that matches no entry is answered with 403. An empty Origin value is answered with 400. setMaxSockets(), setIdleTimeout(), setPingInterval(), setPingTimeout(), setCloseTimeout() and setMaxMessageSize() are endpoint policy of this service. The handshake takes a place from the session limit only after all other checks have passed, so an invalid handshake never takes a place and is answered with its own status. The handshake responder holds that place until the server releases it, which is after the server has handed over the stream. Between getSession() and that release the upgrade is counted twice, so the limit is reached early and never late. The counters, the servlet, the protocol list, the Origin list and the policy values are guarded by a mutex, because the handshake may run in a server thread while getSession() and releaseSession() run in the thread of the server loop. The session base copies the idle, ping-interval, ping and close timeouts and the data-message limit onto the connection before the derived constructor runs. A missing servlet is still 503 when maxSockets() is zero. One service has one active WebSocketServlet. Constructing a second servlet throws std::logic_error.</p>
+<div class="ttc" id="aclassPt_1_1Http_1_1WebSocketServlet_html"><div class="ttname"><a href="classPt_1_1Http_1_1WebSocketServlet.html">Pt::Http::WebSocketServlet</a></div><div class="ttdoc">Owner of the sessions one WebSocket service creates.</div><div class="ttdef"><b>Definition</b> WebSocketServlet.h:90</div></div>
+</div><!-- fragment --><p>The handshake responder answers a <a class="el" href="classPt_1_1Http_1_1WebSocket.html" title="Client handshake and messages on an upgraded stream.">WebSocket</a> upgrade with 101, with 405 and Allow: GET when the method is not GET, with 400 when the HTTP version is below 1.1, with 426 when the request neither lists upgrade in <a class="el" href="classPt_1_1Connection.html" title="Represents a connection between a Signal/Delegate and a slot.">Connection</a> nor has an Upgrade value, with 400 when only one of the two is present or Upgrade does not list websocket, with 503 when no servlet is attached or the session limit is reached, with 400 when Sec-WebSocket-Key is missing or invalid, with 426 and Sec-WebSocket-Version: 13 when Sec-WebSocket-Version is not 13. The responder is not the session. addProtocol() names one Sec-WebSocket-Protocol value this endpoint accepts. Several calls name several accepted values. An empty list accepts the upgrade and selects no name. A non-empty list selects the first offered name that is also accepted, and a request that offers none of them is answered with 400. setMaxSockets(), setIdleTimeout(), setPingInterval(), setPingTimeout(), setCloseTimeout() and setMaxMessageSize() are endpoint policy of this service. The handshake takes a place from the session limit only after all other checks have passed, so an invalid handshake never takes a place and is answered with its own status. The handshake responder holds that place until the server releases it, which is after the server has handed over the stream. Between getSession() and that release the upgrade is counted twice, so the limit is reached early and never late. The counters, the servlet, the protocol list and the policy values are guarded by a mutex, because the handshake may run in a server thread while getSession() and releaseSession() run in the thread of the server loop. The session base copies the idle, ping-interval, ping and close timeouts and the data-message limit onto the connection before the derived constructor runs. A missing servlet is still 503 when maxSockets() is zero. One service has one active WebSocketServlet. Constructing a second servlet throws std::logic_error.</p>
 <p>After a finished 101 the HTTP server keeps the connection and delivers the upgraded stream to this service. This class implements that delivery and asks the servlet to create a session through getSession() with the stream, the opening request, and the opening reply. getSession() calls onGetSession() and counts a non-null session. The session binds the stream in its constructor, which accepts the upgrade. A null session leaves the stream unbound, and the HTTP server closes it. A null return is not counted. No attached servlet is a 503 from the handshake. The null check here covers only the window after a finished 101 and before the stream is delivered.</p>
 <p>BasicWebSocketService is this factory for one session type. Derive this class when the session type depends on the upgrade, or when the session constructor needs more than the service, the stream, and the opening reply.</p>
 <div class="fragment"><div class="line"><a class="code hl_class" href="classPt_1_1Http_1_1WebSocketSession.html">Pt::Http::WebSocketSession</a>* ChatService::onGetSession(</div>
@@ -204,7 +201,14 @@ virtual void&#160;</td><td class="memItemRight"><b>onReleaseResponder</b> (<a cl
 <div class="ttc" id="aclassPt_1_1Http_1_1WebSocketSession_html"><div class="ttname"><a href="classPt_1_1Http_1_1WebSocketSession.html">Pt::Http::WebSocketSession</a></div><div class="ttdoc">Server facade of one accepted WebSocket stream.</div><div class="ttdef"><b>Definition</b> WebSocketSession.h:190</div></div>
 </div><!-- fragment --><p>onHandshake() runs before the 101 is written. Return false there to reject the opening request with an HTTP status. The handshake responder sends that reply and closes the connection. No stream is opened. onGetSession() does not run.</p>
 <p>getSession() is the factory call. It calls onGetSession() and counts a non-null session. releaseSession() calls onReleaseSession() and drops that count. onGetSession() creates the session and onReleaseSession() destroys it. The request argument is the opening request. The reply argument is the opening reply. Both are valid for that call. Copy any header the session must keep. The session does not store the request or the reply. The two methods must use the same allocator. A pool, or any other detach, lives in the derived service. A null return from onGetSession() closes the stream after the 101 and carries no HTTP status. A rejection that needs a status uses onHandshake(). The servlet owns the live sessions only. This service owns the endpoint policy, the allocator, and the count of sessions getSession() returned and releaseSession() has not yet released. This service does not keep a session list. socketCount() is that count.</p>
-<dl class="section user"><dt>Defaults</dt><dd>The endpoint defaults to 1024 sessions, no idle timeout, a 30000 ms ping interval, no ping timeout, a 10000 ms close timeout, and a 1 MiB incoming data-message limit. setPingInterval(0) disables automatic keepalive pings. The zero ping timeout is the safe default for sessions that pause reading; it does not guarantee detection of dead peers or release of their session slots. A positive setPingTimeout() requires a receive loop, even for sessions that only send application messages. </dd></dl>
+<dl class="section user"><dt>Security</dt><dd>This service does not check Origin. A browser-accessible endpoint needs an OriginValidator registered in the mapping Servlet's constructor range. Without a validator, every Origin is accepted.</dd></dl>
+<div class="fragment"><div class="line"><a class="code hl_class" href="classPt_1_1Http_1_1OriginValidator.html">Pt::Http::OriginValidator</a> origin;</div>
+<div class="line"><a class="code hl_class" href="classPt_1_1Http_1_1Validator.html">Pt::Http::Validator</a>* validators[] = {&amp;origin};</div>
+<div class="line"><a class="code hl_class" href="classPt_1_1Http_1_1MapUrl.html">Pt::Http::MapUrl</a> mapUrl(<span class="stringliteral">&quot;/ws&quot;</span>, service, validators, validators + 1);</div>
+<div class="line">server.addServlet(mapUrl);</div>
+</div><!-- fragment --><p>Same-origin matching compares the Origin host and port with the Host header. Behind a reverse proxy that rewrites Host, use OriginValidator::addOrigin() for the public Origin or OriginValidator::setSameOrigin(false) with an explicit allowlist. Native clients without Origin need OriginValidator::setRequired(false). See <a class="el" href="OriginValidator_8h_source.html">OriginValidator.h</a> for the validation policy. The validator runs before authorization and handshake responder creation; a rejection follows the ordinary HTTP reply lifecycle.</p>
+<dl class="section user"><dt>Defaults</dt><dd>The endpoint defaults to 1024 sessions, no idle timeout, a 30000 ms ping interval, no ping timeout, a 10000 ms close timeout, and a 1 MiB incoming data-message limit. setPingInterval(0) disables automatic keepalive pings. The zero ping timeout is the safe default for sessions that pause reading; it does not guarantee detection of dead peers or release of their session slots. A positive setPingTimeout() requires a receive loop, even for sessions that only send application messages.</dd></dl>
+<dl class="section see"><dt>See also</dt><dd><a class="el" href="classPt_1_1Http_1_1OriginValidator.html" title="Checks the Origin of requests mapped to an HTTP servlet.">OriginValidator</a>, <a class="el" href="OriginValidator_8h_source.html">OriginValidator.h</a> </dd></dl>
 </div><a name="doc-constructors" id="doc-constructors"></a><h2 id="header-doc-constructors" class="groupheader">Constructor &amp; Destructor Documentation</h2>
 <a id="adcc09da5f4cec09431ddead0330e80e5" name="adcc09da5f4cec09431ddead0330e80e5"></a>
 <h2 class="memtitle"><span class="permalink"><a href="#adcc09da5f4cec09431ddead0330e80e5">&#9670;&#160;</a></span>~WebSocketService()</h2>
@@ -261,48 +265,6 @@ virtual void&#160;</td><td class="memItemRight"><b>onReleaseResponder</b> (<a cl
 <dl class="exception"><dt>Exceptions</dt><dd>
   <table class="exception">
     <tr><td class="paramname">%std::invalid_argument</td><td>if <em class="arg">name</em> is empty or is not a single protocol token. </td></tr>
-  </table>
-  </dd>
-</dl>
-
-</div>
-</div>
-<a id="aac995274a3bd7f57539f43e175f5ca0f" name="aac995274a3bd7f57539f43e175f5ca0f"></a>
-<h2 class="memtitle"><span class="permalink"><a href="#aac995274a3bd7f57539f43e175f5ca0f">&#9670;&#160;</a></span>origins()</h2>
-
-<div class="memitem">
-<div class="memproto">
-      <table class="memname">
-        <tr>
-          <td class="memname">std::vector&lt; std::string &gt; origins </td>
-          <td>(</td>
-          <td class="paramname"><span class="paramname"><em></em></span></td><td>)</td>
-          <td> const</td>
-        </tr>
-      </table>
-</div><div class="memdoc">
-<p>Returns a copy, because the list may change in another thread while a handshake reads it. An empty list does not check Origin. </p>
-
-</div>
-</div>
-<a id="ae764fc80922ee62ac5b5de4fb46d5b02" name="ae764fc80922ee62ac5b5de4fb46d5b02"></a>
-<h2 class="memtitle"><span class="permalink"><a href="#ae764fc80922ee62ac5b5de4fb46d5b02">&#9670;&#160;</a></span>addOrigin()</h2>
-
-<div class="memitem">
-<div class="memproto">
-      <table class="memname">
-        <tr>
-          <td class="memname">void addOrigin </td>
-          <td>(</td>
-          <td class="paramtype">const std::string &amp;</td>          <td class="paramname"><span class="paramname"><em>origin</em></span></td><td>)</td>
-          <td></td>
-        </tr>
-      </table>
-</div><div class="memdoc">
-<p>The handshake compares <em class="arg">origin</em> to the stored Origin value and ignores ASCII case. An empty list does not check Origin. A missing value is rejected. The literal null is accepted only when it was added.</p>
-<dl class="exception"><dt>Exceptions</dt><dd>
-  <table class="exception">
-    <tr><td class="paramname">%std::invalid_argument</td><td>if <em class="arg">origin</em> is empty. </td></tr>
   </table>
   </dd>
 </dl>
@@ -669,8 +631,8 @@ virtual void&#160;</td><td class="memItemRight"><b>onReleaseResponder</b> (<a cl
   </tr>
 </table>
 </div><div class="memdoc">
-<p>Runs on a server thread, before the 101 is written, and only after the field checks have passed and a place has been taken from the session limit. It does not run on the loop of the server. It is synchronous and must not block. A check that needs I/O has no place here. The responder does not hold the service mutex during this call. Protect shared state the way the Origin list and the socket count are protected.</p>
-<p><em class="arg">request</em> and <em class="arg">reply</em> are valid until this call returns. There is no stream, no event loop, and no servlet. The reply starts at status 200 with an empty header and an empty body.</p>
+<p>Runs on a server thread, before the 101 is written, and only after the field checks have passed and a place has been taken from the session limit. It does not run on the loop of the server. It is synchronous and must not block. A check that needs I/O has no place here. The responder does not hold the service mutex during this call. Protect shared state the way the protocol list and the socket count are protected.</p>
+<p><em class="arg">request</em> and <em class="arg">reply</em> are valid until this call returns. There is no stream, no event loop, and no servlet. The reply starts at status 200 with an empty header and an empty body unless an earlier validator or authorizer has prepared values there.</p>
 <p>Return true to accept. Extra header fields, such as Set-Cookie, are kept. A status or a body set here is discarded. The responder writes status 101, Upgrade, <a class="el" href="classPt_1_1Connection.html" title="Represents a connection between a Signal/Delegate and a slot.">Connection</a>, and Sec-WebSocket-Accept afterwards.</p>
 <p>Return false to reject. Describe the reply completely: status, reason, header, and body. A status of 300 or higher is sent, and the connection is closed. No stream is opened. A status below 300, including the default 200 and a 101 set here, is a broken contract and is sent as 500 without the header or body set here. The writer determines Content-Length and Transfer-Encoding. A value set here is not sent.</p>
 <p>An exception does not send the reply prepared here. HttpError becomes 400. <a class="el" href="classPt_1_1Any.html" title="Value of any copyable type.">Any</a> other exception ends the exchange without that reply. The reserved place is released when the responder is destroyed. Return false to send a status.</p>

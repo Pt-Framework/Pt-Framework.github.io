@@ -72,14 +72,14 @@ document.addEventListener('DOMContentLoaded', codefold.init);
   <div class="headertitle"><div class="title">DockingLayout.h</div></div>
 </div><!--header-->
 <div class="contents">
-<div class="fragment"><div class="line"><a id="l00001" name="l00001"></a><span class="lineno">    1</span><span class="comment">/* Copyright (C) 2015 Marc Boris Duerner </span></div>
+<div class="fragment"><div class="line"><a id="l00001" name="l00001"></a><span class="lineno">    1</span><span class="comment">/* Copyright (C) 2015 Marc Boris Duerner</span></div>
 <div class="line"><a id="l00002" name="l00002"></a><span class="lineno">    2</span><span class="comment">   Copyright (C) 2015 Laurentiu-Gheorghe Crisan</span></div>
-<div class="line"><a id="l00003" name="l00003"></a><span class="lineno">    3</span><span class="comment">  </span></div>
+<div class="line"><a id="l00003" name="l00003"></a><span class="lineno">    3</span><span class="comment"></span> </div>
 <div class="line"><a id="l00004" name="l00004"></a><span class="lineno">    4</span><span class="comment">  This library is free software; you can redistribute it and/or</span></div>
 <div class="line"><a id="l00005" name="l00005"></a><span class="lineno">    5</span><span class="comment">  modify it under the terms of the GNU Lesser General Public</span></div>
 <div class="line"><a id="l00006" name="l00006"></a><span class="lineno">    6</span><span class="comment">  License as published by the Free Software Foundation; either</span></div>
 <div class="line"><a id="l00007" name="l00007"></a><span class="lineno">    7</span><span class="comment">  version 2.1 of the License, or (at your option) any later version.</span></div>
-<div class="line"><a id="l00008" name="l00008"></a><span class="lineno">    8</span><span class="comment">  </span></div>
+<div class="line"><a id="l00008" name="l00008"></a><span class="lineno">    8</span><span class="comment"></span> </div>
 <div class="line"><a id="l00009" name="l00009"></a><span class="lineno">    9</span><span class="comment">  As a special exception, you may use this file as part of a free</span></div>
 <div class="line"><a id="l00010" name="l00010"></a><span class="lineno">   10</span><span class="comment">  software library without restriction. Specifically, if other files</span></div>
 <div class="line"><a id="l00011" name="l00011"></a><span class="lineno">   11</span><span class="comment">  instantiate templates or use macros or inline functions from this</span></div>
@@ -89,15 +89,15 @@ document.addEventListener('DOMContentLoaded', codefold.init);
 <div class="line"><a id="l00015" name="l00015"></a><span class="lineno">   15</span><span class="comment">  License. This exception does not however invalidate any other</span></div>
 <div class="line"><a id="l00016" name="l00016"></a><span class="lineno">   16</span><span class="comment">  reasons why the executable file might be covered by the GNU Library</span></div>
 <div class="line"><a id="l00017" name="l00017"></a><span class="lineno">   17</span><span class="comment">  General Public License.</span></div>
-<div class="line"><a id="l00018" name="l00018"></a><span class="lineno">   18</span><span class="comment">  </span></div>
+<div class="line"><a id="l00018" name="l00018"></a><span class="lineno">   18</span><span class="comment"></span> </div>
 <div class="line"><a id="l00019" name="l00019"></a><span class="lineno">   19</span><span class="comment">  This library is distributed in the hope that it will be useful,</span></div>
 <div class="line"><a id="l00020" name="l00020"></a><span class="lineno">   20</span><span class="comment">  but WITHOUT ANY WARRANTY; without even the implied warranty of</span></div>
 <div class="line"><a id="l00021" name="l00021"></a><span class="lineno">   21</span><span class="comment">  MERCHANTABILITY or FITNESS FOR A PARTICULAR PURPOSE.  See the GNU</span></div>
 <div class="line"><a id="l00022" name="l00022"></a><span class="lineno">   22</span><span class="comment">  Lesser General Public License for more details.</span></div>
-<div class="line"><a id="l00023" name="l00023"></a><span class="lineno">   23</span><span class="comment">  </span></div>
+<div class="line"><a id="l00023" name="l00023"></a><span class="lineno">   23</span><span class="comment"></span> </div>
 <div class="line"><a id="l00024" name="l00024"></a><span class="lineno">   24</span><span class="comment">  You should have received a copy of the GNU Lesser General Public</span></div>
 <div class="line"><a id="l00025" name="l00025"></a><span class="lineno">   25</span><span class="comment">  License along with this library; if not, write to the Free Software</span></div>
-<div class="line"><a id="l00026" name="l00026"></a><span class="lineno">   26</span><span class="comment">  Foundation, Inc., 51 Franklin Street, Fifth Floor, Boston, MA  </span></div>
+<div class="line"><a id="l00026" name="l00026"></a><span class="lineno">   26</span><span class="comment">  Foundation, Inc., 51 Franklin Street, Fifth Floor, Boston, MA</span></div>
 <div class="line"><a id="l00027" name="l00027"></a><span class="lineno">   27</span><span class="comment">    02110-1301  USA</span></div>
 <div class="line"><a id="l00028" name="l00028"></a><span class="lineno">   28</span><span class="comment">*/</span></div>
 <div class="line"><a id="l00029" name="l00029"></a><span class="lineno">   29</span> </div>
@@ -156,17 +156,39 @@ document.addEventListener('DOMContentLoaded', codefold.init);
 <div class="line"><a id="l00140" name="l00140"></a><span class="lineno"><a class="line" href="classPt_1_1Forms_1_1DockingLayout.html#a68d03b9b05b163ae71a33c9ffa418f84">  140</a></span>        <span class="keyword">virtual</span> <span class="keywordtype">void</span> <a class="code hl_function" href="classPt_1_1Forms_1_1DockingLayout.html#a68d03b9b05b163ae71a33c9ffa418f84">onLayout</a>(<span class="keyword">const</span> Gfx::RectF&amp; rect);</div>
 <div class="line"><a id="l00141" name="l00141"></a><span class="lineno">  141</span> </div>
 <div class="line"><a id="l00142" name="l00142"></a><span class="lineno">  142</span>    <span class="keyword">private</span>:</div>
-<div class="line"><a id="l00143" name="l00143"></a><span class="lineno">  143</span>        std::map&lt;Control*, DockMode&gt; _docking;</div>
-<div class="line"><a id="l00144" name="l00144"></a><span class="lineno">  144</span>        <a class="code hl_enumeration" href="classPt_1_1Forms_1_1DockingLayout.html#a392f50a2ce6333f59929171fa21e3f61">DockMode</a>                     _defaultDocking;</div>
-<div class="line"><a id="l00145" name="l00145"></a><span class="lineno">  145</span>};</div>
+<div class="line"><a id="l00143" name="l00143"></a><span class="lineno">  143</span>        <a class="code hl_enumeration" href="classPt_1_1Forms_1_1DockingLayout.html#a392f50a2ce6333f59929171fa21e3f61">DockMode</a> _defaultDocking;</div>
+<div class="line"><a id="l00144" name="l00144"></a><span class="lineno">  144</span>};</div>
 </div>
-<div class="line"><a id="l00146" name="l00146"></a><span class="lineno">  146</span> </div>
-<div class="line"><a id="l00147" name="l00147"></a><span class="lineno">  147</span>} <span class="comment">// namespace</span></div>
-<div class="line"><a id="l00148" name="l00148"></a><span class="lineno">  148</span> </div>
-<div class="line"><a id="l00149" name="l00149"></a><span class="lineno">  149</span>} <span class="comment">// namespace</span></div>
-<div class="line"><a id="l00150" name="l00150"></a><span class="lineno">  150</span> </div>
-<div class="line"><a id="l00151" name="l00151"></a><span class="lineno">  151</span><span class="preprocessor">#endif </span><span class="comment">// include guard</span></div>
-<div class="ttc" id="aclassPt_1_1Forms_1_1Control_html"><div class="ttname"><a href="classPt_1_1Forms_1_1Control.html">Pt::Forms::Control</a></div><div class="ttdoc">Reusable view used as application content.</div><div class="ttdef"><b>Definition</b> Control.h:107</div></div>
+<div class="line"><a id="l00145" name="l00145"></a><span class="lineno">  145</span> </div>
+<div class="line"><a id="l00146" name="l00146"></a><span class="lineno">  146</span><span class="keyword">class </span>DockingOption : <span class="keyword">public</span> <a class="code hl_class" href="classPt_1_1Forms_1_1StyleOption.html">StyleOption</a></div>
+<div class="line"><a id="l00147" name="l00147"></a><span class="lineno">  147</span>{</div>
+<div class="line"><a id="l00148" name="l00148"></a><span class="lineno">  148</span>    <span class="keyword">public</span>:</div>
+<div class="line"><a id="l00149" name="l00149"></a><span class="lineno">  149</span>        <span class="keyword">explicit</span> DockingOption(<a class="code hl_enumeration" href="classPt_1_1Forms_1_1DockingLayout.html#a392f50a2ce6333f59929171fa21e3f61">DockingLayout::DockMode</a> n)</div>
+<div class="line"><a id="l00150" name="l00150"></a><span class="lineno">  150</span>        : _value(n)</div>
+<div class="line"><a id="l00151" name="l00151"></a><span class="lineno">  151</span>        {}</div>
+<div class="line"><a id="l00152" name="l00152"></a><span class="lineno">  152</span> </div>
+<div class="line"><a id="l00153" name="l00153"></a><span class="lineno">  153</span>        <a class="code hl_enumeration" href="classPt_1_1Forms_1_1DockingLayout.html#a392f50a2ce6333f59929171fa21e3f61">DockingLayout::DockMode</a> value()<span class="keyword"> const</span></div>
+<div class="line"><a id="l00154" name="l00154"></a><span class="lineno">  154</span><span class="keyword">        </span>{ <span class="keywordflow">return</span> _value; }</div>
+<div class="line"><a id="l00155" name="l00155"></a><span class="lineno">  155</span> </div>
+<div class="line"><a id="l00156" name="l00156"></a><span class="lineno">  156</span>        <span class="keyword">virtual</span> StyleOption* <a class="code hl_function" href="classPt_1_1Forms_1_1StyleOption.html#a0420ea681e757da5b40b9d5ff435abea">clone</a>()<span class="keyword"> const</span></div>
+<div class="line"><a id="l00157" name="l00157"></a><span class="lineno">  157</span><span class="keyword">        </span>{ <span class="keywordflow">return</span> <span class="keyword">new</span> DockingOption(*<span class="keyword">this</span>); }</div>
+<div class="line"><a id="l00158" name="l00158"></a><span class="lineno">  158</span> </div>
+<div class="line"><a id="l00159" name="l00159"></a><span class="lineno">  159</span>        <span class="keyword">virtual</span> <span class="keyword">const</span> std::type_info&amp; typeId()<span class="keyword"> const</span></div>
+<div class="line"><a id="l00160" name="l00160"></a><span class="lineno">  160</span><span class="keyword">        </span>{ <span class="keywordflow">return</span> <span class="keyword">typeid</span>(DockingOption); }</div>
+<div class="line"><a id="l00161" name="l00161"></a><span class="lineno">  161</span> </div>
+<div class="line"><a id="l00162" name="l00162"></a><span class="lineno">  162</span>        <span class="keyword">virtual</span> <span class="keyword">const</span> <span class="keywordtype">char</span>* name()<span class="keyword"> const override</span></div>
+<div class="line"><a id="l00163" name="l00163"></a><span class="lineno">  163</span><span class="keyword">        </span>{ <span class="keywordflow">return</span> <span class="stringliteral">&quot;DockingOption&quot;</span>; }</div>
+<div class="line"><a id="l00164" name="l00164"></a><span class="lineno">  164</span> </div>
+<div class="line"><a id="l00165" name="l00165"></a><span class="lineno">  165</span>    <span class="keyword">private</span>:</div>
+<div class="line"><a id="l00166" name="l00166"></a><span class="lineno">  166</span>        <a class="code hl_enumeration" href="classPt_1_1Forms_1_1DockingLayout.html#a392f50a2ce6333f59929171fa21e3f61">DockingLayout::DockMode</a> _value;</div>
+<div class="line"><a id="l00167" name="l00167"></a><span class="lineno">  167</span>};</div>
+<div class="line"><a id="l00168" name="l00168"></a><span class="lineno">  168</span> </div>
+<div class="line"><a id="l00169" name="l00169"></a><span class="lineno">  169</span>} <span class="comment">// namespace</span></div>
+<div class="line"><a id="l00170" name="l00170"></a><span class="lineno">  170</span> </div>
+<div class="line"><a id="l00171" name="l00171"></a><span class="lineno">  171</span>} <span class="comment">// namespace</span></div>
+<div class="line"><a id="l00172" name="l00172"></a><span class="lineno">  172</span> </div>
+<div class="line"><a id="l00173" name="l00173"></a><span class="lineno">  173</span><span class="preprocessor">#endif </span><span class="comment">// include guard</span></div>
+<div class="ttc" id="aclassPt_1_1Forms_1_1Control_html"><div class="ttname"><a href="classPt_1_1Forms_1_1Control.html">Pt::Forms::Control</a></div><div class="ttdoc">Reusable view used as application content.</div><div class="ttdef"><b>Definition</b> Control.h:111</div></div>
 <div class="ttc" id="aclassPt_1_1Forms_1_1DockingLayout_html_a0b41906131b5d86d758001ea5604e303"><div class="ttname"><a href="classPt_1_1Forms_1_1DockingLayout.html#a0b41906131b5d86d758001ea5604e303">Pt::Forms::DockingLayout::removeItem</a></div><div class="ttdeci">void removeItem(Control &amp;control)</div><div class="ttdoc">Detaches control without destroying it.</div></div>
 <div class="ttc" id="aclassPt_1_1Forms_1_1DockingLayout_html_a392f50a2ce6333f59929171fa21e3f61"><div class="ttname"><a href="classPt_1_1Forms_1_1DockingLayout.html#a392f50a2ce6333f59929171fa21e3f61">Pt::Forms::DockingLayout::DockMode</a></div><div class="ttdeci">DockMode</div><div class="ttdoc">Edge or leftover region assigned to a child.</div><div class="ttdef"><b>Definition</b> DockingLayout.h:76</div></div>
 <div class="ttc" id="aclassPt_1_1Forms_1_1DockingLayout_html_a392f50a2ce6333f59929171fa21e3f61a05cdd4fa6b505ee008f4e865acfecccb"><div class="ttname"><a href="classPt_1_1Forms_1_1DockingLayout.html#a392f50a2ce6333f59929171fa21e3f61a05cdd4fa6b505ee008f4e865acfecccb">Pt::Forms::DockingLayout::Bottom</a></div><div class="ttdeci">@ Bottom</div><div class="ttdoc">Docks to the bottom edge.</div><div class="ttdef"><b>Definition</b> DockingLayout.h:95</div></div>
@@ -184,6 +206,8 @@ document.addEventListener('DOMContentLoaded', codefold.init);
 <div class="ttc" id="aclassPt_1_1Forms_1_1DockingLayout_html_a912210d8dfc33e555b12402ee47ac406"><div class="ttname"><a href="classPt_1_1Forms_1_1DockingLayout.html#a912210d8dfc33e555b12402ee47ac406">Pt::Forms::DockingLayout::onMeasure</a></div><div class="ttdeci">virtual Gfx::SizeF onMeasure(const SizePolicy &amp;policy)</div><div class="ttdoc">Measures docked children and leftover Fill space.</div></div>
 <div class="ttc" id="aclassPt_1_1Forms_1_1DockingLayout_html_ad4639f397f2cacdeb3fdb68436d4274e"><div class="ttname"><a href="classPt_1_1Forms_1_1DockingLayout.html#ad4639f397f2cacdeb3fdb68436d4274e">Pt::Forms::DockingLayout::~DockingLayout</a></div><div class="ttdeci">virtual ~DockingLayout()</div><div class="ttdoc">Destroys the layout. Attached controls are not destroyed.</div></div>
 <div class="ttc" id="aclassPt_1_1Forms_1_1SizePolicy_html"><div class="ttname"><a href="classPt_1_1Forms_1_1SizePolicy.html">Pt::Forms::SizePolicy</a></div><div class="ttdoc">Constraint used when measuring a control.</div><div class="ttdef"><b>Definition</b> SizePolicy.h:48</div></div>
+<div class="ttc" id="aclassPt_1_1Forms_1_1StyleOption_html"><div class="ttname"><a href="classPt_1_1Forms_1_1StyleOption.html">Pt::Forms::StyleOption</a></div><div class="ttdoc">Defines the base type of a named appearance option.</div><div class="ttdef"><b>Definition</b> StyleOptions.h:63</div></div>
+<div class="ttc" id="aclassPt_1_1Forms_1_1StyleOption_html_a0420ea681e757da5b40b9d5ff435abea"><div class="ttname"><a href="classPt_1_1Forms_1_1StyleOption.html#a0420ea681e757da5b40b9d5ff435abea">Pt::Forms::StyleOption::clone</a></div><div class="ttdeci">virtual StyleOption * clone() const =0</div><div class="ttdoc">Returns a copy of this option.</div></div>
 <div class="ttc" id="anamespacePt_1_1Forms_html"><div class="ttname"><a href="namespacePt_1_1Forms.html">Pt::Forms</a></div><div class="ttdoc">Graphical user interfaces.</div><div class="ttdef"><b>Definition</b> ActivateEvent.h:40</div></div>
 <div class="ttc" id="anamespacePt_html"><div class="ttname"><a href="namespacePt.html">Pt</a></div><div class="ttdoc">Core module.</div><div class="ttdef"><b>Definition</b> Allocator.h:33</div></div>
 </div><!-- fragment --></div><!-- contents -->

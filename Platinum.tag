@@ -6179,27 +6179,6 @@
       <arglist>()</arglist>
     </member>
     <member kind="function">
-      <type>std::vector&lt; std::string &gt;</type>
-      <name>origins</name>
-      <anchorfile>classPt_1_1Http_1_1WebSocketService.html</anchorfile>
-      <anchor>aac995274a3bd7f57539f43e175f5ca0f</anchor>
-      <arglist>() const</arglist>
-    </member>
-    <member kind="function">
-      <type>void</type>
-      <name>addOrigin</name>
-      <anchorfile>classPt_1_1Http_1_1WebSocketService.html</anchorfile>
-      <anchor>ae764fc80922ee62ac5b5de4fb46d5b02</anchor>
-      <arglist>(const std::string &amp;origin)</arglist>
-    </member>
-    <member kind="function">
-      <type>void</type>
-      <name>clearOrigins</name>
-      <anchorfile>classPt_1_1Http_1_1WebSocketService.html</anchorfile>
-      <anchor>a7c31190eb7c60faa335662e8afbb151d</anchor>
-      <arglist>()</arglist>
-    </member>
-    <member kind="function">
       <type>std::size_t</type>
       <name>maxSockets</name>
       <anchorfile>classPt_1_1Http_1_1WebSocketService.html</anchorfile>
@@ -13409,6 +13388,13 @@
       <anchorfile>classPt_1_1Http_1_1Client.html</anchorfile>
       <anchor>a08968935c2f4dee47a3c29134bc7bee4</anchor>
       <arglist>(Ssl::Context &amp;ctx)</arglist>
+    </member>
+    <member kind="function">
+      <type>bool</type>
+      <name>isSecure</name>
+      <anchorfile>classPt_1_1Http_1_1Client.html</anchorfile>
+      <anchor>aae9bcd4a84e8369ae1eaac0f40d93738</anchor>
+      <arglist>() const</arglist>
     </member>
     <member kind="function">
       <type>void</type>
@@ -49896,6 +49882,20 @@
       <arglist>(Service &amp;s, Authorizer &amp;a)</arglist>
     </member>
     <member kind="function">
+      <type></type>
+      <name>MapAny</name>
+      <anchorfile>classPt_1_1Http_1_1MapAny.html</anchorfile>
+      <anchor>ac1bcf2db6eecad41230a3ed6ad742175</anchor>
+      <arglist>(Service &amp;service, InputIterator first, InputIterator last)</arglist>
+    </member>
+    <member kind="function">
+      <type></type>
+      <name>MapAny</name>
+      <anchorfile>classPt_1_1Http_1_1MapAny.html</anchorfile>
+      <anchor>a4dc2282f410585ef9be5bbc8f5e3a76d</anchor>
+      <arglist>(Service &amp;service, Authorizer &amp;authorizer, InputIterator first, InputIterator last)</arglist>
+    </member>
+    <member kind="function">
       <type>void</type>
       <name>setShutdown</name>
       <anchorfile>classPt_1_1Http_1_1Servlet.html</anchorfile>
@@ -49936,6 +49936,13 @@
       <anchorfile>classPt_1_1Http_1_1Servlet.html</anchorfile>
       <anchor>a06ccf8746896deef720ef51fdb7b017a</anchor>
       <arglist>()</arglist>
+    </member>
+    <member kind="function">
+      <type>bool</type>
+      <name>validate</name>
+      <anchorfile>classPt_1_1Http_1_1Servlet.html</anchorfile>
+      <anchor>a7899408b5d590d92233801cc325eb16d</anchor>
+      <arglist>(const Request &amp;request, Reply &amp;reply) const</arglist>
     </member>
     <member kind="function" protection="protected">
       <type>bool</type>
@@ -49964,6 +49971,20 @@
       <arglist>(const std::string &amp;url, Service &amp;s, Authorizer &amp;a)</arglist>
     </member>
     <member kind="function">
+      <type></type>
+      <name>MapUrl</name>
+      <anchorfile>classPt_1_1Http_1_1MapUrl.html</anchorfile>
+      <anchor>a7c993c56fe87ddfebeef171d0e79f329</anchor>
+      <arglist>(const std::string &amp;url, Service &amp;service, InputIterator first, InputIterator last)</arglist>
+    </member>
+    <member kind="function">
+      <type></type>
+      <name>MapUrl</name>
+      <anchorfile>classPt_1_1Http_1_1MapUrl.html</anchorfile>
+      <anchor>aa219bd62561dc83fa46620717ddf7c30</anchor>
+      <arglist>(const std::string &amp;url, Service &amp;service, Authorizer &amp;authorizer, InputIterator first, InputIterator last)</arglist>
+    </member>
+    <member kind="function">
       <type>void</type>
       <name>setShutdown</name>
       <anchorfile>classPt_1_1Http_1_1Servlet.html</anchorfile>
@@ -50004,6 +50025,13 @@
       <anchorfile>classPt_1_1Http_1_1Servlet.html</anchorfile>
       <anchor>a06ccf8746896deef720ef51fdb7b017a</anchor>
       <arglist>()</arglist>
+    </member>
+    <member kind="function">
+      <type>bool</type>
+      <name>validate</name>
+      <anchorfile>classPt_1_1Http_1_1Servlet.html</anchorfile>
+      <anchor>a7899408b5d590d92233801cc325eb16d</anchor>
+      <arglist>(const Request &amp;request, Reply &amp;reply) const</arglist>
     </member>
     <member kind="function" protection="protected">
       <type>bool</type>
@@ -62271,6 +62299,88 @@
     </member>
   </compound>
   <compound kind="class">
+    <name>Pt::Http::OriginValidator</name>
+    <filename>classPt_1_1Http_1_1OriginValidator.html</filename>
+    <base>Validator</base>
+    <member kind="function">
+      <type></type>
+      <name>OriginValidator</name>
+      <anchorfile>classPt_1_1Http_1_1OriginValidator.html</anchorfile>
+      <anchor>aecb44c895cbae123d7e65e5bde0b351c</anchor>
+      <arglist>()</arglist>
+    </member>
+    <member kind="function">
+      <type></type>
+      <name>~OriginValidator</name>
+      <anchorfile>classPt_1_1Http_1_1OriginValidator.html</anchorfile>
+      <anchor>a4be02bd397cef2a4493d56a5ca32bf37</anchor>
+      <arglist>() override</arglist>
+    </member>
+    <member kind="function">
+      <type>void</type>
+      <name>addOrigin</name>
+      <anchorfile>classPt_1_1Http_1_1OriginValidator.html</anchorfile>
+      <anchor>ae764fc80922ee62ac5b5de4fb46d5b02</anchor>
+      <arglist>(const std::string &amp;origin)</arglist>
+    </member>
+    <member kind="function">
+      <type>void</type>
+      <name>clearOrigins</name>
+      <anchorfile>classPt_1_1Http_1_1OriginValidator.html</anchorfile>
+      <anchor>a7c31190eb7c60faa335662e8afbb151d</anchor>
+      <arglist>()</arglist>
+    </member>
+    <member kind="function">
+      <type>std::vector&lt; std::string &gt;</type>
+      <name>origins</name>
+      <anchorfile>classPt_1_1Http_1_1OriginValidator.html</anchorfile>
+      <anchor>aac995274a3bd7f57539f43e175f5ca0f</anchor>
+      <arglist>() const</arglist>
+    </member>
+    <member kind="function">
+      <type>void</type>
+      <name>setRequired</name>
+      <anchorfile>classPt_1_1Http_1_1OriginValidator.html</anchorfile>
+      <anchor>a6459201a0a18c4f2ef50123a71b569af</anchor>
+      <arglist>(bool required)</arglist>
+    </member>
+    <member kind="function">
+      <type>bool</type>
+      <name>isRequired</name>
+      <anchorfile>classPt_1_1Http_1_1OriginValidator.html</anchorfile>
+      <anchor>aa949572c0df9d07d1d5998c0af148b6c</anchor>
+      <arglist>() const</arglist>
+    </member>
+    <member kind="function">
+      <type>void</type>
+      <name>setSameOrigin</name>
+      <anchorfile>classPt_1_1Http_1_1OriginValidator.html</anchorfile>
+      <anchor>a142710df646abe512a8c1fa1d0c02cb4</anchor>
+      <arglist>(bool enabled)</arglist>
+    </member>
+    <member kind="function">
+      <type>bool</type>
+      <name>isSameOrigin</name>
+      <anchorfile>classPt_1_1Http_1_1OriginValidator.html</anchorfile>
+      <anchor>ade0a0dd9083578791114452d8b1370f9</anchor>
+      <arglist>() const</arglist>
+    </member>
+    <member kind="function">
+      <type>bool</type>
+      <name>validate</name>
+      <anchorfile>classPt_1_1Http_1_1Validator.html</anchorfile>
+      <anchor>a92ca1a8f439442eeb2b0f0cf5b9220d2</anchor>
+      <arglist>(const Request &amp;request, Reply &amp;reply)</arglist>
+    </member>
+    <member kind="function" protection="protected">
+      <type>bool</type>
+      <name>onValidate</name>
+      <anchorfile>classPt_1_1Http_1_1OriginValidator.html</anchorfile>
+      <anchor>aba1196b28f6552d37bbfa4805feef9c1</anchor>
+      <arglist>(const Request &amp;request, Reply &amp;reply) override</arglist>
+    </member>
+  </compound>
+  <compound kind="class">
     <name>Pt::System::OStream</name>
     <filename>classPt_1_1System_1_1OStream.html</filename>
     <base>BasicOStream&lt; char &gt;</base>
@@ -65003,6 +65113,13 @@
     </member>
     <member kind="function" protection="protected" virtualness="virtual">
       <type>virtual void</type>
+      <name>onAddControl</name>
+      <anchorfile>classPt_1_1Forms_1_1Panel.html</anchorfile>
+      <anchor>a6d50ab6edaf55db8437502ec1b4550d4</anchor>
+      <arglist>(Control &amp;control)</arglist>
+    </member>
+    <member kind="function" protection="protected" virtualness="virtual">
+      <type>virtual void</type>
       <name>onRemoveControl</name>
       <anchorfile>classPt_1_1Forms_1_1Panel.html</anchorfile>
       <anchor>a8a741e85b6d1289105032bcf39d42ac9</anchor>
@@ -65112,13 +65229,6 @@
       <anchorfile>classPt_1_1Forms_1_1Control.html</anchorfile>
       <anchor>aa968bc05e2d75a948200066ec5ab2d23</anchor>
       <arglist>(PaintSurface *surface, const Gfx::PointF &amp;pos)</arglist>
-    </member>
-    <member kind="function" protection="protected" virtualness="virtual">
-      <type>virtual void</type>
-      <name>onAddControl</name>
-      <anchorfile>classPt_1_1Forms_1_1Control.html</anchorfile>
-      <anchor>a6d50ab6edaf55db8437502ec1b4550d4</anchor>
-      <arglist>(Control &amp;control)</arglist>
     </member>
     <member kind="function" protection="protected" virtualness="virtual">
       <type>virtual void</type>
@@ -84646,6 +84756,20 @@
       <anchor>afb1594d8f1c6d29617b44881fc96abb0</anchor>
       <arglist>(Service &amp;s, Authorizer &amp;a)</arglist>
     </member>
+    <member kind="function">
+      <type></type>
+      <name>Servlet</name>
+      <anchorfile>classPt_1_1Http_1_1Servlet.html</anchorfile>
+      <anchor>afa3a5ca100be49e1c0145b82ee0a49cb</anchor>
+      <arglist>(Service &amp;service, InputIterator first, InputIterator last)</arglist>
+    </member>
+    <member kind="function">
+      <type></type>
+      <name>Servlet</name>
+      <anchorfile>classPt_1_1Http_1_1Servlet.html</anchorfile>
+      <anchor>a14dca886a04848a1581693989153889b</anchor>
+      <arglist>(Service &amp;service, Authorizer &amp;authorizer, InputIterator first, InputIterator last)</arglist>
+    </member>
     <member kind="function" virtualness="virtual">
       <type>virtual</type>
       <name>~Servlet</name>
@@ -84694,6 +84818,13 @@
       <anchorfile>classPt_1_1Http_1_1Servlet.html</anchorfile>
       <anchor>a06ccf8746896deef720ef51fdb7b017a</anchor>
       <arglist>()</arglist>
+    </member>
+    <member kind="function">
+      <type>bool</type>
+      <name>validate</name>
+      <anchorfile>classPt_1_1Http_1_1Servlet.html</anchorfile>
+      <anchor>a7899408b5d590d92233801cc325eb16d</anchor>
+      <arglist>(const Request &amp;request, Reply &amp;reply) const</arglist>
     </member>
     <member kind="function" protection="protected" virtualness="pure">
       <type>virtual bool</type>
@@ -103969,6 +104100,31 @@
     </member>
   </compound>
   <compound kind="class">
+    <name>Pt::Http::Validator</name>
+    <filename>classPt_1_1Http_1_1Validator.html</filename>
+    <member kind="function" virtualness="virtual">
+      <type>virtual</type>
+      <name>~Validator</name>
+      <anchorfile>classPt_1_1Http_1_1Validator.html</anchorfile>
+      <anchor>a12f4fef0149ca1bd9f56ed77dec9e5b8</anchor>
+      <arglist>()</arglist>
+    </member>
+    <member kind="function">
+      <type>bool</type>
+      <name>validate</name>
+      <anchorfile>classPt_1_1Http_1_1Validator.html</anchorfile>
+      <anchor>a92ca1a8f439442eeb2b0f0cf5b9220d2</anchor>
+      <arglist>(const Request &amp;request, Reply &amp;reply)</arglist>
+    </member>
+    <member kind="function" protection="protected" virtualness="pure">
+      <type>virtual bool</type>
+      <name>onValidate</name>
+      <anchorfile>classPt_1_1Http_1_1Validator.html</anchorfile>
+      <anchor>ad1496cace366efdba0f98589676f48a3</anchor>
+      <arglist>(const Request &amp;request, Reply &amp;reply)=0</arglist>
+    </member>
+  </compound>
+  <compound kind="class">
     <name>Pt::Db::Value</name>
     <filename>classPt_1_1Db_1_1Value.html</filename>
     <member kind="function">
@@ -105632,27 +105788,6 @@
       <name>clearProtocols</name>
       <anchorfile>classPt_1_1Http_1_1WebSocketService.html</anchorfile>
       <anchor>afe675637bcdbeb2139c7088be95b0e2e</anchor>
-      <arglist>()</arglist>
-    </member>
-    <member kind="function">
-      <type>std::vector&lt; std::string &gt;</type>
-      <name>origins</name>
-      <anchorfile>classPt_1_1Http_1_1WebSocketService.html</anchorfile>
-      <anchor>aac995274a3bd7f57539f43e175f5ca0f</anchor>
-      <arglist>() const</arglist>
-    </member>
-    <member kind="function">
-      <type>void</type>
-      <name>addOrigin</name>
-      <anchorfile>classPt_1_1Http_1_1WebSocketService.html</anchorfile>
-      <anchor>ae764fc80922ee62ac5b5de4fb46d5b02</anchor>
-      <arglist>(const std::string &amp;origin)</arglist>
-    </member>
-    <member kind="function">
-      <type>void</type>
-      <name>clearOrigins</name>
-      <anchorfile>classPt_1_1Http_1_1WebSocketService.html</anchorfile>
-      <anchor>a7c31190eb7c60faa335662e8afbb151d</anchor>
       <arglist>()</arglist>
     </member>
     <member kind="function">
@@ -115053,6 +115188,7 @@
     <class kind="class">Pt::Http::Message</class>
     <class kind="class">Pt::Http::MessageHeader</class>
     <class kind="class">Pt::Http::MessageProgress</class>
+    <class kind="class">Pt::Http::OriginValidator</class>
     <class kind="class">Pt::Http::Reply</class>
     <class kind="class">Pt::Http::Request</class>
     <class kind="class">Pt::Http::Responder</class>
@@ -115060,6 +115196,7 @@
     <class kind="class">Pt::Http::Service</class>
     <class kind="class">Pt::Http::Servlet</class>
     <class kind="class">Pt::Http::Stream</class>
+    <class kind="class">Pt::Http::Validator</class>
     <class kind="class">Pt::Http::WebSocket</class>
     <class kind="class">Pt::Http::WebSocketError</class>
     <class kind="class">Pt::Http::WebSocketMessage</class>
@@ -116345,6 +116482,7 @@
     <class kind="class">Pt::Http::BasicAuthorizer</class>
     <class kind="class">Pt::Http::BasicUserListAuthorizer</class>
     <class kind="class">Pt::Http::Channel</class>
+    <class kind="class">Pt::Http::OriginValidator</class>
     <class kind="class">Pt::Http::Responder</class>
     <class kind="class">Pt::Http::Server</class>
     <class kind="class">Pt::Http::Service</class>
@@ -116353,6 +116491,7 @@
     <class kind="class">Pt::Http::MapUrl</class>
     <class kind="class">Pt::Http::MapAny</class>
     <class kind="class">Pt::Http::Stream</class>
+    <class kind="class">Pt::Http::Validator</class>
   </compound>
   <compound kind="group">
     <name>Pt-Http-WebSocket</name>
@@ -117227,6 +117366,8 @@
     <docanchor file="Pt-Http-Page.html" title="HTTP Servers">Pt-Http-Page-Servers</docanchor>
     <docanchor file="Pt-Http-Page.html" title="Server">Pt-Http-Page-Server</docanchor>
     <docanchor file="Pt-Http-Page.html" title="Servlet">Pt-Http-Page-Servlet</docanchor>
+    <docanchor file="Pt-Http-Page.html" title="Request Validation">Pt-Http-Page-Validator</docanchor>
+    <docanchor file="Pt-Http-Page.html" title="Origin Policy">Pt-Http-Page-OriginValidator</docanchor>
     <docanchor file="Pt-Http-Page.html" title="Service">Pt-Http-Page-Service</docanchor>
     <docanchor file="Pt-Http-Page.html" title="Responder">Pt-Http-Page-Responder</docanchor>
     <docanchor file="Pt-Http-Page.html" title="Authorizer">Pt-Http-Page-Authorizer</docanchor>
@@ -117289,6 +117430,13 @@
     <docanchor file="Pt-Net-Page.html" title="Connected TCP Sockets">Pt-Net-Page-TcpSocket</docanchor>
     <docanchor file="Pt-Net-Page.html" title="UDP Sockets">Pt-Net-Page-Udp</docanchor>
     <docanchor file="Pt-Net-Page.html" title="Datagram Socket">Pt-Net-Page-UdpSocket</docanchor>
+  </compound>
+  <compound kind="page">
+    <name>Pt-Reflex-Page</name>
+    <title>Reflection</title>
+    <filename>Pt-Reflex-Page.html</filename>
+    <docanchor file="Pt-Reflex-Page.html" title="Declaration Attributes">Pt-Reflex-Page-Attributes</docanchor>
+    <docanchor file="Pt-Reflex-Page.html" title="Attribute Storage and Lookup">Pt-Reflex-Page-AttributeSet</docanchor>
   </compound>
   <compound kind="page">
     <name>Pt-Ssl-Page</name>

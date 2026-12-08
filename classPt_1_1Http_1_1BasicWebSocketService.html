@@ -99,13 +99,6 @@ Public Member Functions</h2></td></tr>
 <tr class="memitem:afe675637bcdbeb2139c7088be95b0e2e" id="r_afe675637bcdbeb2139c7088be95b0e2e"><td class="memItemLeft"><a id="afe675637bcdbeb2139c7088be95b0e2e" name="afe675637bcdbeb2139c7088be95b0e2e"></a>
 void&#160;</td><td class="memItemRight"><b>clearProtocols</b> ()</td></tr>
 <tr class="memdesc:afe675637bcdbeb2139c7088be95b0e2e"><td class="mdescLeft">&#160;</td><td class="mdescRight">Drops every accepted protocol name. <br /></td></tr>
-<tr class="memitem:aac995274a3bd7f57539f43e175f5ca0f" id="r_aac995274a3bd7f57539f43e175f5ca0f"><td class="memItemLeft">std::vector&lt; std::string &gt;&#160;</td><td class="memItemRight"><a class="el" href="classPt_1_1Http_1_1WebSocketService.html#aac995274a3bd7f57539f43e175f5ca0f">origins</a> () const</td></tr>
-<tr class="memdesc:aac995274a3bd7f57539f43e175f5ca0f"><td class="mdescLeft">&#160;</td><td class="mdescRight">Returns accepted Origin values.  <br /></td></tr>
-<tr class="memitem:ae764fc80922ee62ac5b5de4fb46d5b02" id="r_ae764fc80922ee62ac5b5de4fb46d5b02"><td class="memItemLeft">void&#160;</td><td class="memItemRight"><a class="el" href="classPt_1_1Http_1_1WebSocketService.html#ae764fc80922ee62ac5b5de4fb46d5b02">addOrigin</a> (const std::string &amp;origin)</td></tr>
-<tr class="memdesc:ae764fc80922ee62ac5b5de4fb46d5b02"><td class="mdescLeft">&#160;</td><td class="mdescRight">Adds one accepted Origin value.  <br /></td></tr>
-<tr class="memitem:a7c31190eb7c60faa335662e8afbb151d" id="r_a7c31190eb7c60faa335662e8afbb151d"><td class="memItemLeft"><a id="a7c31190eb7c60faa335662e8afbb151d" name="a7c31190eb7c60faa335662e8afbb151d"></a>
-void&#160;</td><td class="memItemRight"><b>clearOrigins</b> ()</td></tr>
-<tr class="memdesc:a7c31190eb7c60faa335662e8afbb151d"><td class="mdescLeft">&#160;</td><td class="mdescRight">Drops every accepted Origin value. <br /></td></tr>
 <tr class="memitem:ae7c7acaf45230ae562568cdb3cf6991c" id="r_ae7c7acaf45230ae562568cdb3cf6991c"><td class="memItemLeft">std::size_t&#160;</td><td class="memItemRight"><a class="el" href="classPt_1_1Http_1_1WebSocketService.html#ae7c7acaf45230ae562568cdb3cf6991c">maxSockets</a> () const</td></tr>
 <tr class="memdesc:ae7c7acaf45230ae562568cdb3cf6991c"><td class="mdescLeft">&#160;</td><td class="mdescRight">Returns the maximum number of live sessions.  <br /></td></tr>
 <tr class="memitem:a482542923f006197b1b8abfcf2584e70" id="r_a482542923f006197b1b8abfcf2584e70"><td class="memItemLeft">void&#160;</td><td class="memItemRight"><a class="el" href="classPt_1_1Http_1_1WebSocketService.html#a482542923f006197b1b8abfcf2584e70">setMaxSockets</a> (std::size_t n)</td></tr>
@@ -284,64 +277,6 @@ template&lt;typename S, typename Alloc = Allocator&gt; </div>
 <dl class="exception"><dt>Exceptions</dt><dd>
   <table class="exception">
     <tr><td class="paramname">%std::invalid_argument</td><td>if <em class="arg">name</em> is empty or is not a single protocol token. </td></tr>
-  </table>
-  </dd>
-</dl>
-
-</div>
-</div>
-<a id="aac995274a3bd7f57539f43e175f5ca0f" name="aac995274a3bd7f57539f43e175f5ca0f"></a>
-<h2 class="memtitle"><span class="permalink"><a href="#aac995274a3bd7f57539f43e175f5ca0f">&#9670;&#160;</a></span>origins()</h2>
-
-<div class="memitem">
-<div class="memproto">
-<table class="mlabels">
-  <tr>
-  <td class="mlabels-left">
-      <table class="memname">
-        <tr>
-          <td class="memname">std::vector&lt; std::string &gt; origins </td>
-          <td>(</td>
-          <td class="paramname"><span class="paramname"><em></em></span></td><td>)</td>
-          <td> const</td>
-        </tr>
-      </table>
-  </td>
-  <td class="mlabels-right">
-<span class="mlabels"><span class="mlabel inherited">inherited</span></span>  </td>
-  </tr>
-</table>
-</div><div class="memdoc">
-<p>Returns a copy, because the list may change in another thread while a handshake reads it. An empty list does not check Origin. </p>
-
-</div>
-</div>
-<a id="ae764fc80922ee62ac5b5de4fb46d5b02" name="ae764fc80922ee62ac5b5de4fb46d5b02"></a>
-<h2 class="memtitle"><span class="permalink"><a href="#ae764fc80922ee62ac5b5de4fb46d5b02">&#9670;&#160;</a></span>addOrigin()</h2>
-
-<div class="memitem">
-<div class="memproto">
-<table class="mlabels">
-  <tr>
-  <td class="mlabels-left">
-      <table class="memname">
-        <tr>
-          <td class="memname">void addOrigin </td>
-          <td>(</td>
-          <td class="paramtype">const std::string &amp;</td>          <td class="paramname"><span class="paramname"><em>origin</em></span></td><td>)</td>
-          <td></td>
-        </tr>
-      </table>
-  </td>
-  <td class="mlabels-right">
-<span class="mlabels"><span class="mlabel inherited">inherited</span></span>  </td>
-  </tr>
-</table>
-</div><div class="memdoc">
-<p>The handshake compares <em class="arg">origin</em> to the stored Origin value and ignores ASCII case. An empty list does not check Origin. A missing value is rejected. The literal null is accepted only when it was added.</p>
-<dl class="exception"><dt>Exceptions</dt><dd>
-  <table class="exception">
-    <tr><td class="paramname">%std::invalid_argument</td><td>if <em class="arg">origin</em> is empty. </td></tr>
   </table>
   </dd>
 </dl>
@@ -836,8 +771,8 @@ template&lt;typename S, typename Alloc = Allocator&gt; </div>
   </tr>
 </table>
 </div><div class="memdoc">
-<p>Runs on a server thread, before the 101 is written, and only after the field checks have passed and a place has been taken from the session limit. It does not run on the loop of the server. It is synchronous and must not block. A check that needs I/O has no place here. The responder does not hold the service mutex during this call. Protect shared state the way the Origin list and the socket count are protected.</p>
-<p><em class="arg">request</em> and <em class="arg">reply</em> are valid until this call returns. There is no stream, no event loop, and no servlet. The reply starts at status 200 with an empty header and an empty body.</p>
+<p>Runs on a server thread, before the 101 is written, and only after the field checks have passed and a place has been taken from the session limit. It does not run on the loop of the server. It is synchronous and must not block. A check that needs I/O has no place here. The responder does not hold the service mutex during this call. Protect shared state the way the protocol list and the socket count are protected.</p>
+<p><em class="arg">request</em> and <em class="arg">reply</em> are valid until this call returns. There is no stream, no event loop, and no servlet. The reply starts at status 200 with an empty header and an empty body unless an earlier validator or authorizer has prepared values there.</p>
 <p>Return true to accept. Extra header fields, such as Set-Cookie, are kept. A status or a body set here is discarded. The responder writes status 101, Upgrade, <a class="el" href="classPt_1_1Connection.html" title="Represents a connection between a Signal/Delegate and a slot.">Connection</a>, and Sec-WebSocket-Accept afterwards.</p>
 <p>Return false to reject. Describe the reply completely: status, reason, header, and body. A status of 300 or higher is sent, and the connection is closed. No stream is opened. A status below 300, including the default 200 and a 101 set here, is a broken contract and is sent as 500 without the header or body set here. The writer determines Content-Length and Transfer-Encoding. A value set here is not sent.</p>
 <p>An exception does not send the reply prepared here. HttpError becomes 400. <a class="el" href="classPt_1_1Any.html" title="Value of any copyable type.">Any</a> other exception ends the exchange without that reply. The reserved place is released when the responder is destroyed. Return false to send a status.</p>
