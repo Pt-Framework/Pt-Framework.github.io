@@ -165,10 +165,11 @@ The prebuilt.jam Manifest</h1>
 <li><code>prebuilt.ID</code> is the same string as the directory and archive name.</li>
 <li><code>prebuilt.PACKAGES</code> lists the package names that have dotted keys.</li>
 </ul>
-<p>Per-package variables use the form <code>prebuilt</code>.&lt;pkg&gt;.&lt;FIELD&gt;. Omit empty lists. Values are names, tokens, or paths relative to <code>prebuilt.ROOT</code>, never raw flags (<code>-l</code>, <code>-I</code>, <code>-D</code>, <code>-framework</code>, <code>/LIBPATH</code>):</p>
+<p>Per-package variables use the form <code>prebuilt</code>.&lt;pkg&gt;.&lt;FIELD&gt;. Omit empty lists except <code>LINKDEPENDS</code>, which is emitted for every package, including an explicitly empty assignment. Values are names, tokens, or paths relative to <code>prebuilt.ROOT</code>, never raw flags (<code>-l</code>, <code>-I</code>, <code>-D</code>, <code>-framework</code>, <code>/LIBPATH</code>):</p>
 <ul>
 <li><code>prebuilt</code>.&lt;pkg&gt;.LIBS: library names inside the bundle (<code>zlib</code>, <code>png16</code>, <code>ssl</code> <code>crypto</code>). Not <code>-lssl</code> or <code>zlib.lib</code>.</li>
 <li><code>prebuilt</code>.&lt;pkg&gt;.DEPENDS: other packages in this bundle that this one needs.</li>
+<li><code>prebuilt</code>.&lt;pkg&gt;.LINKDEPENDS: direct dependencies exported to link consumers. Each must also be in <code>DEPENDS</code>. Empty means no additional package link requirements.</li>
 <li><code>prebuilt</code>.&lt;pkg&gt;.SYSLIBS: OS linker names that are not in the archive (<code>crypt32</code>, <code>ws2_32</code>). Jam applies <code>FLinkLibs</code>.</li>
 <li><code>prebuilt</code>.&lt;pkg&gt;.FRAMEWORKS: macOS framework names.</li>
 <li><code>prebuilt</code>.&lt;pkg&gt;.DEFINES: preprocessor tokens, not <code>-D</code>.</li>
@@ -185,8 +186,8 @@ The prebuilt.jam Manifest</h1>
 <li><code>prebuilt</code>.&lt;pkg&gt;.SHA256: checksum of key artifacts</li>
 <li>any other <code>prebuilt</code>.&lt;pkg&gt;.* key</li>
 </ul>
-<p>Each package entry is the complete public usage of that package for the linkage of this bundle: <code>LIBS</code>, <code>SYSLIBS</code>, <code>FRAMEWORKS</code>, <code>DEFINES</code> and <code>LINKFLAGS</code>. The author copies public flags of dependencies onto the consumed entry when a consumer of that entry needs them. A shared bundle lists the public libraries. A static bundle lists the full closure in link order.</p>
-<p><code>DEPENDS</code> is the dependency graph of the bundle. <code>Prebuilt-Enable</code> walks it only for include paths and library search directories. There is no linkage field and no walk for <code>LINKLIBS</code>, <code>DEFINES</code> or <code>LINKFLAGS</code>. If png is in the bundle, zlib is in the bundle too. There are no version ranges, no optional dependencies, and no search for a package outside the bundle.</p>
+<p>Each package entry describes its own libraries, flags and paths. Direct dependencies are package names in <code>DEPENDS</code>; their usage is not copied into this entry. <code>LINKDEPENDS</code> describes the exported consumer link interface. Static providers export dependencies required to resolve their objects; shared providers export only requirements their consumers must additionally link, usually none. This contract applies to shared and static libraries alike. Multiple libraries of one package, such as OpenSSL's ssl and crypto, remain in that package's <code>LIBS</code> list.</p>
+<p><code>Prebuilt-Enable</code> imports the own metadata of a package and its bundle dependencies. It maps <code>DEPENDS</code> onto the common package interface without flattening the graph, and publishes <code>LINKDEPENDS</code> as <code>pkg.LINKDEPENDS</code>. Already selected providers and explicit usage hints are preserved. If png is in the bundle, zlib is in the bundle too. There are no version ranges or searches for a package outside the bundle.</p>
 <p>The file does not set <code>pkg.INCLUDES</code>. <code>Prebuilt-Enable</code> fills the common package variables from the manifest.</p>
 <p>Example:</p>
 <div class="fragment"><div class="line"># prebuilt.jam</div>
@@ -195,29 +196,35 @@ The prebuilt.jam Manifest</h1>
 <div class="line">prebuilt.PACKAGES = zlib png jpeg freetype openssl ;</div>
 <div class="line"> </div>
 <div class="line">prebuilt.zlib.LIBS     = zlib ;</div>
+<div class="line">prebuilt.zlib.LINKDEPENDS = ;</div>
 <div class="line">prebuilt.zlib.VERSION  = 1.3.1 ;</div>
 <div class="line"> </div>
 <div class="line">prebuilt.png.LIBS      = png16 ;</div>
 <div class="line">prebuilt.png.DEPENDS   = zlib ;</div>
+<div class="line">prebuilt.png.LINKDEPENDS = ;</div>
 <div class="line">prebuilt.png.VERSION   = 1.6.43 ;</div>
 <div class="line"> </div>
 <div class="line">prebuilt.jpeg.LIBS     = jpeg ;</div>
+<div class="line">prebuilt.jpeg.LINKDEPENDS = ;</div>
 <div class="line">prebuilt.jpeg.VERSION  = 3.0.3 ;</div>
 <div class="line"> </div>
 <div class="line">prebuilt.freetype.LIBS    = freetype ;</div>
 <div class="line">prebuilt.freetype.DEPENDS = png zlib ;</div>
+<div class="line">prebuilt.freetype.LINKDEPENDS = ;</div>
 <div class="line">prebuilt.freetype.VERSION = 2.13.2 ;</div>
 <div class="line"> </div>
 <div class="line">prebuilt.openssl.LIBS     = ssl crypto ;</div>
+<div class="line">prebuilt.openssl.LINKDEPENDS = ;</div>
 <div class="line">prebuilt.openssl.SYSLIBS  = crypt32 ws2_32 advapi32 user32 ;</div>
 <div class="line">prebuilt.openssl.VERSION  = 3.3.1 ;</div>
-</div><!-- fragment --><p>A macOS bundle uses a three-part <code>prebuilt.ID</code> such as <code>macos-arm64-clang</code>. The Windows <code>mdd</code> folder uses <code>prebuilt.ID</code> = windows-x64-msvc-mdd and different files on disk.</p>
+</div><!-- fragment --><p>This example assumes shared libraries with private package dependencies. For static PNG, use <code>prebuilt.png.LINKDEPENDS</code> = zlib ; instead. An empty link interface never falls back to <code>DEPENDS</code>. Regenerate bundles and build configurations when adopting this interface.</p>
+<p>A macOS bundle uses a three-part <code>prebuilt.ID</code> such as <code>macos-arm64-clang</code>. The Windows <code>mdd</code> folder uses <code>prebuilt.ID</code> = windows-x64-msvc-mdd and different files on disk.</p>
 <h1 class="doxsection"><a class="anchor" id="jam-prebuilt-page-Configure"></a>
 Configure Integration</h1>
 <p>Every package Configure rule takes the package name:</p>
 <pre class="fragment">*-Configure pkg
-</pre><p>It reads the current <code>pkg</code>.* flag values as hints. If any of those is set, pkg-config is skipped and the first link attempt uses the stored libraries. If all five are empty, pkg-config and name guessing run. On success the rule writes the five flags unmerged through <code>Package-Set*</code> (<code>LIBDIR</code> still raw, <code>LINKFLAGS</code> still extra flags), persists them with <code>Package-Configure</code>, and returns the package name. It does not set <code>pkg.TARGET</code>.</p>
-<p>Jamconfigure calls <code>Prebuilt-Import</code> root once after fetch. That binds the bundle. <code>Prebuilt-Enable</code> pkg fills still-empty <code>pkg</code>.* flag variables when the bundle lists that package. It leaves <code>pkg.TARGET</code> empty.</p>
+</pre><p>It reads the current <code>pkg</code>.* flag values and <code>pkg.DEPENDS</code> as hints. If any is set, pkg-config is skipped and direct compiler/linker probes use those requirements. Only when all five flag values and <code>DEPENDS</code> are empty is pkg-config queried. Its output is probed without additional manually declared package dependencies. Before this choice, <code>Package-Depends</code> reads only direct dependency declarations. <code>Package-Dependencies</code> expands them only in the direct probe path. pkg-config output and guessed include paths remain local candidates until a probe succeeds; rejected candidates do not affect the fallback or the stored package properties. On success the rule writes the five flags unmerged through <code>Package-Set*</code> (<code>LIBDIR</code> still raw, <code>LINKFLAGS</code> still extra flags), persists them with <code>Package-Configure</code>, and returns the package name. It does not set <code>pkg.TARGET</code>.</p>
+<p>Jamconfigure calls <code>Prebuilt-Import</code> root once after fetch. That binds the bundle. <code>Prebuilt-Enable</code> pkg fills still-empty <code>pkg</code>.* flag variables when the bundle lists that package, and does the same for its bundle dependencies. It also imports <code>pkg.DEPENDS</code>, publishes <code>pkg.LINKDEPENDS</code> including empty lists, and leaves <code>pkg.TARGET</code> empty. Configure probes include dependency requirements without copying them into the package's own values. <code>Package-Configure</code> persists the graph's separate package values, including dependencies without their own Pt-specific probe.</p>
 <p>zlib, png, jpeg and FreeType use independent <code>ifs</code>. Each package sets <code>WITH_BUILTIN_xxx</code> from its <code>--with-inline-xxx</code> option with <code>HasOption</code>. The probe runs only without that option; the builtin step runs only while <code>WITH_xxx</code> is empty:</p>
 <div class="fragment"><div class="line">Load zlib.jam ;</div>
 <div class="line"> </div>
@@ -239,30 +246,34 @@ Configure Integration</h1>
 <div class="line">}</div>
 <div class="line"> </div>
 <div class="line">Package-Status zlib ;</div>
-</div><!-- fragment --><p><code>Package-Status</code> always prints whether the package was found as <code>yes</code> or <code>no</code>, then the six variables. <code>*-Configure</code> and <code>Builtin-Configure</code> persist through <code>Package-Configure</code> when the package was found. A builtin package <code>Jamconfigure</code> publishes the six variables, including <code>pkg.TARGET</code>. <code>WITH_BUILTIN_xxx</code> only records the <code>--with-inline-xxx</code> option; <code>WITH_xxx</code> holds the result.</p>
+</div><!-- fragment --><p><code>Package-Status</code> prints whether the package was found, its own usage and both <code>DEPENDS</code> and <code>LINKDEPENDS</code>. <code>*-Configure</code> and <code>Builtin-Configure</code> persist through <code>Package-Configure</code> when the package was found. A builtin package <code>Jamconfigure</code> publishes the six variables, including <code>pkg.TARGET</code>, and both dependency lists. <code>WITH_BUILTIN_xxx</code> only records the <code>--with-inline-xxx</code> option; <code>WITH_xxx</code> holds the result.</p>
 <p>OpenSSL is package <code>openssl</code>, mbedTLS is package <code>mbedtls</code>. Jamconfigure selects the Pt-Ssl backend with sequential <code>if</code> !  steps: <code>--with-inline-openssl</code>, <code>--with-openssl</code>, <code>--with-inline-mbedtls</code>, <code>--with-mbedtls</code>, then default openssl, then default mbedtls, then <code>nossl</code>. Success sets <code>WITH_SSL</code> and <code>PT_SSL_IMPL</code>.</p>
-<p>Jamfiles do not mention <code>prebuilt.ROOT</code>. They read the accessors:</p>
-<div class="fragment"><div class="line">if [ Package-Includes png ]</div>
+<p>Consumer Jamfiles do not mention <code>prebuilt.ROOT</code>. They resolve one exported package list for includes, defines and linking, then read the accessors:</p>
+<div class="fragment"><div class="line">local deps = [ Package-LinkDependencies png jpeg freetype ] ;</div>
+<div class="line"> </div>
+<div class="line">if [ Package-Includes $(deps) ]</div>
 <div class="line">{</div>
-<div class="line">    SubDirHdrs [ Package-Includes png ] ;</div>
+<div class="line">  SubDirHdrs [ Package-Includes $(deps) ] ;</div>
 <div class="line">}</div>
 <div class="line"> </div>
-<div class="line">if [ Package-Defines png ]</div>
+<div class="line">if [ Package-Defines $(deps) ]</div>
 <div class="line">{</div>
-<div class="line">    SubDirC++Flags [ Package-Defines png ] ;</div>
+<div class="line">  SubDirC++Flags [ Package-Defines $(deps) ] ;</div>
 <div class="line">}</div>
 <div class="line"> </div>
-<div class="line">if [ Package-Target png ]</div>
+<div class="line">if [ Package-Target $(deps) ]</div>
 <div class="line">{</div>
-<div class="line">    LinkLibraries mylib : [ Package-Target png ] ;</div>
+<div class="line">  LinkLibraries mylib : [ Package-Target $(deps) ] ;</div>
 <div class="line">}</div>
 <div class="line"> </div>
-<div class="line">LinkLibs  mylib : [ Package-LinkLibs png ] ;</div>
-<div class="line">LinkFlags mylib : [ FLibPath [ Package-LibDir png ] ]</div>
-<div class="line">                  [ Package-LinkFlags png ] ;</div>
+<div class="line">LinkLibs  mylib : [ Package-LinkLibs $(deps) ] ;</div>
+<div class="line">LinkFlags mylib : [ FLibPath [ Package-LibDir $(deps) ] ]</div>
+<div class="line">          [ Package-LinkFlags $(deps) ] ;</div>
 </div><!-- fragment --><p><code>pkg.LIBDIR</code> is raw. The consumer applies <code>FLibPath</code> when passing it to <code>LinkFlags</code>.</p>
-<p>Include directories always cover dependent packages as well. <code>png.h</code> includes <code>zlib.h</code>, and a Jamfile can call <code>SubDirHdrs</code> [ Package-Includes png ] without adding zlib. <code>Prebuilt-Enable</code> walks <code>prebuilt</code>.&lt;pkg&gt;.DEPENDS for include directories and library search directories. <code>Prebuilt-Includes</code> freetype returns FreeType's include dirs plus png and zlib. <code>Prebuilt-LibDir</code> walks the same graph.</p>
-<p>Link lines take <code>LIBS</code>, <code>SYSLIBS</code> and <code>FRAMEWORKS</code> from the named package entry only. The entry is the complete public link line for this bundle. MSVC OpenSSL still needs <code>crypt32</code> <code>ws2_32</code> <code>advapi32</code> <code>user32</code> on the line (<code>prebuilt.openssl.SYSLIBS</code>).</p>
+<p><code>Package-Dependencies</code> returns the inputs and all transitive dependencies, each package once, with consumers before dependencies. Discovery order breaks ties; cycles and unknown package names are errors. For PNG and FreeType sharing zlib, the zlib package is included once after both consumers. <code>Package-LinkDependencies</code> uses only <code>LINKDEPENDS</code> with the same ordering and uniqueness. An empty exported interface stops private link propagation, but does not remove a package explicitly named as an input or reached through another exported path. Its exported direct dependencies must also be in <code>DEPENDS</code>. The usage getters accept package lists and read only their own properties without another graph walk. They preserve raw argument order and do not deduplicate linker tokens.</p>
+<p>For example <code>Package-Includes</code> png returns only PNG's include paths. Passing <code></code>[ Package-LinkDependencies png ] includes zlib's paths only when an exported dependency requires zlib. Provider builds and deployment use the complete graph from <code>Package-Dependencies</code>, including private dependencies. Each package has one selected provider. Already flattened external pkg-config output is not decomposed into packages; its embedded dependencies must not also be declared as separate graph edges.</p>
+<p>Link lines take <code>LIBS</code>, <code>SYSLIBS</code> and <code>FRAMEWORKS</code> from each package in the exported link graph. MSVC OpenSSL still needs <code>crypt32</code> <code>ws2_32</code> <code>advapi32</code> <code>user32</code> on the line (<code>prebuilt.openssl.SYSLIBS</code>).</p>
+<p><code>LinkLibraries</code>, <code>LinkLibs</code> and <code>LinkFlags</code> remain separate rules. Their toolset-specific ordering still controls the final line, especially when mixing builtin archives and external libraries or using positional linker flags.</p>
 <h1 class="doxsection"><a class="anchor" id="jam-prebuilt-page-API"></a>
 Jam Rules</h1>
 <p>The rules live in <code>jam/prebuilt.jam</code>, loaded once per project. The bundle file is <code>prebuilt.jam</code>. Toolset helpers stay in the project: <code>FLinkLibs</code>, <code>FIncludes</code>, <code>FDefines</code>, <code>FLibPath</code>.</p>
@@ -278,19 +289,19 @@ Jam Rules</h1>
 <li><code>Prebuilt-Import</code> ( root ) <br  />
  Binds the bundle at <code>root</code>, sets <code>prebuilt.ROOT</code>, includes <code>prebuilt.jam</code>, and exits if <code>prebuilt.VERSION</code> is not <code>1</code>. The caller invokes this once when a prebuilt folder is selected.</li>
 <li><code>Prebuilt-Enable</code> ( pkg ) <br  />
- Returns <code>pkg</code> when the loaded bundle lists it, empty otherwise. On success fills still-empty <code>pkg.INCLUDES</code>, <code>pkg.DEFINES</code>, <code>pkg.LINKLIBS</code>, <code>pkg.LIBDIR</code> and <code>pkg.LINKFLAGS</code>. Leaves <code>pkg.TARGET</code> empty.</li>
+ Returns <code>pkg</code> when the loaded bundle lists it, empty otherwise. On success fills still-empty <code>pkg.INCLUDES</code>, <code>pkg.DEFINES</code>, <code>pkg.LINKLIBS</code>, <code>pkg.LIBDIR</code>, <code>pkg.LINKFLAGS</code> and <code>pkg.DEPENDS</code> for it and its bundle dependencies, and publishes <code>pkg.LINKDEPENDS</code>, including empty lists. Preserves already selected providers and explicit hints. Leaves <code>pkg.TARGET</code> empty.</li>
 <li><code>Prebuilt-Has</code> ( pkg ) <br  />
  Returns <code>pkg</code> when it is listed in <code>prebuilt.PACKAGES</code>, empty otherwise.</li>
 <li><code>Prebuilt-Depends</code> ( packages + ) <br  />
  Walks <code>prebuilt</code>.&lt;pkg&gt;.DEPENDS without duplicates. Named packages first, dependencies last.</li>
 <li><code>Prebuilt-Includes</code> ( packages + ) <br  />
- Include directories of those packages and the packages they depend on. Always <code>$</code>(prebuilt.ROOT)//include, plus <code>prebuilt</code>.&lt;pkg&gt;.INCLUDES when set.</li>
+ Own include directories of the named packages only. Always <code>$</code>(prebuilt.ROOT)//include, plus <code>prebuilt</code>.&lt;pkg&gt;.INCLUDES when set.</li>
 <li><code>Prebuilt-Defines</code> ( packages + ) <br  />
  <code></code>[ FDefines $(prebuilt.&lt;pkg&gt;.DEFINES) ] for the named packages only.</li>
 <li><code>Prebuilt-LinkLibs</code> ( packages + ) <br  />
  <code>prebuilt</code>.&lt;pkg&gt;.LIBS, <code>SYSLIBS</code> and <code>FRAMEWORKS</code> of the named packages only. Always passed through <code>FLinkLibs</code>. Frameworks are appended as <code>-framework</code> name.</li>
 <li><code>Prebuilt-LibDir</code> ( packages + ) <br  />
- Always <code>$</code>(prebuilt.ROOT)//lib, plus <code>prebuilt</code>.&lt;pkg&gt;.LIBDIR when set, over the packages returned by <code>Prebuilt-Depends</code>.</li>
+ Always <code>$</code>(prebuilt.ROOT)//lib, plus <code>prebuilt</code>.&lt;pkg&gt;.LIBDIR when set, for the named packages only.</li>
 <li><code>Prebuilt-LinkFlags</code> ( packages + ) <br  />
  Extra flags from <code>prebuilt</code>.&lt;pkg&gt;.LINKFLAGS of the named packages only. Does not duplicate <code>FLibPath</code>; the caller adds that from <code>LIBDIR</code>.</li>
 <li><code>Prebuilt-Packages</code> <br  />
@@ -329,6 +340,7 @@ Deployment</h1>
 <div class="line">    }</div>
 <div class="line">}</div>
 </div><!-- fragment --><p>The copy lets a program run and be debugged from its build output. File names must be unique across the listed packages, because they end up in the same directory. For a smaller set, name the packages directly. To include packages that one of them depends on, use <code>local</code> packages = [ Prebuilt-Depends openssl ] ;.</p>
+<p>Deployment follows the complete <code>DEPENDS</code> graph, not <code>LINKDEPENDS</code>. Shared PNG and FreeType may omit zlib from their exported link interfaces, while zlib remains reachable for deployment. Runtime accessors read only the named packages' own <code>RUNTIME</code> entries and do not expand either graph. For mixed source/prebuilt providers, resolve the selected provider graph with <code>Package-Dependencies</code> before choosing runtime files from the prebuilt providers.</p>
 <p>An application that needs modules, such as OpenSSL providers, finds them with <code>Prebuilt-Lib</code> and <code>Prebuilt-Files</code>, and chooses the destination and search path itself:</p>
 <div class="fragment"><div class="line">local modules = [ Prebuilt-Files [ FDirName [ Prebuilt-Lib openssl ] ossl-modules ] ] ;</div>
 </div><!-- fragment --><dl class="section note"><dt>Note</dt><dd>Windows <code>mdd</code> is not redistributable. The debug CRT (<code>MSVCP*D</code>.dll, <code>VCRUNTIME*D</code>.dll) is not in the Visual C++ redistributable. Release products use <code>md</code>. Local debug builds may place <code>mdd</code> DLLs next to the executable.</dd></dl>
@@ -339,13 +351,14 @@ Creating Prebuilt Dependencies</h1>
 <ul>
 <li><code>meta/format</code>, <code>meta/version</code> and <code>meta/id</code>, one line each</li>
 <li>One directory per package: <code>/include</code>, <code>/lib</code>, <code>/bin</code> </li>
-<li><code>prebuilt.jam:</code> library names to <code>prebuilt</code>.&lt;pkg&gt;.LIBS, other packages in this bundle to <code>prebuilt</code>.&lt;pkg&gt;.DEPENDS, OS linker names to <code>prebuilt</code>.&lt;pkg&gt;.SYSLIBS, macOS frameworks to <code>prebuilt</code>.&lt;pkg&gt;.FRAMEWORKS, extra include dirs to <code>prebuilt</code>.&lt;pkg&gt;.INCLUDES</li>
+<li><code>prebuilt.jam:</code> library names to <code>prebuilt</code>.&lt;pkg&gt;.LIBS, other packages in this bundle to <code>prebuilt</code>.&lt;pkg&gt;.DEPENDS, exported link dependencies to <code>prebuilt</code>.&lt;pkg&gt;.LINKDEPENDS, OS linker names to <code>prebuilt</code>.&lt;pkg&gt;.SYSLIBS, macOS frameworks to <code>prebuilt</code>.&lt;pkg&gt;.FRAMEWORKS, extra include dirs to <code>prebuilt</code>.&lt;pkg&gt;.INCLUDES</li>
 <li>Complete <code>lib/</code> and <code>bin/</code> directories, without sorting or moving files</li>
 <li>Do not emit <code>pkg.INCLUDES</code> / <code>pkg.LINKLIBS</code> from the generator; <code>Prebuilt-Enable</code> fills those from the layout</li>
 <li>Windows: two archives, <code>windows-x64-msvc-md</code> and <code>windows-x64-msvc-mdd</code> </li>
 <li>macOS / Linux: one folder name without a runtime suffix until a second variant exists</li>
-<li>Check: <code>zlib/include/zlib.h</code>, <code>zlib/lib/zlib.lib</code> or <code>libz.a</code>, <code>bin/</code> when shared, <code>meta/format</code>, <code>prebuilt.jam</code>, no version directories, no absolute machine paths </li>
+<li>Check: <code>zlib/include/zlib.h</code>, <code>zlib/lib/zlib.lib</code> or <code>libz.a</code>, <code>bin/</code> when shared, <code>meta/format</code>, <code>prebuilt.jam</code>, no version directories, no absolute machine paths</li>
 </ul>
+<p>The Conan deployer derives <code>LINKDEPENDS</code> from package types and the <code>transitive_libs</code> requirement trait. Explicit link-visibility declarations take precedence. Otherwise static and header-library providers forward their required link dependencies, while shared providers do not forward private dependencies. The generator does not infer linkage from <code>RUNTIME</code> or from <code></code>.lib filenames, which can name either static or import libraries. It emits a <code>LINKDEPENDS</code> assignment for every exported package, even when empty. </p>
 </div></div><!-- contents -->
 </div><!-- PageDoc -->
 <!-- HTML footer for doxygen 1.18.0-->
