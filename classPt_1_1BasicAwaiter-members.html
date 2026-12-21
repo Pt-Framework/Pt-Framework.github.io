@@ -21,15 +21,15 @@
 <div class="pt-dim"><label for="pt-toc-toggle">Close menu</label></div>
 <nav class="pt-toc" id="pt-toc" aria-label="Site menu">
   <div class="pt-toc-inner">
-    <div class="pt-toc-heading">Start</div>
+    <a class="pt-toc-heading" href="index.html">About</a>
     <a href="downloads.html">Download</a>
-    <a href="docs.html#getting-started">Getting Started</a>
     <a href="license.html">License</a>
-    <div class="pt-toc-heading">Reference</div>
-    <a href="docs.html#jam">Jam Build Tool</a>
+    <a href="https://github.com/Pt-Framework/Pt">GitHub</a>
+    <a class="pt-toc-heading" href="docs.html">Documentation</a>
     <a href="classes.html">Class Index</a>
     <a href="namespaces.html">Namespaces</a>
     <a href="topics.html">Modules</a>
+    <a href="docs.html#jam">Jam Build Tool</a>
   </div>
 </nav>
 <header class="pt-header">
@@ -82,11 +82,13 @@ document.addEventListener('DOMContentLoaded', codefold.init);
   <tr class="even"><td class="entry"><a class="el" href="classPt_1_1AwaiterBase.html#acd082e2824e1a3ed713dc7fbb562c2be">AwaiterBase</a>()=default</td><td class="entry"><a class="el" href="classPt_1_1AwaiterBase.html">AwaiterBase</a></td><td class="entry"><span class="mlabel">protected</span></td></tr>
   <tr class="odd"><td class="entry"><a class="el" href="classPt_1_1AwaiterBase.html#a6c3991226b04556b5feafe4962d8c408">AwaiterBase</a>(const AwaiterBase &amp;)=delete</td><td class="entry"><a class="el" href="classPt_1_1AwaiterBase.html">AwaiterBase</a></td><td class="entry"><span class="mlabel">protected</span></td></tr>
   <tr class="even"><td class="entry"><a class="el" href="classPt_1_1Awaiter.html#a74f085a8831b0100cd85229d3d226114">cancel</a>() override</td><td class="entry"><a class="el" href="classPt_1_1Awaiter.html">Awaiter</a></td><td class="entry"><span class="mlabel">virtual</span></td></tr>
-  <tr class="odd"><td class="entry"><a class="el" href="classPt_1_1Awaiter.html#a85f332c45005037f9bbcb58a39f5ef82">onBegin</a>()=0</td><td class="entry"><a class="el" href="classPt_1_1Awaiter.html">Awaiter</a></td><td class="entry"><span class="mlabel">protected</span><span class="mlabel">pure virtual</span></td></tr>
-  <tr class="even"><td class="entry"><a class="el" href="classPt_1_1Awaiter.html#a5c669ec9685e2b6d83321fe70c660156">onCancel</a>()=0</td><td class="entry"><a class="el" href="classPt_1_1Awaiter.html">Awaiter</a></td><td class="entry"><span class="mlabel">protected</span><span class="mlabel">pure virtual</span></td></tr>
-  <tr class="odd"><td class="entry"><a class="el" href="classPt_1_1BasicAwaiter.html#a5986fa76a2f68d1c8b8bc19054c368fc">onReady</a>()=0</td><td class="entry"><a class="el" href="classPt_1_1BasicAwaiter.html">BasicAwaiter&lt; R &gt;</a></td><td class="entry"><span class="mlabel">protected</span><span class="mlabel">pure virtual</span></td></tr>
-  <tr class="even"><td class="entry"><a class="el" href="classPt_1_1AwaiterBase.html#a3b89fd4418605a8742e62fec1f37abc4">operator=</a>(const AwaiterBase &amp;)=delete</td><td class="entry"><a class="el" href="classPt_1_1AwaiterBase.html">AwaiterBase</a></td><td class="entry"><span class="mlabel">protected</span></td></tr>
-  <tr class="odd"><td class="entry"><a class="el" href="classPt_1_1Awaiter.html#aa70e4661651376db02803dde8117e8e0">setReady</a>()</td><td class="entry"><a class="el" href="classPt_1_1Awaiter.html">Awaiter</a></td><td class="entry"><span class="mlabel">protected</span></td></tr>
+  <tr class="odd"><td class="entry"><a class="el" href="classPt_1_1Awaiter.html#a0be876dfd0734f16594afae2758c07dd">isPending</a>() const</td><td class="entry"><a class="el" href="classPt_1_1Awaiter.html">Awaiter</a></td><td class="entry"><span class="mlabel">protected</span></td></tr>
+  <tr class="even"><td class="entry"><a class="el" href="classPt_1_1Awaiter.html#a85f332c45005037f9bbcb58a39f5ef82">onBegin</a>()=0</td><td class="entry"><a class="el" href="classPt_1_1Awaiter.html">Awaiter</a></td><td class="entry"><span class="mlabel">protected</span><span class="mlabel">pure virtual</span></td></tr>
+  <tr class="odd"><td class="entry"><a class="el" href="classPt_1_1Awaiter.html#a5c669ec9685e2b6d83321fe70c660156">onCancel</a>()=0</td><td class="entry"><a class="el" href="classPt_1_1Awaiter.html">Awaiter</a></td><td class="entry"><span class="mlabel">protected</span><span class="mlabel">pure virtual</span></td></tr>
+  <tr class="even"><td class="entry"><a class="el" href="classPt_1_1BasicAwaiter.html#a5986fa76a2f68d1c8b8bc19054c368fc">onReady</a>()=0</td><td class="entry"><a class="el" href="classPt_1_1BasicAwaiter.html">BasicAwaiter&lt; R &gt;</a></td><td class="entry"><span class="mlabel">protected</span><span class="mlabel">pure virtual</span></td></tr>
+  <tr class="odd"><td class="entry"><a class="el" href="classPt_1_1AwaiterBase.html#a3b89fd4418605a8742e62fec1f37abc4">operator=</a>(const AwaiterBase &amp;)=delete</td><td class="entry"><a class="el" href="classPt_1_1AwaiterBase.html">AwaiterBase</a></td><td class="entry"><span class="mlabel">protected</span></td></tr>
+  <tr class="even"><td class="entry"><a class="el" href="classPt_1_1Awaiter.html#a4fd0fa43d212f9effc3366b8bce40fb5">release</a>() noexcept</td><td class="entry"><a class="el" href="classPt_1_1Awaiter.html">Awaiter</a></td><td class="entry"><span class="mlabel">protected</span></td></tr>
+  <tr class="odd"><td class="entry"><a class="el" href="classPt_1_1Awaiter.html#a4d26e8ce52c2776d6554b9ad1d4db534">setReady</a>() noexcept</td><td class="entry"><a class="el" href="classPt_1_1Awaiter.html">Awaiter</a></td><td class="entry"><span class="mlabel">protected</span></td></tr>
   <tr class="even"><td class="entry"><a class="el" href="classPt_1_1AwaiterBase.html#abc6e1b477daaa44a9218ead9cb2163d9">~AwaiterBase</a>()=default</td><td class="entry"><a class="el" href="classPt_1_1AwaiterBase.html">AwaiterBase</a></td><td class="entry"><span class="mlabel">protected</span><span class="mlabel">virtual</span></td></tr>
 </table></div><!-- contents -->
 <!-- HTML footer for doxygen 1.18.0-->

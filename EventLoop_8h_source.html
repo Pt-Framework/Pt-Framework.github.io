@@ -21,15 +21,15 @@
 <div class="pt-dim"><label for="pt-toc-toggle">Close menu</label></div>
 <nav class="pt-toc" id="pt-toc" aria-label="Site menu">
   <div class="pt-toc-inner">
-    <div class="pt-toc-heading">Start</div>
+    <a class="pt-toc-heading" href="index.html">About</a>
     <a href="downloads.html">Download</a>
-    <a href="docs.html#getting-started">Getting Started</a>
     <a href="license.html">License</a>
-    <div class="pt-toc-heading">Reference</div>
-    <a href="docs.html#jam">Jam Build Tool</a>
+    <a href="https://github.com/Pt-Framework/Pt">GitHub</a>
+    <a class="pt-toc-heading" href="docs.html">Documentation</a>
     <a href="classes.html">Class Index</a>
     <a href="namespaces.html">Namespaces</a>
     <a href="topics.html">Modules</a>
+    <a href="docs.html#jam">Jam Build Tool</a>
   </div>
 </nav>
 <header class="pt-header">
@@ -299,7 +299,7 @@ document.addEventListener('DOMContentLoaded', codefold.init);
 <div class="foldopen" id="foldopen00280" data-start="{" data-end="}">
 <div class="line"><a id="l00280" name="l00280"></a><span class="lineno"><a class="line" href="classPt_1_1System_1_1AsyncYield.html#af26b183a2c5c4eca45ef4b797140b223">  280</a></span>        <span class="keywordtype">void</span> <a class="code hl_function" href="classPt_1_1System_1_1AsyncYield.html#af26b183a2c5c4eca45ef4b797140b223">onCancel</a>()<span class="keyword"> override</span></div>
 <div class="line"><a id="l00281" name="l00281"></a><span class="lineno">  281</span><span class="keyword">        </span>{</div>
-<div class="line"><a id="l00282" name="l00282"></a><span class="lineno">  282</span>            _handle = <span class="keyword">nullptr</span>;</div>
+<div class="line"><a id="l00282" name="l00282"></a><span class="lineno">  282</span>            <a class="code hl_function" href="classPt_1_1Awaiter.html#a4fd0fa43d212f9effc3366b8bce40fb5">release</a>();</div>
 <div class="line"><a id="l00283" name="l00283"></a><span class="lineno">  283</span>        }</div>
 </div>
 <div class="line"><a id="l00284" name="l00284"></a><span class="lineno">  284</span> </div>
@@ -316,7 +316,7 @@ document.addEventListener('DOMContentLoaded', codefold.init);
 <div class="foldopen" id="foldopen00291" data-start="{" data-end="}">
 <div class="line"><a id="l00291" name="l00291"></a><span class="lineno"><a class="line" href="classPt_1_1System_1_1AsyncYield.html#ab7f167f65c9754bc47a0a6086d54ced0">  291</a></span>        <span class="keywordtype">bool</span> <a class="code hl_function" href="classPt_1_1System_1_1AsyncYield.html#ab7f167f65c9754bc47a0a6086d54ced0">onRun</a>()<span class="keyword"> override</span></div>
 <div class="line"><a id="l00292" name="l00292"></a><span class="lineno">  292</span><span class="keyword">        </span>{</div>
-<div class="line"><a id="l00293" name="l00293"></a><span class="lineno">  293</span>            this-&gt;<a class="code hl_function" href="classPt_1_1Awaiter.html#aa70e4661651376db02803dde8117e8e0">setReady</a>();</div>
+<div class="line"><a id="l00293" name="l00293"></a><span class="lineno">  293</span>            this-&gt;<a class="code hl_function" href="classPt_1_1Awaiter.html#a4d26e8ce52c2776d6554b9ad1d4db534">setReady</a>();</div>
 <div class="line"><a id="l00294" name="l00294"></a><span class="lineno">  294</span>            <span class="keywordflow">return</span> <span class="keyword">true</span>;</div>
 <div class="line"><a id="l00295" name="l00295"></a><span class="lineno">  295</span>        }</div>
 </div>
@@ -338,8 +338,9 @@ document.addEventListener('DOMContentLoaded', codefold.init);
 <div class="line"><a id="l00308" name="l00308"></a><span class="lineno">  308</span> </div>
 <div class="line"><a id="l00309" name="l00309"></a><span class="lineno">  309</span><span class="preprocessor">#endif </span><span class="comment">// PT_SYSTEM_EVENTLOOP_H</span></div>
 <div class="ttc" id="aclassPt_1_1Allocator_html"><div class="ttname"><a href="classPt_1_1Allocator.html">Pt::Allocator</a></div><div class="ttdoc">Allocator interface.</div><div class="ttdef"><b>Definition</b> Allocator.h:82</div></div>
-<div class="ttc" id="aclassPt_1_1Awaiter_html"><div class="ttname"><a href="classPt_1_1Awaiter.html">Pt::Awaiter</a></div><div class="ttdoc">Provides the base class for I/O-driven co_await-able operations.</div><div class="ttdef"><b>Definition</b> Coroutine.h:126</div></div>
-<div class="ttc" id="aclassPt_1_1Awaiter_html_aa70e4661651376db02803dde8117e8e0"><div class="ttname"><a href="classPt_1_1Awaiter.html#aa70e4661651376db02803dde8117e8e0">Pt::Awaiter::setReady</a></div><div class="ttdeci">void setReady()</div><div class="ttdoc">Resumes the waiting coroutine.</div><div class="ttdef"><b>Definition</b> Coroutine.h:162</div></div>
+<div class="ttc" id="aclassPt_1_1Awaiter_html"><div class="ttname"><a href="classPt_1_1Awaiter.html">Pt::Awaiter</a></div><div class="ttdoc">Provides the base class for I/O-driven co_await-able operations.</div><div class="ttdef"><b>Definition</b> Coroutine.h:142</div></div>
+<div class="ttc" id="aclassPt_1_1Awaiter_html_a4d26e8ce52c2776d6554b9ad1d4db534"><div class="ttname"><a href="classPt_1_1Awaiter.html#a4d26e8ce52c2776d6554b9ad1d4db534">Pt::Awaiter::setReady</a></div><div class="ttdeci">void setReady() noexcept</div><div class="ttdoc">Resumes the waiting coroutine.</div><div class="ttdef"><b>Definition</b> Coroutine.h:199</div></div>
+<div class="ttc" id="aclassPt_1_1Awaiter_html_a4fd0fa43d212f9effc3366b8bce40fb5"><div class="ttname"><a href="classPt_1_1Awaiter.html#a4fd0fa43d212f9effc3366b8bce40fb5">Pt::Awaiter::release</a></div><div class="ttdeci">void release() noexcept</div><div class="ttdoc">Drops the waiting coroutine without resuming it.</div><div class="ttdef"><b>Definition</b> Coroutine.h:189</div></div>
 <div class="ttc" id="aclassPt_1_1Connectable_html_aa815fa1cbb90aee181344ec4ee90f84a"><div class="ttname"><a href="classPt_1_1Connectable.html#aa815fa1cbb90aee181344ec4ee90f84a">Pt::Connectable::Connectable</a></div><div class="ttdeci">Connectable()</div><div class="ttdoc">Default constructor.</div></div>
 <div class="ttc" id="aclassPt_1_1Event_html"><div class="ttname"><a href="classPt_1_1Event.html">Pt::Event</a></div><div class="ttdoc">Base class for typed events.</div><div class="ttdef"><b>Definition</b> Event.h:66</div></div>
 <div class="ttc" id="aclassPt_1_1Signal_html"><div class="ttname"><a href="classPt_1_1Signal.html">Pt::Signal</a></div><div class="ttdoc">Multicast Signal to call multiple slots.</div><div class="ttdef"><b>Definition</b> Signal.h:190</div></div>

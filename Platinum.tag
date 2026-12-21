@@ -1886,17 +1886,31 @@
       <arglist>() override</arglist>
     </member>
     <member kind="function" protection="protected">
+      <type>bool</type>
+      <name>isPending</name>
+      <anchorfile>classPt_1_1Awaiter.html</anchorfile>
+      <anchor>a0be876dfd0734f16594afae2758c07dd</anchor>
+      <arglist>() const</arglist>
+    </member>
+    <member kind="function" protection="protected">
+      <type>void</type>
+      <name>release</name>
+      <anchorfile>classPt_1_1Awaiter.html</anchorfile>
+      <anchor>a4fd0fa43d212f9effc3366b8bce40fb5</anchor>
+      <arglist>() noexcept</arglist>
+    </member>
+    <member kind="function" protection="protected">
       <type>void</type>
       <name>setReady</name>
       <anchorfile>classPt_1_1Awaiter.html</anchorfile>
-      <anchor>aa70e4661651376db02803dde8117e8e0</anchor>
-      <arglist>()</arglist>
+      <anchor>a4d26e8ce52c2776d6554b9ad1d4db534</anchor>
+      <arglist>() noexcept</arglist>
     </member>
   </compound>
   <compound kind="class">
     <name>Pt::Db::AsyncBegin</name>
     <filename>classPt_1_1Db_1_1AsyncBegin.html</filename>
-    <base>ConnectionAwaiter</base>
+    <base>TransactionAwaiter</base>
     <member kind="function">
       <type>bool</type>
       <name>await_ready</name>
@@ -1921,16 +1935,30 @@
     <member kind="function" protection="protected">
       <type>void</type>
       <name>onCancel</name>
-      <anchorfile>classPt_1_1Db_1_1ConnectionAwaiter.html</anchorfile>
-      <anchor>af26b183a2c5c4eca45ef4b797140b223</anchor>
-      <arglist>() override</arglist>
+      <anchorfile>classPt_1_1Db_1_1TransactionAwaiter.html</anchorfile>
+      <anchor>a62c7faef17a297248b2fb2df1a41a923</anchor>
+      <arglist>() noexcept override</arglist>
+    </member>
+    <member kind="function" protection="protected">
+      <type>bool</type>
+      <name>isPending</name>
+      <anchorfile>classPt_1_1Awaiter.html</anchorfile>
+      <anchor>a0be876dfd0734f16594afae2758c07dd</anchor>
+      <arglist>() const</arglist>
+    </member>
+    <member kind="function" protection="protected">
+      <type>void</type>
+      <name>release</name>
+      <anchorfile>classPt_1_1Awaiter.html</anchorfile>
+      <anchor>a4fd0fa43d212f9effc3366b8bce40fb5</anchor>
+      <arglist>() noexcept</arglist>
     </member>
     <member kind="function" protection="protected">
       <type>void</type>
       <name>setReady</name>
       <anchorfile>classPt_1_1Awaiter.html</anchorfile>
-      <anchor>aa70e4661651376db02803dde8117e8e0</anchor>
-      <arglist>()</arglist>
+      <anchor>a4d26e8ce52c2776d6554b9ad1d4db534</anchor>
+      <arglist>() noexcept</arglist>
     </member>
   </compound>
   <compound kind="class">
@@ -2054,17 +2082,31 @@
       <arglist>() override</arglist>
     </member>
     <member kind="function" protection="protected">
+      <type>bool</type>
+      <name>isPending</name>
+      <anchorfile>classPt_1_1Awaiter.html</anchorfile>
+      <anchor>a0be876dfd0734f16594afae2758c07dd</anchor>
+      <arglist>() const</arglist>
+    </member>
+    <member kind="function" protection="protected">
+      <type>void</type>
+      <name>release</name>
+      <anchorfile>classPt_1_1Awaiter.html</anchorfile>
+      <anchor>a4fd0fa43d212f9effc3366b8bce40fb5</anchor>
+      <arglist>() noexcept</arglist>
+    </member>
+    <member kind="function" protection="protected">
       <type>void</type>
       <name>setReady</name>
       <anchorfile>classPt_1_1Awaiter.html</anchorfile>
-      <anchor>aa70e4661651376db02803dde8117e8e0</anchor>
-      <arglist>()</arglist>
+      <anchor>a4d26e8ce52c2776d6554b9ad1d4db534</anchor>
+      <arglist>() noexcept</arglist>
     </member>
   </compound>
   <compound kind="class">
     <name>Pt::Db::AsyncCommit</name>
     <filename>classPt_1_1Db_1_1AsyncCommit.html</filename>
-    <base>ConnectionAwaiter</base>
+    <base>TransactionAwaiter</base>
     <member kind="function">
       <type>bool</type>
       <name>await_ready</name>
@@ -2089,16 +2131,30 @@
     <member kind="function" protection="protected">
       <type>void</type>
       <name>onCancel</name>
-      <anchorfile>classPt_1_1Db_1_1ConnectionAwaiter.html</anchorfile>
-      <anchor>af26b183a2c5c4eca45ef4b797140b223</anchor>
-      <arglist>() override</arglist>
+      <anchorfile>classPt_1_1Db_1_1TransactionAwaiter.html</anchorfile>
+      <anchor>a62c7faef17a297248b2fb2df1a41a923</anchor>
+      <arglist>() noexcept override</arglist>
+    </member>
+    <member kind="function" protection="protected">
+      <type>bool</type>
+      <name>isPending</name>
+      <anchorfile>classPt_1_1Awaiter.html</anchorfile>
+      <anchor>a0be876dfd0734f16594afae2758c07dd</anchor>
+      <arglist>() const</arglist>
+    </member>
+    <member kind="function" protection="protected">
+      <type>void</type>
+      <name>release</name>
+      <anchorfile>classPt_1_1Awaiter.html</anchorfile>
+      <anchor>a4fd0fa43d212f9effc3366b8bce40fb5</anchor>
+      <arglist>() noexcept</arglist>
     </member>
     <member kind="function" protection="protected">
       <type>void</type>
       <name>setReady</name>
       <anchorfile>classPt_1_1Awaiter.html</anchorfile>
-      <anchor>aa70e4661651376db02803dde8117e8e0</anchor>
-      <arglist>()</arglist>
+      <anchor>a4d26e8ce52c2776d6554b9ad1d4db534</anchor>
+      <arglist>() noexcept</arglist>
     </member>
   </compound>
   <compound kind="class">
@@ -2134,11 +2190,25 @@
       <arglist>() override</arglist>
     </member>
     <member kind="function" protection="protected">
+      <type>bool</type>
+      <name>isPending</name>
+      <anchorfile>classPt_1_1Awaiter.html</anchorfile>
+      <anchor>a0be876dfd0734f16594afae2758c07dd</anchor>
+      <arglist>() const</arglist>
+    </member>
+    <member kind="function" protection="protected">
+      <type>void</type>
+      <name>release</name>
+      <anchorfile>classPt_1_1Awaiter.html</anchorfile>
+      <anchor>a4fd0fa43d212f9effc3366b8bce40fb5</anchor>
+      <arglist>() noexcept</arglist>
+    </member>
+    <member kind="function" protection="protected">
       <type>void</type>
       <name>setReady</name>
       <anchorfile>classPt_1_1Awaiter.html</anchorfile>
-      <anchor>aa70e4661651376db02803dde8117e8e0</anchor>
-      <arglist>()</arglist>
+      <anchor>a4d26e8ce52c2776d6554b9ad1d4db534</anchor>
+      <arglist>() noexcept</arglist>
     </member>
   </compound>
   <compound kind="class">
@@ -2174,11 +2244,25 @@
       <arglist>() override</arglist>
     </member>
     <member kind="function" protection="protected">
+      <type>bool</type>
+      <name>isPending</name>
+      <anchorfile>classPt_1_1Awaiter.html</anchorfile>
+      <anchor>a0be876dfd0734f16594afae2758c07dd</anchor>
+      <arglist>() const</arglist>
+    </member>
+    <member kind="function" protection="protected">
+      <type>void</type>
+      <name>release</name>
+      <anchorfile>classPt_1_1Awaiter.html</anchorfile>
+      <anchor>a4fd0fa43d212f9effc3366b8bce40fb5</anchor>
+      <arglist>() noexcept</arglist>
+    </member>
+    <member kind="function" protection="protected">
       <type>void</type>
       <name>setReady</name>
       <anchorfile>classPt_1_1Awaiter.html</anchorfile>
-      <anchor>aa70e4661651376db02803dde8117e8e0</anchor>
-      <arglist>()</arglist>
+      <anchor>a4d26e8ce52c2776d6554b9ad1d4db534</anchor>
+      <arglist>() noexcept</arglist>
     </member>
   </compound>
   <compound kind="class">
@@ -2214,17 +2298,31 @@
       <arglist>() override</arglist>
     </member>
     <member kind="function" protection="protected">
+      <type>bool</type>
+      <name>isPending</name>
+      <anchorfile>classPt_1_1Awaiter.html</anchorfile>
+      <anchor>a0be876dfd0734f16594afae2758c07dd</anchor>
+      <arglist>() const</arglist>
+    </member>
+    <member kind="function" protection="protected">
+      <type>void</type>
+      <name>release</name>
+      <anchorfile>classPt_1_1Awaiter.html</anchorfile>
+      <anchor>a4fd0fa43d212f9effc3366b8bce40fb5</anchor>
+      <arglist>() noexcept</arglist>
+    </member>
+    <member kind="function" protection="protected">
       <type>void</type>
       <name>setReady</name>
       <anchorfile>classPt_1_1Awaiter.html</anchorfile>
-      <anchor>aa70e4661651376db02803dde8117e8e0</anchor>
-      <arglist>()</arglist>
+      <anchor>a4d26e8ce52c2776d6554b9ad1d4db534</anchor>
+      <arglist>() noexcept</arglist>
     </member>
   </compound>
   <compound kind="class">
     <name>Pt::Db::AsyncRollback</name>
     <filename>classPt_1_1Db_1_1AsyncRollback.html</filename>
-    <base>ConnectionAwaiter</base>
+    <base>TransactionAwaiter</base>
     <member kind="function">
       <type>bool</type>
       <name>await_ready</name>
@@ -2249,16 +2347,30 @@
     <member kind="function" protection="protected">
       <type>void</type>
       <name>onCancel</name>
-      <anchorfile>classPt_1_1Db_1_1ConnectionAwaiter.html</anchorfile>
-      <anchor>af26b183a2c5c4eca45ef4b797140b223</anchor>
-      <arglist>() override</arglist>
+      <anchorfile>classPt_1_1Db_1_1TransactionAwaiter.html</anchorfile>
+      <anchor>a62c7faef17a297248b2fb2df1a41a923</anchor>
+      <arglist>() noexcept override</arglist>
+    </member>
+    <member kind="function" protection="protected">
+      <type>bool</type>
+      <name>isPending</name>
+      <anchorfile>classPt_1_1Awaiter.html</anchorfile>
+      <anchor>a0be876dfd0734f16594afae2758c07dd</anchor>
+      <arglist>() const</arglist>
+    </member>
+    <member kind="function" protection="protected">
+      <type>void</type>
+      <name>release</name>
+      <anchorfile>classPt_1_1Awaiter.html</anchorfile>
+      <anchor>a4fd0fa43d212f9effc3366b8bce40fb5</anchor>
+      <arglist>() noexcept</arglist>
     </member>
     <member kind="function" protection="protected">
       <type>void</type>
       <name>setReady</name>
       <anchorfile>classPt_1_1Awaiter.html</anchorfile>
-      <anchor>aa70e4661651376db02803dde8117e8e0</anchor>
-      <arglist>()</arglist>
+      <anchor>a4d26e8ce52c2776d6554b9ad1d4db534</anchor>
+      <arglist>() noexcept</arglist>
     </member>
   </compound>
   <compound kind="class">
@@ -2294,11 +2406,25 @@
       <arglist>() override</arglist>
     </member>
     <member kind="function" protection="protected">
+      <type>bool</type>
+      <name>isPending</name>
+      <anchorfile>classPt_1_1Awaiter.html</anchorfile>
+      <anchor>a0be876dfd0734f16594afae2758c07dd</anchor>
+      <arglist>() const</arglist>
+    </member>
+    <member kind="function" protection="protected">
+      <type>void</type>
+      <name>release</name>
+      <anchorfile>classPt_1_1Awaiter.html</anchorfile>
+      <anchor>a4fd0fa43d212f9effc3366b8bce40fb5</anchor>
+      <arglist>() noexcept</arglist>
+    </member>
+    <member kind="function" protection="protected">
       <type>void</type>
       <name>setReady</name>
       <anchorfile>classPt_1_1Awaiter.html</anchorfile>
-      <anchor>aa70e4661651376db02803dde8117e8e0</anchor>
-      <arglist>()</arglist>
+      <anchor>a4d26e8ce52c2776d6554b9ad1d4db534</anchor>
+      <arglist>() noexcept</arglist>
     </member>
   </compound>
   <compound kind="class">
@@ -2342,11 +2468,25 @@
       <arglist>() override</arglist>
     </member>
     <member kind="function" protection="protected">
+      <type>bool</type>
+      <name>isPending</name>
+      <anchorfile>classPt_1_1Awaiter.html</anchorfile>
+      <anchor>a0be876dfd0734f16594afae2758c07dd</anchor>
+      <arglist>() const</arglist>
+    </member>
+    <member kind="function" protection="protected">
+      <type>void</type>
+      <name>release</name>
+      <anchorfile>classPt_1_1Awaiter.html</anchorfile>
+      <anchor>a4fd0fa43d212f9effc3366b8bce40fb5</anchor>
+      <arglist>() noexcept</arglist>
+    </member>
+    <member kind="function" protection="protected">
       <type>void</type>
       <name>setReady</name>
       <anchorfile>classPt_1_1Awaiter.html</anchorfile>
-      <anchor>aa70e4661651376db02803dde8117e8e0</anchor>
-      <arglist>()</arglist>
+      <anchor>a4d26e8ce52c2776d6554b9ad1d4db534</anchor>
+      <arglist>() noexcept</arglist>
     </member>
   </compound>
   <compound kind="class">
@@ -2411,11 +2551,25 @@
       <arglist>() override</arglist>
     </member>
     <member kind="function" protection="protected">
+      <type>bool</type>
+      <name>isPending</name>
+      <anchorfile>classPt_1_1Awaiter.html</anchorfile>
+      <anchor>a0be876dfd0734f16594afae2758c07dd</anchor>
+      <arglist>() const</arglist>
+    </member>
+    <member kind="function" protection="protected">
+      <type>void</type>
+      <name>release</name>
+      <anchorfile>classPt_1_1Awaiter.html</anchorfile>
+      <anchor>a4fd0fa43d212f9effc3366b8bce40fb5</anchor>
+      <arglist>() noexcept</arglist>
+    </member>
+    <member kind="function" protection="protected">
       <type>void</type>
       <name>setReady</name>
       <anchorfile>classPt_1_1Awaiter.html</anchorfile>
-      <anchor>aa70e4661651376db02803dde8117e8e0</anchor>
-      <arglist>()</arglist>
+      <anchor>a4d26e8ce52c2776d6554b9ad1d4db534</anchor>
+      <arglist>() noexcept</arglist>
     </member>
   </compound>
   <compound kind="class">
@@ -3467,11 +3621,25 @@
       <arglist>()</arglist>
     </member>
     <member kind="function" protection="protected">
+      <type>bool</type>
+      <name>isPending</name>
+      <anchorfile>classPt_1_1Awaiter.html</anchorfile>
+      <anchor>a0be876dfd0734f16594afae2758c07dd</anchor>
+      <arglist>() const</arglist>
+    </member>
+    <member kind="function" protection="protected">
+      <type>void</type>
+      <name>release</name>
+      <anchorfile>classPt_1_1Awaiter.html</anchorfile>
+      <anchor>a4fd0fa43d212f9effc3366b8bce40fb5</anchor>
+      <arglist>() noexcept</arglist>
+    </member>
+    <member kind="function" protection="protected">
       <type>void</type>
       <name>setReady</name>
       <anchorfile>classPt_1_1Awaiter.html</anchorfile>
-      <anchor>aa70e4661651376db02803dde8117e8e0</anchor>
-      <arglist>()</arglist>
+      <anchor>a4d26e8ce52c2776d6554b9ad1d4db534</anchor>
+      <arglist>() noexcept</arglist>
     </member>
     <member kind="function" protection="protected" virtualness="pure">
       <type>virtual void</type>
@@ -3978,11 +4146,25 @@
       <arglist>()=0</arglist>
     </member>
     <member kind="function" protection="protected">
+      <type>bool</type>
+      <name>isPending</name>
+      <anchorfile>classPt_1_1Awaiter.html</anchorfile>
+      <anchor>a0be876dfd0734f16594afae2758c07dd</anchor>
+      <arglist>() const</arglist>
+    </member>
+    <member kind="function" protection="protected">
+      <type>void</type>
+      <name>release</name>
+      <anchorfile>classPt_1_1Awaiter.html</anchorfile>
+      <anchor>a4fd0fa43d212f9effc3366b8bce40fb5</anchor>
+      <arglist>() noexcept</arglist>
+    </member>
+    <member kind="function" protection="protected">
       <type>void</type>
       <name>setReady</name>
       <anchorfile>classPt_1_1Awaiter.html</anchorfile>
-      <anchor>aa70e4661651376db02803dde8117e8e0</anchor>
-      <arglist>()</arglist>
+      <anchor>a4d26e8ce52c2776d6554b9ad1d4db534</anchor>
+      <arglist>() noexcept</arglist>
     </member>
     <member kind="function" protection="protected" virtualness="pure">
       <type>virtual void</type>
@@ -4061,11 +4243,25 @@
       <arglist>()=0</arglist>
     </member>
     <member kind="function" protection="protected">
+      <type>bool</type>
+      <name>isPending</name>
+      <anchorfile>classPt_1_1Awaiter.html</anchorfile>
+      <anchor>a0be876dfd0734f16594afae2758c07dd</anchor>
+      <arglist>() const</arglist>
+    </member>
+    <member kind="function" protection="protected">
+      <type>void</type>
+      <name>release</name>
+      <anchorfile>classPt_1_1Awaiter.html</anchorfile>
+      <anchor>a4fd0fa43d212f9effc3366b8bce40fb5</anchor>
+      <arglist>() noexcept</arglist>
+    </member>
+    <member kind="function" protection="protected">
       <type>void</type>
       <name>setReady</name>
       <anchorfile>classPt_1_1Awaiter.html</anchorfile>
-      <anchor>aa70e4661651376db02803dde8117e8e0</anchor>
-      <arglist>()</arglist>
+      <anchor>a4d26e8ce52c2776d6554b9ad1d4db534</anchor>
+      <arglist>() noexcept</arglist>
     </member>
     <member kind="function" protection="protected" virtualness="pure">
       <type>virtual void</type>
@@ -4082,11 +4278,25 @@
       <arglist>()=0</arglist>
     </member>
     <member kind="function" protection="protected">
+      <type>bool</type>
+      <name>isPending</name>
+      <anchorfile>classPt_1_1Awaiter.html</anchorfile>
+      <anchor>a0be876dfd0734f16594afae2758c07dd</anchor>
+      <arglist>() const</arglist>
+    </member>
+    <member kind="function" protection="protected">
+      <type>void</type>
+      <name>release</name>
+      <anchorfile>classPt_1_1Awaiter.html</anchorfile>
+      <anchor>a4fd0fa43d212f9effc3366b8bce40fb5</anchor>
+      <arglist>() noexcept</arglist>
+    </member>
+    <member kind="function" protection="protected">
       <type>void</type>
       <name>setReady</name>
       <anchorfile>classPt_1_1Awaiter.html</anchorfile>
-      <anchor>aa70e4661651376db02803dde8117e8e0</anchor>
-      <arglist>()</arglist>
+      <anchor>a4d26e8ce52c2776d6554b9ad1d4db534</anchor>
+      <arglist>() noexcept</arglist>
     </member>
     <member kind="function" protection="protected" virtualness="pure">
       <type>virtual void</type>
@@ -17743,11 +17953,25 @@
       <arglist>() override</arglist>
     </member>
     <member kind="function" protection="protected">
+      <type>bool</type>
+      <name>isPending</name>
+      <anchorfile>classPt_1_1Awaiter.html</anchorfile>
+      <anchor>a0be876dfd0734f16594afae2758c07dd</anchor>
+      <arglist>() const</arglist>
+    </member>
+    <member kind="function" protection="protected">
+      <type>void</type>
+      <name>release</name>
+      <anchorfile>classPt_1_1Awaiter.html</anchorfile>
+      <anchor>a4fd0fa43d212f9effc3366b8bce40fb5</anchor>
+      <arglist>() noexcept</arglist>
+    </member>
+    <member kind="function" protection="protected">
       <type>void</type>
       <name>setReady</name>
       <anchorfile>classPt_1_1Awaiter.html</anchorfile>
-      <anchor>aa70e4661651376db02803dde8117e8e0</anchor>
-      <arglist>()</arglist>
+      <anchor>a4d26e8ce52c2776d6554b9ad1d4db534</anchor>
+      <arglist>() noexcept</arglist>
     </member>
     <member kind="function" protection="protected" virtualness="pure">
       <type>virtual void</type>
@@ -31234,6 +31458,13 @@
       <arglist>(Generator &amp;&amp;other) noexcept</arglist>
     </member>
     <member kind="function">
+      <type>Generator &amp;</type>
+      <name>operator=</name>
+      <anchorfile>classPt_1_1Generator.html</anchorfile>
+      <anchor>a752b43390aec0f7c1b006671cddc3982</anchor>
+      <arglist>(Generator &amp;&amp;other) noexcept</arglist>
+    </member>
+    <member kind="function">
       <type></type>
       <name>~Generator</name>
       <anchorfile>classPt_1_1Generator.html</anchorfile>
@@ -31246,6 +31477,41 @@
       <anchorfile>classPt_1_1Generator.html</anchorfile>
       <anchor>a74f085a8831b0100cd85229d3d226114</anchor>
       <arglist>() override</arglist>
+    </member>
+    <member kind="function">
+      <type></type>
+      <name>operator bool</name>
+      <anchorfile>classPt_1_1Generator.html</anchorfile>
+      <anchor>a67b76affb3b5d35fa419ac234144038b</anchor>
+      <arglist>() const</arglist>
+    </member>
+    <member kind="function">
+      <type>bool</type>
+      <name>isStarted</name>
+      <anchorfile>classPt_1_1Generator.html</anchorfile>
+      <anchor>ac1991ea0e286fbb461b60c8c9299d781</anchor>
+      <arglist>() const</arglist>
+    </member>
+    <member kind="function">
+      <type>bool</type>
+      <name>isPending</name>
+      <anchorfile>classPt_1_1Generator.html</anchorfile>
+      <anchor>a0be876dfd0734f16594afae2758c07dd</anchor>
+      <arglist>() const</arglist>
+    </member>
+    <member kind="function">
+      <type>bool</type>
+      <name>isRunning</name>
+      <anchorfile>classPt_1_1Generator.html</anchorfile>
+      <anchor>ad619b8b51adc7874204abd71080cd90e</anchor>
+      <arglist>() const</arglist>
+    </member>
+    <member kind="function">
+      <type>bool</type>
+      <name>done</name>
+      <anchorfile>classPt_1_1Generator.html</anchorfile>
+      <anchor>a53696257abcf958af60783f641fd9618</anchor>
+      <arglist>() const</arglist>
     </member>
     <member kind="function">
       <type>NextAwaiter</type>
@@ -34574,6 +34840,13 @@
       <arglist>()</arglist>
     </member>
     <member kind="function">
+      <type>void</type>
+      <name>cancelTransaction</name>
+      <anchorfile>classPt_1_1Db_1_1IConnection.html</anchorfile>
+      <anchor>a5487f563880a66b5ec9b9eace56fda55</anchor>
+      <arglist>(Transaction &amp;txn) noexcept</arglist>
+    </member>
+    <member kind="function">
       <type>size_type</type>
       <name>execute</name>
       <anchorfile>classPt_1_1Db_1_1IConnection.html</anchorfile>
@@ -34803,6 +35076,20 @@
       <anchorfile>classPt_1_1Db_1_1IConnection.html</anchorfile>
       <anchor>aa5a705526a69da55b819767e1e62d4e8</anchor>
       <arglist>() noexcept</arglist>
+    </member>
+    <member kind="function" protection="protected" virtualness="pure">
+      <type>virtual void</type>
+      <name>onCancelPending</name>
+      <anchorfile>classPt_1_1Db_1_1IConnection.html</anchorfile>
+      <anchor>ae0f9c5726f212d0e8e1aeddbfcfa9423</anchor>
+      <arglist>() noexcept=0</arglist>
+    </member>
+    <member kind="function" protection="protected" virtualness="pure">
+      <type>virtual void</type>
+      <name>onBeginClose</name>
+      <anchorfile>classPt_1_1Db_1_1IConnection.html</anchorfile>
+      <anchor>a65edb4d6a3a9ee96d411dc70920885a9</anchor>
+      <arglist>()=0</arglist>
     </member>
   </compound>
   <compound kind="class">
@@ -36897,6 +37184,13 @@
       <arglist>()</arglist>
     </member>
     <member kind="function">
+      <type>void</type>
+      <name>cancelTransaction</name>
+      <anchorfile>classPt_1_1Db_1_1IConnection.html</anchorfile>
+      <anchor>a5487f563880a66b5ec9b9eace56fda55</anchor>
+      <arglist>(Transaction &amp;txn) noexcept</arglist>
+    </member>
+    <member kind="function">
       <type>size_type</type>
       <name>execute</name>
       <anchorfile>classPt_1_1Db_1_1IConnection.html</anchorfile>
@@ -37098,6 +37392,20 @@
       <anchorfile>classPt_1_1Db_1_1IConnection.html</anchorfile>
       <anchor>aa5a705526a69da55b819767e1e62d4e8</anchor>
       <arglist>() noexcept</arglist>
+    </member>
+    <member kind="function" protection="protected" virtualness="pure">
+      <type>virtual void</type>
+      <name>onCancelPending</name>
+      <anchorfile>classPt_1_1Db_1_1IConnection.html</anchorfile>
+      <anchor>ae0f9c5726f212d0e8e1aeddbfcfa9423</anchor>
+      <arglist>() noexcept=0</arglist>
+    </member>
+    <member kind="function" protection="protected" virtualness="pure">
+      <type>virtual void</type>
+      <name>onBeginClose</name>
+      <anchorfile>classPt_1_1Db_1_1IConnection.html</anchorfile>
+      <anchor>a65edb4d6a3a9ee96d411dc70920885a9</anchor>
+      <arglist>()=0</arglist>
     </member>
   </compound>
   <compound kind="class">
@@ -91671,6 +91979,13 @@
     </member>
     <member kind="function">
       <type>void</type>
+      <name>cancel</name>
+      <anchorfile>classPt_1_1Db_1_1Transaction.html</anchorfile>
+      <anchor>a209a4e37e25451c144910d6f6aa4911e</anchor>
+      <arglist>() noexcept</arglist>
+    </member>
+    <member kind="function">
+      <type>void</type>
       <name>begin</name>
       <anchorfile>classPt_1_1Db_1_1Transaction.html</anchorfile>
       <anchor>ab0bdf5cca484fb2ba637c39384b27fb2</anchor>
@@ -95839,49 +96154,49 @@
     </member>
   </compound>
   <compound kind="class">
-    <name>Pt::Forms::TableLayout2</name>
-    <filename>classPt_1_1Forms_1_1TableLayout2.html</filename>
+    <name>Pt::Forms::TableLayout</name>
+    <filename>classPt_1_1Forms_1_1TableLayout.html</filename>
     <base>Layout</base>
     <member kind="enumeration">
       <type></type>
       <name>SizeMode</name>
-      <anchorfile>classPt_1_1Forms_1_1TableLayout2.html</anchorfile>
+      <anchorfile>classPt_1_1Forms_1_1TableLayout.html</anchorfile>
       <anchor>ab4b01f3da0a2276708526324bf66dbdb</anchor>
       <arglist></arglist>
     </member>
     <member kind="enumvalue">
       <name>Fill</name>
-      <anchorfile>classPt_1_1Forms_1_1TableLayout2.html</anchorfile>
+      <anchorfile>classPt_1_1Forms_1_1TableLayout.html</anchorfile>
       <anchor>ab4b01f3da0a2276708526324bf66dbdba09da1e90dad0e3ab24a83e66bac15da6</anchor>
       <arglist></arglist>
     </member>
     <member kind="enumvalue">
       <name>Preferred</name>
-      <anchorfile>classPt_1_1Forms_1_1TableLayout2.html</anchorfile>
+      <anchorfile>classPt_1_1Forms_1_1TableLayout.html</anchorfile>
       <anchor>ab4b01f3da0a2276708526324bf66dbdba71538626343dfb517a80453f42943e8a</anchor>
       <arglist></arglist>
     </member>
     <member kind="enumvalue">
       <name>Fixed</name>
-      <anchorfile>classPt_1_1Forms_1_1TableLayout2.html</anchorfile>
+      <anchorfile>classPt_1_1Forms_1_1TableLayout.html</anchorfile>
       <anchor>ab4b01f3da0a2276708526324bf66dbdba8da0283267b1c9960b792a579407ff02</anchor>
       <arglist></arglist>
     </member>
     <member kind="enumvalue">
       <name>Fill</name>
-      <anchorfile>classPt_1_1Forms_1_1TableLayout2.html</anchorfile>
+      <anchorfile>classPt_1_1Forms_1_1TableLayout.html</anchorfile>
       <anchor>ab4b01f3da0a2276708526324bf66dbdba09da1e90dad0e3ab24a83e66bac15da6</anchor>
       <arglist></arglist>
     </member>
     <member kind="enumvalue">
       <name>Preferred</name>
-      <anchorfile>classPt_1_1Forms_1_1TableLayout2.html</anchorfile>
+      <anchorfile>classPt_1_1Forms_1_1TableLayout.html</anchorfile>
       <anchor>ab4b01f3da0a2276708526324bf66dbdba71538626343dfb517a80453f42943e8a</anchor>
       <arglist></arglist>
     </member>
     <member kind="enumvalue">
       <name>Fixed</name>
-      <anchorfile>classPt_1_1Forms_1_1TableLayout2.html</anchorfile>
+      <anchorfile>classPt_1_1Forms_1_1TableLayout.html</anchorfile>
       <anchor>ab4b01f3da0a2276708526324bf66dbdba8da0283267b1c9960b792a579407ff02</anchor>
       <arglist></arglist>
     </member>
@@ -95930,43 +96245,43 @@
     </member>
     <member kind="function">
       <type></type>
-      <name>TableLayout2</name>
-      <anchorfile>classPt_1_1Forms_1_1TableLayout2.html</anchorfile>
-      <anchor>a075a65743da59b120aded97e8ba7da12</anchor>
+      <name>TableLayout</name>
+      <anchorfile>classPt_1_1Forms_1_1TableLayout.html</anchorfile>
+      <anchor>a4a66f97a455f4dc18f96d23adc86303a</anchor>
       <arglist>()</arglist>
     </member>
     <member kind="function" virtualness="virtual">
       <type>virtual</type>
-      <name>~TableLayout2</name>
-      <anchorfile>classPt_1_1Forms_1_1TableLayout2.html</anchorfile>
-      <anchor>a39c93a7f4bad518fd96437bafb4fb392</anchor>
+      <name>~TableLayout</name>
+      <anchorfile>classPt_1_1Forms_1_1TableLayout.html</anchorfile>
+      <anchor>ad0ba0516248c6db4e12be1b163f14550</anchor>
       <arglist>()</arglist>
     </member>
     <member kind="function">
       <type>void</type>
       <name>addItem</name>
-      <anchorfile>classPt_1_1Forms_1_1TableLayout2.html</anchorfile>
+      <anchorfile>classPt_1_1Forms_1_1TableLayout.html</anchorfile>
       <anchor>a0abc1448e972f339952d2ed3bf083690</anchor>
       <arglist>(Control &amp;control, std::size_t row, std::size_t column)</arglist>
     </member>
     <member kind="function">
       <type>void</type>
       <name>removeItem</name>
-      <anchorfile>classPt_1_1Forms_1_1TableLayout2.html</anchorfile>
+      <anchorfile>classPt_1_1Forms_1_1TableLayout.html</anchorfile>
       <anchor>a0b41906131b5d86d758001ea5604e303</anchor>
       <arglist>(Control &amp;control)</arglist>
     </member>
     <member kind="function">
       <type>void</type>
       <name>setColumn</name>
-      <anchorfile>classPt_1_1Forms_1_1TableLayout2.html</anchorfile>
+      <anchorfile>classPt_1_1Forms_1_1TableLayout.html</anchorfile>
       <anchor>ac6576e5f0222afd743840eaffd5c84cc</anchor>
       <arglist>(std::size_t col, SizeMode mode, double size=0)</arglist>
     </member>
     <member kind="function">
       <type>void</type>
       <name>setRow</name>
-      <anchorfile>classPt_1_1Forms_1_1TableLayout2.html</anchorfile>
+      <anchorfile>classPt_1_1Forms_1_1TableLayout.html</anchorfile>
       <anchor>ad1d1cf7ebe8a2ab0e6aa6dda875010ec</anchor>
       <arglist>(std::size_t row, SizeMode mode, double size=0)</arglist>
     </member>
@@ -96645,21 +96960,21 @@
     <member kind="function" protection="protected" virtualness="virtual">
       <type>virtual void</type>
       <name>onRemoveControl</name>
-      <anchorfile>classPt_1_1Forms_1_1TableLayout2.html</anchorfile>
+      <anchorfile>classPt_1_1Forms_1_1TableLayout.html</anchorfile>
       <anchor>a8a741e85b6d1289105032bcf39d42ac9</anchor>
       <arglist>(Control &amp;control)</arglist>
     </member>
     <member kind="function" protection="protected" virtualness="virtual">
       <type>virtual Gfx::SizeF</type>
       <name>onMeasure</name>
-      <anchorfile>classPt_1_1Forms_1_1TableLayout2.html</anchorfile>
+      <anchorfile>classPt_1_1Forms_1_1TableLayout.html</anchorfile>
       <anchor>a912210d8dfc33e555b12402ee47ac406</anchor>
       <arglist>(const SizePolicy &amp;policy)</arglist>
     </member>
     <member kind="function" protection="protected" virtualness="virtual">
       <type>virtual void</type>
       <name>onLayout</name>
-      <anchorfile>classPt_1_1Forms_1_1TableLayout2.html</anchorfile>
+      <anchorfile>classPt_1_1Forms_1_1TableLayout.html</anchorfile>
       <anchor>a68d03b9b05b163ae71a33c9ffa418f84</anchor>
       <arglist>(const Gfx::RectF &amp;rect)</arglist>
     </member>
@@ -99731,6 +100046,27 @@
       <arglist>() const</arglist>
     </member>
     <member kind="function">
+      <type>bool</type>
+      <name>isStarted</name>
+      <anchorfile>classPt_1_1Task.html</anchorfile>
+      <anchor>ac1991ea0e286fbb461b60c8c9299d781</anchor>
+      <arglist>() const</arglist>
+    </member>
+    <member kind="function">
+      <type>bool</type>
+      <name>isPending</name>
+      <anchorfile>classPt_1_1Task.html</anchorfile>
+      <anchor>a0be876dfd0734f16594afae2758c07dd</anchor>
+      <arglist>() const</arglist>
+    </member>
+    <member kind="function">
+      <type>bool</type>
+      <name>isRunning</name>
+      <anchorfile>classPt_1_1Task.html</anchorfile>
+      <anchor>ad619b8b51adc7874204abd71080cd90e</anchor>
+      <arglist>() const</arglist>
+    </member>
+    <member kind="function">
       <type>T</type>
       <name>result</name>
       <anchorfile>classPt_1_1Task.html</anchorfile>
@@ -99756,6 +100092,24 @@
       <name>await_resume</name>
       <anchorfile>classPt_1_1Task.html</anchorfile>
       <anchor>a4fc4a2691e6bd76fd1479af3ed0b0cec</anchor>
+      <arglist>()</arglist>
+    </member>
+  </compound>
+  <compound kind="class">
+    <name>Pt::TaskContext</name>
+    <filename>classPt_1_1TaskContext.html</filename>
+    <member kind="function">
+      <type>bool</type>
+      <name>isCancelled</name>
+      <anchorfile>classPt_1_1TaskContext.html</anchorfile>
+      <anchor>aeccfa423e9aee94832744aac4b439ec2</anchor>
+      <arglist>() const</arglist>
+    </member>
+    <member kind="function" static="yes">
+      <type>static ThisTask</type>
+      <name>current</name>
+      <anchorfile>classPt_1_1TaskContext.html</anchorfile>
+      <anchor>a66a449fcc8829f47de624ff8c2da1d20</anchor>
       <arglist>()</arglist>
     </member>
   </compound>
@@ -102324,6 +102678,13 @@
     </member>
     <member kind="function">
       <type>void</type>
+      <name>cancel</name>
+      <anchorfile>classPt_1_1Db_1_1Transaction.html</anchorfile>
+      <anchor>a209a4e37e25451c144910d6f6aa4911e</anchor>
+      <arglist>() noexcept</arglist>
+    </member>
+    <member kind="function">
+      <type>void</type>
       <name>begin</name>
       <anchorfile>classPt_1_1Db_1_1Transaction.html</anchorfile>
       <anchor>ab0bdf5cca484fb2ba637c39384b27fb2</anchor>
@@ -102447,6 +102808,67 @@
       <anchorfile>classPt_1_1Db_1_1Transaction.html</anchorfile>
       <anchor>a6ca66dd889cf78b7d7045d550d411da4</anchor>
       <arglist>()</arglist>
+    </member>
+  </compound>
+  <compound kind="class">
+    <name>Pt::Db::TransactionAwaiter</name>
+    <filename>classPt_1_1Db_1_1TransactionAwaiter.html</filename>
+    <base>ConnectionAwaiter</base>
+    <member kind="function">
+      <type>bool</type>
+      <name>await_ready</name>
+      <anchorfile>classPt_1_1Awaiter.html</anchorfile>
+      <anchor>a8ff8eeb4a34dc8c50ffbd2e9baebaa6e</anchor>
+      <arglist>() const</arglist>
+    </member>
+    <member kind="function">
+      <type>bool</type>
+      <name>await_suspend</name>
+      <anchorfile>classPt_1_1Awaiter.html</anchorfile>
+      <anchor>a8a2919deda8f5eb69e40ef0d8e580545</anchor>
+      <arglist>(std::coroutine_handle&lt; P &gt; h)</arglist>
+    </member>
+    <member kind="function">
+      <type>void</type>
+      <name>cancel</name>
+      <anchorfile>classPt_1_1Awaiter.html</anchorfile>
+      <anchor>a74f085a8831b0100cd85229d3d226114</anchor>
+      <arglist>() override</arglist>
+    </member>
+    <member kind="function" protection="protected">
+      <type>void</type>
+      <name>onCancel</name>
+      <anchorfile>classPt_1_1Db_1_1TransactionAwaiter.html</anchorfile>
+      <anchor>a62c7faef17a297248b2fb2df1a41a923</anchor>
+      <arglist>() noexcept override</arglist>
+    </member>
+    <member kind="function" protection="protected">
+      <type>bool</type>
+      <name>isPending</name>
+      <anchorfile>classPt_1_1Awaiter.html</anchorfile>
+      <anchor>a0be876dfd0734f16594afae2758c07dd</anchor>
+      <arglist>() const</arglist>
+    </member>
+    <member kind="function" protection="protected">
+      <type>void</type>
+      <name>release</name>
+      <anchorfile>classPt_1_1Awaiter.html</anchorfile>
+      <anchor>a4fd0fa43d212f9effc3366b8bce40fb5</anchor>
+      <arglist>() noexcept</arglist>
+    </member>
+    <member kind="function" protection="protected">
+      <type>void</type>
+      <name>setReady</name>
+      <anchorfile>classPt_1_1Awaiter.html</anchorfile>
+      <anchor>a4d26e8ce52c2776d6554b9ad1d4db534</anchor>
+      <arglist>() noexcept</arglist>
+    </member>
+    <member kind="function" protection="protected" virtualness="pure">
+      <type>virtual void</type>
+      <name>onBegin</name>
+      <anchorfile>classPt_1_1Awaiter.html</anchorfile>
+      <anchor>a85f332c45005037f9bbcb58a39f5ef82</anchor>
+      <arglist>()=0</arglist>
     </member>
   </compound>
   <compound kind="class">
@@ -114171,6 +114593,7 @@
     <class kind="class">Pt::StringBuffer</class>
     <class kind="class">Pt::StringStream</class>
     <class kind="class">Pt::Task</class>
+    <class kind="class">Pt::TaskContext</class>
     <class kind="class">Pt::TextCodec</class>
     <class kind="class">Pt::Time</class>
     <class kind="class">Pt::Timespan</class>
@@ -114565,6 +114988,7 @@
     <class kind="class">Pt::Db::SqliteTransaction</class>
     <class kind="class">Pt::Db::Statement</class>
     <class kind="class">Pt::Db::Transaction</class>
+    <class kind="class">Pt::Db::TransactionAwaiter</class>
     <class kind="class">Pt::Db::TypeMismatch</class>
     <class kind="class">Pt::Db::Value</class>
   </compound>
@@ -114692,7 +115116,7 @@
     <class kind="class">Pt::Forms::StyleOption</class>
     <class kind="class">Pt::Forms::StyleOptions</class>
     <class kind="class">Pt::Forms::Styler</class>
-    <class kind="class">Pt::Forms::TableLayout2</class>
+    <class kind="class">Pt::Forms::TableLayout</class>
     <class kind="class">Pt::Forms::TabView</class>
     <class kind="class">Pt::Forms::TabViewItem</class>
     <class kind="class">Pt::Forms::TabViewItemState</class>
@@ -115838,6 +116262,7 @@
     <class kind="class">Pt::Awaiter</class>
     <class kind="class">Pt::BasicAwaiter</class>
     <class kind="class">Pt::BasicAwaiter&lt; void &gt;</class>
+    <class kind="class">Pt::TaskContext</class>
     <class kind="class">Pt::Task</class>
     <class kind="class">Pt::Generator</class>
     <class kind="class">Pt::Generator::NextAwaiter</class>
@@ -116143,6 +116568,7 @@
     <title>Transactions</title>
     <filename>group__Pt-Db-Transactions.html</filename>
     <class kind="class">Pt::Db::Transaction</class>
+    <class kind="class">Pt::Db::TransactionAwaiter</class>
     <class kind="class">Pt::Db::AsyncBegin</class>
     <class kind="class">Pt::Db::AsyncCommit</class>
     <class kind="class">Pt::Db::AsyncRollback</class>
@@ -116240,7 +116666,7 @@
     <class kind="class">Pt::Forms::ScrollLayout</class>
     <class kind="class">Pt::Forms::Spacing</class>
     <class kind="class">Pt::Forms::StackLayout</class>
-    <class kind="class">Pt::Forms::TableLayout2</class>
+    <class kind="class">Pt::Forms::TableLayout</class>
   </compound>
   <compound kind="group">
     <name>Pt-Forms-Buttons</name>
@@ -117131,6 +117557,9 @@
     <filename>jam-getting.html</filename>
     <docanchor file="jam-getting.html" title="Entry Scripts">jam-getting-scripts</docanchor>
     <docanchor file="jam-getting.html" title="Initialization">jam-getting-init</docanchor>
+    <docanchor file="jam-getting.html" title="Download Configuration">jam-getting-download</docanchor>
+    <docanchor file="jam-getting.html" title="Distribution Root">jam-getting-download-root</docanchor>
+    <docanchor file="jam-getting.html" title="Download Headers">jam-getting-download-headers</docanchor>
     <docanchor file="jam-getting.html" title="Loading Modules">jam-getting-load</docanchor>
   </compound>
   <compound kind="page">
@@ -117164,6 +117593,11 @@
     <docanchor file="jam-prebuilt-page.html" title="Jam Rules">jam-prebuilt-page-API</docanchor>
     <docanchor file="jam-prebuilt-page.html" title="Deployment">jam-prebuilt-page-Deploy</docanchor>
     <docanchor file="jam-prebuilt-page.html" title="Creating Prebuilt Dependencies">jam-prebuilt-page-Produce</docanchor>
+    <docanchor file="jam-prebuilt-page.html" title="Independent Conan Extensions">jam-prebuilt-page-Conan</docanchor>
+    <docanchor file="jam-prebuilt-page.html" title="Consumer-selected Deployment">jam-prebuilt-page-ConanConsumers</docanchor>
+    <docanchor file="jam-prebuilt-page.html" title="Release Workflows">jam-prebuilt-page-ConanReleases</docanchor>
+    <docanchor file="jam-prebuilt-page.html" title="Combined Project Bundles">jam-prebuilt-page-ConanCombined</docanchor>
+    <docanchor file="jam-prebuilt-page.html" title="Build-server Acceptance">jam-prebuilt-page-Acceptance</docanchor>
   </compound>
   <compound kind="page">
     <name>jam-tutorial</name>

@@ -21,15 +21,15 @@
 <div class="pt-dim"><label for="pt-toc-toggle">Close menu</label></div>
 <nav class="pt-toc" id="pt-toc" aria-label="Site menu">
   <div class="pt-toc-inner">
-    <div class="pt-toc-heading">Start</div>
+    <a class="pt-toc-heading" href="index.html">About</a>
     <a href="downloads.html">Download</a>
-    <a href="docs.html#getting-started">Getting Started</a>
     <a href="license.html">License</a>
-    <div class="pt-toc-heading">Reference</div>
-    <a href="docs.html#jam">Jam Build Tool</a>
+    <a href="https://github.com/Pt-Framework/Pt">GitHub</a>
+    <a class="pt-toc-heading" href="docs.html">Documentation</a>
     <a href="classes.html">Class Index</a>
     <a href="namespaces.html">Namespaces</a>
     <a href="topics.html">Modules</a>
+    <a href="docs.html#jam">Jam Build Tool</a>
   </div>
 </nav>
 <header class="pt-header">
@@ -162,6 +162,8 @@ void&#160;</td><td class="memItemRight"><b>beginRollbackTransaction</b> (<a clas
 <tr class="memitem:a5b82cc75320c2014ddf4d6278ed20b17" id="r_a5b82cc75320c2014ddf4d6278ed20b17"><td class="memItemLeft"><a id="a5b82cc75320c2014ddf4d6278ed20b17" name="a5b82cc75320c2014ddf4d6278ed20b17"></a>
 void&#160;</td><td class="memItemRight"><b>endRollbackTransaction</b> ()</td></tr>
 <tr class="memdesc:a5b82cc75320c2014ddf4d6278ed20b17"><td class="mdescLeft">&#160;</td><td class="mdescRight">Completes an asynchronous rollback. <br /></td></tr>
+<tr class="memitem:a5487f563880a66b5ec9b9eace56fda55" id="r_a5487f563880a66b5ec9b9eace56fda55"><td class="memItemLeft">void&#160;</td><td class="memItemRight"><a class="el" href="#a5487f563880a66b5ec9b9eace56fda55">cancelTransaction</a> (<a class="el" href="classPt_1_1Db_1_1Transaction.html">Transaction</a> &amp;txn) noexcept</td></tr>
+<tr class="memdesc:a5487f563880a66b5ec9b9eace56fda55"><td class="mdescLeft">&#160;</td><td class="mdescRight">Cancels a pending operation belonging to <em class="arg">txn</em>.  <br /></td></tr>
 <tr class="memitem:ac21ea9acf3785d46ad3942e0b002fc88" id="r_ac21ea9acf3785d46ad3942e0b002fc88"><td class="memItemLeft"><a id="ac21ea9acf3785d46ad3942e0b002fc88" name="ac21ea9acf3785d46ad3942e0b002fc88"></a>
 size_type&#160;</td><td class="memItemRight"><b>execute</b> (const std::string &amp;query)</td></tr>
 <tr class="memdesc:ac21ea9acf3785d46ad3942e0b002fc88"><td class="mdescLeft">&#160;</td><td class="mdescRight">Executes <em class="arg">query</em> and returns the number of rows changed. <br /></td></tr>
@@ -261,9 +263,12 @@ Protected Member Functions</h2></td></tr>
 <tr class="memitem:aa07c85b939c6ddf8a1007becc58ea826" id="r_aa07c85b939c6ddf8a1007becc58ea826"><td class="memItemLeft"><a id="aa07c85b939c6ddf8a1007becc58ea826" name="aa07c85b939c6ddf8a1007becc58ea826"></a>
 void&#160;</td><td class="memItemRight"><b>cancelPending</b> () noexcept</td></tr>
 <tr class="memdesc:aa07c85b939c6ddf8a1007becc58ea826"><td class="mdescLeft">&#160;</td><td class="mdescRight">Cancels any pending asynchronous operation. Never throws. <br /></td></tr>
-<tr class="memitem:aa5a705526a69da55b819767e1e62d4e8" id="r_aa5a705526a69da55b819767e1e62d4e8"><td class="memItemLeft"><a id="aa5a705526a69da55b819767e1e62d4e8" name="aa5a705526a69da55b819767e1e62d4e8"></a>
-void&#160;</td><td class="memItemRight"><b>cancelConnection</b> () noexcept</td></tr>
-<tr class="memdesc:aa5a705526a69da55b819767e1e62d4e8"><td class="mdescLeft">&#160;</td><td class="mdescRight">Cancels a pending connection-level asynchronous operation. <br /></td></tr>
+<tr class="memitem:aa5a705526a69da55b819767e1e62d4e8" id="r_aa5a705526a69da55b819767e1e62d4e8"><td class="memItemLeft">void&#160;</td><td class="memItemRight"><a class="el" href="#aa5a705526a69da55b819767e1e62d4e8">cancelConnection</a> () noexcept</td></tr>
+<tr class="memdesc:aa5a705526a69da55b819767e1e62d4e8"><td class="mdescLeft">&#160;</td><td class="mdescRight">Cancels a pending connection-level asynchronous operation.  <br /></td></tr>
+<tr class="memitem:ae0f9c5726f212d0e8e1aeddbfcfa9423" id="r_ae0f9c5726f212d0e8e1aeddbfcfa9423"><td class="memItemLeft">virtual void&#160;</td><td class="memItemRight"><a class="el" href="#ae0f9c5726f212d0e8e1aeddbfcfa9423">onCancelPending</a> () noexcept=0</td></tr>
+<tr class="memdesc:ae0f9c5726f212d0e8e1aeddbfcfa9423"><td class="mdescLeft">&#160;</td><td class="mdescRight">Aborts the pending operation of the backend.  <br /></td></tr>
+<tr class="memitem:a65edb4d6a3a9ee96d411dc70920885a9" id="r_a65edb4d6a3a9ee96d411dc70920885a9"><td class="memItemLeft">virtual void&#160;</td><td class="memItemRight"><a class="el" href="#a65edb4d6a3a9ee96d411dc70920885a9">onBeginClose</a> ()=0</td></tr>
+<tr class="memdesc:a65edb4d6a3a9ee96d411dc70920885a9"><td class="mdescLeft">&#160;</td><td class="mdescRight">Starts the asynchronous close.  <br /></td></tr>
 </table>
 <a name="details" id="details"></a><h2 id="header-details" class="groupheader">Detailed Description</h2>
 <div class="textblock"><p>Public non-virtual methods own open state and the pending operation, and call the protected onXxx() hooks a backend overrides. </p>
@@ -301,6 +306,110 @@ void&#160;</td><td class="memItemRight"><b>cancelConnection</b> () noexcept</td>
       </table>
 </div><div class="memdoc">
 <p>Pass a sequence name on backends that use named sequences, or an empty string otherwise. </p>
+
+</div>
+</div>
+<a id="a5487f563880a66b5ec9b9eace56fda55" name="a5487f563880a66b5ec9b9eace56fda55"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#a5487f563880a66b5ec9b9eace56fda55">&#9670;&#160;</a></span>cancelTransaction()</h2>
+
+<div class="memitem">
+<div class="memproto">
+<table class="mlabels">
+  <tr>
+  <td class="mlabels-left">
+      <table class="memname">
+        <tr>
+          <td class="memname">void cancelTransaction </td>
+          <td>(</td>
+          <td class="paramtype"><a class="el" href="classPt_1_1Db_1_1Transaction.html">Transaction</a> &amp;</td>          <td class="paramname"><span class="paramname"><em>txn</em></span></td><td>)</td>
+          <td></td>
+        </tr>
+      </table>
+  </td>
+  <td class="mlabels-right">
+<span class="mlabels"><span class="mlabel noexcept">noexcept</span></span>  </td>
+  </tr>
+</table>
+</div><div class="memdoc">
+<p>Completes synchronously and suppresses its finished signal. Other owners' operations and effects already applied are unchanged. </p>
+
+</div>
+</div>
+<a id="aa5a705526a69da55b819767e1e62d4e8" name="aa5a705526a69da55b819767e1e62d4e8"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#aa5a705526a69da55b819767e1e62d4e8">&#9670;&#160;</a></span>cancelConnection()</h2>
+
+<div class="memitem">
+<div class="memproto">
+<table class="mlabels">
+  <tr>
+  <td class="mlabels-left">
+      <table class="memname">
+        <tr>
+          <td class="memname">void cancelConnection </td>
+          <td>(</td>
+          <td class="paramname"><span class="paramname"><em></em></span></td><td>)</td>
+          <td></td>
+        </tr>
+      </table>
+  </td>
+  <td class="mlabels-right">
+<span class="mlabels"><span class="mlabel protected">protected</span><span class="mlabel noexcept">noexcept</span></span>  </td>
+  </tr>
+</table>
+</div><div class="memdoc">
+<p>Has no effect if the pending operation belongs to a statement, a cursor or a transaction. When it returns the connection is idle and no finished signal follows. Effects the operation has already applied are not undone. </p>
+
+</div>
+</div>
+<a id="ae0f9c5726f212d0e8e1aeddbfcfa9423" name="ae0f9c5726f212d0e8e1aeddbfcfa9423"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#ae0f9c5726f212d0e8e1aeddbfcfa9423">&#9670;&#160;</a></span>onCancelPending()</h2>
+
+<div class="memitem">
+<div class="memproto">
+<table class="mlabels">
+  <tr>
+  <td class="mlabels-left">
+      <table class="memname">
+        <tr>
+          <td class="memname">virtual void onCancelPending </td>
+          <td>(</td>
+          <td class="paramname"><span class="paramname"><em></em></span></td><td>)</td>
+          <td></td>
+        </tr>
+      </table>
+  </td>
+  <td class="mlabels-right">
+<span class="mlabels"><span class="mlabel protected">protected</span><span class="mlabel pure-virtual">pure virtual</span><span class="mlabel noexcept">noexcept</span></span>  </td>
+  </tr>
+</table>
+</div><div class="memdoc">
+<p>It completes synchronously and never throws. The backend sends no finished signal for the operation afterwards. </p>
+
+</div>
+</div>
+<a id="a65edb4d6a3a9ee96d411dc70920885a9" name="a65edb4d6a3a9ee96d411dc70920885a9"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#a65edb4d6a3a9ee96d411dc70920885a9">&#9670;&#160;</a></span>onBeginClose()</h2>
+
+<div class="memitem">
+<div class="memproto">
+<table class="mlabels">
+  <tr>
+  <td class="mlabels-left">
+      <table class="memname">
+        <tr>
+          <td class="memname">virtual void onBeginClose </td>
+          <td>(</td>
+          <td class="paramname"><span class="paramname"><em></em></span></td><td>)</td>
+          <td></td>
+        </tr>
+      </table>
+  </td>
+  <td class="mlabels-right">
+<span class="mlabels"><span class="mlabel protected">protected</span><span class="mlabel pure-virtual">pure virtual</span></span>  </td>
+  </tr>
+</table>
+</div><div class="memdoc">
+<p>The method only starts their operation. It must not complete it before they return. If one throws, no operation is pending. </p>
 
 </div>
 </div>

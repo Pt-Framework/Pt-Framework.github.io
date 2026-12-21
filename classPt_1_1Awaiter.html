@@ -21,15 +21,15 @@
 <div class="pt-dim"><label for="pt-toc-toggle">Close menu</label></div>
 <nav class="pt-toc" id="pt-toc" aria-label="Site menu">
   <div class="pt-toc-inner">
-    <div class="pt-toc-heading">Start</div>
+    <a class="pt-toc-heading" href="index.html">About</a>
     <a href="downloads.html">Download</a>
-    <a href="docs.html#getting-started">Getting Started</a>
     <a href="license.html">License</a>
-    <div class="pt-toc-heading">Reference</div>
-    <a href="docs.html#jam">Jam Build Tool</a>
+    <a href="https://github.com/Pt-Framework/Pt">GitHub</a>
+    <a class="pt-toc-heading" href="docs.html">Documentation</a>
     <a href="classes.html">Class Index</a>
     <a href="namespaces.html">Namespaces</a>
     <a href="topics.html">Modules</a>
+    <a href="docs.html#jam">Jam Build Tool</a>
   </div>
 </nav>
 <header class="pt-header">
@@ -95,17 +95,21 @@ bool&#160;</td><td class="memItemRight"><b>await_ready</b> () const</td></tr>
 template&lt;typename P&gt; </td></tr>
 <tr class="memitem:a8a2919deda8f5eb69e40ef0d8e580545 template"><td class="memItemLeft">bool&#160;</td><td class="memItemRight"><b>await_suspend</b> (std::coroutine_handle&lt; P &gt; h)</td></tr>
 <tr class="memdesc:a8a2919deda8f5eb69e40ef0d8e580545"><td class="mdescLeft">&#160;</td><td class="mdescRight">Starts the operation and suspends the coroutine. <br /></td></tr>
-<tr class="memitem:a74f085a8831b0100cd85229d3d226114" id="r_a74f085a8831b0100cd85229d3d226114"><td class="memItemLeft"><a id="a74f085a8831b0100cd85229d3d226114" name="a74f085a8831b0100cd85229d3d226114"></a>
-void&#160;</td><td class="memItemRight"><b>cancel</b> () override</td></tr>
-<tr class="memdesc:a74f085a8831b0100cd85229d3d226114"><td class="mdescLeft">&#160;</td><td class="mdescRight">Cancels the in-flight operation. <br /></td></tr>
+<tr class="memitem:a74f085a8831b0100cd85229d3d226114" id="r_a74f085a8831b0100cd85229d3d226114"><td class="memItemLeft">void&#160;</td><td class="memItemRight"><a class="el" href="#a74f085a8831b0100cd85229d3d226114">cancel</a> () override</td></tr>
+<tr class="memdesc:a74f085a8831b0100cd85229d3d226114"><td class="mdescLeft">&#160;</td><td class="mdescRight">Cancels the in-flight operation.  <br /></td></tr>
 </table><table class="memberdecls">
 <tr class="heading"><td colspan="2"><h2 id="header-pro-methods" class="groupheader"><a id="pro-methods" name="pro-methods"></a>
 Protected Member Functions</h2></td></tr>
 <tr class="memitem:af23096d46deac98f10f8dc4751870fce" id="r_af23096d46deac98f10f8dc4751870fce"><td class="memItemLeft"><a id="af23096d46deac98f10f8dc4751870fce" name="af23096d46deac98f10f8dc4751870fce"></a>
 &#160;</td><td class="memItemRight"><b>Awaiter</b> ()</td></tr>
 <tr class="memdesc:af23096d46deac98f10f8dc4751870fce"><td class="mdescLeft">&#160;</td><td class="mdescRight">Constructor. <br /></td></tr>
-<tr class="memitem:aa70e4661651376db02803dde8117e8e0" id="r_aa70e4661651376db02803dde8117e8e0"><td class="memItemLeft">void&#160;</td><td class="memItemRight"><a class="el" href="#aa70e4661651376db02803dde8117e8e0">setReady</a> ()</td></tr>
-<tr class="memdesc:aa70e4661651376db02803dde8117e8e0"><td class="mdescLeft">&#160;</td><td class="mdescRight">Resumes the waiting coroutine.  <br /></td></tr>
+<tr class="memitem:a0be876dfd0734f16594afae2758c07dd" id="r_a0be876dfd0734f16594afae2758c07dd"><td class="memItemLeft"><a id="a0be876dfd0734f16594afae2758c07dd" name="a0be876dfd0734f16594afae2758c07dd"></a>
+bool&#160;</td><td class="memItemRight"><b>isPending</b> () const</td></tr>
+<tr class="memdesc:a0be876dfd0734f16594afae2758c07dd"><td class="mdescLeft">&#160;</td><td class="mdescRight">Returns true while the started operation is neither completed nor cancelled. <br /></td></tr>
+<tr class="memitem:a4fd0fa43d212f9effc3366b8bce40fb5" id="r_a4fd0fa43d212f9effc3366b8bce40fb5"><td class="memItemLeft">void&#160;</td><td class="memItemRight"><a class="el" href="#a4fd0fa43d212f9effc3366b8bce40fb5">release</a> () noexcept</td></tr>
+<tr class="memdesc:a4fd0fa43d212f9effc3366b8bce40fb5"><td class="mdescLeft">&#160;</td><td class="mdescRight">Drops the waiting coroutine without resuming it.  <br /></td></tr>
+<tr class="memitem:a4d26e8ce52c2776d6554b9ad1d4db534" id="r_a4d26e8ce52c2776d6554b9ad1d4db534"><td class="memItemLeft">void&#160;</td><td class="memItemRight"><a class="el" href="#a4d26e8ce52c2776d6554b9ad1d4db534">setReady</a> () noexcept</td></tr>
+<tr class="memdesc:a4d26e8ce52c2776d6554b9ad1d4db534"><td class="mdescLeft">&#160;</td><td class="mdescRight">Resumes the waiting coroutine.  <br /></td></tr>
 <tr class="memitem:a85f332c45005037f9bbcb58a39f5ef82" id="r_a85f332c45005037f9bbcb58a39f5ef82"><td class="memItemLeft">virtual void&#160;</td><td class="memItemRight"><a class="el" href="#a85f332c45005037f9bbcb58a39f5ef82">onBegin</a> ()=0</td></tr>
 <tr class="memdesc:a85f332c45005037f9bbcb58a39f5ef82"><td class="mdescLeft">&#160;</td><td class="mdescRight">Starts the asynchronous operation.  <br /></td></tr>
 <tr class="memitem:a5c669ec9685e2b6d83321fe70c660156" id="r_a5c669ec9685e2b6d83321fe70c660156"><td class="memItemLeft">virtual void&#160;</td><td class="memItemRight"><a class="el" href="#a5c669ec9685e2b6d83321fe70c660156">onCancel</a> ()=0</td></tr>
@@ -113,6 +117,8 @@ Protected Member Functions</h2></td></tr>
 </table>
 <a name="details" id="details"></a><h2 id="header-details" class="groupheader">Detailed Description</h2>
 <div class="textblock"><p>Derive from Awaiter to wrap an asynchronous operation so a Task or Generator can suspend until it completes. Implement Awaiter::onBegin() to subscribe to completion and start the work. Implement Awaiter::onCancel() to abort that work. Call Awaiter::setReady() when the operation finishes; that resumes the waiting coroutine.</p>
+<p>Awaiter::onBegin() only starts the operation. It must neither call Awaiter::setReady() synchronously nor emit signals that reach user code, because the coroutine is not yet suspended. It may throw. The exception then appears in the coroutine body at the co_await, where it can be caught. If it is thrown, Awaiter::onCancel() is not called, so Awaiter::onBegin() must leave nothing running behind.</p>
+<p>When the waiting task is cancelled while its coroutine is running, the awaitable of the next co_await is constructed but never started and then destroyed. Its destructor must cope with that. It must not touch the resource unless Awaiter::isPending() is true, because the resource may be in use by someone else. Awaiter::onCancel() is called only while the operation is pending.</p>
 <p>Implement await_resume() in the subclass to deliver the result, or derive from BasicAwaiter when the awaitable only needs to produce a value through BasicAwaiter::onReady().</p>
 <p>The following awaiter starts a device operation and resumes when the device signals completion:</p>
 <div class="fragment"><div class="line"><span class="keyword">class </span>AsyncOp : <span class="keyword">public</span> <a class="code hl_class" href="classPt_1_1Awaiter.html">Pt::Awaiter</a></div>
@@ -142,13 +148,67 @@ Protected Member Functions</h2></td></tr>
 <div class="line">    <span class="keyword">private</span>:</div>
 <div class="line">        Device&amp; _device;</div>
 <div class="line">};</div>
-<div class="ttc" id="aclassPt_1_1Awaiter_html"><div class="ttname"><a href="classPt_1_1Awaiter.html">Pt::Awaiter</a></div><div class="ttdoc">Provides the base class for I/O-driven co_await-able operations.</div><div class="ttdef"><b>Definition</b> Coroutine.h:126</div></div>
+<div class="ttc" id="aclassPt_1_1Awaiter_html"><div class="ttname"><a href="classPt_1_1Awaiter.html">Pt::Awaiter</a></div><div class="ttdoc">Provides the base class for I/O-driven co_await-able operations.</div><div class="ttdef"><b>Definition</b> Coroutine.h:142</div></div>
 <div class="ttc" id="aclassPt_1_1Awaiter_html_a5c669ec9685e2b6d83321fe70c660156"><div class="ttname"><a href="#a5c669ec9685e2b6d83321fe70c660156">Pt::Awaiter::onCancel</a></div><div class="ttdeci">virtual void onCancel()=0</div><div class="ttdoc">Aborts the in-flight operation.</div></div>
 <div class="ttc" id="aclassPt_1_1Awaiter_html_a85f332c45005037f9bbcb58a39f5ef82"><div class="ttname"><a href="#a85f332c45005037f9bbcb58a39f5ef82">Pt::Awaiter::onBegin</a></div><div class="ttdeci">virtual void onBegin()=0</div><div class="ttdoc">Starts the asynchronous operation.</div></div>
 <div class="ttc" id="aclassPt_1_1Slot_html_a6fe36105ca29dc11b2f8ffb98cfffcf5"><div class="ttname"><a href="classPt_1_1Slot.html#a6fe36105ca29dc11b2f8ffb98cfffcf5">Pt::Slot::slot</a></div><div class="ttdeci">ConstMethodSlot&lt; R, ClassT, As... &gt; slot(ClassT &amp;object, R(BaseT::*method)(As...) const)</div><div class="ttdoc">Returns a slot object for the given object/member pair.</div><div class="ttdef"><b>Definition</b> ConstMethod.h:172</div></div>
 </div><!-- fragment --> </div><a name="doc-func-members" id="doc-func-members"></a><h2 id="header-doc-func-members" class="groupheader">Member Function Documentation</h2>
-<a id="aa70e4661651376db02803dde8117e8e0" name="aa70e4661651376db02803dde8117e8e0"></a>
-<h2 class="memtitle"><span class="permalink"><a href="#aa70e4661651376db02803dde8117e8e0">&#9670;&#160;</a></span>setReady()</h2>
+<a id="a74f085a8831b0100cd85229d3d226114" name="a74f085a8831b0100cd85229d3d226114"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#a74f085a8831b0100cd85229d3d226114">&#9670;&#160;</a></span>cancel()</h2>
+
+<div class="memitem">
+<div class="memproto">
+<table class="mlabels">
+  <tr>
+  <td class="mlabels-left">
+      <table class="memname">
+        <tr>
+          <td class="memname">void cancel </td>
+          <td>(</td>
+          <td class="paramname"><span class="paramname"><em></em></span></td><td>)</td>
+          <td></td>
+        </tr>
+      </table>
+  </td>
+  <td class="mlabels-right">
+<span class="mlabels"><span class="mlabel override">override</span><span class="mlabel virtual">virtual</span></span>  </td>
+  </tr>
+</table>
+</div><div class="memdoc">
+<p>Has no effect if the operation was not started or is no longer pending. </p>
+
+<p>Implements <a class="el" href="classPt_1_1AwaiterBase.html#aa84b12a9400de0ee732e9415c29101dd">AwaiterBase</a>.</p>
+
+</div>
+</div>
+<a id="a4fd0fa43d212f9effc3366b8bce40fb5" name="a4fd0fa43d212f9effc3366b8bce40fb5"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#a4fd0fa43d212f9effc3366b8bce40fb5">&#9670;&#160;</a></span>release()</h2>
+
+<div class="memitem">
+<div class="memproto">
+<table class="mlabels">
+  <tr>
+  <td class="mlabels-left">
+      <table class="memname">
+        <tr>
+          <td class="memname">void release </td>
+          <td>(</td>
+          <td class="paramname"><span class="paramname"><em></em></span></td><td>)</td>
+          <td></td>
+        </tr>
+      </table>
+  </td>
+  <td class="mlabels-right">
+<span class="mlabels"><span class="mlabel protected">protected</span><span class="mlabel noexcept">noexcept</span></span>  </td>
+  </tr>
+</table>
+</div><div class="memdoc">
+<p>Use it when the resource of the operation is gone. The operation is no longer pending afterwards. </p>
+
+</div>
+</div>
+<a id="a4d26e8ce52c2776d6554b9ad1d4db534" name="a4d26e8ce52c2776d6554b9ad1d4db534"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#a4d26e8ce52c2776d6554b9ad1d4db534">&#9670;&#160;</a></span>setReady()</h2>
 
 <div class="memitem">
 <div class="memproto">
@@ -165,11 +225,11 @@ Protected Member Functions</h2></td></tr>
       </table>
   </td>
   <td class="mlabels-right">
-<span class="mlabels"><span class="mlabel protected">protected</span></span>  </td>
+<span class="mlabels"><span class="mlabel protected">protected</span><span class="mlabel noexcept">noexcept</span></span>  </td>
   </tr>
 </table>
 </div><div class="memdoc">
-<p>Call this when the asynchronous operation has completed. Typically connect a completion signal to this method. </p>
+<p>Call this when the asynchronous operation has completed. Typically connect a completion signal to this method. It never throws, exceptions of the coroutine body are stored in the task. </p>
 
 </div>
 </div>
@@ -195,7 +255,8 @@ Protected Member Functions</h2></td></tr>
   </tr>
 </table>
 </div><div class="memdoc">
-<p>Subscribe to completion and begin the work. The coroutine remains suspended until Awaiter::setReady() is called. </p>
+<p>Subscribe to completion and begin the work. The coroutine remains suspended until Awaiter::setReady() is called.</p>
+<p>Do not call Awaiter::setReady() from here and do not emit signals that reach user code. Exceptions are allowed and appear in the coroutine body at the co_await. </p>
 
 <p>Implemented in <a class="el" href="classPt_1_1System_1_1AsyncYield.html#a80a7c37b1e5ce63bb2d67a5dfdf28a98">AsyncYield</a>.</p>
 
@@ -223,9 +284,10 @@ Protected Member Functions</h2></td></tr>
   </tr>
 </table>
 </div><div class="memdoc">
-<p>Called from Awaiter::cancel() when the waiting task or generator is cancelled. </p>
+<p>Called from Awaiter::cancel() when the waiting task or generator is cancelled while the operation is pending.</p>
+<p>It must complete synchronously and must not throw. After it returns Awaiter::setReady() must not be called anymore, because the coroutine frame is destroyed. </p>
 
-<p>Implemented in <a class="el" href="classPt_1_1Db_1_1ConnectionAwaiter.html#af26b183a2c5c4eca45ef4b797140b223">ConnectionAwaiter</a>, and <a class="el" href="classPt_1_1System_1_1AsyncYield.html#af26b183a2c5c4eca45ef4b797140b223">AsyncYield</a>.</p>
+<p>Implemented in <a class="el" href="classPt_1_1Db_1_1ConnectionAwaiter.html#af26b183a2c5c4eca45ef4b797140b223">ConnectionAwaiter</a>, <a class="el" href="classPt_1_1Db_1_1TransactionAwaiter.html#a62c7faef17a297248b2fb2df1a41a923">TransactionAwaiter</a>, and <a class="el" href="classPt_1_1System_1_1AsyncYield.html#af26b183a2c5c4eca45ef4b797140b223">AsyncYield</a>.</p>
 
 </div>
 </div>

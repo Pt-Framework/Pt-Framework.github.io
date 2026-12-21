@@ -21,15 +21,15 @@
 <div class="pt-dim"><label for="pt-toc-toggle">Close menu</label></div>
 <nav class="pt-toc" id="pt-toc" aria-label="Site menu">
   <div class="pt-toc-inner">
-    <div class="pt-toc-heading">Start</div>
+    <a class="pt-toc-heading" href="index.html">About</a>
     <a href="downloads.html">Download</a>
-    <a href="docs.html#getting-started">Getting Started</a>
     <a href="license.html">License</a>
-    <div class="pt-toc-heading">Reference</div>
-    <a href="docs.html#jam">Jam Build Tool</a>
+    <a href="https://github.com/Pt-Framework/Pt">GitHub</a>
+    <a class="pt-toc-heading" href="docs.html">Documentation</a>
     <a href="classes.html">Class Index</a>
     <a href="namespaces.html">Namespaces</a>
     <a href="topics.html">Modules</a>
+    <a href="docs.html#jam">Jam Build Tool</a>
   </div>
 </nav>
 <header class="pt-header">
@@ -95,6 +95,8 @@ const <a class="el" href="classPt_1_1Db_1_1Connection.html">Connection</a> &amp;
 <tr class="memitem:ab3cbed938f3836629645513e94a9abd3" id="r_ab3cbed938f3836629645513e94a9abd3"><td class="memItemLeft"><a id="ab3cbed938f3836629645513e94a9abd3" name="ab3cbed938f3836629645513e94a9abd3"></a>
 <a class="el" href="classPt_1_1Db_1_1Connection.html">Connection</a> &amp;&#160;</td><td class="memItemRight"><b>getConnection</b> ()</td></tr>
 <tr class="memdesc:ab3cbed938f3836629645513e94a9abd3"><td class="mdescLeft">&#160;</td><td class="mdescRight">Returns the connection this transaction uses. <br /></td></tr>
+<tr class="memitem:a209a4e37e25451c144910d6f6aa4911e" id="r_a209a4e37e25451c144910d6f6aa4911e"><td class="memItemLeft">void&#160;</td><td class="memItemRight"><a class="el" href="classPt_1_1Db_1_1Transaction.html#a209a4e37e25451c144910d6f6aa4911e">cancel</a> () noexcept</td></tr>
+<tr class="memdesc:a209a4e37e25451c144910d6f6aa4911e"><td class="mdescLeft">&#160;</td><td class="mdescRight">Cancels a pending operation owned by this transaction.  <br /></td></tr>
 <tr class="memitem:ab0bdf5cca484fb2ba637c39384b27fb2" id="r_ab0bdf5cca484fb2ba637c39384b27fb2"><td class="memItemLeft">void&#160;</td><td class="memItemRight"><a class="el" href="classPt_1_1Db_1_1Transaction.html#ab0bdf5cca484fb2ba637c39384b27fb2">begin</a> ()</td></tr>
 <tr class="memdesc:ab0bdf5cca484fb2ba637c39384b27fb2"><td class="mdescLeft">&#160;</td><td class="mdescRight">Begins a deferred transaction.  <br /></td></tr>
 <tr class="memitem:ad55316f5135cdae6aa6c5a763f6c3473" id="r_ad55316f5135cdae6aa6c5a763f6c3473"><td class="memItemLeft">void&#160;</td><td class="memItemRight"><a class="el" href="classPt_1_1Db_1_1Transaction.html#ad55316f5135cdae6aa6c5a763f6c3473">commit</a> ()</td></tr>
@@ -129,13 +131,13 @@ void&#160;</td><td class="memItemRight"><b>endRollback</b> ()</td></tr>
 <a class="el" href="classPt_1_1Signal.html">Pt::Signal</a> &amp;&#160;</td><td class="memItemRight"><b>rollbackFinished</b> ()</td></tr>
 <tr class="memdesc:a377430136f2fe5843177aa4851cb1d19"><td class="mdescLeft">&#160;</td><td class="mdescRight"><a class="el" href="classPt_1_1Signal.html" title="Multicast Signal to call multiple slots.">Signal</a> emitted when an asynchronous rollback completes. <br /></td></tr>
 <tr class="memitem:a6489c8fec9ab3d4871d48ad07bcc3258" id="r_a6489c8fec9ab3d4871d48ad07bcc3258"><td class="memItemLeft"><a id="a6489c8fec9ab3d4871d48ad07bcc3258" name="a6489c8fec9ab3d4871d48ad07bcc3258"></a>
-AsyncBegin&#160;</td><td class="memItemRight"><b>beginAsync</b> ()</td></tr>
+<a class="el" href="classPt_1_1Db_1_1AsyncBegin.html">AsyncBegin</a>&#160;</td><td class="memItemRight"><b>beginAsync</b> ()</td></tr>
 <tr class="memdesc:a6489c8fec9ab3d4871d48ad07bcc3258"><td class="mdescLeft">&#160;</td><td class="mdescRight">Returns an awaitable that begins the transaction. <br /></td></tr>
 <tr class="memitem:a0682d4416cb0c9c627c5cb5c5b6baeb7" id="r_a0682d4416cb0c9c627c5cb5c5b6baeb7"><td class="memItemLeft"><a id="a0682d4416cb0c9c627c5cb5c5b6baeb7" name="a0682d4416cb0c9c627c5cb5c5b6baeb7"></a>
-AsyncCommit&#160;</td><td class="memItemRight"><b>commitAsync</b> ()</td></tr>
+<a class="el" href="classPt_1_1Db_1_1AsyncCommit.html">AsyncCommit</a>&#160;</td><td class="memItemRight"><b>commitAsync</b> ()</td></tr>
 <tr class="memdesc:a0682d4416cb0c9c627c5cb5c5b6baeb7"><td class="mdescLeft">&#160;</td><td class="mdescRight">Returns an awaitable that commits the transaction. <br /></td></tr>
 <tr class="memitem:a37e4de5f6e39352cdce9573673d393ef" id="r_a37e4de5f6e39352cdce9573673d393ef"><td class="memItemLeft"><a id="a37e4de5f6e39352cdce9573673d393ef" name="a37e4de5f6e39352cdce9573673d393ef"></a>
-AsyncRollback&#160;</td><td class="memItemRight"><b>rollbackAsync</b> ()</td></tr>
+<a class="el" href="classPt_1_1Db_1_1AsyncRollback.html">AsyncRollback</a>&#160;</td><td class="memItemRight"><b>rollbackAsync</b> ()</td></tr>
 <tr class="memdesc:a37e4de5f6e39352cdce9573673d393ef"><td class="mdescLeft">&#160;</td><td class="mdescRight">Returns an awaitable that rolls back the transaction. <br /></td></tr>
 </table><table class="memberdecls">
 <tr class="heading"><td colspan="2"><h2 id="header-pro-methods" class="groupheader"><a id="pro-methods" name="pro-methods"></a>
@@ -153,6 +155,32 @@ virtual const char *&#160;</td><td class="memItemRight"><b>onGetRollbackSql</b> 
 <a name="details" id="details"></a><h2 id="header-details" class="groupheader">Detailed Description</h2>
 <div class="textblock"><p>SqliteTransaction is a Transaction that can start with <span class="tt">BEGIN IMMEDIATE TRANSACTION</span> instead of the backend default. Pass <em class="arg">immediate</em> true for that locking. <em class="arg">start</em> still controls whether the constructor begins the transaction. </p>
 </div><a name="doc-func-members" id="doc-func-members"></a><h2 id="header-doc-func-members" class="groupheader">Member Function Documentation</h2>
+<a id="a209a4e37e25451c144910d6f6aa4911e" name="a209a4e37e25451c144910d6f6aa4911e"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#a209a4e37e25451c144910d6f6aa4911e">&#9670;&#160;</a></span>cancel()</h2>
+
+<div class="memitem">
+<div class="memproto">
+<table class="mlabels">
+  <tr>
+  <td class="mlabels-left">
+      <table class="memname">
+        <tr>
+          <td class="memname">void cancel </td>
+          <td>(</td>
+          <td class="paramname"><span class="paramname"><em></em></span></td><td>)</td>
+          <td></td>
+        </tr>
+      </table>
+  </td>
+  <td class="mlabels-right">
+<span class="mlabels"><span class="mlabel noexcept">noexcept</span><span class="mlabel inherited">inherited</span></span>  </td>
+  </tr>
+</table>
+</div><div class="memdoc">
+<p>Completes synchronously without a finished signal. Does not roll back applied changes or cancel another owner's operation. Cancel the waiting task instead when using co_await. </p>
+
+</div>
+</div>
 <a id="ab0bdf5cca484fb2ba637c39384b27fb2" name="ab0bdf5cca484fb2ba637c39384b27fb2"></a>
 <h2 class="memtitle"><span class="permalink"><a href="#ab0bdf5cca484fb2ba637c39384b27fb2">&#9670;&#160;</a></span>begin()</h2>
 

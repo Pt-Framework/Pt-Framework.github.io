@@ -21,15 +21,15 @@
 <div class="pt-dim"><label for="pt-toc-toggle">Close menu</label></div>
 <nav class="pt-toc" id="pt-toc" aria-label="Site menu">
   <div class="pt-toc-inner">
-    <div class="pt-toc-heading">Start</div>
+    <a class="pt-toc-heading" href="index.html">About</a>
     <a href="downloads.html">Download</a>
-    <a href="docs.html#getting-started">Getting Started</a>
     <a href="license.html">License</a>
-    <div class="pt-toc-heading">Reference</div>
-    <a href="docs.html#jam">Jam Build Tool</a>
+    <a href="https://github.com/Pt-Framework/Pt">GitHub</a>
+    <a class="pt-toc-heading" href="docs.html">Documentation</a>
     <a href="classes.html">Class Index</a>
     <a href="namespaces.html">Namespaces</a>
     <a href="topics.html">Modules</a>
+    <a href="docs.html#jam">Jam Build Tool</a>
   </div>
 </nav>
 <header class="pt-header">
@@ -324,8 +324,10 @@ Coroutines</h1>
 <p>Use a function that returns Task as an asynchronous unit of work. The coroutine starts suspended. Use Task::run() to begin execution on the current thread. After the task has finished, Task::done() is true and Task::result() returns the value.</p>
 <p>Inside a task, co_await suspends until an awaitable operation completes. Framework types already provide awaitables, for example Pt::System::Timer::waitAsync() for a one-shot delay. Custom operations derive from Awaiter or BasicAwaiter.</p>
 <p>I/O awaitables typically resume from the event loop. The usual pairing is to start the task with Task::run() and then run the loop so completions can resume the coroutine.</p>
-<p>Destroying a task or calling Task::cancel() aborts the pending awaitable and destroys the coroutine frame. Nested tasks cancel the inner pending operation the same way. A generator cancels in the same manner.</p>
 <p>Exceptions that leave a coroutine body are stored. They are rethrown by Task::result() and by co_await of that task.</p>
+<dl class="section user"><dt>Cancellation</dt><dd>Destroying a task or calling Task::cancel() aborts the pending awaitable and destroys the coroutine frame. Tasks that the task awaits are cancelled the same way. A generator cancels in the same manner. Tasks that await a cancelled task are not resumed. They stay suspended until their owner cancels them.</dd></dl>
+<p>A cancellation can also happen while the coroutine itself is on the stack, for example when a slot triggered by the coroutine cancels its task or assigns a new task to the owning object. It then takes effect at the next co_await, co_yield or co_return. The code up to that point keeps running, and the awaitable of that co_await is not started. After callbacks, a coroutine can check whether it was cancelled with TaskContext::isCancelled() of the context returned by co_await TaskContext::current(). Task::isRunning() is true while the coroutine or one it awaits executes.</p>
+<p>An awaitable derived from Awaiter must only start its operation in Awaiter::onBegin(). It must neither complete synchronously nor emit signals that reach user code from there. An exception from Awaiter::onBegin() appears in the coroutine body at the co_await. Cancel only from the thread that executes the coroutine, and do not touch coroutines of the same chain from destructors of frame locals.</p>
 <p>The following example starts a task that waits for a timer and then exits the loop:</p>
 <div class="fragment"><div class="line">Pt::Task&lt;&gt; delayThenExit(Pt::System::EventLoop&amp; loop,</div>
 <div class="line">                         Pt::System::Timer&amp; timer)</div>
@@ -360,10 +362,15 @@ Tasks</h2>
 <div class="line">    int n = co_await inner();</div>
 <div class="line">    co_return n + 1;</div>
 <div class="line">}</div>
-</div><!-- fragment --><p>Task::run() and awaiting a task that is already pending throw std::logic_error.   </p>
+</div><!-- fragment --><p>Task::run() and awaiting a task that is already pending throw std::logic_error. So does awaiting an empty task, and reading the result of an empty or unfinished task.</p>
+<dl class="section user"><dt>Cancellation</dt><dd>Task::cancel(), move assignment and the destructor cancel the task. A task that is suspended is cancelled at once: its pending awaitable is aborted, the frame is destroyed, and so are all tasks it awaits. Tasks that await the cancelled task are not resumed. They stay suspended and their owner must cancel them.</dd></dl>
+<p>A task may also be cancelled while it runs on the stack, for example by a slot that the coroutine itself triggers, by an awaited task, or by assigning a new task to the object that owns it. The chain that runs is the coroutine and every coroutine it awaits. Such a cancellation is deferred. The owner lets go of the frame at once, but the code runs up to the next co_await, co_yield or co_return. There the cancelled frame and the tasks it awaits are destroyed. A new awaitable is then not started. Use TaskContext::current() and TaskContext::isCancelled() to detect a cancellation after callbacks. The result and any exception of a cancelled coroutine are discarded.</p>
+<p>Destructors of locals in a coroutine frame must not touch coroutines of the same chain while the frame is torn down. Cancel only from the thread that executes the coroutine.   </p>
 <h2 class="doxsection"><a class="anchor" id="Pt-Core-Page-Awaitables"></a>
 Awaitables</h2>
 <p>Derive from Awaiter to wrap an asynchronous operation so a Task or Generator can suspend until it completes. Implement Awaiter::onBegin() to subscribe to completion and start the work. Implement Awaiter::onCancel() to abort that work. Call Awaiter::setReady() when the operation finishes; that resumes the waiting coroutine.</p>
+<p>Awaiter::onBegin() only starts the operation. It must neither call Awaiter::setReady() synchronously nor emit signals that reach user code, because the coroutine is not yet suspended. It may throw. The exception then appears in the coroutine body at the co_await, where it can be caught. If it is thrown, Awaiter::onCancel() is not called, so Awaiter::onBegin() must leave nothing running behind.</p>
+<p>When the waiting task is cancelled while its coroutine is running, the awaitable of the next co_await is constructed but never started and then destroyed. Its destructor must cope with that. It must not touch the resource unless Awaiter::isPending() is true, because the resource may be in use by someone else. Awaiter::onCancel() is called only while the operation is pending.</p>
 <p>Implement await_resume() in the subclass to deliver the result, or derive from BasicAwaiter when the awaitable only needs to produce a value through BasicAwaiter::onReady().</p>
 <p>The following awaiter starts a device operation and resumes when the device signals completion:</p>
 <div class="fragment"><div class="line">class AsyncOp : public Pt::Awaiter</div>
@@ -402,6 +409,8 @@ Generators</h2>
 <p>A Generator is move-only and owns the coroutine frame. Generator&lt;T&amp;&gt; yields a reference. That object must remain valid until the next Generator::next() or until the generator is destroyed.</p>
 <p>Only one Generator::next() may be pending. Awaiting next() while another next() is already pending throws std::logic_error.</p>
 <p>Exceptions that leave the coroutine body are rethrown from the Generator::next() await.</p>
+<dl class="section user"><dt>Cancellation</dt><dd>Generator::cancel(), move assignment and the destructor cancel the generator like a Task. A suspended generator aborts its pending awaitable and destroys its frame at once. A generator that runs on the stack, because its body or the consumer awaiting it triggers the cancellation, is cancelled at its next co_await, co_yield or co_return. Cancelling a task that awaits Generator::next() cancels the generator as well. A later next() then completes with false.</dd></dl>
+<p>A task that awaits the next() of a cancelled generator is not resumed. It stays suspended and its owner must cancel it. Use TaskContext::current() and TaskContext::isCancelled() in the body to detect a cancellation after callbacks. Destructors of locals in the body must not touch coroutines of the same chain during teardown.</p>
 <p>The following task sums the values of a generator:</p>
 <div class="fragment"><div class="line">Pt::Generator&lt;int&gt; squares(int n)</div>
 <div class="line">{</div>

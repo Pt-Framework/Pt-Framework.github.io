@@ -21,15 +21,15 @@
 <div class="pt-dim"><label for="pt-toc-toggle">Close menu</label></div>
 <nav class="pt-toc" id="pt-toc" aria-label="Site menu">
   <div class="pt-toc-inner">
-    <div class="pt-toc-heading">Start</div>
+    <a class="pt-toc-heading" href="index.html">About</a>
     <a href="downloads.html">Download</a>
-    <a href="docs.html#getting-started">Getting Started</a>
     <a href="license.html">License</a>
-    <div class="pt-toc-heading">Reference</div>
-    <a href="docs.html#jam">Jam Build Tool</a>
+    <a href="https://github.com/Pt-Framework/Pt">GitHub</a>
+    <a class="pt-toc-heading" href="docs.html">Documentation</a>
     <a href="classes.html">Class Index</a>
     <a href="namespaces.html">Namespaces</a>
     <a href="topics.html">Modules</a>
+    <a href="docs.html#jam">Jam Build Tool</a>
   </div>
 </nav>
 <header class="pt-header">
@@ -96,12 +96,29 @@ Public Member Functions</h2></td></tr>
 <tr class="memdesc:a1f5731fc6f9583b0627459c3545163e7"><td class="mdescLeft">&#160;</td><td class="mdescRight">Constructs a generator that takes ownership of <em class="arg">h</em>. <br /></td></tr>
 <tr class="memitem:acbe50186dd9314a302aaa8d0625d5f49" id="r_acbe50186dd9314a302aaa8d0625d5f49"><td class="memItemLeft"><a id="acbe50186dd9314a302aaa8d0625d5f49" name="acbe50186dd9314a302aaa8d0625d5f49"></a>
 &#160;</td><td class="memItemRight"><b>Generator</b> (Generator &amp;&amp;other) noexcept</td></tr>
-<tr class="memdesc:acbe50186dd9314a302aaa8d0625d5f49"><td class="mdescLeft">&#160;</td><td class="mdescRight">Moves the coroutine frame from <em class="arg">other</em>. <br /></td></tr>
+<tr class="memdesc:acbe50186dd9314a302aaa8d0625d5f49"><td class="mdescLeft">&#160;</td><td class="mdescRight">Moves the coroutine frame and a pending <a class="el" href="#a5c59070ff5d922e744cc4c9d09787e1b" title="Returns an awaitable that produces the next value.">next()</a> from <em class="arg">other</em>. <br /></td></tr>
+<tr class="memitem:a752b43390aec0f7c1b006671cddc3982" id="r_a752b43390aec0f7c1b006671cddc3982"><td class="memItemLeft"><a class="el" href="#a1f5731fc6f9583b0627459c3545163e7">Generator</a> &amp;&#160;</td><td class="memItemRight"><a class="el" href="#a752b43390aec0f7c1b006671cddc3982">operator=</a> (<a class="el" href="#a1f5731fc6f9583b0627459c3545163e7">Generator</a> &amp;&amp;other) noexcept</td></tr>
+<tr class="memdesc:a752b43390aec0f7c1b006671cddc3982"><td class="mdescLeft">&#160;</td><td class="mdescRight">Moves the coroutine frame and a pending <a class="el" href="#a5c59070ff5d922e744cc4c9d09787e1b" title="Returns an awaitable that produces the next value.">next()</a> from <em class="arg">other</em>.  <br /></td></tr>
 <tr class="memitem:abcff0538f94b5968044f0b2fe8e348e3" id="r_abcff0538f94b5968044f0b2fe8e348e3"><td class="memItemLeft"><a id="abcff0538f94b5968044f0b2fe8e348e3" name="abcff0538f94b5968044f0b2fe8e348e3"></a>
 &#160;</td><td class="memItemRight"><b>~Generator</b> ()</td></tr>
 <tr class="memdesc:abcff0538f94b5968044f0b2fe8e348e3"><td class="mdescLeft">&#160;</td><td class="mdescRight">Cancels the generator if it still owns a coroutine frame. <br /></td></tr>
 <tr class="memitem:a74f085a8831b0100cd85229d3d226114" id="r_a74f085a8831b0100cd85229d3d226114"><td class="memItemLeft">void&#160;</td><td class="memItemRight"><a class="el" href="#a74f085a8831b0100cd85229d3d226114">cancel</a> () override</td></tr>
 <tr class="memdesc:a74f085a8831b0100cd85229d3d226114"><td class="mdescLeft">&#160;</td><td class="mdescRight">Cancels the generator.  <br /></td></tr>
+<tr class="memitem:a67b76affb3b5d35fa419ac234144038b" id="r_a67b76affb3b5d35fa419ac234144038b"><td class="memItemLeft"><a id="a67b76affb3b5d35fa419ac234144038b" name="a67b76affb3b5d35fa419ac234144038b"></a>
+&#160;</td><td class="memItemRight"><b>operator bool</b> () const</td></tr>
+<tr class="memdesc:a67b76affb3b5d35fa419ac234144038b"><td class="mdescLeft">&#160;</td><td class="mdescRight">Returns true if the generator has an associated coroutine frame. <br /></td></tr>
+<tr class="memitem:ac1991ea0e286fbb461b60c8c9299d781" id="r_ac1991ea0e286fbb461b60c8c9299d781"><td class="memItemLeft"><a id="ac1991ea0e286fbb461b60c8c9299d781" name="ac1991ea0e286fbb461b60c8c9299d781"></a>
+bool&#160;</td><td class="memItemRight"><b>isStarted</b> () const</td></tr>
+<tr class="memdesc:ac1991ea0e286fbb461b60c8c9299d781"><td class="mdescLeft">&#160;</td><td class="mdescRight">Returns true if the generator has a frame and <a class="el" href="#a5c59070ff5d922e744cc4c9d09787e1b" title="Returns an awaitable that produces the next value.">next()</a> was awaited. <br /></td></tr>
+<tr class="memitem:a0be876dfd0734f16594afae2758c07dd" id="r_a0be876dfd0734f16594afae2758c07dd"><td class="memItemLeft"><a id="a0be876dfd0734f16594afae2758c07dd" name="a0be876dfd0734f16594afae2758c07dd"></a>
+bool&#160;</td><td class="memItemRight"><b>isPending</b> () const</td></tr>
+<tr class="memdesc:a0be876dfd0734f16594afae2758c07dd"><td class="mdescLeft">&#160;</td><td class="mdescRight">Returns true if a <a class="el" href="#a5c59070ff5d922e744cc4c9d09787e1b" title="Returns an awaitable that produces the next value.">next()</a> await is in progress. <br /></td></tr>
+<tr class="memitem:ad619b8b51adc7874204abd71080cd90e" id="r_ad619b8b51adc7874204abd71080cd90e"><td class="memItemLeft"><a id="ad619b8b51adc7874204abd71080cd90e" name="ad619b8b51adc7874204abd71080cd90e"></a>
+bool&#160;</td><td class="memItemRight"><b>isRunning</b> () const</td></tr>
+<tr class="memdesc:ad619b8b51adc7874204abd71080cd90e"><td class="mdescLeft">&#160;</td><td class="mdescRight">Returns true if the generator or a coroutine it awaits is executing. <br /></td></tr>
+<tr class="memitem:a53696257abcf958af60783f641fd9618" id="r_a53696257abcf958af60783f641fd9618"><td class="memItemLeft"><a id="a53696257abcf958af60783f641fd9618" name="a53696257abcf958af60783f641fd9618"></a>
+bool&#160;</td><td class="memItemRight"><b>done</b> () const</td></tr>
+<tr class="memdesc:a53696257abcf958af60783f641fd9618"><td class="mdescLeft">&#160;</td><td class="mdescRight">Returns true if the generator has finished. <br /></td></tr>
 <tr class="memitem:a5c59070ff5d922e744cc4c9d09787e1b" id="r_a5c59070ff5d922e744cc4c9d09787e1b"><td class="memItemLeft"><a class="el" href="classPt_1_1Generator_1_1NextAwaiter.html">NextAwaiter</a>&#160;</td><td class="memItemRight"><a class="el" href="#a5c59070ff5d922e744cc4c9d09787e1b">next</a> ()</td></tr>
 <tr class="memdesc:a5c59070ff5d922e744cc4c9d09787e1b"><td class="mdescLeft">&#160;</td><td class="mdescRight">Returns an awaitable that produces the next value.  <br /></td></tr>
 <tr class="memitem:a35cbddae445b41e7fca89827efecf90c" id="r_a35cbddae445b41e7fca89827efecf90c"><td class="memItemLeft">T&#160;</td><td class="memItemRight"><a class="el" href="#a35cbddae445b41e7fca89827efecf90c">value</a> ()</td></tr>
@@ -114,6 +131,8 @@ class Pt::Generator&lt; T &gt;</div><p>A Generator produces values lazily with c
 <p>A Generator is move-only and owns the coroutine frame. Generator&lt;T&amp;&gt; yields a reference. That object must remain valid until the next Generator::next() or until the generator is destroyed.</p>
 <p>Only one Generator::next() may be pending. Awaiting <a class="el" href="#a5c59070ff5d922e744cc4c9d09787e1b" title="Returns an awaitable that produces the next value.">next()</a> while another <a class="el" href="#a5c59070ff5d922e744cc4c9d09787e1b" title="Returns an awaitable that produces the next value.">next()</a> is already pending throws std::logic_error.</p>
 <p>Exceptions that leave the coroutine body are rethrown from the Generator::next() await.</p>
+<dl class="section user"><dt>Cancellation</dt><dd>Generator::cancel(), move assignment and the destructor cancel the generator like a Task. A suspended generator aborts its pending awaitable and destroys its frame at once. A generator that runs on the stack, because its body or the consumer awaiting it triggers the cancellation, is cancelled at its next co_await, co_yield or co_return. Cancelling a task that awaits Generator::next() cancels the generator as well. A later <a class="el" href="#a5c59070ff5d922e744cc4c9d09787e1b" title="Returns an awaitable that produces the next value.">next()</a> then completes with false.</dd></dl>
+<p>A task that awaits the <a class="el" href="#a5c59070ff5d922e744cc4c9d09787e1b" title="Returns an awaitable that produces the next value.">next()</a> of a cancelled generator is not resumed. It stays suspended and its owner must cancel it. Use TaskContext::current() and TaskContext::isCancelled() in the body to detect a cancellation after callbacks. Destructors of locals in the body must not touch coroutines of the same chain during teardown.</p>
 <p>The following task sums the values of a generator:</p>
 <div class="fragment"><div class="line"><a class="code hl_class" href="classPt_1_1Generator.html">Pt::Generator&lt;int&gt;</a> squares(<span class="keywordtype">int</span> n)</div>
 <div class="line">{</div>
@@ -131,9 +150,37 @@ class Pt::Generator&lt; T &gt;</div><p>A Generator produces values lazily with c
 <div class="line"> </div>
 <div class="line">    <span class="keyword">co_return</span> sum;</div>
 <div class="line">}</div>
-<div class="ttc" id="aclassPt_1_1Generator_html"><div class="ttname"><a href="classPt_1_1Generator.html">Pt::Generator</a></div><div class="ttdoc">Represents a coroutine that yields a sequence of values and may itself co_await.</div><div class="ttdef"><b>Definition</b> Generator.h:163</div></div>
-<div class="ttc" id="aclassPt_1_1Task_html"><div class="ttname"><a href="classPt_1_1Task.html">Pt::Task</a></div><div class="ttdoc">Represents a cancellable C++20 coroutine that produces a single result.</div><div class="ttdef"><b>Definition</b> Coroutine.h:436</div></div>
+<div class="ttc" id="aclassPt_1_1Generator_html"><div class="ttname"><a href="classPt_1_1Generator.html">Pt::Generator</a></div><div class="ttdoc">Represents a coroutine that yields a sequence of values and may itself co_await.</div><div class="ttdef"><b>Definition</b> Generator.h:179</div></div>
+<div class="ttc" id="aclassPt_1_1Task_html"><div class="ttname"><a href="classPt_1_1Task.html">Pt::Task</a></div><div class="ttdoc">Represents a cancellable C++20 coroutine that produces a single result.</div><div class="ttdef"><b>Definition</b> Coroutine.h:885</div></div>
 </div><!-- fragment --> </div><a name="doc-func-members" id="doc-func-members"></a><h2 id="header-doc-func-members" class="groupheader">Member Function Documentation</h2>
+<a id="a752b43390aec0f7c1b006671cddc3982" name="a752b43390aec0f7c1b006671cddc3982"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#a752b43390aec0f7c1b006671cddc3982">&#9670;&#160;</a></span>operator=()</h2>
+
+<div class="memitem">
+<div class="memproto">
+<div class="memtemplate">
+template&lt;typename T&gt; </div>
+<table class="mlabels">
+  <tr>
+  <td class="mlabels-left">
+      <table class="memname">
+        <tr>
+          <td class="memname"><a class="el" href="#a1f5731fc6f9583b0627459c3545163e7">Generator</a> &amp; operator= </td>
+          <td>(</td>
+          <td class="paramtype"><a class="el" href="#a1f5731fc6f9583b0627459c3545163e7">Generator</a>&lt; T &gt; &amp;&amp;</td>          <td class="paramname"><span class="paramname"><em>other</em></span></td><td>)</td>
+          <td></td>
+        </tr>
+      </table>
+  </td>
+  <td class="mlabels-right">
+<span class="mlabels"><span class="mlabel noexcept">noexcept</span></span>  </td>
+  </tr>
+</table>
+</div><div class="memdoc">
+<p>Cancels this generator before taking ownership of <em class="arg">other</em>. </p>
+
+</div>
+</div>
 <a id="a74f085a8831b0100cd85229d3d226114" name="a74f085a8831b0100cd85229d3d226114"></a>
 <h2 class="memtitle"><span class="permalink"><a href="#a74f085a8831b0100cd85229d3d226114">&#9670;&#160;</a></span>cancel()</h2>
 
@@ -158,7 +205,8 @@ template&lt;typename T&gt; </div>
   </tr>
 </table>
 </div><div class="memdoc">
-<p>Aborts the pending awaitable, if any, detaches an in-flight <a class="el" href="#a5c59070ff5d922e744cc4c9d09787e1b" title="Returns an awaitable that produces the next value.">next()</a> await, and destroys the coroutine frame. </p>
+<p>Detaches an in-flight <a class="el" href="#a5c59070ff5d922e744cc4c9d09787e1b" title="Returns an awaitable that produces the next value.">next()</a> await. A suspended generator aborts its pending awaitable and destroys the coroutine frame. If the generator is running on the stack, the cancellation takes effect at its next co_await, co_yield or co_return. The generator is empty afterwards.</p>
+<p>A task that awaits the detached <a class="el" href="#a5c59070ff5d922e744cc4c9d09787e1b" title="Returns an awaitable that produces the next value.">next()</a> stays suspended. Its owner must cancel it. </p>
 
 <p>Implements <a class="el" href="classPt_1_1AwaiterBase.html#aa84b12a9400de0ee732e9415c29101dd">AwaiterBase</a>.</p>
 
@@ -200,7 +248,13 @@ template&lt;typename T&gt; </div>
         </tr>
       </table>
 </div><div class="memdoc">
-<p>Valid after a co_await of Generator::next() returned true. </p>
+<p>Valid after a co_await of Generator::next() returned true.</p>
+<dl class="exception"><dt>Exceptions</dt><dd>
+  <table class="exception">
+    <tr><td class="paramname">%std::logic_error</td><td>if the generator is empty or finished, or has no value. </td></tr>
+  </table>
+  </dd>
+</dl>
 
 </div>
 </div>

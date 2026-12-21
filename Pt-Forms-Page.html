@@ -21,15 +21,15 @@
 <div class="pt-dim"><label for="pt-toc-toggle">Close menu</label></div>
 <nav class="pt-toc" id="pt-toc" aria-label="Site menu">
   <div class="pt-toc-inner">
-    <div class="pt-toc-heading">Start</div>
+    <a class="pt-toc-heading" href="index.html">About</a>
     <a href="downloads.html">Download</a>
-    <a href="docs.html#getting-started">Getting Started</a>
     <a href="license.html">License</a>
-    <div class="pt-toc-heading">Reference</div>
-    <a href="docs.html#jam">Jam Build Tool</a>
+    <a href="https://github.com/Pt-Framework/Pt">GitHub</a>
+    <a class="pt-toc-heading" href="docs.html">Documentation</a>
     <a href="classes.html">Class Index</a>
     <a href="namespaces.html">Namespaces</a>
     <a href="topics.html">Modules</a>
+    <a href="docs.html#jam">Jam Build Tool</a>
   </div>
 </nav>
 <header class="pt-header">
@@ -223,7 +223,7 @@ Layouts</h1>
 <div class="line">+---+---+---+</div>
 <div class="line">| D | E |   |</div>
 <div class="line"> </div>
-<div class="line">TableLayout2                 StackLayout</div>
+<div class="line">TableLayout                  StackLayout</div>
 <div class="line">+--------+--------+          +------------------+</div>
 <div class="line">| 0,0    | 0,1    |          | current          |</div>
 <div class="line">+--------+--------+          | (others hidden)  |</div>
@@ -327,11 +327,11 @@ Table Layout</h2>
 <div class="line">+---------+---------------+</div>
 <div class="line">| notes   |               |  Fill</div>
 <div class="line">+---------+---------------+</div>
-</div><!-- fragment --><div class="fragment"><div class="line">Pt::Forms::TableLayout2 table;</div>
-<div class="line">table.setColumn(0, Pt::Forms::TableLayout2::Preferred);</div>
-<div class="line">table.setColumn(1, Pt::Forms::TableLayout2::Fill);</div>
-<div class="line">table.setRow(0, Pt::Forms::TableLayout2::Preferred);</div>
-<div class="line">table.setRow(1, Pt::Forms::TableLayout2::Fill);</div>
+</div><!-- fragment --><div class="fragment"><div class="line">Pt::Forms::TableLayout table;</div>
+<div class="line">table.setColumn(0, Pt::Forms::TableLayout::Preferred);</div>
+<div class="line">table.setColumn(1, Pt::Forms::TableLayout::Fill);</div>
+<div class="line">table.setRow(0, Pt::Forms::TableLayout::Preferred);</div>
+<div class="line">table.setRow(1, Pt::Forms::TableLayout::Fill);</div>
 <div class="line">table.addItem(name, 0, 0);</div>
 <div class="line">table.addItem(edit, 0, 1);</div>
 <div class="line">table.addItem(notes, 1, 0);</div>

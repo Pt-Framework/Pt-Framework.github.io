@@ -21,15 +21,15 @@
 <div class="pt-dim"><label for="pt-toc-toggle">Close menu</label></div>
 <nav class="pt-toc" id="pt-toc" aria-label="Site menu">
   <div class="pt-toc-inner">
-    <div class="pt-toc-heading">Start</div>
+    <a class="pt-toc-heading" href="index.html">About</a>
     <a href="downloads.html">Download</a>
-    <a href="docs.html#getting-started">Getting Started</a>
     <a href="license.html">License</a>
-    <div class="pt-toc-heading">Reference</div>
-    <a href="docs.html#jam">Jam Build Tool</a>
+    <a href="https://github.com/Pt-Framework/Pt">GitHub</a>
+    <a class="pt-toc-heading" href="docs.html">Documentation</a>
     <a href="classes.html">Class Index</a>
     <a href="namespaces.html">Namespaces</a>
     <a href="topics.html">Modules</a>
+    <a href="docs.html#jam">Jam Build Tool</a>
   </div>
 </nav>
 <header class="pt-header">
@@ -265,6 +265,7 @@ std::size_t&#160;</td><td class="memItemRight"><b>interval</b> () const</td></tr
       </table>
 </div><div class="memdoc">
 <p>Returns an awaitable that suspends the coroutine until the timer fires after the specified duration. The timer is automatically stopped when the awaitable completes or is cancelled.</p>
+<p>The awaitable takes over the timer when it is awaited. It replaces the interval and the timeout signal is also sent to other slots. Do not use the timer for something else meanwhile. An awaitable that is not awaited leaves the timer untouched. Only one awaitable may exist for a timer at a time, creating another one throws std::logic_error.</p>
 <p>The Timer must be registered with an event loop via <a class="el" href="#a1d0ec20a053d1eb6d987d1741e31e7b6" title="Sets the used event loop.">setActive()</a> before awaiting.</p>
 <dl class="params"><dt>Parameters</dt><dd>
   <table class="params">

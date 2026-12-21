@@ -21,15 +21,15 @@
 <div class="pt-dim"><label for="pt-toc-toggle">Close menu</label></div>
 <nav class="pt-toc" id="pt-toc" aria-label="Site menu">
   <div class="pt-toc-inner">
-    <div class="pt-toc-heading">Start</div>
+    <a class="pt-toc-heading" href="index.html">About</a>
     <a href="downloads.html">Download</a>
-    <a href="docs.html#getting-started">Getting Started</a>
     <a href="license.html">License</a>
-    <div class="pt-toc-heading">Reference</div>
-    <a href="docs.html#jam">Jam Build Tool</a>
+    <a href="https://github.com/Pt-Framework/Pt">GitHub</a>
+    <a class="pt-toc-heading" href="docs.html">Documentation</a>
     <a href="classes.html">Class Index</a>
     <a href="namespaces.html">Namespaces</a>
     <a href="topics.html">Modules</a>
+    <a href="docs.html#jam">Jam Build Tool</a>
   </div>
 </nav>
 <header class="pt-header">
@@ -82,16 +82,19 @@ document.addEventListener('DOMContentLoaded', codefold.init);
   <tr class="even"><td class="entry"><a class="el" href="classPt_1_1AwaiterBase.html#a6c3991226b04556b5feafe4962d8c408">AwaiterBase</a>(const AwaiterBase &amp;)=delete</td><td class="entry"><a class="el" href="classPt_1_1AwaiterBase.html">AwaiterBase</a></td><td class="entry"><span class="mlabel">protected</span></td></tr>
   <tr class="odd"><td class="entry"><a class="el" href="classPt_1_1Task.html#a74f085a8831b0100cd85229d3d226114">cancel</a>() override</td><td class="entry"><a class="el" href="classPt_1_1Task.html">Task&lt; T &gt;</a></td><td class="entry"><span class="mlabel">virtual</span></td></tr>
   <tr class="even"><td class="entry"><a class="el" href="classPt_1_1Task.html#a53696257abcf958af60783f641fd9618">done</a>() const</td><td class="entry"><a class="el" href="classPt_1_1Task.html">Task&lt; T &gt;</a></td><td class="entry"></td></tr>
-  <tr class="odd"><td class="entry"><a class="el" href="classPt_1_1Task.html#a67b76affb3b5d35fa419ac234144038b">operator bool</a>() const</td><td class="entry"><a class="el" href="classPt_1_1Task.html">Task&lt; T &gt;</a></td><td class="entry"><span class="mlabel">explicit</span></td></tr>
-  <tr class="even"><td class="entry"><a class="el" href="classPt_1_1Task.html#a757f8e6de7333dbf0de7ff6e9d838834">operator=</a>(Task &amp;&amp;other) noexcept</td><td class="entry"><a class="el" href="classPt_1_1Task.html">Task&lt; T &gt;</a></td><td class="entry"></td></tr>
-  <tr class="odd"><td class="entry"><a class="el" href="classPt_1_1AwaiterBase.html#a3b89fd4418605a8742e62fec1f37abc4">Pt::AwaiterBase::operator=</a>(const AwaiterBase &amp;)=delete</td><td class="entry"><a class="el" href="classPt_1_1AwaiterBase.html">AwaiterBase</a></td><td class="entry"><span class="mlabel">protected</span></td></tr>
-  <tr class="even"><td class="entry"><a class="el" href="classPt_1_1Task.html#acaa9c6b92a44a5376cdb0927d01ed5d0">result</a>()</td><td class="entry"><a class="el" href="classPt_1_1Task.html">Task&lt; T &gt;</a></td><td class="entry"></td></tr>
-  <tr class="odd"><td class="entry"><a class="el" href="classPt_1_1Task.html#a13a43e6d814de94978c515cb084873b1">run</a>()</td><td class="entry"><a class="el" href="classPt_1_1Task.html">Task&lt; T &gt;</a></td><td class="entry"></td></tr>
-  <tr class="even"><td class="entry"><a class="el" href="classPt_1_1Task.html#ab00919f1e43bcc8d15f4e5f2cfbda6e3">Task</a>() noexcept</td><td class="entry"><a class="el" href="classPt_1_1Task.html">Task&lt; T &gt;</a></td><td class="entry"></td></tr>
-  <tr class="odd"><td class="entry"><a class="el" href="classPt_1_1Task.html#aef18c16651cc4d45a9702ba600b56330">Task</a>(handle_type h)</td><td class="entry"><a class="el" href="classPt_1_1Task.html">Task&lt; T &gt;</a></td><td class="entry"><span class="mlabel">explicit</span></td></tr>
-  <tr class="even"><td class="entry"><a class="el" href="classPt_1_1Task.html#ad984083cf2b4c497849299651949fb90">Task</a>(Task &amp;&amp;other) noexcept</td><td class="entry"><a class="el" href="classPt_1_1Task.html">Task&lt; T &gt;</a></td><td class="entry"></td></tr>
-  <tr class="odd"><td class="entry"><a class="el" href="classPt_1_1AwaiterBase.html#abc6e1b477daaa44a9218ead9cb2163d9">~AwaiterBase</a>()=default</td><td class="entry"><a class="el" href="classPt_1_1AwaiterBase.html">AwaiterBase</a></td><td class="entry"><span class="mlabel">protected</span><span class="mlabel">virtual</span></td></tr>
-  <tr class="even"><td class="entry"><a class="el" href="classPt_1_1Task.html#a1eb733e1621bbf8c6939e1bd2978ddd8">~Task</a>()</td><td class="entry"><a class="el" href="classPt_1_1Task.html">Task&lt; T &gt;</a></td><td class="entry"></td></tr>
+  <tr class="odd"><td class="entry"><a class="el" href="classPt_1_1Task.html#a0be876dfd0734f16594afae2758c07dd">isPending</a>() const</td><td class="entry"><a class="el" href="classPt_1_1Task.html">Task&lt; T &gt;</a></td><td class="entry"></td></tr>
+  <tr class="even"><td class="entry"><a class="el" href="classPt_1_1Task.html#ad619b8b51adc7874204abd71080cd90e">isRunning</a>() const</td><td class="entry"><a class="el" href="classPt_1_1Task.html">Task&lt; T &gt;</a></td><td class="entry"></td></tr>
+  <tr class="odd"><td class="entry"><a class="el" href="classPt_1_1Task.html#ac1991ea0e286fbb461b60c8c9299d781">isStarted</a>() const</td><td class="entry"><a class="el" href="classPt_1_1Task.html">Task&lt; T &gt;</a></td><td class="entry"></td></tr>
+  <tr class="even"><td class="entry"><a class="el" href="classPt_1_1Task.html#a67b76affb3b5d35fa419ac234144038b">operator bool</a>() const</td><td class="entry"><a class="el" href="classPt_1_1Task.html">Task&lt; T &gt;</a></td><td class="entry"><span class="mlabel">explicit</span></td></tr>
+  <tr class="odd"><td class="entry"><a class="el" href="classPt_1_1Task.html#a757f8e6de7333dbf0de7ff6e9d838834">operator=</a>(Task &amp;&amp;other) noexcept</td><td class="entry"><a class="el" href="classPt_1_1Task.html">Task&lt; T &gt;</a></td><td class="entry"></td></tr>
+  <tr class="even"><td class="entry"><a class="el" href="classPt_1_1AwaiterBase.html#a3b89fd4418605a8742e62fec1f37abc4">Pt::AwaiterBase::operator=</a>(const AwaiterBase &amp;)=delete</td><td class="entry"><a class="el" href="classPt_1_1AwaiterBase.html">AwaiterBase</a></td><td class="entry"><span class="mlabel">protected</span></td></tr>
+  <tr class="odd"><td class="entry"><a class="el" href="classPt_1_1Task.html#acaa9c6b92a44a5376cdb0927d01ed5d0">result</a>()</td><td class="entry"><a class="el" href="classPt_1_1Task.html">Task&lt; T &gt;</a></td><td class="entry"></td></tr>
+  <tr class="even"><td class="entry"><a class="el" href="classPt_1_1Task.html#a13a43e6d814de94978c515cb084873b1">run</a>()</td><td class="entry"><a class="el" href="classPt_1_1Task.html">Task&lt; T &gt;</a></td><td class="entry"></td></tr>
+  <tr class="odd"><td class="entry"><a class="el" href="classPt_1_1Task.html#ab00919f1e43bcc8d15f4e5f2cfbda6e3">Task</a>() noexcept</td><td class="entry"><a class="el" href="classPt_1_1Task.html">Task&lt; T &gt;</a></td><td class="entry"></td></tr>
+  <tr class="even"><td class="entry"><a class="el" href="classPt_1_1Task.html#aef18c16651cc4d45a9702ba600b56330">Task</a>(handle_type h)</td><td class="entry"><a class="el" href="classPt_1_1Task.html">Task&lt; T &gt;</a></td><td class="entry"><span class="mlabel">explicit</span></td></tr>
+  <tr class="odd"><td class="entry"><a class="el" href="classPt_1_1Task.html#ad984083cf2b4c497849299651949fb90">Task</a>(Task &amp;&amp;other) noexcept</td><td class="entry"><a class="el" href="classPt_1_1Task.html">Task&lt; T &gt;</a></td><td class="entry"></td></tr>
+  <tr class="even"><td class="entry"><a class="el" href="classPt_1_1AwaiterBase.html#abc6e1b477daaa44a9218ead9cb2163d9">~AwaiterBase</a>()=default</td><td class="entry"><a class="el" href="classPt_1_1AwaiterBase.html">AwaiterBase</a></td><td class="entry"><span class="mlabel">protected</span><span class="mlabel">virtual</span></td></tr>
+  <tr class="odd"><td class="entry"><a class="el" href="classPt_1_1Task.html#a1eb733e1621bbf8c6939e1bd2978ddd8">~Task</a>()</td><td class="entry"><a class="el" href="classPt_1_1Task.html">Task&lt; T &gt;</a></td><td class="entry"></td></tr>
 </table></div><!-- contents -->
 <!-- HTML footer for doxygen 1.18.0-->
 <!-- start footer part -->

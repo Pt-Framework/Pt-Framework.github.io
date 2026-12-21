@@ -21,15 +21,15 @@
 <div class="pt-dim"><label for="pt-toc-toggle">Close menu</label></div>
 <nav class="pt-toc" id="pt-toc" aria-label="Site menu">
   <div class="pt-toc-inner">
-    <div class="pt-toc-heading">Start</div>
+    <a class="pt-toc-heading" href="index.html">About</a>
     <a href="downloads.html">Download</a>
-    <a href="docs.html#getting-started">Getting Started</a>
     <a href="license.html">License</a>
-    <div class="pt-toc-heading">Reference</div>
-    <a href="docs.html#jam">Jam Build Tool</a>
+    <a href="https://github.com/Pt-Framework/Pt">GitHub</a>
+    <a class="pt-toc-heading" href="docs.html">Documentation</a>
     <a href="classes.html">Class Index</a>
     <a href="namespaces.html">Namespaces</a>
     <a href="topics.html">Modules</a>
+    <a href="docs.html#jam">Jam Build Tool</a>
   </div>
 </nav>
 <header class="pt-header">
@@ -94,9 +94,8 @@ Public Member Functions</h2></td></tr>
 <tr class="memitem:a1bf38ba52751a17e3a71275c3b983343" id="r_a1bf38ba52751a17e3a71275c3b983343"><td class="memItemLeft"><a id="a1bf38ba52751a17e3a71275c3b983343" name="a1bf38ba52751a17e3a71275c3b983343"></a>
 void&#160;</td><td class="memItemRight"><b>setActive</b> (<a class="el" href="classPt_1_1System_1_1EventLoop.html">Pt::System::EventLoop</a> &amp;loop)</td></tr>
 <tr class="memdesc:a1bf38ba52751a17e3a71275c3b983343"><td class="mdescLeft">&#160;</td><td class="mdescRight">Attaches <em class="arg">loop</em> for asynchronous operations. <br /></td></tr>
-<tr class="memitem:a02d5fa6b14e221f3012a794b905be166" id="r_a02d5fa6b14e221f3012a794b905be166"><td class="memItemLeft"><a id="a02d5fa6b14e221f3012a794b905be166" name="a02d5fa6b14e221f3012a794b905be166"></a>
-void&#160;</td><td class="memItemRight"><b>cancel</b> ()</td></tr>
-<tr class="memdesc:a02d5fa6b14e221f3012a794b905be166"><td class="mdescLeft">&#160;</td><td class="mdescRight">Cancels any pending async operation. <br /></td></tr>
+<tr class="memitem:a02d5fa6b14e221f3012a794b905be166" id="r_a02d5fa6b14e221f3012a794b905be166"><td class="memItemLeft">void&#160;</td><td class="memItemRight"><a class="el" href="#a02d5fa6b14e221f3012a794b905be166">cancel</a> ()</td></tr>
+<tr class="memdesc:a02d5fa6b14e221f3012a794b905be166"><td class="mdescLeft">&#160;</td><td class="mdescRight">Cancels a pending connection operation.  <br /></td></tr>
 <tr class="memitem:a1fb3d770d8493cdf1ccbaccf49b7fd31" id="r_a1fb3d770d8493cdf1ccbaccf49b7fd31"><td class="memItemLeft"><a id="a1fb3d770d8493cdf1ccbaccf49b7fd31" name="a1fb3d770d8493cdf1ccbaccf49b7fd31"></a>
 bool&#160;</td><td class="memItemRight"><b>ping</b> ()</td></tr>
 <tr class="memdesc:a1fb3d770d8493cdf1ccbaccf49b7fd31"><td class="mdescLeft">&#160;</td><td class="mdescRight">Returns true if the backend still answers. <br /></td></tr>
@@ -216,7 +215,7 @@ const <a class="el" href="classPt_1_1Db_1_1IConnection.html">IConnection</a> *&#
 <p>The driver constructor takes a registered name such as "sqlite". The connection is not open after that call. The IConnection constructor takes ownership of an existing backend and is meant for tests and custom backends.</p>
 <p>open() and close() are the synchronous session. The connection string is driver-specific and has no driver prefix. isOpen() reports the session. operator!() is true when the session is not open. ping() tests whether the backend still answers. lastInsertId() is the generated row id of the last insert; pass a sequence name on backends that use named sequences, or an empty string otherwise.</p>
 <p>execute() runs SQL that does not return rows. select() runs a query and returns a buffered Result. prepare() compiles a Statement. prepareCached() compiles and caches by SQL text. clearStatementCache() drops that cache.</p>
-<p>setActive() attaches an EventLoop for asynchronous work. The loop does not own the connection. Each async operation is a begin/end pair and a finished signal; the slot calls the matching end method. isIdle() is true when none is pending. cancel() aborts a pending operation. Starting another while one is pending throws InvalidConnection or ConnectionError.</p>
+<p>setActive() attaches an EventLoop for asynchronous work. The loop does not own the connection. Each async operation is a begin/end pair and a finished signal; the slot calls the matching end method. isIdle() is true when none is pending. cancel() aborts a pending connection operation, not one owned by a statement, cursor or transaction. Starting another while one is pending throws InvalidConnection or ConnectionError.</p>
 <p>When C++20 is available, openAsync(), closeAsync(), executeAsync(), selectAsync() and pingAsync() wrap those pairs for co_await.</p>
 <p>hasTransaction() is true while a Transaction is active. Begin, commit and rollback are operations of that type.</p>
 <div class="fragment"><div class="line"><a class="code hl_class" href="classPt_1_1Db_1_1Connection.html">Pt::Db::Connection</a> conn(<span class="stringliteral">&quot;sqlite&quot;</span>);</div>
@@ -224,7 +223,7 @@ const <a class="el" href="classPt_1_1Db_1_1IConnection.html">IConnection</a> *&#
 <div class="line">conn.execute(<span class="stringliteral">&quot;CREATE TABLE IF NOT EXISTS t(id INTEGER)&quot;</span>);</div>
 <div class="line"><a class="code hl_class" href="classPt_1_1Db_1_1Result.html">Pt::Db::Result</a> r = conn.select(<span class="stringliteral">&quot;SELECT id FROM t&quot;</span>);</div>
 <div class="line">conn.close();</div>
-<div class="ttc" id="aclassPt_1_1Db_1_1Connection_html"><div class="ttname"><a href="classPt_1_1Db_1_1Connection.html">Pt::Db::Connection</a></div><div class="ttdoc">Database session for a registered driver.</div><div class="ttdef"><b>Definition</b> Connection.h:97</div></div>
+<div class="ttc" id="aclassPt_1_1Db_1_1Connection_html"><div class="ttname"><a href="classPt_1_1Db_1_1Connection.html">Pt::Db::Connection</a></div><div class="ttdoc">Database session for a registered driver.</div><div class="ttdef"><b>Definition</b> Connection.h:98</div></div>
 <div class="ttc" id="aclassPt_1_1Db_1_1Result_html"><div class="ttname"><a href="classPt_1_1Db_1_1Result.html">Pt::Db::Result</a></div><div class="ttdoc">Buffered query result with random-access rows.</div><div class="ttdef"><b>Definition</b> Result.h:42</div></div>
 </div><!-- fragment --> </div><a name="doc-constructors" id="doc-constructors"></a><h2 id="header-doc-constructors" class="groupheader">Constructor &amp; Destructor Documentation</h2>
 <a id="ac39221c765d938d5a8852cded9b21b46" name="ac39221c765d938d5a8852cded9b21b46"></a>
@@ -260,6 +259,24 @@ const <a class="el" href="classPt_1_1Db_1_1IConnection.html">IConnection</a> *&#
 </div>
 </div>
 <a name="doc-func-members" id="doc-func-members"></a><h2 id="header-doc-func-members" class="groupheader">Member Function Documentation</h2>
+<a id="a02d5fa6b14e221f3012a794b905be166" name="a02d5fa6b14e221f3012a794b905be166"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#a02d5fa6b14e221f3012a794b905be166">&#9670;&#160;</a></span>cancel()</h2>
+
+<div class="memitem">
+<div class="memproto">
+      <table class="memname">
+        <tr>
+          <td class="memname">void cancel </td>
+          <td>(</td>
+          <td class="paramname"><span class="paramname"><em></em></span></td><td>)</td>
+          <td></td>
+        </tr>
+      </table>
+</div><div class="memdoc">
+<p>Operations owned by statements, cursors or transactions are unchanged. </p>
+
+</div>
+</div>
 <a id="a46503009f8a85f47a886af15308cdd95" name="a46503009f8a85f47a886af15308cdd95"></a>
 <h2 class="memtitle"><span class="permalink"><a href="#a46503009f8a85f47a886af15308cdd95">&#9670;&#160;</a></span>endPing()</h2>
 

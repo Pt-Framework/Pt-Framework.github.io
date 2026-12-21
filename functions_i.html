@@ -21,15 +21,15 @@
 <div class="pt-dim"><label for="pt-toc-toggle">Close menu</label></div>
 <nav class="pt-toc" id="pt-toc" aria-label="Site menu">
   <div class="pt-toc-inner">
-    <div class="pt-toc-heading">Start</div>
+    <a class="pt-toc-heading" href="index.html">About</a>
     <a href="downloads.html">Download</a>
-    <a href="docs.html#getting-started">Getting Started</a>
     <a href="license.html">License</a>
-    <div class="pt-toc-heading">Reference</div>
-    <a href="docs.html#jam">Jam Build Tool</a>
+    <a href="https://github.com/Pt-Framework/Pt">GitHub</a>
+    <a class="pt-toc-heading" href="docs.html">Documentation</a>
     <a href="classes.html">Class Index</a>
     <a href="namespaces.html">Namespaces</a>
     <a href="topics.html">Modules</a>
+    <a href="docs.html#jam">Jam Build Tool</a>
   </div>
 </nav>
 <header class="pt-header">
@@ -155,6 +155,7 @@ document.addEventListener('DOMContentLoaded', codefold.init);
 <li>isAncestorOf()&#160;:&#160;<a class="el" href="classPt_1_1Forms_1_1Widget.html#aae6e34ef1c0070aaac2f5c9283e8a8ff">Widget</a></li>
 <li>isBound()&#160;:&#160;<a class="el" href="classPt_1_1Forms_1_1Styler.html#a05476a754529dc56ab358f6383346cae">Styler</a>, <a class="el" href="classPt_1_1Net_1_1UdpSocket.html#a05476a754529dc56ab358f6383346cae">UdpSocket</a></li>
 <li>isBroadcast()&#160;:&#160;<a class="el" href="classPt_1_1Net_1_1UdpSocketOptions.html#a503e53ca0803e0ad03770e1f1a66c80c">UdpSocketOptions</a></li>
+<li>isCancelled()&#160;:&#160;<a class="el" href="classPt_1_1TaskContext.html#aeccfa423e9aee94832744aac4b439ec2">TaskContext</a></li>
 <li>isCData()&#160;:&#160;<a class="el" href="classPt_1_1Xml_1_1Characters.html#a8998d7b174a798a69d81ba3bd178853f">Characters</a></li>
 <li>isChecked()&#160;:&#160;<a class="el" href="classPt_1_1Forms_1_1CheckBox.html#ac8cada18b9357ff68b26e17f44294764">CheckBox</a>, <a class="el" href="classPt_1_1Forms_1_1CheckBoxState.html#ac8cada18b9357ff68b26e17f44294764">CheckBoxState</a></li>
 <li>isChunk()&#160;:&#160;<a class="el" href="classPt_1_1Xml_1_1Characters.html#a63d44fe531201313985a2d756bc9d047">Characters</a></li>
@@ -213,6 +214,7 @@ document.addEventListener('DOMContentLoaded', codefold.init);
 <li>isOpen()&#160;:&#160;<a class="el" href="classPt_1_1Db_1_1Connection.html#a002ed331862370f434b7befe331b5a0b">Connection</a>, <a class="el" href="classPt_1_1Db_1_1Cursor.html#a002ed331862370f434b7befe331b5a0b">Cursor</a>, <a class="el" href="classPt_1_1Db_1_1IConnection.html#a002ed331862370f434b7befe331b5a0b">IConnection</a>, <a class="el" href="classPt_1_1Db_1_1ICursor.html#a002ed331862370f434b7befe331b5a0b">ICursor</a>, <a class="el" href="classPt_1_1Http_1_1Channel.html#a002ed331862370f434b7befe331b5a0b">Channel</a>, <a class="el" href="classPt_1_1Http_1_1WebSocketSession.html#a002ed331862370f434b7befe331b5a0b">WebSocketSession</a>, <a class="el" href="classPt_1_1System_1_1FileDevice.html#a002ed331862370f434b7befe331b5a0b">FileDevice</a></li>
 <li>isOrigin()&#160;:&#160;<a class="el" href="classPt_1_1Gfx_1_1Point.html#ab3a0b45294071b230a36568eb4e99ee5">Point</a>, <a class="el" href="classPt_1_1Gfx_1_1PointI.html#ab3a0b45294071b230a36568eb4e99ee5">PointI</a></li>
 <li>isOws()&#160;:&#160;<a class="el" href="classPt_1_1Http_1_1MessageHeader.html#a3de539f213c6d9bba0945701c8feea0d">MessageHeader</a></li>
+<li>isPending()&#160;:&#160;<a class="el" href="classPt_1_1Awaiter.html#a0be876dfd0734f16594afae2758c07dd">Awaiter</a>, <a class="el" href="classPt_1_1Awaiter.html#a0be876dfd0734f16594afae2758c07dd">BasicAwaiter&lt; void &gt;</a>, <a class="el" href="classPt_1_1Generator.html#a0be876dfd0734f16594afae2758c07dd">Generator&lt; T &gt;</a>, <a class="el" href="classPt_1_1Task.html#a0be876dfd0734f16594afae2758c07dd">Task&lt; T &gt;</a></li>
 <li>isPlaceholder()&#160;:&#160;<a class="el" href="classPt_1_1Forms_1_1LineEditState.html#a237f3f5bb346519df47cd8eebbee141b">LineEditState</a></li>
 <li>isPointer&#160;:&#160;<a class="el" href="structPt_1_1TypeTraits.html#aaeb0ab0968a711d40c2fddea91414030">TypeTraits&lt; T &gt;</a></li>
 <li>isPopupVisible()&#160;:&#160;<a class="el" href="classPt_1_1Forms_1_1ComboBoxState.html#a89a217f0abd2e4efd255e8628fe68fc6">ComboBoxState</a></li>
@@ -228,6 +230,7 @@ document.addEventListener('DOMContentLoaded', codefold.init);
 <li>isReleased()&#160;:&#160;<a class="el" href="classPt_1_1Forms_1_1MouseEvent.html#a132909a4fda2e2dc11a4e23031c33445">MouseEvent</a>, <a class="el" href="classPt_1_1Forms_1_1MouseState.html#a7ac9f9a4becf09d1873ad2834ccee536">MouseState</a></li>
 <li>isRequired()&#160;:&#160;<a class="el" href="classPt_1_1Http_1_1OriginValidator.html#aa949572c0df9d07d1d5998c0af148b6c">OriginValidator</a>, <a class="el" href="classPt_1_1Mcp_1_1Property.html#aa949572c0df9d07d1d5998c0af148b6c">Property</a></li>
 <li>isResolved()&#160;:&#160;<a class="el" href="classPt_1_1Cosmo_1_1IDependencyInfo.html#a8e6d1cb1ff1f030388ce8290be46dd1d">IDependencyInfo</a></li>
+<li>isRunning()&#160;:&#160;<a class="el" href="classPt_1_1Generator.html#ad619b8b51adc7874204abd71080cd90e">Generator&lt; T &gt;</a>, <a class="el" href="classPt_1_1Task.html#ad619b8b51adc7874204abd71080cd90e">Task&lt; T &gt;</a></li>
 <li>isSameOrigin()&#160;:&#160;<a class="el" href="classPt_1_1Http_1_1OriginValidator.html#ade0a0dd9083578791114452d8b1370f9">OriginValidator</a></li>
 <li>isScalar()&#160;:&#160;<a class="el" href="classPt_1_1SerializationInfo.html#a9482387ad3437420d3636203553ccfe4">SerializationInfo</a></li>
 <li>isSecure()&#160;:&#160;<a class="el" href="classPt_1_1Http_1_1Client.html#aae9bcd4a84e8369ae1eaac0f40d93738">Client</a></li>
@@ -241,7 +244,7 @@ document.addEventListener('DOMContentLoaded', codefold.init);
 <li>isSpace()&#160;:&#160;<a class="el" href="classPt_1_1Xml_1_1Characters.html#a5b70530f724e5568f3b01c0a5846e94d">Characters</a></li>
 <li>isspace()&#160;:&#160;<a class="el" href="structPt_1_1Char.html#af61ec0659c2a6014ed867c48df88351b">Char</a></li>
 <li>isStandalone()&#160;:&#160;<a class="el" href="classPt_1_1Xml_1_1StartDocument.html#a4a3abb65c5c6e6226578fd337e341f76">StartDocument</a>, <a class="el" href="classPt_1_1Xml_1_1XmlDeclaration.html#a4a3abb65c5c6e6226578fd337e341f76">XmlDeclaration</a></li>
-<li>isStarted()&#160;:&#160;<a class="el" href="classPt_1_1System_1_1Timer.html#ac1991ea0e286fbb461b60c8c9299d781">Timer</a></li>
+<li>isStarted()&#160;:&#160;<a class="el" href="classPt_1_1Generator.html#ac1991ea0e286fbb461b60c8c9299d781">Generator&lt; T &gt;</a>, <a class="el" href="classPt_1_1System_1_1Timer.html#ac1991ea0e286fbb461b60c8c9299d781">Timer</a>, <a class="el" href="classPt_1_1Task.html#ac1991ea0e286fbb461b60c8c9299d781">Task&lt; T &gt;</a></li>
 <li>isStdErrorAsOutput()&#160;:&#160;<a class="el" href="classPt_1_1System_1_1ProcessInfo.html#acdff3e2ce28f207ccc2642ad8e29a7c0">ProcessInfo</a></li>
 <li>isStdErrorClosed()&#160;:&#160;<a class="el" href="classPt_1_1System_1_1ProcessInfo.html#a3fbf635bef1aa8c8bbed13b38bd082dc">ProcessInfo</a></li>
 <li>isStdErrorRedirected()&#160;:&#160;<a class="el" href="classPt_1_1System_1_1ProcessInfo.html#afc1146a5e5b2562f16cf08d860e6ab92">ProcessInfo</a></li>

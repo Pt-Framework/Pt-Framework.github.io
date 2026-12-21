@@ -21,15 +21,15 @@
 <div class="pt-dim"><label for="pt-toc-toggle">Close menu</label></div>
 <nav class="pt-toc" id="pt-toc" aria-label="Site menu">
   <div class="pt-toc-inner">
-    <div class="pt-toc-heading">Start</div>
+    <a class="pt-toc-heading" href="index.html">About</a>
     <a href="downloads.html">Download</a>
-    <a href="docs.html#getting-started">Getting Started</a>
     <a href="license.html">License</a>
-    <div class="pt-toc-heading">Reference</div>
-    <a href="docs.html#jam">Jam Build Tool</a>
+    <a href="https://github.com/Pt-Framework/Pt">GitHub</a>
+    <a class="pt-toc-heading" href="docs.html">Documentation</a>
     <a href="classes.html">Class Index</a>
     <a href="namespaces.html">Namespaces</a>
     <a href="topics.html">Modules</a>
+    <a href="docs.html#jam">Jam Build Tool</a>
   </div>
 </nav>
 <header class="pt-header">
@@ -102,13 +102,22 @@ Public Member Functions</h2></td></tr>
 <tr class="memitem:a13a43e6d814de94978c515cb084873b1" id="r_a13a43e6d814de94978c515cb084873b1"><td class="memItemLeft">void&#160;</td><td class="memItemRight"><a class="el" href="#a13a43e6d814de94978c515cb084873b1">run</a> ()</td></tr>
 <tr class="memdesc:a13a43e6d814de94978c515cb084873b1"><td class="mdescLeft">&#160;</td><td class="mdescRight">Starts execution of the coroutine.  <br /></td></tr>
 <tr class="memitem:a74f085a8831b0100cd85229d3d226114" id="r_a74f085a8831b0100cd85229d3d226114"><td class="memItemLeft">void&#160;</td><td class="memItemRight"><a class="el" href="#a74f085a8831b0100cd85229d3d226114">cancel</a> () override</td></tr>
-<tr class="memdesc:a74f085a8831b0100cd85229d3d226114"><td class="mdescLeft">&#160;</td><td class="mdescRight">Cancels the running coroutine.  <br /></td></tr>
+<tr class="memdesc:a74f085a8831b0100cd85229d3d226114"><td class="mdescLeft">&#160;</td><td class="mdescRight">Cancels the coroutine.  <br /></td></tr>
 <tr class="memitem:a53696257abcf958af60783f641fd9618" id="r_a53696257abcf958af60783f641fd9618"><td class="memItemLeft"><a id="a53696257abcf958af60783f641fd9618" name="a53696257abcf958af60783f641fd9618"></a>
 bool&#160;</td><td class="memItemRight"><b>done</b> () const</td></tr>
 <tr class="memdesc:a53696257abcf958af60783f641fd9618"><td class="mdescLeft">&#160;</td><td class="mdescRight">Returns true if the coroutine has finished. <br /></td></tr>
 <tr class="memitem:a67b76affb3b5d35fa419ac234144038b" id="r_a67b76affb3b5d35fa419ac234144038b"><td class="memItemLeft"><a id="a67b76affb3b5d35fa419ac234144038b" name="a67b76affb3b5d35fa419ac234144038b"></a>
 &#160;</td><td class="memItemRight"><b>operator bool</b> () const</td></tr>
 <tr class="memdesc:a67b76affb3b5d35fa419ac234144038b"><td class="mdescLeft">&#160;</td><td class="mdescRight">Returns true if the task has an associated coroutine frame. <br /></td></tr>
+<tr class="memitem:ac1991ea0e286fbb461b60c8c9299d781" id="r_ac1991ea0e286fbb461b60c8c9299d781"><td class="memItemLeft"><a id="ac1991ea0e286fbb461b60c8c9299d781" name="ac1991ea0e286fbb461b60c8c9299d781"></a>
+bool&#160;</td><td class="memItemRight"><b>isStarted</b> () const</td></tr>
+<tr class="memdesc:ac1991ea0e286fbb461b60c8c9299d781"><td class="mdescLeft">&#160;</td><td class="mdescRight">Returns true if the task has a frame and was started. <br /></td></tr>
+<tr class="memitem:a0be876dfd0734f16594afae2758c07dd" id="r_a0be876dfd0734f16594afae2758c07dd"><td class="memItemLeft"><a id="a0be876dfd0734f16594afae2758c07dd" name="a0be876dfd0734f16594afae2758c07dd"></a>
+bool&#160;</td><td class="memItemRight"><b>isPending</b> () const</td></tr>
+<tr class="memdesc:a0be876dfd0734f16594afae2758c07dd"><td class="mdescLeft">&#160;</td><td class="mdescRight">Returns true if the task was started and has not finished. <br /></td></tr>
+<tr class="memitem:ad619b8b51adc7874204abd71080cd90e" id="r_ad619b8b51adc7874204abd71080cd90e"><td class="memItemLeft"><a id="ad619b8b51adc7874204abd71080cd90e" name="ad619b8b51adc7874204abd71080cd90e"></a>
+bool&#160;</td><td class="memItemRight"><b>isRunning</b> () const</td></tr>
+<tr class="memdesc:ad619b8b51adc7874204abd71080cd90e"><td class="mdescLeft">&#160;</td><td class="mdescRight">Returns true if the coroutine or a coroutine it awaits is executing. <br /></td></tr>
 <tr class="memitem:acaa9c6b92a44a5376cdb0927d01ed5d0" id="r_acaa9c6b92a44a5376cdb0927d01ed5d0"><td class="memItemLeft">T&#160;</td><td class="memItemRight"><a class="el" href="#acaa9c6b92a44a5376cdb0927d01ed5d0">result</a> ()</td></tr>
 <tr class="memdesc:acaa9c6b92a44a5376cdb0927d01ed5d0"><td class="mdescLeft">&#160;</td><td class="mdescRight">Returns the coroutine result.  <br /></td></tr>
 <tr class="memitem:a3a4221f9d558f4c787b0305583d47c04" id="r_a3a4221f9d558f4c787b0305583d47c04"><td class="memItemLeft"><a id="a3a4221f9d558f4c787b0305583d47c04" name="a3a4221f9d558f4c787b0305583d47c04"></a>
@@ -135,8 +144,11 @@ class Pt::Task&lt; T &gt;</div><p>A Task is move-only and owns the coroutine fra
 <div class="line">    <span class="keywordtype">int</span> n = <span class="keyword">co_await</span> inner();</div>
 <div class="line">    <span class="keyword">co_return</span> n + 1;</div>
 <div class="line">}</div>
-<div class="ttc" id="aclassPt_1_1Task_html"><div class="ttname"><a href="classPt_1_1Task.html">Pt::Task</a></div><div class="ttdoc">Represents a cancellable C++20 coroutine that produces a single result.</div><div class="ttdef"><b>Definition</b> Coroutine.h:436</div></div>
-</div><!-- fragment --><p>Task::run() and awaiting a task that is already pending throw std::logic_error. </p>
+<div class="ttc" id="aclassPt_1_1Task_html"><div class="ttname"><a href="classPt_1_1Task.html">Pt::Task</a></div><div class="ttdoc">Represents a cancellable C++20 coroutine that produces a single result.</div><div class="ttdef"><b>Definition</b> Coroutine.h:885</div></div>
+</div><!-- fragment --><p>Task::run() and awaiting a task that is already pending throw std::logic_error. So does awaiting an empty task, and reading the result of an empty or unfinished task.</p>
+<dl class="section user"><dt>Cancellation</dt><dd>Task::cancel(), move assignment and the destructor cancel the task. A task that is suspended is cancelled at once: its pending awaitable is aborted, the frame is destroyed, and so are all tasks it awaits. Tasks that await the cancelled task are not resumed. They stay suspended and their owner must cancel them.</dd></dl>
+<p>A task may also be cancelled while it runs on the stack, for example by a slot that the coroutine itself triggers, by an awaited task, or by assigning a new task to the object that owns it. The chain that runs is the coroutine and every coroutine it awaits. Such a cancellation is deferred. The owner lets go of the frame at once, but the code runs up to the next co_await, co_yield or co_return. There the cancelled frame and the tasks it awaits are destroyed. A new awaitable is then not started. Use TaskContext::current() and TaskContext::isCancelled() to detect a cancellation after callbacks. The result and any exception of a cancelled coroutine are discarded.</p>
+<p>Destructors of locals in a coroutine frame must not touch coroutines of the same chain while the frame is torn down. Cancel only from the thread that executes the coroutine. </p>
 </div><a name="doc-func-members" id="doc-func-members"></a><h2 id="header-doc-func-members" class="groupheader">Member Function Documentation</h2>
 <a id="a757f8e6de7333dbf0de7ff6e9d838834" name="a757f8e6de7333dbf0de7ff6e9d838834"></a>
 <h2 class="memtitle"><span class="permalink"><a href="#a757f8e6de7333dbf0de7ff6e9d838834">&#9670;&#160;</a></span>operator=()</h2>
@@ -216,7 +228,8 @@ template&lt;typename T = void&gt; </div>
   </tr>
 </table>
 </div><div class="memdoc">
-<p>Aborts the pending awaitable, if any, and destroys the coroutine frame. The task is empty afterwards. </p>
+<p>A suspended task aborts its pending awaitable, destroys the coroutine frame and cancels the tasks it awaits. If the coroutine is running on the stack, the cancellation takes effect at its next co_await, co_yield or co_return. In both cases the task is empty afterwards.</p>
+<p>Tasks that await this task stay suspended. Their owner must cancel them. </p>
 
 <p>Implements <a class="el" href="classPt_1_1AwaiterBase.html#aa84b12a9400de0ee732e9415c29101dd">AwaiterBase</a>.</p>
 
@@ -238,7 +251,13 @@ template&lt;typename T = void&gt; </div>
         </tr>
       </table>
 </div><div class="memdoc">
-<p>Use this after Task::done() is true. If the coroutine body exited with an exception, that exception is rethrown. </p>
+<p>Use this after Task::done() is true. If the coroutine body exited with an exception, that exception is rethrown.</p>
+<dl class="exception"><dt>Exceptions</dt><dd>
+  <table class="exception">
+    <tr><td class="paramname">%std::logic_error</td><td>if the task is empty or not finished. </td></tr>
+  </table>
+  </dd>
+</dl>
 
 </div>
 </div>
@@ -262,7 +281,7 @@ template&lt;typename P&gt; </div>
 </div><div class="memdoc">
 <dl class="exception"><dt>Exceptions</dt><dd>
   <table class="exception">
-    <tr><td class="paramname">%std::logic_error</td><td>if the task is already pending. </td></tr>
+    <tr><td class="paramname">%std::logic_error</td><td>if the task is empty or already pending. </td></tr>
   </table>
   </dd>
 </dl>
@@ -285,7 +304,13 @@ template&lt;typename T = void&gt; </div>
         </tr>
       </table>
 </div><div class="memdoc">
-<p>Rethrows if the inner coroutine body exited with an exception. </p>
+<p>Rethrows if the inner coroutine body exited with an exception.</p>
+<dl class="exception"><dt>Exceptions</dt><dd>
+  <table class="exception">
+    <tr><td class="paramname">%std::logic_error</td><td>if the task is empty or not finished. </td></tr>
+  </table>
+  </dd>
+</dl>
 
 </div>
 </div>

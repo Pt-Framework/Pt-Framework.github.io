@@ -21,15 +21,15 @@
 <div class="pt-dim"><label for="pt-toc-toggle">Close menu</label></div>
 <nav class="pt-toc" id="pt-toc" aria-label="Site menu">
   <div class="pt-toc-inner">
-    <div class="pt-toc-heading">Start</div>
+    <a class="pt-toc-heading" href="index.html">About</a>
     <a href="downloads.html">Download</a>
-    <a href="docs.html#getting-started">Getting Started</a>
     <a href="license.html">License</a>
-    <div class="pt-toc-heading">Reference</div>
-    <a href="docs.html#jam">Jam Build Tool</a>
+    <a href="https://github.com/Pt-Framework/Pt">GitHub</a>
+    <a class="pt-toc-heading" href="docs.html">Documentation</a>
     <a href="classes.html">Class Index</a>
     <a href="namespaces.html">Namespaces</a>
     <a href="topics.html">Modules</a>
+    <a href="docs.html#jam">Jam Build Tool</a>
   </div>
 </nav>
 <header class="pt-header">
@@ -91,9 +91,8 @@ Public Member Functions</h2></td></tr>
 <tr class="memitem:ad472f34b1433192ea09ef189016309c2" id="r_ad472f34b1433192ea09ef189016309c2"><td class="memItemLeft"><a id="ad472f34b1433192ea09ef189016309c2" name="ad472f34b1433192ea09ef189016309c2"></a>
 &#160;</td><td class="memItemRight"><b>~NextAwaiter</b> ()</td></tr>
 <tr class="memdesc:ad472f34b1433192ea09ef189016309c2"><td class="mdescLeft">&#160;</td><td class="mdescRight">Detaches from the generator if still pending. <br /></td></tr>
-<tr class="memitem:a74f085a8831b0100cd85229d3d226114" id="r_a74f085a8831b0100cd85229d3d226114"><td class="memItemLeft"><a id="a74f085a8831b0100cd85229d3d226114" name="a74f085a8831b0100cd85229d3d226114"></a>
-void&#160;</td><td class="memItemRight"><b>cancel</b> () override</td></tr>
-<tr class="memdesc:a74f085a8831b0100cd85229d3d226114"><td class="mdescLeft">&#160;</td><td class="mdescRight">Cancels the generator's pending operation. <br /></td></tr>
+<tr class="memitem:a74f085a8831b0100cd85229d3d226114" id="r_a74f085a8831b0100cd85229d3d226114"><td class="memItemLeft">void&#160;</td><td class="memItemRight"><a class="el" href="#a74f085a8831b0100cd85229d3d226114">cancel</a> () override</td></tr>
+<tr class="memdesc:a74f085a8831b0100cd85229d3d226114"><td class="mdescLeft">&#160;</td><td class="mdescRight">Cancels the generator.  <br /></td></tr>
 <tr class="memitem:a3a4221f9d558f4c787b0305583d47c04" id="r_a3a4221f9d558f4c787b0305583d47c04"><td class="memItemLeft"><a id="a3a4221f9d558f4c787b0305583d47c04" name="a3a4221f9d558f4c787b0305583d47c04"></a>
 bool&#160;</td><td class="memItemRight"><b>await_ready</b> () const noexcept</td></tr>
 <tr class="memdesc:a3a4221f9d558f4c787b0305583d47c04"><td class="mdescLeft">&#160;</td><td class="mdescRight">Returns true if the generator has already finished. <br /></td></tr>
@@ -105,8 +104,38 @@ bool&#160;</td><td class="memItemRight"><b>await_ready</b> () const noexcept</td
 </table>
 <a name="details" id="details"></a><h2 id="header-details" class="groupheader">Detailed Description</h2>
 <div class="textblock"><div class="compoundTemplParams">template&lt;typename T&gt;<br />
-class Pt::Generator&lt; T &gt;::NextAwaiter</div><p>co_await resumes when the generator yields a value or finishes. The resume value is true if Generator::value() is valid. Cancelling the generator cancels a pending <a class="el" href="classPt_1_1Generator.html#a5c59070ff5d922e744cc4c9d09787e1b" title="Returns an awaitable that produces the next value.">next()</a> await. </p>
+class Pt::Generator&lt; T &gt;::NextAwaiter</div><p>co_await resumes when the generator yields a value or finishes. The resume value is true if Generator::value() is valid. Cancelling the awaiting task cancels the generator. </p>
 </div><a name="doc-func-members" id="doc-func-members"></a><h2 id="header-doc-func-members" class="groupheader">Member Function Documentation</h2>
+<a id="a74f085a8831b0100cd85229d3d226114" name="a74f085a8831b0100cd85229d3d226114"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#a74f085a8831b0100cd85229d3d226114">&#9670;&#160;</a></span>cancel()</h2>
+
+<div class="memitem">
+<div class="memproto">
+<div class="memtemplate">
+template&lt;typename T&gt; </div>
+<table class="mlabels">
+  <tr>
+  <td class="mlabels-left">
+      <table class="memname">
+        <tr>
+          <td class="memname">void cancel </td>
+          <td>(</td>
+          <td class="paramname"><span class="paramname"><em></em></span></td><td>)</td>
+          <td></td>
+        </tr>
+      </table>
+  </td>
+  <td class="mlabels-right">
+<span class="mlabels"><span class="mlabel override">override</span><span class="mlabel virtual">virtual</span></span>  </td>
+  </tr>
+</table>
+</div><div class="memdoc">
+<p>The generator no longer has a frame afterwards, so a later <a class="el" href="classPt_1_1Generator.html#a5c59070ff5d922e744cc4c9d09787e1b" title="Returns an awaitable that produces the next value.">next()</a> completes with false. </p>
+
+<p>Implements <a class="el" href="classPt_1_1AwaiterBase.html#aa84b12a9400de0ee732e9415c29101dd">AwaiterBase</a>.</p>
+
+</div>
+</div>
 <a id="aea1a4a9fa2dae276b95da2ae04ae5486" name="aea1a4a9fa2dae276b95da2ae04ae5486"></a>
 <h2 class="memtitle"><span class="permalink"><a href="#aea1a4a9fa2dae276b95da2ae04ae5486">&#9670;&#160;</a></span>await_suspend()</h2>
 

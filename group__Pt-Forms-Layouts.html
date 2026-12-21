@@ -21,15 +21,15 @@
 <div class="pt-dim"><label for="pt-toc-toggle">Close menu</label></div>
 <nav class="pt-toc" id="pt-toc" aria-label="Site menu">
   <div class="pt-toc-inner">
-    <div class="pt-toc-heading">Start</div>
+    <a class="pt-toc-heading" href="index.html">About</a>
     <a href="downloads.html">Download</a>
-    <a href="docs.html#getting-started">Getting Started</a>
     <a href="license.html">License</a>
-    <div class="pt-toc-heading">Reference</div>
-    <a href="docs.html#jam">Jam Build Tool</a>
+    <a href="https://github.com/Pt-Framework/Pt">GitHub</a>
+    <a class="pt-toc-heading" href="docs.html">Documentation</a>
     <a href="classes.html">Class Index</a>
     <a href="namespaces.html">Namespaces</a>
     <a href="topics.html">Modules</a>
+    <a href="docs.html#jam">Jam Build Tool</a>
   </div>
 </nav>
 <header class="pt-header">
@@ -96,8 +96,8 @@ Classes</h2></td></tr>
 <tr class="memdesc:"><td class="mdescLeft">&#160;</td><td class="mdescRight">Stores four-sided inset values.  <a href="classPt_1_1Forms_1_1Spacing.html#details">More...</a><br /></td></tr>
 <tr class="memitem:StackLayout" id="r_StackLayout"><td class="memItemLeft">class &#160;</td><td class="memItemRight"><a class="el" href="classPt_1_1Forms_1_1StackLayout.html">StackLayout</a></td></tr>
 <tr class="memdesc:"><td class="mdescLeft">&#160;</td><td class="mdescRight">Shows one child at a time.  <a href="classPt_1_1Forms_1_1StackLayout.html#details">More...</a><br /></td></tr>
-<tr class="memitem:TableLayout2" id="r_TableLayout2"><td class="memItemLeft">class &#160;</td><td class="memItemRight"><a class="el" href="classPt_1_1Forms_1_1TableLayout2.html">TableLayout2</a></td></tr>
-<tr class="memdesc:"><td class="mdescLeft">&#160;</td><td class="mdescRight">Arranges children in row and column tracks.  <a href="classPt_1_1Forms_1_1TableLayout2.html#details">More...</a><br /></td></tr>
+<tr class="memitem:TableLayout" id="r_TableLayout"><td class="memItemLeft">class &#160;</td><td class="memItemRight"><a class="el" href="classPt_1_1Forms_1_1TableLayout.html">TableLayout</a></td></tr>
+<tr class="memdesc:"><td class="mdescLeft">&#160;</td><td class="mdescRight">Arranges children in row and column tracks.  <a href="classPt_1_1Forms_1_1TableLayout.html#details">More...</a><br /></td></tr>
 </table>
 <a name="details" id="details"></a><h2 id="header-details" class="groupheader">Detailed Description</h2>
 <div class="textblock"><p>A layout control derives the geometry of its children from a placement policy. It remains in the visual hierarchy: a form's content is often a layout, and a layout can nest other layouts. Attachment is non-owning. addItem() records the layout-specific placement and attaches the child; removeItem() detaches it. Control::add() attaches without that policy. Keep each child alive until it is detached.</p>
@@ -114,7 +114,7 @@ Classes</h2></td></tr>
 <div class="line">+---+---+---+</div>
 <div class="line">| D | E |   |</div>
 <div class="line"> </div>
-<div class="line">TableLayout2                 StackLayout</div>
+<div class="line">TableLayout                  StackLayout</div>
 <div class="line">+--------+--------+          +------------------+</div>
 <div class="line">| 0,0    | 0,1    |          | current          |</div>
 <div class="line">+--------+--------+          | (others hidden)  |</div>
