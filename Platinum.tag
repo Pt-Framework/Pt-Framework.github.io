@@ -117954,7 +117954,7 @@
   </compound>
   <compound kind="page">
     <name>index</name>
-    <title>Platinum</title>
+    <title>C++ Made Easy</title>
     <filename>index.html</filename>
   </compound>
 </tagfile>
