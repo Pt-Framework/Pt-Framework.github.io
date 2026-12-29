@@ -68,60 +68,22 @@ document.addEventListener('DOMContentLoaded', codefold.init);
   <div class="headertitle"><div class="title">Prebuilt Dependencies </div></div>
 </div><!--header-->
 <div class="contents">
-<div class="textblock"><p>A Jam project can take third-party libraries from a prebuilt dependency bundle instead of from the system or from sources in the tree. A bundle is a directory of already compiled headers and libraries for one platform. The published bundles might include zlib, libpng, libjpeg, FreeType or OpenSSL.</p>
-<p>The bundle is placed under the <code>prebuilt</code> directory in the project root. Each platform has its own subdirectory, for example <code>prebuilt/windows-x64-msvc-md</code>. Those files contain no absolute paths, so the directory can be moved or unpacked as a whole.</p>
-<p>Prebuilt libraries are used only when passing <code>--with-prebuilt</code>. They do not replace the compiler, and they do not change the global compiler or linker flags. See <a class="el" href="jam-usage.html" title="Basic Jam Usage">Basic Jam Usage</a> for the rest of the configure and build process.</p>
-<h1 class="doxsection"><a class="anchor" id="jam-prebuilt-page-Using"></a>
-Using Prebuilt Dependencies</h1>
-<p>The usual command uses the matching bundle under <code>prebuilt</code> when it is present and belongs to the current release, downloads it otherwise, then configures the build:</p>
-<div class="fragment"><div class="line">jam.bat configure --with-prebuilt</div>
-<div class="line">./jam.sh configure --with-prebuilt</div>
-</div><!-- fragment --><p>Jam picks the platform folder from the current OS, CPU and toolset. An explicit name pins the folder under <code>prebuilt:</code> </p>
-<div class="fragment"><div class="line">./jam.sh configure --with-prebuilt=windows-x64-msvc-md</div>
-<div class="line">./jam.sh configure --with-prebuilt=macos-arm64-clang</div>
-</div><!-- fragment --><p>A download happens only when the folder has no <code>meta/sha256</code> or when its <code>meta/version</code> differs from <code>PREBUILT_RELEASE</code> (the version without the <code>prebuilt-deps-</code> prefix). Otherwise configure does not contact the network, so it also works offline with a present folder. A folder without <code>meta/version</code>, such as a hand-made bundle, does not match and is downloaded; write <code>meta/version</code> with the release to keep it.</p>
-<p>To keep working offline with a bundle that is older than <code>PREBUILT_RELEASE</code>, pass the installed version, which is the content of <code>meta/version</code>:</p>
-<div class="fragment"><div class="line">./jam.sh configure --with-prebuilt -sPREBUILT_RELEASE=&lt;installed version&gt;</div>
-</div><!-- fragment --><p>To check the server for a changed archive although the folder is current, add <code>--prebuilt-update</code>. Jam compares the remote <code></code>.sha256 line with <code>meta/sha256</code> and downloads only when they differ. That flag does nothing on its own; it only modifies <code>--with-prebuilt</code>. A dropped connection fails configure.</p>
-<div class="fragment"><div class="line">./jam.sh configure --with-prebuilt --prebuilt-update</div>
-<div class="line">./jam.sh configure --with-prebuilt=windows-x64-msvc-md --prebuilt-update</div>
-</div><!-- fragment --><p>The platform folder name is <code>os-arch-toolset</code>, with an extra suffix on Windows. Jam builds it from <code>TARGET_OS</code>, <code>TARGET_OSPLAT</code> and <code>TOOLSET:</code> </p>
+<div class="textblock"><p>A Jam project can take third-party libraries from a prebuilt dependency bundle instead of from the system or from <a class="el" href="jam-builtin-page.html" title="Builtin Packages">builtin source packages</a>. A bundle is a self-contained directory of already compiled headers and libraries for one target platform and configuration, together with a <code>prebuilt.jam</code> manifest and small metadata files under <code>meta/</code>. Because every path in the manifest is relative to the bundle root, a bundle can be moved or unpacked as a whole.</p>
+<p>The <code>prebuilt.jam</code> module provides the generic Jam rules to identify, fetch, import, and enable bundles on top of the common package and component interface in <a class="el" href="jam-packages-page.html" title="Jam Packages">package.jam</a>. It does not define project-specific command-line flags, download URLs, or provider resolution policies; those remain in the project's <code>Jamconfigure</code>. See <a class="el" href="jam-usage.html" title="Basic Jam Usage">Basic Jam Usage</a> for the rest of the configure and build process.</p>
+<p>This page covers:</p>
 <ul>
-<li><code>nt</code> / <code>win32</code> become <code>windows</code>; <code>macosx</code> becomes <code>macos</code> </li>
-<li><code>x86_64</code> / <code>amd64</code> become <code>x64</code>; <code>aarch64</code> becomes <code>arm64</code> </li>
-<li>Visual Studio toolsets <code>vc*</code> become <code>msvc</code> </li>
+<li><a class="el" href="#jam-prebuilt-page-Layout" title="Bundle Directory Layout">Bundle Directory Layout</a></li>
+<li><a class="el" href="#jam-prebuilt-page-Manifest" title="The prebuilt.jam Manifest">The prebuilt.jam Manifest</a></li>
+<li><a class="el" href="#jam-prebuilt-page-Configure" title="Configure Integration">Configure Integration</a></li>
+<li><a class="el" href="#jam-prebuilt-page-Fetching" title="Platform Identities and Remote Fetching">Platform Identities and Remote Fetching</a></li>
+<li><a class="el" href="#jam-prebuilt-page-API" title="Jam Rules">Jam Rules</a></li>
+<li><a class="el" href="#jam-prebuilt-page-Deploy" title="Deployment">Deployment</a></li>
+<li><a class="el" href="#jam-prebuilt-page-Produce" title="Creating Prebuilt Dependencies">Creating Prebuilt Dependencies</a></li>
 </ul>
-<p>Examples:</p>
-<ul>
-<li><code>windows-x64-msvc-md</code> </li>
-<li><code>windows-x64-msvc-mdd</code> </li>
-<li><code>macos-arm64-clang</code> </li>
-<li><code>linux-x64-clang</code> </li>
-</ul>
-<p>Windows always has a suffix for the C runtime. A debug build without optimization maps to <code>mdd</code>, otherwise <code>md</code>. Other operating systems omit the suffix until a second runtime variant exists. The project's debug/release setting and that Windows suffix are separate: on Linux and macOS the same folder is used for both debug and release builds.</p>
-<p>The default location is <code>prebuilt/</code> &lt;name&gt; in the project root. The download uses the release tag <code>PREBUILT_NAME</code>, which is <code>prebuilt-deps-</code> followed by <code>PREBUILT_RELEASE</code> (default <code>2026.12.0</code>, so the tag is <code>prebuilt-deps-2026.12.0</code>). Published dependency tags have the form <code>prebuilt-deps-YYYY.MM.N</code>: the month is always two digits, and <code>N</code> starts at <code>0</code> for the first bundle of that month. The archive URL ends with the tag and the platform name:</p>
-<pre class="fragment">https://github.com/Pt-Framework/Pt/releases/download/&lt;PREBUILT_NAME&gt;/&lt;name&gt;.tar.gz
-</pre><p>The checksum is the same URL with <code></code>.sha256 appended, for example <code>windows-x64-msvc-md.tar.gz.sha256</code>. That file is one line, the SHA-256 of the archive. After a download Jam stores the same line at <code>prebuilt/</code> &lt;name&gt;/meta/sha256. A configure with <code>--prebuilt-update</code> compares the two lines. The archive also contains <code>meta/format</code>, <code>meta/version</code> and <code>meta/id</code>, each one line. <code>format</code> is <code>1</code>. <code>version</code> is the release tag without the <code>prebuilt-deps-</code> prefix. <code>id</code> is the platform folder name.</p>
-<p>Settings made explicitly always win. If any of the dotted package flags (<code>pkg.INCLUDES</code>, <code>pkg.DEFINES</code>, <code>pkg.LINKLIBS</code>, <code>pkg.LIBDIR</code>, <code>pkg.LINKFLAGS</code>) are set on the command line or in the environment, or if a flag is passed that builds that package from sources in the tree, prebuilt paths are not applied to that package. The following commands keep a hand-chosen zlib or build zlib from sources, while still using the bundle for the other libraries:</p>
-<div class="fragment"><div class="line">./jam.sh configure --with-prebuilt -szlib.INCLUDES=/opt/zlib/include</div>
-<div class="line">./jam.sh configure --with-prebuilt --with-inline-zlib</div>
-</div><!-- fragment --><p>Flags such as <code>--with-inline-zlib</code>, <code>--with-inline-libpng</code>, <code>--with-inline-libjpeg</code> and <code>--with-inline-freetype</code> skip the corresponding Configure probe and build that package from sources in the tree.</p>
-<p>For zlib, png, jpeg and FreeType, configure looks for each library in this order:</p>
-<pre class="fragment">--with-inline-xxx  -&gt;  Builtin-Configure
-        |
-        |  else
-        v
-Prebuilt-Enable (only with --with-prebuilt)  -&gt;  *-Configure pkg
-        |
-        |  else
-        v
-Builtin-Configure fallback
-</pre><p><code>Prebuilt-Enable</code> fills only still-empty flag variables. <code>*-Configure</code> pkg then reads those values: prebuilt paths, <code>-s</code> hints, or an empty system probe (pkg-config and compiler paths). There is no fallback from one platform folder to another. If the chosen folder is missing, configure downloads it; it reports an error only when that download fails. If the probe fails, zlib, png, jpeg and FreeType fall back to sources in the tree.</p>
-<p>OpenSSL and mbedTLS are the Pt-Ssl backends. Builtin runs only for <code>--with-inline-openssl</code> or <code>--with-inline-mbedtls</code>. <code>--with-openssl</code> and <code>--with-mbedtls</code> name the prebuilt or system backend. With no SSL flag, configure probes openssl, then mbedtls, then <code>nossl</code>.</p>
 <h1 class="doxsection"><a class="anchor" id="jam-prebuilt-page-Layout"></a>
 Bundle Directory Layout</h1>
-<p>One platform and configuration is one directory and one tar.gz archive. The manifest declares every package path explicitly. Package names do not determine physical directories. The optional Conan <code>jam-prebuilt</code> deployer keeps complete native package trees in one directory per package, for example:</p>
-<pre class="fragment">prebuilt/&lt;name&gt;/
+<p>One platform and configuration is one directory and one <code></code>.tar.gz archive. The manifest declares every path explicitly; package names do not determine physical directories. One common layout keeps complete native package trees in one directory per package:</p>
+<pre class="fragment">prebuilt/&lt;id&gt;/
   meta/format
   meta/version
   meta/id
@@ -129,348 +91,191 @@ Bundle Directory Layout</h1>
   prebuilt.jam
   zlib/
     include/zlib.h
-    lib/zlib.lib          (or libz.a / libz.dylib)
-    bin/zlib.dll          (omitted for static)
-  libpng/
-    include/png.h
-    lib/png16.lib
-    bin/libpng16.dll
-  libjpeg/
-    include/...
-    lib/...
-    bin/...
+    lib/zdll.lib
+    bin/zlib1.dll
+    cps/zlib.cps
   freetype/
     include/ft2build.h
     include/freetype2/...
     lib/freetype.lib
-    bin/freetype.dll
+    bin/freetype-6.dll
+    cps/freetype.cps
   openssl/
     include/openssl/...
     lib/libssl.lib libcrypto.lib
-    bin/...
-</pre><p>This is one possible layout, not a format requirement. <code>INCLUDES</code>, <code>LIBDIR</code> and <code>BINDIR</code> contain all include, library and binary directories relative to <code>prebuilt.ROOT</code>. No directory is added implicitly. An empty list means no directory for that role. Several directories per role are supported.</p>
-<p>For example, <code>zlib</code> may use <code>host/zlib/1.3.1/Release/x86_64/include</code>, or <code>third-party/z/headers</code>. <code><a class="el" href="namespacePt.html" title="Core module.">Pt</a></code> may be the directory of the logical Conan package <code>pt</code>. All paths use <code>/</code> in the manifest, regardless of host OS; the importer converts them to native paths.</p>
-<p>The directory can be moved as a whole because it contains no absolute paths. The project calls <code>Prebuilt-Import</code> root once; that rule includes <code>prebuilt.jam</code> from the bundle directory.</p>
+    bin/libssl-3-x64.dll libcrypto-3-x64.dll
+    cps/openssl.cps
+</pre><p>This is one possible layout, not a format requirement. Every path in the manifest is relative to the bundle root and uses <code>/</code> regardless of the host OS. The importer converts them to native paths. A path must not be absolute, contain <code></code>.. , a drive colon, or a backslash.</p>
+<p>The <code>meta</code> directory contains single-line plain text files:</p>
+<ul>
+<li><code>meta/format</code> &ndash; manifest format version. <code>Prebuilt-Import</code> requires <code>1</code>.</li>
+<li><code>meta/version</code> &ndash; bundle release version string (optional for hand-made bundles, checked by <code>Prebuilt-Exists</code> when a version is supplied).</li>
+<li><code>meta/id</code> &ndash; bundle platform identity, typically matching <code>Prebuilt-Id</code>.</li>
+<li><code>meta/sha256</code> &ndash; SHA-256 checksum line written by <code>Prebuilt-Fetch-Url</code> after downloading an archive, and checked by <code>Prebuilt-Exists</code>.</li>
+</ul>
 <h1 class="doxsection"><a class="anchor" id="jam-prebuilt-page-Manifest"></a>
 The prebuilt.jam Manifest</h1>
-<p>Each bundle contains one Jam data file at <code>prebuilt.jam</code> in the bundle root. It assigns variables only: no rules, no include guard, and no toolset flags. The rules that use those variables live in <code>jam/lib/prebuilt.jam</code>. Unknown fields are ignored by Jam.</p>
-<p>Bundle-wide variables:</p>
-<ul>
-<li><code>prebuilt.VERSION</code> is the file format version. The project requires <code>1</code>.</li>
-<li><code>prebuilt.ID</code> is the platform/bundle identity, also used for archive names.</li>
-<li><code>prebuilt.PACKAGES</code> lists the package names that have dotted keys.</li>
+<p>The manifest follows the CPS component model: a package has components, and a component has a type, artifact locations, usage requirements, and requirements on other components. The variable names are the properties of <a class="el" href="jam-packages-page.html#jam-packages-page-Model" title="The Package and Component Model">package.jam</a> with a <code>prebuilt</code>. prefix:</p>
+<pre class="fragment">prebuilt.ID = &lt;bundle identity&gt; ;
+prebuilt.PACKAGES = &lt;package names&gt; ;
+
+prebuilt.&lt;pkg&gt;.VERSION    = &lt;package version&gt; ;
+prebuilt.&lt;pkg&gt;.COMPONENTS = &lt;component names&gt; ;
+prebuilt.&lt;pkg&gt;.DEPENDS    = &lt;direct dependency packages&gt; ;
+
+prebuilt.&lt;component&gt;.TYPE          = archive | dylib | interface ;
+prebuilt.&lt;component&gt;.INCLUDES      = &lt;directories&gt; ;
+prebuilt.&lt;component&gt;.DEFINITIONS   = &lt;definitions&gt; ;
+prebuilt.&lt;component&gt;.COMPILE_FLAGS = &lt;compiler flags&gt; ;
+prebuilt.&lt;component&gt;.LOCATION      = &lt;library file&gt; ;
+prebuilt.&lt;component&gt;.LINK_LOCATION = &lt;import library&gt; ;
+prebuilt.&lt;component&gt;.REQUIRES      = &lt;components&gt; ;
+prebuilt.&lt;component&gt;.DYLD_REQUIRES = &lt;components&gt; ;
+prebuilt.&lt;component&gt;.LINK_FLAGS    = &lt;linker flags&gt; ;
+</pre><ul>
+<li>A component name is <code>pkg.name</code>. A component named like its package is just <code>pkg</code>, so a single-library package uses <code>prebuilt.zlib.TYPE</code> and <code>prebuilt.zlib.LOCATION</code>. <code>COMPONENTS</code> lists the names without the package prefix.</li>
+<li><code>LOCATION</code> is the file loaded at run time (for example a shared library DLL or SO, or a static archive). <code>LINK_LOCATION</code> is the separate link artifact such as a Windows import library. Static libraries have only <code>LOCATION</code>. A package with several libraries can expose one artifact component per library and optionally group them behind an <code>interface</code> component.</li>
+<li><code>REQUIRES</code> names components whose includes, definitions, and link arguments a consumer needs too. <code>DYLD_REQUIRES</code> names components that only the dynamic loader needs at run time, so they are deployed with the consumer but do not change its compile and link arguments.</li>
+<li><code>DEPENDS</code> lists the direct dependency packages. A package listed here that is not part of the bundle must come from another imported bundle or from the system.</li>
+<li><code>LINK_FLAGS</code> carry native linker flags such as system libraries (for example <code>/DEFAULTLIB</code>:crypt32.lib on MSVC).</li>
+<li>Empty properties are omitted.</li>
 </ul>
-<p>Per-package variables use the form <code>prebuilt</code>.&lt;pkg&gt;.&lt;FIELD&gt;. Omit empty lists except <code>LINKDEPENDS</code>, which is emitted for every package, including an explicitly empty assignment. Values are names, tokens, or paths relative to <code>prebuilt.ROOT</code>, never raw flags (<code>-l</code>, <code>-I</code>, <code>-D</code>, <code>-framework</code>, <code>/LIBPATH</code>):</p>
-<ul>
-<li><code>prebuilt</code>.&lt;pkg&gt;.LIBS: library names inside the bundle (<code>zlib</code>, <code>png16</code>, <code>ssl</code> <code>crypto</code>). Not <code>-lssl</code> or <code>zlib.lib</code>.</li>
-<li><code>prebuilt</code>.&lt;pkg&gt;.DEPENDS: other packages in this bundle that this one needs.</li>
-<li><code>prebuilt</code>.&lt;pkg&gt;.LINKDEPENDS: direct dependencies exported to link consumers. Each must also be in <code>DEPENDS</code>. Empty means no additional package link requirements.</li>
-<li><code>prebuilt</code>.&lt;pkg&gt;.SYSLIBS: OS linker names that are not in the archive (<code>crypt32</code>, <code>ws2_32</code>). Jam applies <code>FLinkLibs</code>.</li>
-<li><code>prebuilt</code>.&lt;pkg&gt;.FRAMEWORKS: macOS framework names.</li>
-<li><code>prebuilt</code>.&lt;pkg&gt;.DEFINES: preprocessor tokens, not <code>-D</code>.</li>
-<li><code>prebuilt</code>.&lt;pkg&gt;.INCLUDES: all include paths relative to <code>prebuilt.ROOT</code>.</li>
-<li><code>prebuilt</code>.&lt;pkg&gt;.LIBDIR: all library search/source paths relative to <code>prebuilt.ROOT</code>.</li>
-<li><code>prebuilt</code>.&lt;pkg&gt;.BINDIR: all binary source paths relative to <code>prebuilt.ROOT</code>.</li>
-<li><code>prebuilt</code>.&lt;pkg&gt;.LINKFLAGS: extra linker flags.</li>
-<li><code>prebuilt</code>.&lt;pkg&gt;.RUNTIME_BIN: required runtime files assigned to the binary role, as bundle-relative paths, for example <code>zlib/runtime/zlib1.dll</code>.</li>
-<li><code>prebuilt</code>.&lt;pkg&gt;.RUNTIME_LIB: required runtime files assigned to the library role, for example <code>zlib/libraries/libz.so.1</code>. Roles do not depend on directory names or depth. Static packages need neither runtime list. Programs, plugins and optional modules do not belong in these lists.</li>
-<li><code>prebuilt</code>.&lt;pkg&gt;.VERSION: version string for documentation.</li>
-</ul>
-<p>Optional fields (ignored by Jam, available for other tools):</p>
-<ul>
-<li><code>prebuilt</code>.&lt;pkg&gt;.LICENSE: SPDX identifier</li>
-<li><code>prebuilt</code>.&lt;pkg&gt;.URL: upstream URL</li>
-<li><code>prebuilt</code>.&lt;pkg&gt;.SHA256: checksum of key artifacts</li>
-<li>any other <code>prebuilt</code>.&lt;pkg&gt;.* key</li>
-</ul>
-<p>Each package entry describes its own libraries, flags and paths. Direct dependencies are package names in <code>DEPENDS</code>; their usage is not copied into this entry. <code>LINKDEPENDS</code> describes the exported consumer link interface. Static providers export dependencies required to resolve their objects; shared providers export only requirements their consumers must additionally link, usually none. This contract applies to shared and static libraries alike. Multiple libraries of one package, such as OpenSSL's ssl and crypto, remain in that package's <code>LIBS</code> list.</p>
-<p><code>Prebuilt-Enable</code> imports the own metadata of a package and its bundle dependencies. It maps <code>DEPENDS</code> onto the common package interface without flattening the graph, and publishes <code>LINKDEPENDS</code> as <code>pkg.LINKDEPENDS</code>. Already selected providers and explicit usage hints are preserved. If libpng is in the bundle, zlib is in the bundle too. There are no version ranges or searches for a package outside the bundle.</p>
-<p>The file does not set <code>pkg.INCLUDES</code>. <code>Prebuilt-Enable</code> fills the common package variables from the manifest.</p>
-<p>Example:</p>
-<div class="fragment"><div class="line"># prebuilt.jam</div>
-<div class="line">prebuilt.VERSION  = 1 ;</div>
-<div class="line">prebuilt.ID       = windows-x64-msvc-md ;</div>
-<div class="line">prebuilt.PACKAGES = zlib libpng libjpeg freetype openssl ;</div>
-<div class="line"> </div>
-<div class="line">prebuilt.zlib.LIBS     = zlib ;</div>
-<div class="line">prebuilt.zlib.LINKDEPENDS = ;</div>
-<div class="line">prebuilt.zlib.INCLUDES = zlib/include ;</div>
-<div class="line">prebuilt.zlib.LIBDIR = zlib/lib ;</div>
-<div class="line">prebuilt.zlib.BINDIR = zlib/bin ;</div>
-<div class="line">prebuilt.zlib.RUNTIME_BIN = zlib/bin/zlib1.dll ;</div>
-<div class="line">prebuilt.zlib.VERSION  = 1.3.1 ;</div>
-<div class="line"> </div>
-<div class="line">prebuilt.libpng.LIBS      = png16 ;</div>
-<div class="line">prebuilt.libpng.DEPENDS   = zlib ;</div>
-<div class="line">prebuilt.libpng.LINKDEPENDS = ;</div>
-<div class="line">prebuilt.libpng.INCLUDES = libpng/include ;</div>
-<div class="line">prebuilt.libpng.LIBDIR = libpng/lib ;</div>
-<div class="line">prebuilt.libpng.BINDIR = libpng/bin ;</div>
-<div class="line">prebuilt.libpng.RUNTIME_BIN = libpng/bin/libpng16.dll ;</div>
-<div class="line">prebuilt.libpng.VERSION   = 1.6.43 ;</div>
-<div class="line"> </div>
-<div class="line">prebuilt.libjpeg.LIBS     = jpeg ;</div>
-<div class="line">prebuilt.libjpeg.LINKDEPENDS = ;</div>
-<div class="line">prebuilt.libjpeg.INCLUDES = libjpeg/include ;</div>
-<div class="line">prebuilt.libjpeg.LIBDIR = libjpeg/lib ;</div>
-<div class="line">prebuilt.libjpeg.BINDIR = libjpeg/bin ;</div>
-<div class="line">prebuilt.libjpeg.RUNTIME_BIN = libjpeg/bin/jpeg.dll ;</div>
-<div class="line">prebuilt.libjpeg.VERSION  = 3.0.3 ;</div>
-<div class="line"> </div>
-<div class="line">prebuilt.freetype.LIBS    = freetype ;</div>
-<div class="line">prebuilt.freetype.DEPENDS = libpng zlib ;</div>
-<div class="line">prebuilt.freetype.LINKDEPENDS = ;</div>
-<div class="line">prebuilt.freetype.INCLUDES = freetype/include/freetype2 ;</div>
-<div class="line">prebuilt.freetype.LIBDIR = freetype/lib ;</div>
-<div class="line">prebuilt.freetype.BINDIR = freetype/bin ;</div>
-<div class="line">prebuilt.freetype.RUNTIME_BIN = freetype/bin/freetype.dll ;</div>
-<div class="line">prebuilt.freetype.VERSION = 2.13.2 ;</div>
-<div class="line"> </div>
-<div class="line">prebuilt.openssl.LIBS     = ssl crypto ;</div>
-<div class="line">prebuilt.openssl.LINKDEPENDS = ;</div>
-<div class="line">prebuilt.openssl.INCLUDES = openssl/include ;</div>
-<div class="line">prebuilt.openssl.LIBDIR = openssl/lib ;</div>
-<div class="line">prebuilt.openssl.BINDIR = openssl/bin ;</div>
-<div class="line">prebuilt.openssl.RUNTIME_BIN = openssl/bin/libssl.dll openssl/bin/libcrypto.dll ;</div>
-<div class="line">prebuilt.openssl.SYSLIBS  = crypt32 ws2_32 advapi32 user32 ;</div>
-<div class="line">prebuilt.openssl.VERSION  = 3.3.1 ;</div>
-</div><!-- fragment --><p>This example assumes shared libraries with private package dependencies. For static PNG, use <code>prebuilt.libpng.LINKDEPENDS</code> = zlib ; instead. An empty link interface never falls back to <code>DEPENDS</code>. Regenerate bundles and build configurations when adopting this interface.</p>
-<p>A macOS bundle uses a three-part <code>prebuilt.ID</code> such as <code>macos-arm64-clang</code>. The Windows <code>mdd</code> folder uses <code>prebuilt.ID</code> = windows-x64-msvc-mdd and different files on disk.</p>
-<h1 class="doxsection"><a class="anchor" id="jam-prebuilt-page-Configure"></a>
+<pre class="fragment">prebuilt.ID = windows-x64-msvc-md ;
+prebuilt.PACKAGES = libpng openssl zlib ;
+
+prebuilt.zlib.VERSION = 1.3.1 ;
+prebuilt.zlib.COMPONENTS = zlib ;
+prebuilt.zlib.TYPE = dylib ;
+prebuilt.zlib.INCLUDES = zlib/include ;
+prebuilt.zlib.LOCATION = zlib/bin/zlib1.dll ;
+prebuilt.zlib.LINK_LOCATION = zlib/lib/zdll.lib ;
+
+prebuilt.libpng.VERSION = 1.6.59 ;
+prebuilt.libpng.COMPONENTS = libpng ;
+prebuilt.libpng.DEPENDS = zlib ;
+prebuilt.libpng.TYPE = dylib ;
+prebuilt.libpng.INCLUDES = libpng/include ;
+prebuilt.libpng.LOCATION = libpng/bin/libpng16.dll ;
+prebuilt.libpng.LINK_LOCATION = libpng/lib/libpng16.lib ;
+prebuilt.libpng.DYLD_REQUIRES = zlib ;
+
+prebuilt.openssl.VERSION = 3.6.5 ;
+prebuilt.openssl.COMPONENTS = ssl crypto ;
+prebuilt.openssl.DEPENDS = zlib ;
+prebuilt.openssl.ssl.TYPE = dylib ;
+prebuilt.openssl.ssl.INCLUDES = openssl/include ;
+prebuilt.openssl.ssl.LOCATION = openssl/bin/libssl-3-x64.dll ;
+prebuilt.openssl.ssl.LINK_LOCATION = openssl/lib/libssl.lib ;
+prebuilt.openssl.ssl.REQUIRES = openssl.crypto ;
+prebuilt.openssl.crypto.TYPE = dylib ;
+prebuilt.openssl.crypto.INCLUDES = openssl/include ;
+prebuilt.openssl.crypto.LOCATION = openssl/bin/libcrypto-3-x64.dll ;
+prebuilt.openssl.crypto.LINK_LOCATION = openssl/lib/libcrypto.lib ;
+prebuilt.openssl.crypto.LINK_FLAGS = /DEFAULTLIB:crypt32.lib /DEFAULTLIB:ws2_32.lib ;
+prebuilt.openssl.crypto.DYLD_REQUIRES = zlib ;
+</pre><h1 class="doxsection"><a class="anchor" id="jam-prebuilt-page-Configure"></a>
 Configure Integration</h1>
-<p>Every package Configure rule takes the package name:</p>
-<pre class="fragment">*-Configure pkg
-</pre><p>It reads the current <code>pkg</code>.* flag values and <code>pkg.DEPENDS</code> as hints. If any is set, pkg-config is skipped and direct compiler/linker probes use those requirements. Only when all five flag values and <code>DEPENDS</code> are empty is pkg-config queried. Its output is probed without additional manually declared package dependencies. Before this choice, <code>Package-Depends</code> reads only direct dependency declarations. <code>Package-Dependencies</code> expands them only in the direct probe path. pkg-config output and guessed include paths remain local candidates until a probe succeeds; rejected candidates do not affect the fallback or the stored package properties. On success the rule writes the five flags unmerged through <code>Package-Set*</code> (<code>LIBDIR</code> still raw, <code>LINKFLAGS</code> still extra flags), persists them with <code>Package-Configure</code>, and returns the package name. It does not set <code>pkg.TARGET</code>.</p>
-<p>Jamconfigure calls <code>Prebuilt-Import</code> root once after fetch. That binds the bundle. <code>Prebuilt-Enable</code> pkg fills still-empty <code>pkg</code>.* flag variables when the bundle lists that package, and does the same for its bundle dependencies. It also imports <code>pkg.DEPENDS</code>, publishes <code>pkg.LINKDEPENDS</code> including empty lists, and leaves <code>pkg.TARGET</code> empty. Configure probes include dependency requirements without copying them into the package's own values. <code>Package-Configure</code> persists the graph's separate package values, including dependencies without their own Pt-specific probe.</p>
-<p>zlib, png, jpeg and FreeType use independent <code>ifs</code>. Each package sets <code>WITH_BUILTIN_xxx</code> from its <code>--with-inline-xxx</code> option with <code>HasOption</code>. The probe runs only without that option; the builtin step runs only while <code>WITH_xxx</code> is empty:</p>
-<div class="fragment"><div class="line">Load zlib.jam ;</div>
+<p>Load <code>prebuilt.jam</code> in the project's <code>Jamconfigure</code> and call <code>Prebuilt-Import</code> for each required bundle directory:</p>
+<div class="fragment"><div class="line">Load prebuilt.jam ;</div>
 <div class="line"> </div>
-<div class="line">WITH_BUILTIN_ZLIB = [ HasOption --with-inline-zlib ] ;</div>
+<div class="line">Prebuilt-Import $(PREBUILT_ROOT) ;</div>
+</div><!-- fragment --><p><code>Prebuilt-Import</code> verifies <code>meta/format</code>, includes <code>prebuilt.jam</code>, and records <code>prebuilt</code>.&lt;pkg&gt;.ROOT for every package in the bundle. Repeating an import with the same root does nothing. Import all required bundles before enabling packages. The caller is responsible for compatible bundles, unique package names across them, and the import order.</p>
+<p>Before probing a library with its <code>*-Configure</code> rule, call <code>Prebuilt-Enable</code>:</p>
+<div class="fragment"><div class="line">Prebuilt-Enable zlib ;</div>
+<div class="line">WITH_ZLIB = [ ZLib-Configure zlib ] ;</div>
+</div><!-- fragment --><p><code>Prebuilt-Enable</code> copies the package variables (<code>VERSION</code>, <code>COMPONENTS</code>, <code>DEPENDS</code>) and component variables into the common <code>pkg</code>.* and <code>pkg.component</code>.* variables for <code>pkg</code> and all packages in its dependency graph. Any variable that is already set &ndash; for example via <code>-s</code>, <code>Jamlocal</code>, or <code>--include=</code> &lt;file&gt; &ndash; is left unchanged so explicit overrides always win. Relative paths are resolved against the root of the bundle that provides each package. <code>Prebuilt-Enable</code> sets neither <code>TARGET</code> nor <code>FOUND</code>. The library's <code>*-Configure</code> rule then validates the declared components with the compiler and persists them through <code>Package-Configure</code>.</p>
+<p>Prebuilt packages, builtin packages, and system packages all publish the same variables, so consumer <code>Jamfile</code> scripts cannot tell them apart. See <a class="el" href="jam-packages-page.html" title="Jam Packages">Jam Packages</a> for the package and component model and <code>Package-*</code> rules, and <a class="el" href="jam-builtin-page.html" title="Builtin Packages">Builtin Packages</a> for source-built packages.</p>
+<h1 class="doxsection"><a class="anchor" id="jam-prebuilt-page-Fetching"></a>
+Platform Identities and Remote Fetching</h1>
+<p><code>Prebuilt-Id</code> builds a canonical platform tuple <code>os-arch-toolset</code> (with an optional <code>-abi</code> suffix) from <code>TARGET_OS</code>, <code>TARGET_OSPLAT</code>, and <code>TOOLSET:</code> </p>
+<ul>
+<li><code>nt</code> and <code>win32</code> map to <code>windows</code>; <code>macosx</code> maps to <code>macos</code>.</li>
+<li><code>x86_64</code> and <code>amd64</code> map to <code>x64</code>; <code>aarch64</code> maps to <code>arm64</code>.</li>
+<li>Visual Studio toolsets <code>vc*</code> map to <code>msvc</code>.</li>
+</ul>
+<p>Examples: <code>windows-x64-msvc-md</code>, <code>windows-x64-msvc-mdd</code>, <code>macos-arm64-clang</code>, <code>linux-x64-clang</code>. Whether an ABI suffix is passed (for example to distinguish dynamic C runtimes on Windows) is decided by the project's <code>Jamconfigure</code>.</p>
+<p><code>Prebuilt-Exists</code> checks whether a bundle directory has <code>meta/sha256</code> and, if a version argument is supplied, whether <code>meta/version</code> matches it. <code>Prebuilt-Fetch-Url</code> fetches <code></code> &lt;url&gt;.sha256 first, compares it with <code></code> &lt;root&gt;/meta/sha256, and downloads and unpacks <code></code> &lt;url&gt; only when the checksums differ (writing the new checksum to <code>meta/sha256</code>). A project can combine both rules to work offline when a matching bundle is already cached and fetch only when missing or explicitly updating:</p>
+<div class="fragment"><div class="line">local id = [ Prebuilt-Id $(abi) ] ;</div>
+<div class="line">local root = [ FDirName $(TOP) prebuilt $(id) ] ;</div>
 <div class="line"> </div>
-<div class="line">if ! $(WITH_BUILTIN_ZLIB)</div>
+<div class="line">if $(PREBUILT_UPDATE) || ! [ Prebuilt-Exists $(root) : $(PREBUILT_VERSION) ]</div>
 <div class="line">{</div>
-<div class="line">    if $(WITH_PREBUILT)</div>
-<div class="line">    {</div>
-<div class="line">        Prebuilt-Enable zlib ;</div>
-<div class="line">    }</div>
-<div class="line"> </div>
-<div class="line">    WITH_ZLIB = [ ZLib-Configure zlib ] ;</div>
+<div class="line">    local url = $(PREBUILT_BASE_URL)/$(id:S=.tar.gz) ;</div>
+<div class="line">    Prebuilt-Fetch-Url $(url) : $(root) ;</div>
 <div class="line">}</div>
 <div class="line"> </div>
-<div class="line">if ! $(WITH_ZLIB)</div>
-<div class="line">{</div>
-<div class="line">    WITH_ZLIB = [ Builtin-Configure zlib : $(PT_TOP) src zlib ] ;</div>
-<div class="line">}</div>
-<div class="line"> </div>
-<div class="line">Package-Status zlib ;</div>
-</div><!-- fragment --><p><code>Package-Status</code> prints whether the package was found, its own usage and both <code>DEPENDS</code> and <code>LINKDEPENDS</code>. <code>*-Configure</code> and <code>Builtin-Configure</code> persist through <code>Package-Configure</code> when the package was found. A builtin package <code>Jamconfigure</code> publishes the six variables, including <code>pkg.TARGET</code>, and both dependency lists. <code>WITH_BUILTIN_xxx</code> only records the <code>--with-inline-xxx</code> option; <code>WITH_xxx</code> holds the result.</p>
-<p>OpenSSL is package <code>openssl</code>, mbedTLS is package <code>mbedtls</code>. Jamconfigure selects the Pt-Ssl backend with sequential <code>if</code> !  steps: <code>--with-inline-openssl</code>, <code>--with-openssl</code>, <code>--with-inline-mbedtls</code>, <code>--with-mbedtls</code>, then default openssl, then default mbedtls, then <code>nossl</code>. Success sets <code>WITH_SSL</code> and <code>PT_SSL_IMPL</code>.</p>
-<p>Consumer Jamfiles do not mention <code>prebuilt.ROOT</code>. They resolve one exported package list for includes, defines and linking, then read the accessors:</p>
-<div class="fragment"><div class="line">local deps = [ Package-LinkDependencies libpng libjpeg freetype ] ;</div>
-<div class="line"> </div>
-<div class="line">if [ Package-Includes $(deps) ]</div>
-<div class="line">{</div>
-<div class="line">  SubDirHdrs [ Package-Includes $(deps) ] ;</div>
-<div class="line">}</div>
-<div class="line"> </div>
-<div class="line">if [ Package-Defines $(deps) ]</div>
-<div class="line">{</div>
-<div class="line">  SubDirC++Flags [ Package-Defines $(deps) ] ;</div>
-<div class="line">}</div>
-<div class="line"> </div>
-<div class="line">if [ Package-Target $(deps) ]</div>
-<div class="line">{</div>
-<div class="line">  LinkLibraries mylib : [ Package-Target $(deps) ] ;</div>
-<div class="line">}</div>
-<div class="line"> </div>
-<div class="line">LinkLibs  mylib : [ Package-LinkLibs $(deps) ] ;</div>
-<div class="line">LinkFlags mylib : [ FLibPath [ Package-LibDir $(deps) ] ]</div>
-<div class="line">          [ Package-LinkFlags $(deps) ] ;</div>
-</div><!-- fragment --><p><code>pkg.LIBDIR</code> is raw. The consumer applies <code>FLibPath</code> when passing it to <code>LinkFlags</code>.</p>
-<p><code>Package-Dependencies</code> returns the inputs and all transitive dependencies, each package once, with consumers before dependencies. Discovery order breaks ties; cycles and unknown package names are errors. For PNG and FreeType sharing zlib, the zlib package is included once after both consumers. <code>Package-LinkDependencies</code> uses only <code>LINKDEPENDS</code> with the same ordering and uniqueness. An empty exported interface stops private link propagation, but does not remove a package explicitly named as an input or reached through another exported path. Its exported direct dependencies must also be in <code>DEPENDS</code>. The usage getters accept package lists and read only their own properties without another graph walk. They preserve raw argument order and do not deduplicate linker tokens.</p>
-<p>For example <code>Package-Includes</code> libpng returns only PNG's include paths. Passing <code></code>[ Package-LinkDependencies libpng ] includes zlib's paths only when an exported dependency requires zlib. Provider builds and deployment use the complete graph from <code>Package-Dependencies</code>, including private dependencies. Each package has one selected provider. Already flattened external pkg-config output is not decomposed into packages; its embedded dependencies must not also be declared as separate graph edges.</p>
-<p>Link lines take <code>LIBS</code>, <code>SYSLIBS</code> and <code>FRAMEWORKS</code> from each package in the exported link graph. MSVC OpenSSL still needs <code>crypt32</code> <code>ws2_32</code> <code>advapi32</code> <code>user32</code> on the line (<code>prebuilt.openssl.SYSLIBS</code>).</p>
-<p><code>LinkLibraries</code>, <code>LinkLibs</code> and <code>LinkFlags</code> remain separate rules. Their toolset-specific ordering still controls the final line, especially when mixing builtin archives and external libraries or using positional linker flags.</p>
-<h1 class="doxsection"><a class="anchor" id="jam-prebuilt-page-API"></a>
+<div class="line">Prebuilt-Import $(root) ;</div>
+</div><!-- fragment --><h1 class="doxsection"><a class="anchor" id="jam-prebuilt-page-API"></a>
 Jam Rules</h1>
-<p>The rules live in <code>jam/lib/prebuilt.jam</code>, loaded once per project. The bundle file is <code>prebuilt.jam</code>. Toolset helpers stay in the project: <code>FLinkLibs</code>, <code>FIncludes</code>, <code>FDefines</code>, <code>FLibPath</code>.</p>
 <ul>
 <li><code>Prebuilt-Id</code> ( abi ? ) <br  />
- Builds the platform folder name from <code>TARGET_OS</code>, <code>TARGET_OSPLAT</code> and <code>TOOLSET</code>, with an optional extra suffix such as <code>md</code>.</li>
+ Returns the platform name <code>os-arch-toolset</code> with an optional <code>-abi</code> suffix.</li>
 <li><code>Prebuilt-Exists</code> ( root : version ? ) <br  />
- Returns <code>root</code> when <code>root/meta/sha256</code> exists and, if <code>version</code> is given, <code>meta/version</code> equals it. Empty otherwise. Does not check integrity.</li>
+ Returns <code>root</code> when <code>meta/sha256</code> exists and, if <code>version</code> is given, <code>meta/version</code> equals it.</li>
 <li><code>Prebuilt-Version</code> ( root ) <br  />
- Returns the content of <code>root/meta/version</code>. Empty when it does not exist.</li>
+ Returns the content of <code>meta/version</code>.</li>
 <li><code>Prebuilt-Fetch-Url</code> ( url : root : headers * ) <br  />
- Downloads <code>url</code> when the remote <code>url.sha256</code> line differs from <code>root/meta/sha256</code>; a missing <code>meta/sha256</code> always downloads. Replaces <code>root</code> with the unzipped archive and writes that line to <code>root/meta/sha256</code>. The downloaded checksum is removed. Returns <code>root</code> after a download, empty when up to date. <code>headers</code> is an optional list of <code>Name:</code> value lines applied to both downloads of that bundle. Any download failure exits. Detects curl and tar itself.</li>
+ Downloads and unpacks the archive when the remote <code></code>.sha256 differs from <code>meta/sha256</code>. Returns <code>root</code> when fetched, empty otherwise.</li>
 <li><code>Prebuilt-Import</code> ( root ) <br  />
- Binds the bundle at <code>root</code>, sets <code>prebuilt.ROOT</code>, includes <code>prebuilt.jam</code>, and exits if <code>prebuilt.VERSION</code> is not <code>1</code>. The caller invokes this once when a prebuilt folder is selected.</li>
-<li><code>Prebuilt-Enable</code> ( pkg ) <br  />
- Returns <code>pkg</code> when the loaded bundle lists it, empty otherwise. On success fills still-empty <code>pkg.INCLUDES</code>, <code>pkg.DEFINES</code>, <code>pkg.LINKLIBS</code>, <code>pkg.LIBDIR</code>, <code>pkg.LINKFLAGS</code> and <code>pkg.DEPENDS</code> for it and its bundle dependencies, and publishes <code>pkg.LINKDEPENDS</code>, including empty lists. Preserves already selected providers and explicit hints. Leaves <code>pkg.TARGET</code> empty.</li>
-<li><code>Prebuilt-Has</code> ( pkg ) <br  />
- Returns <code>pkg</code> when it is listed in <code>prebuilt.PACKAGES</code>, empty otherwise.</li>
-<li><code>Prebuilt-Depends</code> ( packages + ) <br  />
- Walks <code>prebuilt</code>.&lt;pkg&gt;.DEPENDS without duplicates. Named packages first, dependencies last.</li>
-<li><code>Prebuilt-IncludeDir</code> ( packages + ) <br  />
- Only the explicit <code>prebuilt</code>.&lt;pkg&gt;.INCLUDES of the named packages, resolved relative to the bundle root.</li>
-<li><code>Prebuilt-Defines</code> ( packages + ) <br  />
- <code></code>[ FDefines $(prebuilt.&lt;pkg&gt;.DEFINES) ] for the named packages only.</li>
-<li><code>Prebuilt-LinkLibs</code> ( packages + ) <br  />
- <code>prebuilt</code>.&lt;pkg&gt;.LIBS, <code>SYSLIBS</code> and <code>FRAMEWORKS</code> of the named packages only. Always passed through <code>FLinkLibs</code>. Frameworks are appended as <code>-framework</code> name.</li>
-<li><code>Prebuilt-LibDir</code> ( packages + ) <br  />
- Only the explicit <code>prebuilt</code>.&lt;pkg&gt;.LIBDIR of the named packages, resolved relative to the bundle root. Used for library search paths and library-role deployment. Does not walk dependencies.</li>
-<li><code>Prebuilt-LinkFlags</code> ( packages + ) <br  />
- Extra flags from <code>prebuilt</code>.&lt;pkg&gt;.LINKFLAGS of the named packages only. Does not duplicate <code>FLibPath</code>; the caller adds that from <code>LIBDIR</code>.</li>
+ Registers the bundle at <code>root</code> after checking <code>meta/format</code>.</li>
 <li><code>Prebuilt-Packages</code> <br  />
- All package names exported by the bundle (<code>prebuilt.PACKAGES</code>).</li>
-<li><code>Prebuilt-BinDir</code> ( packages + ) <br  />
- All declared binary directories of the named packages. Does not walk dependencies.</li>
-<li><code>Prebuilt-Files-Bin</code> ( pkg : directory ) / <code>Prebuilt-Files-Lib</code> ( pkg : directory ) <br  />
- All files below one declared source directory, as native paths relative to it. The directory must come from the corresponding directory accessor. These rules do not walk dependencies.</li>
-<li><code>Prebuilt-Files</code> ( directory ) <br  />
- All files below <code>directory</code>, recursively.</li>
-<li><code>Prebuilt-Runtime-Bin</code> ( pkg : directory ) / <code>Prebuilt-Runtime-Lib</code> ( pkg : directory ) <br  />
- Required runtime entries of one package below the chosen declared source directory, returned relative to it. These rules do not walk dependencies.</li>
+ Returns the names of all imported packages in import order.</li>
+<li><code>Prebuilt-Path</code> ( root : path ) / <code>Prebuilt-Paths</code> ( root : paths * ) <br  />
+ Resolve bundle-relative paths to native paths and reject invalid ones.</li>
+<li><code>Prebuilt-Enable</code> ( pkg ) <br  />
+ Fills still-empty package and component variables for <code>pkg</code> and its dependencies. Returns <code>pkg</code> when an imported bundle lists it, otherwise empty.</li>
 </ul>
 <h1 class="doxsection"><a class="anchor" id="jam-prebuilt-page-Deploy"></a>
 Deployment</h1>
-<p>Prebuilt bundles preserve complete package contents. They do not say how to install. The manifest lists required runtime libraries in <code>RUNTIME_BIN</code> and <code>RUNTIME_LIB</code>, independently of physical directory names. Programs, scripts, plugins and modules such as the OpenSSL <code>ossl-modules/</code> are not listed.</p>
-<p>The project decides what to copy into its build output, what to install, and with which rules. The consumer does not need to know where a bundle keeps its files. Iterate each package's declared directories and query its runtime entries for one directory at a time. Paths keep subdirectories below that source root, not the package name or a deeper deployer hierarchy.</p>
-<p>The root Jamfile keeps its existing <code>Pt-CopyFile</code> helper and calls <code>InstallFile</code> directly. For each declared source directory, the caller sets <code>SubDir</code> and passes that directory to the runtime query. The copy and install rules preserve the returned relative subdirectories.</p>
-<p>The following example shows the binary role; library-role deployment uses <code>Prebuilt-LibDir</code>, <code>Prebuilt-Runtime-Lib</code> and <code>PT_INSTALL_LIBDIR</code> instead. The project-local copy helper does not belong to the prebuilt module:</p>
-<div class="fragment"><div class="line">Prebuilt-Import $(PT_PREBUILT_ROOT) ;</div>
-<div class="line"> </div>
-<div class="line">for local pkg in [ Prebuilt-Packages ]</div>
+<p>Runtime files of shared dependencies are copied next to the build output and installed alongside binaries. A project collects the components of its available packages, expands both <code>REQUIRES</code> and <code>DYLD_REQUIRES</code> with <code>Package-RuntimeRequirements-Of</code>, and asks for their runtime files with <code>Package-RuntimeFiles-Of</code>:</p>
+<div class="fragment"><div class="line">local runtime ;</div>
+<div class="line">for local pkg in zlib libpng libjpeg freetype openssl</div>
 <div class="line">{</div>
-<div class="line">    for local directory in [ Prebuilt-BinDir $(pkg) ]</div>
+<div class="line">    if [ Package-Avail $(pkg) ]</div>
 <div class="line">    {</div>
-<div class="line">        SubDir PT_TOP $(directory) ;</div>
-<div class="line"> </div>
-<div class="line">        for local file in [ Prebuilt-Runtime-Bin $(pkg) : $(directory) ]</div>
-<div class="line">        {</div>
-<div class="line">            Pt-CopyFile $(PT_OUTPUT_TARGET) : $(file) ;</div>
-<div class="line">            InstallFile $(PT_INSTALL_BINDIR) : $(file) ;</div>
-<div class="line">        }</div>
+<div class="line">        runtime += [ Package-Components $(pkg) ] ;</div>
 <div class="line">    }</div>
 <div class="line">}</div>
-</div><!-- fragment --><p>The copy lets a program run and be debugged from its build output. The existing copy helper identifies targets by basename, so runtime file names must be unique across the selected packages, even in different relative subdirectories. For a smaller set, name the packages directly. To include packages that one of them depends on, use <code>local</code> packages = [ Prebuilt-Depends openssl ] ;.</p>
-<p>Deployment follows the complete <code>DEPENDS</code> graph, not <code>LINKDEPENDS</code>. Shared PNG and FreeType may omit zlib from their exported link interfaces, while zlib remains reachable for deployment. Runtime accessors read only the named package's own role-specific runtime entries and do not expand either graph. For mixed source/prebuilt providers, resolve the selected provider graph with <code>Package-Dependencies</code> before choosing runtime files from the prebuilt providers.</p>
-<p>An application that needs modules, such as OpenSSL providers, finds them with <code>Prebuilt-LibDir</code> and <code>Prebuilt-Files</code>, and chooses the destination and search path itself:</p>
-<div class="fragment"><div class="line">for local directory in [ Prebuilt-LibDir openssl ]</div>
+<div class="line"> </div>
+<div class="line">runtime = [ Package-RuntimeRequirements-Of $(runtime) ] ;</div>
+<div class="line">for local file in [ Package-RuntimeFiles-Of $(runtime) ]</div>
 <div class="line">{</div>
-<div class="line">    local modules = [ Prebuilt-Files [ FDirName $(directory) ossl-modules ] ] ;</div>
-<div class="line">    # Select modules and their installation destination here.</div>
+<div class="line">    # copy or install file</div>
 <div class="line">}</div>
-</div><!-- fragment --><dl class="section note"><dt>Note</dt><dd>Windows <code>mdd</code> is not redistributable. The debug CRT (<code>MSVCP*D</code>.dll, <code>VCRUNTIME*D</code>.dll) is not in the Visual C++ redistributable. Release products use <code>md</code>. Local debug builds may place <code>mdd</code> DLLs next to the executable.</dd></dl>
+</div><!-- fragment --><p>Because these rules operate on the common package variables, deployment works identically for prebuilt bundles, packages supplied via <code>--include</code>, and system libraries.</p>
 <h1 class="doxsection"><a class="anchor" id="jam-prebuilt-page-Produce"></a>
 Creating Prebuilt Dependencies</h1>
-<p>A bundle can be written by hand: fill the per-package directories, write <code>prebuilt.jam</code>, write <code>meta/version</code> with the value of <code>PREBUILT_RELEASE</code>, and point <code>--with-prebuilt</code> at the platform folder under <code>prebuilt</code>. Conan is not required. <code>prebuilt.jam</code> is <code>KEY</code> = value assignments and is readable without running Jam.</p>
-<p>A generator writes the metadata for an already populated bundle:</p>
-<ul>
-<li><code>meta/format</code>, <code>meta/version</code> and <code>meta/id</code>, one line each</li>
-<li>All paths explicitly, without assumptions about package directory names</li>
-<li><code>prebuilt.jam:</code> library names to <code>prebuilt</code>.&lt;pkg&gt;.LIBS, other packages in this bundle to <code>prebuilt</code>.&lt;pkg&gt;.DEPENDS, exported link dependencies to <code>prebuilt</code>.&lt;pkg&gt;.LINKDEPENDS, OS linker names to <code>prebuilt</code>.&lt;pkg&gt;.SYSLIBS, macOS frameworks to <code>prebuilt</code>.&lt;pkg&gt;.FRAMEWORKS, every include directory to <code>prebuilt</code>.&lt;pkg&gt;.INCLUDES, and every library/binary directory to its field</li>
-<li>Explicit <code>RUNTIME_BIN</code> and <code>RUNTIME_LIB</code> lists, excluding optional modules</li>
-<li>Do not emit <code>pkg.INCLUDES</code> / <code>pkg.LINKLIBS</code> from the generator; <code>Prebuilt-Enable</code> fills those from explicit manifest fields</li>
-<li>Windows: two archives, <code>windows-x64-msvc-md</code> and <code>windows-x64-msvc-mdd</code> </li>
-<li>macOS / Linux: one folder name without a runtime suffix until a second variant exists</li>
-<li>Check every declared path and required artifact, <code>meta/format</code>, <code>prebuilt.jam</code>, and absence of absolute machine/cache paths</li>
-</ul>
-<p>The Conan generator derives <code>LINKDEPENDS</code> from package types and the <code>transitive_libs</code> requirement trait. Explicit link-visibility declarations take precedence. Otherwise static and header-library providers forward their required link dependencies, while shared providers do not forward private dependencies. The generator does not infer linkage from runtime files or from <code></code>.lib filenames, which can name either static or import libraries. It emits a <code>LINKDEPENDS</code> assignment for every exported package, even when empty.</p>
+<p>A bundle is any directory that follows the layout and manifest format above and can be assembled by hand or by any packaging tool. For Conan-based builds, a pair of independent Conan extensions &ndash; the <code>jam-prebuilt</code> deployer and the <code>JamPrebuilt</code> generator &ndash; can produce either a local <code>packages.jam</code> file for <code>--include</code> or a complete relocatable bundle directly from a Conan dependency graph.</p>
 <h2 class="doxsection"><a class="anchor" id="jam-prebuilt-page-Conan"></a>
-Independent Conan Extensions</h2>
-<p>The <a class="el" href="namespacePt.html" title="Core module.">Pt</a> and dependency recipes publish ordinary Conan metadata. They do not select the deployer or SDK generators. Install the extensions once in the Conan home used for exporting; the following examples use PowerShell 7 from the repository root:</p>
-<div class="fragment"><div class="line">conan config install conan\extensions --target-folder=extensions</div>
-</div><!-- fragment --><p>The installed extensions do not need the <a class="el" href="namespacePt.html" title="Core module.">Pt</a> checkout for imports. They may also consume third-party library recipes without modifying them:</p>
+Conan Extensions</h2>
+<p>Install the extensions into the Conan home once:</p>
+<div class="fragment"><div class="line">conan config install path/to/extensions --target-folder=extensions</div>
+</div><!-- fragment --><p>The deployer and the generator are independent. Each works with other Conan deployers and generators, and neither needs the other.</p>
 <ul>
-<li><code>jam-prebuilt</code> optionally copies complete host library/header-library package trees into <code>&lt;deployment-root&gt;/&lt;conan-package-name&gt;</code>. The dictionary <code>user.jam_deployer:directories</code> may override physical directory names, for example <code>{"pt"</code>:"Pt"}. The deployer reports the copied locations to Conan, writes no metadata, excludes build/test requirements, and requires an empty destination. The optional <code>user.jam_deployer:excludes</code> list contains <code>shutil.ignore_patterns-style</code> basename patterns applied throughout each package tree. Retained symlinks must still have retained targets. <code>user.jam_deployer:generators_folder</code> selects a relative generator subfolder; its top-level directory is reserved against package directory collisions. With this setting, <code>--output-folder</code> and <code>--deployer-folder</code> must name the same bundle root. Unsupported package types and collisions are errors.</li>
-<li><code>JamPrebuiltInfo</code> writes the root manifest and <code>meta/format</code>, <code>meta/id</code>, <code>meta/version</code>. It requires <code>user.prebuilt:root</code>, <code>user.prebuilt:id</code> and <code>user.prebuilt:version</code>.</li>
-<li><code>CpsSpecs</code> writes <code>&lt;actual-package-folder&gt;/cps/&lt;CPS-package-name&gt;</code>.cps. It requires only <code>user.cps:root</code>, not a Jam manifest, identity or release version. The dictionary <code>user.cps:names</code> selects canonical CPS names by Conan reference name; the default is the Conan package name. Names must be unique ignoring case. Component requirements use Conan names in <code>cpp_info</code> and are translated to canonical CPS names in the output, independently of physical directory names. The <a class="el" href="namespacePt.html" title="Core module.">Pt</a> export selects <code>{"pt"</code>:"Pt"}, keeping its Conan reference <code>pt</code> while writing <code>Pt/cps/Pt.cps</code> with the CPS name <code><a class="el" href="namespacePt.html" title="Core module.">Pt</a></code>.</li>
+<li>The <code>jam-prebuilt</code> deployer (<code>--deployer=jam-prebuilt</code>) copies the package folder of every host package into <code></code> &lt;deployer folder&gt;/&lt;package&gt;. It handles only the file layout. A repeated run replaces the package directories. The optional <code>user.jam_deployer:directories</code> maps package names to directory names, <code>user.jam_deployer:excludes</code> lists file name patterns that are not copied, and <code>user.jam_deployer:generators_folder</code> selects a relative folder for the output of other generators, for example <code>cmake</code>.</li>
+<li>The <code>JamPrebuilt</code> generator (<code>-g</code> JamPrebuilt) builds one package model from <code>cpp_info</code> and the requirement traits and renders it.</li>
 </ul>
-<p>The deployer script is <code>conan/extensions/deployers/jam-prebuilt.py</code>; the generator scripts are <code>conan/extensions/generators/jam-prebuilt-info.py</code> and <code>conan/extensions/generators/cps-specs.py</code>. Each generator owns its format-specific validation and output. Their private <code>conan/extensions/generators/packages.py</code> module contains shared package collection, export-name validation, component-name allocation and artifact lookup.</p>
-<p>Both custom generators inspect the actual deployed package folders and <code>cpp_info</code>. They neither copy files nor depend on private deployer state. The <code>user.prebuilt:root</code> and <code>user.cps:root</code> settings select their roots independently; combined SDK exports point both at the same bundle. The root must be an existing absolute directory containing all exported host packages and their required artifacts. Undeployed cache paths outside that directory, absolute/recursive symlinks, escaping paths and missing binaries are errors. Use <code>tools.graph:skip_binaries=False</code> to retain the complete host closure. Output files are not silently overwritten or merged with earlier exports.</p>
-<p>Jam aggregates a package's components. CPS retains them and exposes a default aggregate component. Component packages must assign their external package dependencies to components through ordinary <code>cpp_info.components</code>[name].requires. The exporter reports missing assignments rather than copying all package-level dependencies onto every component. Public compile/link traits determine <code>requires</code>, <code>compile_requires</code> and <code>link_requires</code>; private shared-library dependencies become <code>dyld_requires</code>. Internal component references remain component references. Synthetic artifact components inherit only their owning component's runtime requirements.</p>
-<p>Required fields that cannot be represented, including source/object inputs and unsupported compiler/linker usage, produce errors instead of incomplete metadata. Windows DLL/import-library names that differ may require <code>dumpbin</code> or <code>objdump</code> on the exporting server. Native binaries must already support relocation; the extensions do not patch load paths. Jam requires shared/executable linker flags to agree; format-specific checks are independent, so selecting Jam does not run CPS usage validation. Jam export rejects control characters and values containing <code>$</code>( rather than allowing Jam variable expansion; other dollar signs remain literal.</p>
-<h2 class="doxsection"><a class="anchor" id="jam-prebuilt-page-ConanConsumers"></a>
-Consumer-selected Deployment</h2>
-<p><a class="el" href="namespacePt.html" title="Core module.">Pt</a> must first exist as a Conan package. <code>conan</code> install conan installs its dependencies, not <a class="el" href="namespacePt.html" title="Core module.">Pt</a> itself. Build/export <a class="el" href="namespacePt.html" title="Core module.">Pt</a> with the normal build profile:</p>
-<div class="fragment"><div class="line">conan create conan --version=2.0.0-pre8 `</div>
-<div class="line">    -pr:a=conan\profiles\windows-msvc2022-x64 `</div>
-<div class="line">    -s:a=build_type=Release -s:a=compiler.runtime_type=Release --build=missing</div>
-</div><!-- fragment --><p>Then export a library-only SDK using the same profile. Its <code>!&amp;</code> tool-requirement pattern supplies CMake to dependency recipes, but not to the current consumer. Those private dependency build tools are not forwarded to the SDK consumer's <code>MSBuildDeps</code> property sheets. If a consumer explicitly declares its own build tools, those tools must also be deployed or left out of the metadata-export consumer. A complete alternative deployer may include build tools as well, provided their property-sheet paths remain inside the bundle.</p>
-<div class="fragment"><div class="line">$bundle = [IO.Path]::GetFullPath(&quot;deploy\sdk&quot;)</div>
-<div class="line">$export = @(</div>
-<div class="line">    &quot;-pr:a=conan\profiles\windows-msvc2022-x64&quot;,</div>
-<div class="line">    &quot;-s:a=build_type=Release&quot;, &quot;-s:a=compiler.runtime_type=Release&quot;,</div>
-<div class="line">    &quot;--deployer-folder=$bundle&quot;, &quot;--output-folder=$bundle&quot;,</div>
-<div class="line">    &quot;--envs-generation=false&quot;, &quot;-c:a=tools.graph:skip_binaries=False&quot;,</div>
-<div class="line">    &quot;-c=user.prebuilt:root=$bundle&quot;,</div>
-<div class="line">    &quot;-c=user.cps:root=$bundle&quot;,</div>
-<div class="line">    &#39;-c=user.cps:names={&quot;pt&quot;:&quot;Pt&quot;}&#39;,</div>
-<div class="line">    &quot;-c=user.prebuilt:id=windows-x64-msvc-md&quot;,</div>
-<div class="line">    &quot;-c=user.prebuilt:version=2.0.0-pre8&quot;</div>
-<div class="line">)</div>
-<div class="line">conan install --requires=pt/2.0.0-pre8 @export --deployer=jam-prebuilt `</div>
-<div class="line">    -c &#39;user.jam_deployer:directories={&quot;pt&quot;:&quot;Pt&quot;}&#39; `</div>
-<div class="line">    -c user.jam_deployer:generators_folder=cmake `</div>
-<div class="line">    -g JamPrebuiltInfo -g CpsSpecs -g CMakeDeps -g MSBuildDeps</div>
-<div class="line">Copy-Item conan\Pt.props (Join-Path $bundle &quot;Pt.props&quot;) -ErrorAction Stop</div>
-</div><!-- fragment --><p>Use the bundle root for <code>--output-folder</code>, <code>--deployer-folder</code>, <code>user.prebuilt:root</code> and <code>user.cps:root</code>. The deployer sets Conan's relative generator folder to <code>cmake</code> while preserving the common output root. The unchanged CMakeDeps and MSBuildDeps write directly into that subfolder, so their references to sibling package trees remain relative. Do not select <code></code> &lt;bundle&gt;/cmake as <code>--output-folder</code> or move the generated files afterwards. Disabling automatic environment scripts avoids archiving cache-specific build/run paths. Do not add <code>MSBuildToolchain:</code> selecting a compiler is the consumer's choice.</p>
-<p>An alternative complete deployer can be selected without changing <a class="el" href="namespacePt.html" title="Core module.">Pt</a>:</p>
-<div class="fragment"><div class="line">$bundle = [IO.Path]::GetFullPath(&quot;deploy\full-sdk&quot;)</div>
-<div class="line">$export = @(</div>
-<div class="line">    &quot;-pr:a=conan\profiles\windows-msvc2022-x64&quot;,</div>
-<div class="line">    &quot;-s:a=build_type=Release&quot;, &quot;-s:a=compiler.runtime_type=Release&quot;,</div>
-<div class="line">    &quot;--deployer-folder=$bundle&quot;, &quot;--output-folder=$bundle&quot;,</div>
-<div class="line">    &quot;--envs-generation=false&quot;, &quot;-c:a=tools.graph:skip_binaries=False&quot;,</div>
-<div class="line">    &quot;-c=user.prebuilt:root=$bundle&quot;,</div>
-<div class="line">    &quot;-c=user.cps:root=$bundle&quot;,</div>
-<div class="line">    &#39;-c=user.cps:names={&quot;pt&quot;:&quot;Pt&quot;}&#39;,</div>
-<div class="line">    &quot;-c=user.prebuilt:id=windows-x64-msvc-md&quot;,</div>
-<div class="line">    &quot;-c=user.prebuilt:version=2.0.0-pre8&quot;</div>
-<div class="line">)</div>
-<div class="line">conan install --requires=pt/2.0.0-pre8 @export --deployer=full_deploy `</div>
-<div class="line">    -g JamPrebuiltInfo -g CpsSpecs -g CMakeDeps -g MSBuildDeps</div>
-</div><!-- fragment --><p>The deployer must preserve the complete required package data and publish its deployed folders to Conan. A direct-only or runtime-only deployment that leaves transitive headers/libraries in the cache does not meet the custom generators' bundle contract. The <a class="el" href="namespacePt.html" title="Core module.">Pt</a> recipe and standard generators can still be used independently against the cache without either custom generator.</p>
-<p>The alternative deployer's example leaves standard generator output at the bundle root. The generator-subfolder setting belongs to <code>jam-prebuilt</code>; it is not interpreted by <code>full_deploy</code>.</p>
-<p>For the <a class="el" href="namespacePt.html" title="Core module.">Pt</a> release layout, put the bundle root on <code>CMAKE_PREFIX_PATH</code>. CMake searches its <code>cmake</code> subdirectory for <code>pt-config.cmake</code>:</p>
-<div class="fragment"><div class="line">find_package(pt CONFIG REQUIRED CONFIGS pt-config.cmake)</div>
-<div class="line">target_link_libraries(app PRIVATE pt::Pt-Net)</div>
-</div><!-- fragment --><p>The <code>CONFIGS</code> argument selects CMake-script files rather than CPS when the CMake version supports both. The package name and target namespace retain Conan's lowercase <code>pt</code> default. The base module is <code>pt::Pt</code>; other modules retain names such as <code>pt::Pt-System</code>. <code>pt::pt</code> selects all <a class="el" href="namespacePt.html" title="Core module.">Pt</a> components. With the alternative layout above, the bundle root itself contains the configuration files and is also a valid prefix.</p>
-<p>For Visual Studio, add <code>Pt.props</code> from the bundle root through Property Manager, or import it from the consumer's property-sheet group:</p>
-<div class="fragment"><div class="line">&lt;Import Project=&quot;$(PtSdkRoot)\Pt.props&quot; /&gt;</div>
-</div><!-- fragment --><p>Here <code>PtSdkRoot</code> is a consumer-defined property naming the bundle root, not a required SDK environment variable. The public <code>Pt.props</code> entry imports <code>cmake/conan_pt.props</code>, which selects all <a class="el" href="namespacePt.html" title="Core module.">Pt</a> components. The standard per-component <code>conan_*</code>.props files remain in <code>cmake</code> for narrower selection. Their names and <code>Conan*</code> properties are generator implementation details; consuming them does not require Conan to be installed. For the alternative layout, import the generated <code>conan_pt.props</code> at the bundle root directly. The public <code>Pt.props</code> template is specific to the release layout with metadata in <code>cmake</code>.</p>
-<p><a class="el" href="namespacePt.html" title="Core module.">Pt</a>'s component requirements also import the private dependencies' standard property sheets. Those sheets supply their runtime binary directories to the Visual Studio debugger without exposing their private include and link usage to the application. This does not copy DLLs into the application's output or installation. Outside the debugger, the consumer must deploy the runtime libraries or configure the native loader's search path. Use configuration-compatible Debug/Release and architecture settings.</p>
-<p>CPS is a separate discovery mode. Its files stay in each actual package's <code>cps</code> directory and use <code>@prefix</code> @ paths with <code>cps_path</code> to infer the relocated bundle root. CPS search is not arbitrarily recursive: with a deep deployer layout, configure the initial package and dependency search locations explicitly. The <a class="el" href="namespacePt.html" title="Core module.">Pt</a> release's <code>Pt/cps/Pt.cps</code> follows the Windows-style prefix search convention. CMake also searches that convention on other platforms; generic CPS tools may require explicit search configuration. Its canonical package name is <code><a class="el" href="namespacePt.html" title="Core module.">Pt</a></code>, and CMake's CPS integration exposes its component targets in the <code><a class="el" href="namespacePt.html" title="Core module.">Pt</a>:</code>: namespace, unlike the CMake-script export's <code>pt:</code>: namespace. Merely changing the case of the filename without changing the canonical package name is not sufficient. For a compatible CMake CPS consumer, set <code></code> &lt;package&gt;_DIR to each required package's actual <code>cps</code> directory; do not assume that the bundle root alone finds every nested package. No absolute exporting-machine paths or discovery hints are embedded. Conan's standard <code>CPSDeps</code> is not used.</p>
-<h2 class="doxsection"><a class="anchor" id="jam-prebuilt-page-ConanReleases"></a>
-Release Workflows</h2>
-<p>The <a class="el" href="namespacePt.html" title="Core module.">Pt</a> workflow creates <a class="el" href="namespacePt.html" title="Core module.">Pt</a>, then installs it as a requirement with the optional <code>jam-prebuilt</code> deployer, <code>JamPrebuiltInfo</code>, <code>CpsSpecs</code>, <code>CMakeDeps</code> and <code>MSBuildDeps</code>. CMake uses the standard package name <code>pt</code>; the CPS name mapping selects <code><a class="el" href="namespacePt.html" title="Core module.">Pt</a></code>. The <a class="el" href="namespacePt.html" title="Core module.">Pt</a> recipe declares no CMake or CPS properties. The archive contains both packages and selected generator output. CMake and MSBuild share <code>cmake</code> for generated metadata; the workflow copies <code>conan/Pt.props</code> to the bundle root as the public MSBuild entry. CPS remains below each package. Third-party packages are private, transitive dependencies of <a class="el" href="namespacePt.html" title="Core module.">Pt</a>, not independent CMake/MSBuild SDK interfaces. Their native CMake helper files remain available to CMakeDeps. <code>JamPrebuiltInfo</code> owns bundle metadata, so packaging does not rewrite <code>meta/version</code>.</p>
-<p>The dependencies workflow installs <code>conan/deps</code> with the <code>jam-prebuilt</code> deployer and <code>JamPrebuiltInfo</code> and <code>CpsSpecs</code>. It produces no CMake or Visual Studio integration. Deployment exclusions also omit copied <code>cmake</code> and <code>CMake</code> directories, <code>*</code>.cmake files and <code>CMakeLists.txt</code> files. Its existing build-tool profiles may still build missing dependency binaries.</p>
-<p>Both workflows pin Conan <code>2.35.0</code>. Each archive holds one configuration: Windows Release/MD and Debug/MDd remain separate. Existing release tags, checksums, lockfile sidecars and platform matrices remain workflow policy. The Jam format stays <code>1</code> and CPS stays <code>0.13.0</code>; there is no old-format fallback. PkgConfig is not generated.</p>
-<h2 class="doxsection"><a class="anchor" id="jam-prebuilt-page-ConanCombined"></a>
-Combined Project Bundles</h2>
-<p>A consumer can require <a class="el" href="namespacePt.html" title="Core module.">Pt</a> and additional projects in one graph. For example, an application's <code>conanfile.txt</code> may contain:</p>
-<div class="fragment"><div class="line">[requires]</div>
-<div class="line">pt/2.0.0-pre8</div>
-<div class="line">another-project/1.0</div>
-<div class="line"> </div>
-<div class="line">[options]</div>
-<div class="line">*:shared=True</div>
-</div><!-- fragment --><p>Replace the example additional requirement with an available package. Export its recipe first if it is local. Resolve compatible versions, options, settings and ABIs across the combined graph; separate recipes are not merged as files. Conan can build missing binaries with <code>--build=missing</code> using appropriate build profiles, followed by an SDK export of the existing binaries with the same profiles.</p>
-<p>Install that consumer instead of <code>--requires=pt/</code>... using the same export arguments, optional deployer and generators. Every host library package appears in the shared manifest; CPS/CMake/Visual Studio retain their individual packages and components.</p>
-<h2 class="doxsection"><a class="anchor" id="jam-prebuilt-page-Acceptance"></a>
-Build-server Acceptance</h2>
-<p>After generating bundles on the build server, inspect and consume them after moving the complete directory and making the original Conan cache unavailable:</p>
+<p>Without further configuration, <code>JamPrebuilt</code> writes <code>packages.jam</code> to the generators folder. It contains the package variables with absolute native paths of the package folders, as seen after any deployer, and assigns them with <code></code>?=. Pass it to configure with <code>--include:</code> </p>
+<div class="fragment"><div class="line">conan install . --build=missing -g JamPrebuilt</div>
+<div class="line">./jam.sh configure -sCONFIG=debug --debug --include=&lt;generators folder&gt;/packages.jam</div>
+</div><!-- fragment --><p>With <code>user.jam_prebuilt:root</code>, the generator writes a relocatable bundle into that root, normally the deployer folder. Every package folder has to be inside the root. It writes <code>prebuilt.jam</code>, <code>meta/format</code>, <code>meta/id</code>, <code>meta/version</code>, and a CPS document <code></code> &lt;package&gt;/cps/&lt;name&gt;.cps for each package. <code>user.jam_prebuilt:id</code> and <code>user.jam_prebuilt:version</code> are required in this mode. <code>user.jam_prebuilt:names</code> optionally maps Conan package names to exported package names (for example <code>{"mylib"</code>:"MyLib"}).</p>
+<p>The Conan requirement traits map to component requirements:</p>
 <ul>
-<li>Check Jam includes, link directories, direct/exported dependencies and both runtime roles, including packages with multiple declared directories.</li>
-<li>Check that runtime copies preserve only source-root-relative subdirectories and report conflicting output files.</li>
-<li>Check Jam-deployer and <code>full_deploy</code> layouts with the same generators.</li>
-<li>Check CPS discovery for the initial package and every required package, CMake config-package consumption and Visual Studio property-sheet imports.</li>
-<li>Check matching Windows Release/MD and Debug/MDd bundles, DLL/import-library associations and native runtime loading.</li>
-<li>Check a combined graph and a dependencies-only archive containing Jam and CPS but no CMake or Visual Studio integration.</li>
+<li>A dependency that exports headers and libraries to its consumer (<code>transitive_headers</code> and <code>transitive_libs</code>) is a <code>requires</code> entry in CPS and <code>REQUIRES</code> in Jam.</li>
+<li>A dependency that exports only headers is <code>compile_requires</code> in CPS, and one that exports only libraries is <code>link_requires</code>. Jam has no separate fields and merges both with <code>requires</code> into <code>REQUIRES</code>.</li>
+<li>A shared dependency without compile or link export that is needed by the loader is <code>dyld_requires</code> in CPS and <code>DYLD_REQUIRES</code> in Jam.</li>
+<li>A Conan component requirement on a local component targets that component of the same package. A requirement on <code>pkg::comp</code> names a component of another package. <code>pkg::pkg</code> of a package without components names its single component.</li>
 </ul>
-<p>Source inspection alone does not establish these runtime properties. </p>
-</div></div><!-- contents -->
+<p>The generator finds the import library and, for shared libraries on Windows, the DLL of every library name in <code>cpp_info.libs</code>. A DLL whose name differs from the library name is found through the name stored in the import library. Compile and link flags that contain absolute paths cannot be relocated and are rejected when generating a bundle.</p>
+<p>Example command producing a relocatable bundle:</p>
+<div class="fragment"><div class="line">conan install . &lt;profiles and settings&gt; \</div>
+<div class="line">    -c:a tools.graph:skip_binaries=False \</div>
+<div class="line">    -c user.jam_prebuilt:root=$bundle \</div>
+<div class="line">    -c user.jam_prebuilt:id=windows-x64-msvc-md \</div>
+<div class="line">    -c user.jam_prebuilt:version=1.0.0 \</div>
+<div class="line">    --deployer=jam-prebuilt --deployer-folder=$bundle --output-folder=$bundle \</div>
+<div class="line">    -g JamPrebuilt</div>
+</div><!-- fragment --> </div></div><!-- contents -->
 </div><!-- PageDoc -->
 <!-- HTML footer for doxygen 1.18.0-->
 <!-- start footer part -->

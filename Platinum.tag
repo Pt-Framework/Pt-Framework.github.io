@@ -117547,9 +117547,24 @@
     <title>Installing from Source</title>
     <filename>installing.html</filename>
     <docanchor file="installing.html" title="Configuring the Build">configuring</docanchor>
+    <docanchor file="installing.html" title="Dependencies">dependencies</docanchor>
+    <docanchor file="installing.html" title="Prebuilt Dependencies">prebuilt_dependencies</docanchor>
+    <docanchor file="installing.html" title="Inline Source Libraries and Resolution Order">inline_dependencies</docanchor>
+    <docanchor file="installing.html" title="SSL Backends">ssl_backends</docanchor>
     <docanchor file="installing.html" title="Building">building</docanchor>
     <docanchor file="installing.html" title="Build Verification">testing</docanchor>
     <docanchor file="installing.html" title="Installation">installation</docanchor>
+  </compound>
+  <compound kind="page">
+    <name>jam-builtin-page</name>
+    <title>Builtin Packages</title>
+    <filename>jam-builtin-page.html</filename>
+    <docanchor file="jam-builtin-page.html" title="Wrapper Directory Layout">jam-builtin-page-Layout</docanchor>
+    <docanchor file="jam-builtin-page.html" title="Configuring a Builtin Package">jam-builtin-page-Configure</docanchor>
+    <docanchor file="jam-builtin-page.html" title="Including and Building a Builtin Package">jam-builtin-page-Descent</docanchor>
+    <docanchor file="jam-builtin-page.html" title="Builtin Packages with Dependencies">jam-builtin-page-Deps</docanchor>
+    <docanchor file="jam-builtin-page.html" title="Selection Order">jam-builtin-page-Selection</docanchor>
+    <docanchor file="jam-builtin-page.html" title="Jam Rules">jam-builtin-page-API</docanchor>
   </compound>
   <compound kind="page">
     <name>jam-getting</name>
@@ -117583,21 +117598,30 @@
     <filename>jam-language.html</filename>
   </compound>
   <compound kind="page">
+    <name>jam-packages-page</name>
+    <title>Jam Packages</title>
+    <filename>jam-packages-page.html</filename>
+    <docanchor file="jam-packages-page.html" title="The Package and Component Model">jam-packages-page-Model</docanchor>
+    <docanchor file="jam-packages-page.html" title="Consuming Packages in Jamfiles">jam-packages-page-Consuming</docanchor>
+    <docanchor file="jam-packages-page.html" title="Provider Resolution, Probes, and Reporting">jam-packages-page-Configure</docanchor>
+    <docanchor file="jam-packages-page.html" title="Resolution Order">jam-packages-page-Resolution</docanchor>
+    <docanchor file="jam-packages-page.html" title="Library Configure Probes">jam-packages-page-Probes</docanchor>
+    <docanchor file="jam-packages-page.html" title="Persistence and Status Reporting">jam-packages-page-Reporting</docanchor>
+    <docanchor file="jam-packages-page.html" title="System Features vs. Packages">jam-packages-page-Features</docanchor>
+    <docanchor file="jam-packages-page.html" title="Jam Rules">jam-packages-page-API</docanchor>
+  </compound>
+  <compound kind="page">
     <name>jam-prebuilt-page</name>
     <title>Prebuilt Dependencies</title>
     <filename>jam-prebuilt-page.html</filename>
-    <docanchor file="jam-prebuilt-page.html" title="Using Prebuilt Dependencies">jam-prebuilt-page-Using</docanchor>
     <docanchor file="jam-prebuilt-page.html" title="Bundle Directory Layout">jam-prebuilt-page-Layout</docanchor>
     <docanchor file="jam-prebuilt-page.html" title="The prebuilt.jam Manifest">jam-prebuilt-page-Manifest</docanchor>
     <docanchor file="jam-prebuilt-page.html" title="Configure Integration">jam-prebuilt-page-Configure</docanchor>
+    <docanchor file="jam-prebuilt-page.html" title="Platform Identities and Remote Fetching">jam-prebuilt-page-Fetching</docanchor>
     <docanchor file="jam-prebuilt-page.html" title="Jam Rules">jam-prebuilt-page-API</docanchor>
     <docanchor file="jam-prebuilt-page.html" title="Deployment">jam-prebuilt-page-Deploy</docanchor>
     <docanchor file="jam-prebuilt-page.html" title="Creating Prebuilt Dependencies">jam-prebuilt-page-Produce</docanchor>
-    <docanchor file="jam-prebuilt-page.html" title="Independent Conan Extensions">jam-prebuilt-page-Conan</docanchor>
-    <docanchor file="jam-prebuilt-page.html" title="Consumer-selected Deployment">jam-prebuilt-page-ConanConsumers</docanchor>
-    <docanchor file="jam-prebuilt-page.html" title="Release Workflows">jam-prebuilt-page-ConanReleases</docanchor>
-    <docanchor file="jam-prebuilt-page.html" title="Combined Project Bundles">jam-prebuilt-page-ConanCombined</docanchor>
-    <docanchor file="jam-prebuilt-page.html" title="Build-server Acceptance">jam-prebuilt-page-Acceptance</docanchor>
+    <docanchor file="jam-prebuilt-page.html" title="Conan Extensions">jam-prebuilt-page-Conan</docanchor>
   </compound>
   <compound kind="page">
     <name>jam-tutorial</name>
