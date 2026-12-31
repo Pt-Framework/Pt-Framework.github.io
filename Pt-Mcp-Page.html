@@ -75,38 +75,48 @@ document.addEventListener('DOMContentLoaded', codefold.init);
 <p>The protocol methods are initialize, tools/list, and tools/call. Initialize negotiates a protocol version and returns the server name and version from the declaration. Tools/list returns the declared tools and their input schemas. Tools/call looks up the tool, maps named arguments onto the procedure, and writes the result as MCP content. A request without an id is a notification and produces no JSON-RPC body.</p>
 <p>Supported protocol versions are 2025-11-25 and 2025-03-26. ToolDeclaration::preferredVersion() returns the requested version when it is supported, otherwise the latest. A tool that throws Pt::JsonRpc::Fault or Pt::Remoting::Fault becomes an MCP error response. Other failures are reported as JSON-RPC errors by the transport.</p>
 <p>The example registers two procedures, declares the matching tools with schemas, and serves them over HTTP. The stdio path is the same declaration and definition with StdioService.</p>
-<div class="fragment"><div class="line">class DemoDefinition : public Pt::Remoting::ServiceDefinition</div>
+<div class="fragment"><div class="line"><span class="keyword">class </span>DemoDefinition : <span class="keyword">public</span> <a class="code hl_class" href="classPt_1_1Remoting_1_1ServiceDefinition.html">Pt::Remoting::ServiceDefinition</a></div>
 <div class="line">{</div>
-<div class="line">  public:</div>
+<div class="line">  <span class="keyword">public</span>:</div>
 <div class="line">    DemoDefinition()</div>
 <div class="line">    {</div>
-<div class="line">        registerProcedure(&quot;add&quot;, *this, &amp;DemoDefinition::add);</div>
-<div class="line">        registerProcedure(&quot;echo&quot;, *this, &amp;DemoDefinition::echo);</div>
+<div class="line">        registerProcedure(<span class="stringliteral">&quot;add&quot;</span>, *<span class="keyword">this</span>, &amp;DemoDefinition::add);</div>
+<div class="line">        registerProcedure(<span class="stringliteral">&quot;echo&quot;</span>, *<span class="keyword">this</span>, &amp;DemoDefinition::echo);</div>
 <div class="line">    }</div>
 <div class="line"> </div>
-<div class="line">  private:</div>
-<div class="line">    int add(int a, int b)</div>
-<div class="line">    { return a + b; }</div>
+<div class="line">  <span class="keyword">private</span>:</div>
+<div class="line">    <span class="keywordtype">int</span> add(<span class="keywordtype">int</span> a, <span class="keywordtype">int</span> b)</div>
+<div class="line">    { <span class="keywordflow">return</span> a + b; }</div>
 <div class="line"> </div>
-<div class="line">    std::string echo(const std::string&amp; msg)</div>
-<div class="line">    { return msg; }</div>
+<div class="line">    std::string echo(<span class="keyword">const</span> std::string&amp; msg)</div>
+<div class="line">    { <span class="keywordflow">return</span> msg; }</div>
 <div class="line">};</div>
 <div class="line"> </div>
 <div class="line">DemoDefinition defn;</div>
 <div class="line"> </div>
-<div class="line">Pt::Mcp::ToolDeclaration decl(&quot;pt-mcp-demo&quot;, &quot;1.0.0&quot;);</div>
-<div class="line">decl.addTool(&quot;add&quot;, &quot;Add two integers&quot;)</div>
-<div class="line">    .addParam(&quot;a&quot;, Pt::Mcp::integerType(), &quot;First operand&quot;)</div>
-<div class="line">    .addParam(&quot;b&quot;, Pt::Mcp::integerType(), &quot;Second operand&quot;);</div>
-<div class="line">decl.addTool(&quot;echo&quot;, &quot;Echo a string&quot;)</div>
-<div class="line">    .addParam(&quot;message&quot;, Pt::Mcp::stringType(), &quot;The message&quot;);</div>
+<div class="line"><a class="code hl_class" href="classPt_1_1Mcp_1_1ToolDeclaration.html">Pt::Mcp::ToolDeclaration</a> decl(<span class="stringliteral">&quot;pt-mcp-demo&quot;</span>, <span class="stringliteral">&quot;1.0.0&quot;</span>);</div>
+<div class="line">decl.addTool(<span class="stringliteral">&quot;add&quot;</span>, <span class="stringliteral">&quot;Add two integers&quot;</span>)</div>
+<div class="line">    .addParam(<span class="stringliteral">&quot;a&quot;</span>, <a class="code hl_function" href="group__Pt-Mcp-Types.html#ga588069dc4b363fcc0c2fd95ca3fb4560">Pt::Mcp::integerType</a>(), <span class="stringliteral">&quot;First operand&quot;</span>)</div>
+<div class="line">    .addParam(<span class="stringliteral">&quot;b&quot;</span>, <a class="code hl_function" href="group__Pt-Mcp-Types.html#ga588069dc4b363fcc0c2fd95ca3fb4560">Pt::Mcp::integerType</a>(), <span class="stringliteral">&quot;Second operand&quot;</span>);</div>
+<div class="line">decl.addTool(<span class="stringliteral">&quot;echo&quot;</span>, <span class="stringliteral">&quot;Echo a string&quot;</span>)</div>
+<div class="line">    .addParam(<span class="stringliteral">&quot;message&quot;</span>, <a class="code hl_function" href="group__Pt-Mcp-Types.html#ga37c23516797c57015670dcd2ebfe6016">Pt::Mcp::stringType</a>(), <span class="stringliteral">&quot;The message&quot;</span>);</div>
 <div class="line"> </div>
-<div class="line">Pt::System::MainLoop loop;</div>
-<div class="line">Pt::Http::Server server(loop, Pt::Net::Endpoint::ip4Any(8079));</div>
-<div class="line">Pt::Mcp::HttpService mcpService(defn, decl);</div>
-<div class="line">Pt::Http::MapUrl servlet(&quot;/mcp&quot;, mcpService);</div>
+<div class="line"><a class="code hl_class" href="classPt_1_1System_1_1MainLoop.html">Pt::System::MainLoop</a> loop;</div>
+<div class="line"><a class="code hl_class" href="classPt_1_1Http_1_1Server.html">Pt::Http::Server</a> server(loop, <a class="code hl_function" href="classPt_1_1Net_1_1Endpoint.html#a3e2a1ad7afd80765b91aaa1dac44dfad">Pt::Net::Endpoint::ip4Any</a>(8079));</div>
+<div class="line"><a class="code hl_class" href="classPt_1_1Mcp_1_1HttpService.html">Pt::Mcp::HttpService</a> mcpService(defn, decl);</div>
+<div class="line"><a class="code hl_class" href="classPt_1_1Http_1_1MapUrl.html">Pt::Http::MapUrl</a> servlet(<span class="stringliteral">&quot;/mcp&quot;</span>, mcpService);</div>
 <div class="line">server.addServlet(servlet);</div>
-<div class="line">loop.run();</div>
+<div class="line">loop.<a class="code hl_function" href="classPt_1_1System_1_1EventLoop.html#a13a43e6d814de94978c515cb084873b1">run</a>();</div>
+<div class="ttc" id="aclassPt_1_1Http_1_1MapUrl_html"><div class="ttname"><a href="classPt_1_1Http_1_1MapUrl.html">Pt::Http::MapUrl</a></div><div class="ttdoc">Maps requests to a service by URL.</div><div class="ttdef"><b>Definition</b> Servlet.h:200</div></div>
+<div class="ttc" id="aclassPt_1_1Http_1_1Server_html"><div class="ttname"><a href="classPt_1_1Http_1_1Server.html">Pt::Http::Server</a></div><div class="ttdoc">HTTP server that listens for incoming connections.</div><div class="ttdef"><b>Definition</b> Server.h:77</div></div>
+<div class="ttc" id="aclassPt_1_1Mcp_1_1HttpService_html"><div class="ttname"><a href="classPt_1_1Mcp_1_1HttpService.html">Pt::Mcp::HttpService</a></div><div class="ttdoc">HTTP service that serves declared MCP tools.</div><div class="ttdef"><b>Definition</b> HttpService.h:40</div></div>
+<div class="ttc" id="aclassPt_1_1Mcp_1_1ToolDeclaration_html"><div class="ttname"><a href="classPt_1_1Mcp_1_1ToolDeclaration.html">Pt::Mcp::ToolDeclaration</a></div><div class="ttdoc">MCP server name, version and tool catalog.</div><div class="ttdef"><b>Definition</b> ToolDeclaration.h:126</div></div>
+<div class="ttc" id="aclassPt_1_1Net_1_1Endpoint_html_a3e2a1ad7afd80765b91aaa1dac44dfad"><div class="ttname"><a href="classPt_1_1Net_1_1Endpoint.html#a3e2a1ad7afd80765b91aaa1dac44dfad">Pt::Net::Endpoint::ip4Any</a></div><div class="ttdeci">static Endpoint ip4Any(unsigned short port)</div><div class="ttdoc">Creates the IPv4 any-address for port.</div></div>
+<div class="ttc" id="aclassPt_1_1Remoting_1_1ServiceDefinition_html"><div class="ttname"><a href="classPt_1_1Remoting_1_1ServiceDefinition.html">Pt::Remoting::ServiceDefinition</a></div><div class="ttdoc">Remote service definition.</div><div class="ttdef"><b>Definition</b> ServiceDefinition.h:59</div></div>
+<div class="ttc" id="aclassPt_1_1System_1_1EventLoop_html_a13a43e6d814de94978c515cb084873b1"><div class="ttname"><a href="classPt_1_1System_1_1EventLoop.html#a13a43e6d814de94978c515cb084873b1">Pt::System::EventLoop::run</a></div><div class="ttdeci">void run()</div><div class="ttdoc">Starts the loop.</div></div>
+<div class="ttc" id="aclassPt_1_1System_1_1MainLoop_html"><div class="ttname"><a href="classPt_1_1System_1_1MainLoop.html">Pt::System::MainLoop</a></div><div class="ttdoc">Platform event loop.</div><div class="ttdef"><b>Definition</b> MainLoop.h:51</div></div>
+<div class="ttc" id="agroup__Pt-Mcp-Types_html_ga37c23516797c57015670dcd2ebfe6016"><div class="ttname"><a href="group__Pt-Mcp-Types.html#ga37c23516797c57015670dcd2ebfe6016">Pt::Mcp::stringType</a></div><div class="ttdeci">PT_MCP_API const Type &amp; stringType()</div><div class="ttdoc">Returns the process-wide JSON string schema type.</div></div>
+<div class="ttc" id="agroup__Pt-Mcp-Types_html_ga588069dc4b363fcc0c2fd95ca3fb4560"><div class="ttname"><a href="group__Pt-Mcp-Types.html#ga588069dc4b363fcc0c2fd95ca3fb4560">Pt::Mcp::integerType</a></div><div class="ttdeci">PT_MCP_API const Type &amp; integerType()</div><div class="ttdoc">Returns the process-wide JSON integer schema type.</div></div>
 </div><!-- fragment --><p>The rest of this chapter is parameter schemas, then tool declarations, then result content, then the HTTP transport, then standard I/O.   </p>
 <p>This chapter covers:</p>
 <ul>
@@ -124,13 +134,16 @@ Parameter Schemas</h1>
 <p>Property is the named slot both objects and tools use: a name, a Type, a description, and a required flag. Properties and tool parameters are required by default. ObjectType::setOptional() and Tool::setOptional() clear that flag by name. ObjectType::setStrict() forbids additional properties in the schema.</p>
 <p>Type::toSchema() writes the JSON Schema object to a stream. The declaration calls it when it formats tools/list. Application code rarely calls it directly. Type is not copyable.</p>
 <p>The example builds an object schema with a required string and an optional integer, then uses it as a tool parameter. The object type must outlive the declaration.</p>
-<div class="fragment"><div class="line">Pt::Mcp::ObjectType query;</div>
-<div class="line">query.addProperty(&quot;name&quot;, Pt::Mcp::stringType(), &quot;Name to look up&quot;);</div>
-<div class="line">query.addProperty(&quot;limit&quot;, Pt::Mcp::integerType(), &quot;Maximum rows&quot;);</div>
-<div class="line">query.setOptional(&quot;limit&quot;);</div>
+<div class="fragment"><div class="line"><a class="code hl_class" href="classPt_1_1Mcp_1_1ObjectType.html">Pt::Mcp::ObjectType</a> query;</div>
+<div class="line">query.<a class="code hl_function" href="classPt_1_1Mcp_1_1ObjectType.html#acf0c0506615d94882c575cf2927fa8aa">addProperty</a>(<span class="stringliteral">&quot;name&quot;</span>, <a class="code hl_function" href="group__Pt-Mcp-Types.html#ga37c23516797c57015670dcd2ebfe6016">Pt::Mcp::stringType</a>(), <span class="stringliteral">&quot;Name to look up&quot;</span>);</div>
+<div class="line">query.<a class="code hl_function" href="classPt_1_1Mcp_1_1ObjectType.html#acf0c0506615d94882c575cf2927fa8aa">addProperty</a>(<span class="stringliteral">&quot;limit&quot;</span>, <a class="code hl_function" href="group__Pt-Mcp-Types.html#ga588069dc4b363fcc0c2fd95ca3fb4560">Pt::Mcp::integerType</a>(), <span class="stringliteral">&quot;Maximum rows&quot;</span>);</div>
+<div class="line">query.<a class="code hl_function" href="classPt_1_1Mcp_1_1ObjectType.html#a3215041bde2e6399d143cf784ab046dd">setOptional</a>(<span class="stringliteral">&quot;limit&quot;</span>);</div>
 <div class="line"> </div>
-<div class="line">decl.addTool(&quot;search&quot;, &quot;Search by name&quot;)</div>
-<div class="line">    .addParam(&quot;query&quot;, query, &quot;Search parameters&quot;);</div>
+<div class="line">decl.addTool(<span class="stringliteral">&quot;search&quot;</span>, <span class="stringliteral">&quot;Search by name&quot;</span>)</div>
+<div class="line">    .addParam(<span class="stringliteral">&quot;query&quot;</span>, query, <span class="stringliteral">&quot;Search parameters&quot;</span>);</div>
+<div class="ttc" id="aclassPt_1_1Mcp_1_1ObjectType_html"><div class="ttname"><a href="classPt_1_1Mcp_1_1ObjectType.html">Pt::Mcp::ObjectType</a></div><div class="ttdoc">JSON object schema with named properties.</div><div class="ttdef"><b>Definition</b> Type.h:175</div></div>
+<div class="ttc" id="aclassPt_1_1Mcp_1_1ObjectType_html_a3215041bde2e6399d143cf784ab046dd"><div class="ttname"><a href="classPt_1_1Mcp_1_1ObjectType.html#a3215041bde2e6399d143cf784ab046dd">Pt::Mcp::ObjectType::setOptional</a></div><div class="ttdeci">ObjectType &amp; setOptional(const std::string &amp;name)</div><div class="ttdoc">Marks the property named name as optional.</div></div>
+<div class="ttc" id="aclassPt_1_1Mcp_1_1ObjectType_html_acf0c0506615d94882c575cf2927fa8aa"><div class="ttname"><a href="classPt_1_1Mcp_1_1ObjectType.html#acf0c0506615d94882c575cf2927fa8aa">Pt::Mcp::ObjectType::addProperty</a></div><div class="ttdeci">ObjectType &amp; addProperty(const std::string &amp;name, const Type &amp;type, const std::string &amp;description=&quot;&quot;)</div><div class="ttdoc">Adds a required property named name of type.</div></div>
 </div><!-- fragment -->   <h2 class="doxsection"><a class="anchor" id="Pt-Mcp-Page-Type"></a>
 Type</h2>
 <p>Type is the schema node the parameter-schema group described. It is either a primitive from integerType() and the other factories, or a composed type the caller owns. typeId() is the JSON Schema kind. toSchema() writes that kind as a JSON object, with an optional description. Composed types override toSchema() to add properties, items, enum values, or null.</p>
@@ -196,8 +209,8 @@ HTTP Transport</h1>
 <p>Only POST is accepted. A different method is 405. When an Origin header is present, its host must match the Host header; a mismatch is 403. After initialize, a request may send MCP-Protocol-Version; an unsupported value is 400. A notification (a JSON-RPC request without an id) is answered with 202 and no body.</p>
 <p>The service does not own the definition or the declaration. Both must outlive the service, and the service must outlive every responder it still has in flight, as any Pt::Http::Service must. The HTTP server is asynchronous, so it needs an EventLoop. Tool procedures that are asynchronous run on that loop.</p>
 <p>The example is the mapping. The server, the service, and the declaration come from the module chapter.</p>
-<div class="fragment"><div class="line">Pt::Mcp::HttpService mcpService(serviceDef, decl);</div>
-<div class="line">Pt::Http::MapUrl servlet(&quot;/mcp&quot;, mcpService);</div>
+<div class="fragment"><div class="line"><a class="code hl_class" href="classPt_1_1Mcp_1_1HttpService.html">Pt::Mcp::HttpService</a> mcpService(serviceDef, decl);</div>
+<div class="line"><a class="code hl_class" href="classPt_1_1Http_1_1MapUrl.html">Pt::Http::MapUrl</a> servlet(<span class="stringliteral">&quot;/mcp&quot;</span>, mcpService);</div>
 <div class="line">server.addServlet(servlet);</div>
 </div><!-- fragment -->   <h2 class="doxsection"><a class="anchor" id="Pt-Mcp-Page-HttpService"></a>
 HttpService</h2>
@@ -209,19 +222,20 @@ Standard I/O Transport</h1>
 <p>Service is the synchronous form. It takes a Pt::Remoting::ServiceDefinition and a ToolDeclaration. dispatch() runs the procedure on the calling thread. Use it when every tool is a synchronous procedure.</p>
 <p>StdioService is the same framing and the same methods, with an EventLoop. Asynchronous service procedures need that loop: dispatch() starts the procedure and runs the loop until the result is ready. The loop is not owned. Keep it alive for as long as the service is used.</p>
 <p>Neither type owns the definition or the declaration. A typical stdio server reads from std::cin and writes to std::cout in a loop until readMessage() returns empty.</p>
-<div class="fragment"><div class="line">Pt::System::MainLoop loop;</div>
-<div class="line">Pt::Mcp::StdioService mcp(serviceDef, decl, loop);</div>
+<div class="fragment"><div class="line"><a class="code hl_class" href="classPt_1_1System_1_1MainLoop.html">Pt::System::MainLoop</a> loop;</div>
+<div class="line"><a class="code hl_class" href="classPt_1_1Mcp_1_1StdioService.html">Pt::Mcp::StdioService</a> mcp(serviceDef, decl, loop);</div>
 <div class="line"> </div>
-<div class="line">for(;;)</div>
+<div class="line"><span class="keywordflow">for</span>(;;)</div>
 <div class="line">{</div>
 <div class="line">    std::string msg = mcp.readMessage(std::cin);</div>
-<div class="line">    if(msg.empty())</div>
-<div class="line">        break;</div>
+<div class="line">    <span class="keywordflow">if</span>(msg.empty())</div>
+<div class="line">        <span class="keywordflow">break</span>;</div>
 <div class="line"> </div>
 <div class="line">    std::string response = mcp.dispatch(msg);</div>
-<div class="line">    if( ! response.empty())</div>
+<div class="line">    <span class="keywordflow">if</span>( ! response.empty())</div>
 <div class="line">        mcp.writeMessage(std::cout, response);</div>
 <div class="line">}</div>
+<div class="ttc" id="aclassPt_1_1Mcp_1_1StdioService_html"><div class="ttname"><a href="classPt_1_1Mcp_1_1StdioService.html">Pt::Mcp::StdioService</a></div><div class="ttdoc">MCP service over standard streams with an event loop.</div><div class="ttdef"><b>Definition</b> StdioService.h:41</div></div>
 </div><!-- fragment -->   <h2 class="doxsection"><a class="anchor" id="Pt-Mcp-Page-Service"></a>
 Service</h2>
 <p>Service is the synchronous stdio transport. It reads and writes Content-Length framed JSON-RPC messages and dispatches initialize, tools/list, and tools/call on the calling thread. Use it when every tool is a synchronous procedure. Asynchronous procedures need StdioService and an EventLoop.</p>

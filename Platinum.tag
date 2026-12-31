@@ -7593,8 +7593,15 @@
       <type>Gfx::SizeF</type>
       <name>measure</name>
       <anchorfile>classPt_1_1Forms_1_1Control.html</anchorfile>
-      <anchor>aca083eb02e3c7fe7d0ad23b53a6102ec</anchor>
-      <arglist>(const SizePolicy &amp;policy)</arglist>
+      <anchor>affc8fc3f76531678f5c887d70e5cf3de</anchor>
+      <arglist>(const SizeLimit &amp;parentLimit)</arglist>
+    </member>
+    <member kind="function">
+      <type>Gfx::SizeF</type>
+      <name>layoutSize</name>
+      <anchorfile>classPt_1_1Forms_1_1Control.html</anchorfile>
+      <anchor>a80522927a5c068e91927ff46e4fbf62f</anchor>
+      <arglist>(const Gfx::SizeF &amp;cell) const</arglist>
     </member>
     <member kind="function">
       <type>void</type>
@@ -7919,25 +7926,18 @@
       <arglist>() const</arglist>
     </member>
     <member kind="function">
-      <type>const Gfx::SizeF &amp;</type>
-      <name>minimumSize</name>
+      <type>const SizeLimit &amp;</type>
+      <name>sizeLimit</name>
       <anchorfile>classPt_1_1Forms_1_1Widget.html</anchorfile>
-      <anchor>afc92889c084d4368634b025137a3317b</anchor>
+      <anchor>a7f6ff87af74e75face52649f545d9daf</anchor>
       <arglist>() const</arglist>
     </member>
     <member kind="function">
       <type>void</type>
-      <name>setMinimumSize</name>
+      <name>setSizeLimit</name>
       <anchorfile>classPt_1_1Forms_1_1Widget.html</anchorfile>
-      <anchor>ae299e2ebb8df4730701d06dfd76ae781</anchor>
-      <arglist>(const Gfx::SizeF &amp;s)</arglist>
-    </member>
-    <member kind="function">
-      <type>void</type>
-      <name>setMinimumSize</name>
-      <anchorfile>classPt_1_1Forms_1_1Widget.html</anchorfile>
-      <anchor>aa60298edf2e661348c75c298ede87d12</anchor>
-      <arglist>(double w, double h)</arglist>
+      <anchor>ac3601a5a96c365ad142ae6a8b626664a</anchor>
+      <arglist>(const SizeLimit &amp;limit)</arglist>
     </member>
     <member kind="function">
       <type>void</type>
@@ -7948,38 +7948,17 @@
     </member>
     <member kind="function">
       <type>void</type>
-      <name>setMinimumHeight</name>
-      <anchorfile>classPt_1_1Forms_1_1Widget.html</anchorfile>
-      <anchor>a310623fc286b6178b8690191bea4d0db</anchor>
-      <arglist>(double h)</arglist>
-    </member>
-    <member kind="function">
-      <type>const Gfx::SizeF &amp;</type>
-      <name>maximumSize</name>
-      <anchorfile>classPt_1_1Forms_1_1Widget.html</anchorfile>
-      <anchor>a4e7e6ae539f627c257d9d6a9fa3027fc</anchor>
-      <arglist>() const</arglist>
-    </member>
-    <member kind="function">
-      <type>void</type>
-      <name>setMaximumSize</name>
-      <anchorfile>classPt_1_1Forms_1_1Widget.html</anchorfile>
-      <anchor>ae076cafd0e51261a07900cabd69e15ba</anchor>
-      <arglist>(const Gfx::SizeF &amp;s)</arglist>
-    </member>
-    <member kind="function">
-      <type>void</type>
-      <name>setMaximumSize</name>
-      <anchorfile>classPt_1_1Forms_1_1Widget.html</anchorfile>
-      <anchor>ad49704c5914c29e87b258ddd1e59b1be</anchor>
-      <arglist>(double w, double h)</arglist>
-    </member>
-    <member kind="function">
-      <type>void</type>
       <name>setMaximumWidth</name>
       <anchorfile>classPt_1_1Forms_1_1Widget.html</anchorfile>
       <anchor>aa822cf1f3deede53e1546d13c38d2ae0</anchor>
       <arglist>(double w)</arglist>
+    </member>
+    <member kind="function">
+      <type>void</type>
+      <name>setMinimumHeight</name>
+      <anchorfile>classPt_1_1Forms_1_1Widget.html</anchorfile>
+      <anchor>a310623fc286b6178b8690191bea4d0db</anchor>
+      <arglist>(double h)</arglist>
     </member>
     <member kind="function">
       <type>void</type>
@@ -8195,8 +8174,8 @@
       <type>virtual Gfx::SizeF</type>
       <name>onMeasure</name>
       <anchorfile>classPt_1_1Forms_1_1Control.html</anchorfile>
-      <anchor>a912210d8dfc33e555b12402ee47ac406</anchor>
-      <arglist>(const SizePolicy &amp;policy)</arglist>
+      <anchor>af3b6dc8cc270069858a7a359882c8abe</anchor>
+      <arglist>(const SizeLimit &amp;limit)</arglist>
     </member>
     <member kind="function" protection="protected" virtualness="virtual">
       <type>virtual void</type>
@@ -8223,8 +8202,8 @@
       <type>virtual void</type>
       <name>onSetSizeLimits</name>
       <anchorfile>classPt_1_1Forms_1_1Control.html</anchorfile>
-      <anchor>abccc8a0761f6f0907ef85977a7c77197</anchor>
-      <arglist>(const Gfx::SizeF &amp;minSize, const Gfx::SizeF &amp;maxSize)</arglist>
+      <anchor>a1c3473b450f8bf4518413e3891d06acf</anchor>
+      <arglist>(const SizeLimit &amp;limit)</arglist>
     </member>
     <member kind="function" protection="protected" virtualness="virtual">
       <type>virtual void</type>
@@ -10017,8 +9996,15 @@
       <type>Gfx::SizeF</type>
       <name>measure</name>
       <anchorfile>classPt_1_1Forms_1_1Control.html</anchorfile>
-      <anchor>aca083eb02e3c7fe7d0ad23b53a6102ec</anchor>
-      <arglist>(const SizePolicy &amp;policy)</arglist>
+      <anchor>affc8fc3f76531678f5c887d70e5cf3de</anchor>
+      <arglist>(const SizeLimit &amp;parentLimit)</arglist>
+    </member>
+    <member kind="function">
+      <type>Gfx::SizeF</type>
+      <name>layoutSize</name>
+      <anchorfile>classPt_1_1Forms_1_1Control.html</anchorfile>
+      <anchor>a80522927a5c068e91927ff46e4fbf62f</anchor>
+      <arglist>(const Gfx::SizeF &amp;cell) const</arglist>
     </member>
     <member kind="function">
       <type>void</type>
@@ -10343,25 +10329,18 @@
       <arglist>() const</arglist>
     </member>
     <member kind="function">
-      <type>const Gfx::SizeF &amp;</type>
-      <name>minimumSize</name>
+      <type>const SizeLimit &amp;</type>
+      <name>sizeLimit</name>
       <anchorfile>classPt_1_1Forms_1_1Widget.html</anchorfile>
-      <anchor>afc92889c084d4368634b025137a3317b</anchor>
+      <anchor>a7f6ff87af74e75face52649f545d9daf</anchor>
       <arglist>() const</arglist>
     </member>
     <member kind="function">
       <type>void</type>
-      <name>setMinimumSize</name>
+      <name>setSizeLimit</name>
       <anchorfile>classPt_1_1Forms_1_1Widget.html</anchorfile>
-      <anchor>ae299e2ebb8df4730701d06dfd76ae781</anchor>
-      <arglist>(const Gfx::SizeF &amp;s)</arglist>
-    </member>
-    <member kind="function">
-      <type>void</type>
-      <name>setMinimumSize</name>
-      <anchorfile>classPt_1_1Forms_1_1Widget.html</anchorfile>
-      <anchor>aa60298edf2e661348c75c298ede87d12</anchor>
-      <arglist>(double w, double h)</arglist>
+      <anchor>ac3601a5a96c365ad142ae6a8b626664a</anchor>
+      <arglist>(const SizeLimit &amp;limit)</arglist>
     </member>
     <member kind="function">
       <type>void</type>
@@ -10372,38 +10351,17 @@
     </member>
     <member kind="function">
       <type>void</type>
-      <name>setMinimumHeight</name>
-      <anchorfile>classPt_1_1Forms_1_1Widget.html</anchorfile>
-      <anchor>a310623fc286b6178b8690191bea4d0db</anchor>
-      <arglist>(double h)</arglist>
-    </member>
-    <member kind="function">
-      <type>const Gfx::SizeF &amp;</type>
-      <name>maximumSize</name>
-      <anchorfile>classPt_1_1Forms_1_1Widget.html</anchorfile>
-      <anchor>a4e7e6ae539f627c257d9d6a9fa3027fc</anchor>
-      <arglist>() const</arglist>
-    </member>
-    <member kind="function">
-      <type>void</type>
-      <name>setMaximumSize</name>
-      <anchorfile>classPt_1_1Forms_1_1Widget.html</anchorfile>
-      <anchor>ae076cafd0e51261a07900cabd69e15ba</anchor>
-      <arglist>(const Gfx::SizeF &amp;s)</arglist>
-    </member>
-    <member kind="function">
-      <type>void</type>
-      <name>setMaximumSize</name>
-      <anchorfile>classPt_1_1Forms_1_1Widget.html</anchorfile>
-      <anchor>ad49704c5914c29e87b258ddd1e59b1be</anchor>
-      <arglist>(double w, double h)</arglist>
-    </member>
-    <member kind="function">
-      <type>void</type>
       <name>setMaximumWidth</name>
       <anchorfile>classPt_1_1Forms_1_1Widget.html</anchorfile>
       <anchor>aa822cf1f3deede53e1546d13c38d2ae0</anchor>
       <arglist>(double w)</arglist>
+    </member>
+    <member kind="function">
+      <type>void</type>
+      <name>setMinimumHeight</name>
+      <anchorfile>classPt_1_1Forms_1_1Widget.html</anchorfile>
+      <anchor>a310623fc286b6178b8690191bea4d0db</anchor>
+      <arglist>(double h)</arglist>
     </member>
     <member kind="function">
       <type>void</type>
@@ -10507,8 +10465,8 @@
       <type>virtual Gfx::SizeF</type>
       <name>onMeasure</name>
       <anchorfile>classPt_1_1Forms_1_1CanvasLayout.html</anchorfile>
-      <anchor>a912210d8dfc33e555b12402ee47ac406</anchor>
-      <arglist>(const SizePolicy &amp;policy)</arglist>
+      <anchor>af3b6dc8cc270069858a7a359882c8abe</anchor>
+      <arglist>(const SizeLimit &amp;limit)</arglist>
     </member>
     <member kind="function" protection="protected" virtualness="virtual">
       <type>virtual void</type>
@@ -10570,8 +10528,8 @@
       <type>virtual void</type>
       <name>onSetSizeLimits</name>
       <anchorfile>classPt_1_1Forms_1_1Control.html</anchorfile>
-      <anchor>abccc8a0761f6f0907ef85977a7c77197</anchor>
-      <arglist>(const Gfx::SizeF &amp;minSize, const Gfx::SizeF &amp;maxSize)</arglist>
+      <anchor>a1c3473b450f8bf4518413e3891d06acf</anchor>
+      <arglist>(const SizeLimit &amp;limit)</arglist>
     </member>
     <member kind="function" protection="protected" virtualness="virtual">
       <type>virtual void</type>
@@ -11938,8 +11896,15 @@
       <type>Gfx::SizeF</type>
       <name>measure</name>
       <anchorfile>classPt_1_1Forms_1_1Control.html</anchorfile>
-      <anchor>aca083eb02e3c7fe7d0ad23b53a6102ec</anchor>
-      <arglist>(const SizePolicy &amp;policy)</arglist>
+      <anchor>affc8fc3f76531678f5c887d70e5cf3de</anchor>
+      <arglist>(const SizeLimit &amp;parentLimit)</arglist>
+    </member>
+    <member kind="function">
+      <type>Gfx::SizeF</type>
+      <name>layoutSize</name>
+      <anchorfile>classPt_1_1Forms_1_1Control.html</anchorfile>
+      <anchor>a80522927a5c068e91927ff46e4fbf62f</anchor>
+      <arglist>(const Gfx::SizeF &amp;cell) const</arglist>
     </member>
     <member kind="function">
       <type>void</type>
@@ -12264,25 +12229,18 @@
       <arglist>() const</arglist>
     </member>
     <member kind="function">
-      <type>const Gfx::SizeF &amp;</type>
-      <name>minimumSize</name>
+      <type>const SizeLimit &amp;</type>
+      <name>sizeLimit</name>
       <anchorfile>classPt_1_1Forms_1_1Widget.html</anchorfile>
-      <anchor>afc92889c084d4368634b025137a3317b</anchor>
+      <anchor>a7f6ff87af74e75face52649f545d9daf</anchor>
       <arglist>() const</arglist>
     </member>
     <member kind="function">
       <type>void</type>
-      <name>setMinimumSize</name>
+      <name>setSizeLimit</name>
       <anchorfile>classPt_1_1Forms_1_1Widget.html</anchorfile>
-      <anchor>ae299e2ebb8df4730701d06dfd76ae781</anchor>
-      <arglist>(const Gfx::SizeF &amp;s)</arglist>
-    </member>
-    <member kind="function">
-      <type>void</type>
-      <name>setMinimumSize</name>
-      <anchorfile>classPt_1_1Forms_1_1Widget.html</anchorfile>
-      <anchor>aa60298edf2e661348c75c298ede87d12</anchor>
-      <arglist>(double w, double h)</arglist>
+      <anchor>ac3601a5a96c365ad142ae6a8b626664a</anchor>
+      <arglist>(const SizeLimit &amp;limit)</arglist>
     </member>
     <member kind="function">
       <type>void</type>
@@ -12293,38 +12251,17 @@
     </member>
     <member kind="function">
       <type>void</type>
-      <name>setMinimumHeight</name>
-      <anchorfile>classPt_1_1Forms_1_1Widget.html</anchorfile>
-      <anchor>a310623fc286b6178b8690191bea4d0db</anchor>
-      <arglist>(double h)</arglist>
-    </member>
-    <member kind="function">
-      <type>const Gfx::SizeF &amp;</type>
-      <name>maximumSize</name>
-      <anchorfile>classPt_1_1Forms_1_1Widget.html</anchorfile>
-      <anchor>a4e7e6ae539f627c257d9d6a9fa3027fc</anchor>
-      <arglist>() const</arglist>
-    </member>
-    <member kind="function">
-      <type>void</type>
-      <name>setMaximumSize</name>
-      <anchorfile>classPt_1_1Forms_1_1Widget.html</anchorfile>
-      <anchor>ae076cafd0e51261a07900cabd69e15ba</anchor>
-      <arglist>(const Gfx::SizeF &amp;s)</arglist>
-    </member>
-    <member kind="function">
-      <type>void</type>
-      <name>setMaximumSize</name>
-      <anchorfile>classPt_1_1Forms_1_1Widget.html</anchorfile>
-      <anchor>ad49704c5914c29e87b258ddd1e59b1be</anchor>
-      <arglist>(double w, double h)</arglist>
-    </member>
-    <member kind="function">
-      <type>void</type>
       <name>setMaximumWidth</name>
       <anchorfile>classPt_1_1Forms_1_1Widget.html</anchorfile>
       <anchor>aa822cf1f3deede53e1546d13c38d2ae0</anchor>
       <arglist>(double w)</arglist>
+    </member>
+    <member kind="function">
+      <type>void</type>
+      <name>setMinimumHeight</name>
+      <anchorfile>classPt_1_1Forms_1_1Widget.html</anchorfile>
+      <anchor>a310623fc286b6178b8690191bea4d0db</anchor>
+      <arglist>(double h)</arglist>
     </member>
     <member kind="function">
       <type>void</type>
@@ -12421,8 +12358,8 @@
       <type>virtual Gfx::SizeF</type>
       <name>onMeasure</name>
       <anchorfile>classPt_1_1Forms_1_1CheckBox.html</anchorfile>
-      <anchor>a912210d8dfc33e555b12402ee47ac406</anchor>
-      <arglist>(const SizePolicy &amp;policy)</arglist>
+      <anchor>af3b6dc8cc270069858a7a359882c8abe</anchor>
+      <arglist>(const SizeLimit &amp;limit)</arglist>
     </member>
     <member kind="function" protection="protected" virtualness="virtual">
       <type>virtual void</type>
@@ -12589,8 +12526,8 @@
       <type>virtual void</type>
       <name>onSetSizeLimits</name>
       <anchorfile>classPt_1_1Forms_1_1Control.html</anchorfile>
-      <anchor>abccc8a0761f6f0907ef85977a7c77197</anchor>
-      <arglist>(const Gfx::SizeF &amp;minSize, const Gfx::SizeF &amp;maxSize)</arglist>
+      <anchor>a1c3473b450f8bf4518413e3891d06acf</anchor>
+      <arglist>(const SizeLimit &amp;limit)</arglist>
     </member>
     <member kind="function" protection="protected" virtualness="virtual">
       <type>virtual void</type>
@@ -14921,8 +14858,15 @@
       <type>Gfx::SizeF</type>
       <name>measure</name>
       <anchorfile>classPt_1_1Forms_1_1Control.html</anchorfile>
-      <anchor>aca083eb02e3c7fe7d0ad23b53a6102ec</anchor>
-      <arglist>(const SizePolicy &amp;policy)</arglist>
+      <anchor>affc8fc3f76531678f5c887d70e5cf3de</anchor>
+      <arglist>(const SizeLimit &amp;parentLimit)</arglist>
+    </member>
+    <member kind="function">
+      <type>Gfx::SizeF</type>
+      <name>layoutSize</name>
+      <anchorfile>classPt_1_1Forms_1_1Control.html</anchorfile>
+      <anchor>a80522927a5c068e91927ff46e4fbf62f</anchor>
+      <arglist>(const Gfx::SizeF &amp;cell) const</arglist>
     </member>
     <member kind="function">
       <type>void</type>
@@ -15247,25 +15191,18 @@
       <arglist>() const</arglist>
     </member>
     <member kind="function">
-      <type>const Gfx::SizeF &amp;</type>
-      <name>minimumSize</name>
+      <type>const SizeLimit &amp;</type>
+      <name>sizeLimit</name>
       <anchorfile>classPt_1_1Forms_1_1Widget.html</anchorfile>
-      <anchor>afc92889c084d4368634b025137a3317b</anchor>
+      <anchor>a7f6ff87af74e75face52649f545d9daf</anchor>
       <arglist>() const</arglist>
     </member>
     <member kind="function">
       <type>void</type>
-      <name>setMinimumSize</name>
+      <name>setSizeLimit</name>
       <anchorfile>classPt_1_1Forms_1_1Widget.html</anchorfile>
-      <anchor>ae299e2ebb8df4730701d06dfd76ae781</anchor>
-      <arglist>(const Gfx::SizeF &amp;s)</arglist>
-    </member>
-    <member kind="function">
-      <type>void</type>
-      <name>setMinimumSize</name>
-      <anchorfile>classPt_1_1Forms_1_1Widget.html</anchorfile>
-      <anchor>aa60298edf2e661348c75c298ede87d12</anchor>
-      <arglist>(double w, double h)</arglist>
+      <anchor>ac3601a5a96c365ad142ae6a8b626664a</anchor>
+      <arglist>(const SizeLimit &amp;limit)</arglist>
     </member>
     <member kind="function">
       <type>void</type>
@@ -15276,38 +15213,17 @@
     </member>
     <member kind="function">
       <type>void</type>
-      <name>setMinimumHeight</name>
-      <anchorfile>classPt_1_1Forms_1_1Widget.html</anchorfile>
-      <anchor>a310623fc286b6178b8690191bea4d0db</anchor>
-      <arglist>(double h)</arglist>
-    </member>
-    <member kind="function">
-      <type>const Gfx::SizeF &amp;</type>
-      <name>maximumSize</name>
-      <anchorfile>classPt_1_1Forms_1_1Widget.html</anchorfile>
-      <anchor>a4e7e6ae539f627c257d9d6a9fa3027fc</anchor>
-      <arglist>() const</arglist>
-    </member>
-    <member kind="function">
-      <type>void</type>
-      <name>setMaximumSize</name>
-      <anchorfile>classPt_1_1Forms_1_1Widget.html</anchorfile>
-      <anchor>ae076cafd0e51261a07900cabd69e15ba</anchor>
-      <arglist>(const Gfx::SizeF &amp;s)</arglist>
-    </member>
-    <member kind="function">
-      <type>void</type>
-      <name>setMaximumSize</name>
-      <anchorfile>classPt_1_1Forms_1_1Widget.html</anchorfile>
-      <anchor>ad49704c5914c29e87b258ddd1e59b1be</anchor>
-      <arglist>(double w, double h)</arglist>
-    </member>
-    <member kind="function">
-      <type>void</type>
       <name>setMaximumWidth</name>
       <anchorfile>classPt_1_1Forms_1_1Widget.html</anchorfile>
       <anchor>aa822cf1f3deede53e1546d13c38d2ae0</anchor>
       <arglist>(double w)</arglist>
+    </member>
+    <member kind="function">
+      <type>void</type>
+      <name>setMinimumHeight</name>
+      <anchorfile>classPt_1_1Forms_1_1Widget.html</anchorfile>
+      <anchor>a310623fc286b6178b8690191bea4d0db</anchor>
+      <arglist>(double h)</arglist>
     </member>
     <member kind="function">
       <type>void</type>
@@ -15404,8 +15320,8 @@
       <type>virtual Gfx::SizeF</type>
       <name>onMeasure</name>
       <anchorfile>classPt_1_1Forms_1_1ComboBox.html</anchorfile>
-      <anchor>a912210d8dfc33e555b12402ee47ac406</anchor>
-      <arglist>(const SizePolicy &amp;policy)</arglist>
+      <anchor>af3b6dc8cc270069858a7a359882c8abe</anchor>
+      <arglist>(const SizeLimit &amp;limit)</arglist>
     </member>
     <member kind="function" protection="protected" virtualness="virtual">
       <type>virtual void</type>
@@ -15537,8 +15453,8 @@
       <type>virtual void</type>
       <name>onSetSizeLimits</name>
       <anchorfile>classPt_1_1Forms_1_1Control.html</anchorfile>
-      <anchor>abccc8a0761f6f0907ef85977a7c77197</anchor>
-      <arglist>(const Gfx::SizeF &amp;minSize, const Gfx::SizeF &amp;maxSize)</arglist>
+      <anchor>a1c3473b450f8bf4518413e3891d06acf</anchor>
+      <arglist>(const SizeLimit &amp;limit)</arglist>
     </member>
     <member kind="function" protection="protected" virtualness="virtual">
       <type>virtual void</type>
@@ -19073,8 +18989,15 @@
       <type>Gfx::SizeF</type>
       <name>measure</name>
       <anchorfile>classPt_1_1Forms_1_1Control.html</anchorfile>
-      <anchor>aca083eb02e3c7fe7d0ad23b53a6102ec</anchor>
-      <arglist>(const SizePolicy &amp;policy)</arglist>
+      <anchor>affc8fc3f76531678f5c887d70e5cf3de</anchor>
+      <arglist>(const SizeLimit &amp;parentLimit)</arglist>
+    </member>
+    <member kind="function">
+      <type>Gfx::SizeF</type>
+      <name>layoutSize</name>
+      <anchorfile>classPt_1_1Forms_1_1Control.html</anchorfile>
+      <anchor>a80522927a5c068e91927ff46e4fbf62f</anchor>
+      <arglist>(const Gfx::SizeF &amp;cell) const</arglist>
     </member>
     <member kind="function">
       <type>void</type>
@@ -19399,25 +19322,18 @@
       <arglist>() const</arglist>
     </member>
     <member kind="function">
-      <type>const Gfx::SizeF &amp;</type>
-      <name>minimumSize</name>
+      <type>const SizeLimit &amp;</type>
+      <name>sizeLimit</name>
       <anchorfile>classPt_1_1Forms_1_1Widget.html</anchorfile>
-      <anchor>afc92889c084d4368634b025137a3317b</anchor>
+      <anchor>a7f6ff87af74e75face52649f545d9daf</anchor>
       <arglist>() const</arglist>
     </member>
     <member kind="function">
       <type>void</type>
-      <name>setMinimumSize</name>
+      <name>setSizeLimit</name>
       <anchorfile>classPt_1_1Forms_1_1Widget.html</anchorfile>
-      <anchor>ae299e2ebb8df4730701d06dfd76ae781</anchor>
-      <arglist>(const Gfx::SizeF &amp;s)</arglist>
-    </member>
-    <member kind="function">
-      <type>void</type>
-      <name>setMinimumSize</name>
-      <anchorfile>classPt_1_1Forms_1_1Widget.html</anchorfile>
-      <anchor>aa60298edf2e661348c75c298ede87d12</anchor>
-      <arglist>(double w, double h)</arglist>
+      <anchor>ac3601a5a96c365ad142ae6a8b626664a</anchor>
+      <arglist>(const SizeLimit &amp;limit)</arglist>
     </member>
     <member kind="function">
       <type>void</type>
@@ -19428,38 +19344,17 @@
     </member>
     <member kind="function">
       <type>void</type>
-      <name>setMinimumHeight</name>
-      <anchorfile>classPt_1_1Forms_1_1Widget.html</anchorfile>
-      <anchor>a310623fc286b6178b8690191bea4d0db</anchor>
-      <arglist>(double h)</arglist>
-    </member>
-    <member kind="function">
-      <type>const Gfx::SizeF &amp;</type>
-      <name>maximumSize</name>
-      <anchorfile>classPt_1_1Forms_1_1Widget.html</anchorfile>
-      <anchor>a4e7e6ae539f627c257d9d6a9fa3027fc</anchor>
-      <arglist>() const</arglist>
-    </member>
-    <member kind="function">
-      <type>void</type>
-      <name>setMaximumSize</name>
-      <anchorfile>classPt_1_1Forms_1_1Widget.html</anchorfile>
-      <anchor>ae076cafd0e51261a07900cabd69e15ba</anchor>
-      <arglist>(const Gfx::SizeF &amp;s)</arglist>
-    </member>
-    <member kind="function">
-      <type>void</type>
-      <name>setMaximumSize</name>
-      <anchorfile>classPt_1_1Forms_1_1Widget.html</anchorfile>
-      <anchor>ad49704c5914c29e87b258ddd1e59b1be</anchor>
-      <arglist>(double w, double h)</arglist>
-    </member>
-    <member kind="function">
-      <type>void</type>
       <name>setMaximumWidth</name>
       <anchorfile>classPt_1_1Forms_1_1Widget.html</anchorfile>
       <anchor>aa822cf1f3deede53e1546d13c38d2ae0</anchor>
       <arglist>(double w)</arglist>
+    </member>
+    <member kind="function">
+      <type>void</type>
+      <name>setMinimumHeight</name>
+      <anchorfile>classPt_1_1Forms_1_1Widget.html</anchorfile>
+      <anchor>a310623fc286b6178b8690191bea4d0db</anchor>
+      <arglist>(double h)</arglist>
     </member>
     <member kind="function">
       <type>void</type>
@@ -19591,8 +19486,8 @@
       <type>virtual Gfx::SizeF</type>
       <name>onMeasure</name>
       <anchorfile>classPt_1_1Forms_1_1Control.html</anchorfile>
-      <anchor>a912210d8dfc33e555b12402ee47ac406</anchor>
-      <arglist>(const SizePolicy &amp;policy)</arglist>
+      <anchor>af3b6dc8cc270069858a7a359882c8abe</anchor>
+      <arglist>(const SizeLimit &amp;limit)</arglist>
     </member>
     <member kind="function" protection="protected" virtualness="virtual">
       <type>virtual void</type>
@@ -19619,8 +19514,8 @@
       <type>virtual void</type>
       <name>onSetSizeLimits</name>
       <anchorfile>classPt_1_1Forms_1_1Control.html</anchorfile>
-      <anchor>abccc8a0761f6f0907ef85977a7c77197</anchor>
-      <arglist>(const Gfx::SizeF &amp;minSize, const Gfx::SizeF &amp;maxSize)</arglist>
+      <anchor>a1c3473b450f8bf4518413e3891d06acf</anchor>
+      <arglist>(const SizeLimit &amp;limit)</arglist>
     </member>
     <member kind="function" protection="protected" virtualness="virtual">
       <type>virtual void</type>
@@ -22079,8 +21974,15 @@
       <type>Gfx::SizeF</type>
       <name>measure</name>
       <anchorfile>classPt_1_1Forms_1_1Control.html</anchorfile>
-      <anchor>aca083eb02e3c7fe7d0ad23b53a6102ec</anchor>
-      <arglist>(const SizePolicy &amp;policy)</arglist>
+      <anchor>affc8fc3f76531678f5c887d70e5cf3de</anchor>
+      <arglist>(const SizeLimit &amp;parentLimit)</arglist>
+    </member>
+    <member kind="function">
+      <type>Gfx::SizeF</type>
+      <name>layoutSize</name>
+      <anchorfile>classPt_1_1Forms_1_1Control.html</anchorfile>
+      <anchor>a80522927a5c068e91927ff46e4fbf62f</anchor>
+      <arglist>(const Gfx::SizeF &amp;cell) const</arglist>
     </member>
     <member kind="function">
       <type>void</type>
@@ -22405,25 +22307,18 @@
       <arglist>() const</arglist>
     </member>
     <member kind="function">
-      <type>const Gfx::SizeF &amp;</type>
-      <name>minimumSize</name>
+      <type>const SizeLimit &amp;</type>
+      <name>sizeLimit</name>
       <anchorfile>classPt_1_1Forms_1_1Widget.html</anchorfile>
-      <anchor>afc92889c084d4368634b025137a3317b</anchor>
+      <anchor>a7f6ff87af74e75face52649f545d9daf</anchor>
       <arglist>() const</arglist>
     </member>
     <member kind="function">
       <type>void</type>
-      <name>setMinimumSize</name>
+      <name>setSizeLimit</name>
       <anchorfile>classPt_1_1Forms_1_1Widget.html</anchorfile>
-      <anchor>ae299e2ebb8df4730701d06dfd76ae781</anchor>
-      <arglist>(const Gfx::SizeF &amp;s)</arglist>
-    </member>
-    <member kind="function">
-      <type>void</type>
-      <name>setMinimumSize</name>
-      <anchorfile>classPt_1_1Forms_1_1Widget.html</anchorfile>
-      <anchor>aa60298edf2e661348c75c298ede87d12</anchor>
-      <arglist>(double w, double h)</arglist>
+      <anchor>ac3601a5a96c365ad142ae6a8b626664a</anchor>
+      <arglist>(const SizeLimit &amp;limit)</arglist>
     </member>
     <member kind="function">
       <type>void</type>
@@ -22434,38 +22329,17 @@
     </member>
     <member kind="function">
       <type>void</type>
-      <name>setMinimumHeight</name>
-      <anchorfile>classPt_1_1Forms_1_1Widget.html</anchorfile>
-      <anchor>a310623fc286b6178b8690191bea4d0db</anchor>
-      <arglist>(double h)</arglist>
-    </member>
-    <member kind="function">
-      <type>const Gfx::SizeF &amp;</type>
-      <name>maximumSize</name>
-      <anchorfile>classPt_1_1Forms_1_1Widget.html</anchorfile>
-      <anchor>a4e7e6ae539f627c257d9d6a9fa3027fc</anchor>
-      <arglist>() const</arglist>
-    </member>
-    <member kind="function">
-      <type>void</type>
-      <name>setMaximumSize</name>
-      <anchorfile>classPt_1_1Forms_1_1Widget.html</anchorfile>
-      <anchor>ae076cafd0e51261a07900cabd69e15ba</anchor>
-      <arglist>(const Gfx::SizeF &amp;s)</arglist>
-    </member>
-    <member kind="function">
-      <type>void</type>
-      <name>setMaximumSize</name>
-      <anchorfile>classPt_1_1Forms_1_1Widget.html</anchorfile>
-      <anchor>ad49704c5914c29e87b258ddd1e59b1be</anchor>
-      <arglist>(double w, double h)</arglist>
-    </member>
-    <member kind="function">
-      <type>void</type>
       <name>setMaximumWidth</name>
       <anchorfile>classPt_1_1Forms_1_1Widget.html</anchorfile>
       <anchor>aa822cf1f3deede53e1546d13c38d2ae0</anchor>
       <arglist>(double w)</arglist>
+    </member>
+    <member kind="function">
+      <type>void</type>
+      <name>setMinimumHeight</name>
+      <anchorfile>classPt_1_1Forms_1_1Widget.html</anchorfile>
+      <anchor>a310623fc286b6178b8690191bea4d0db</anchor>
+      <arglist>(double h)</arglist>
     </member>
     <member kind="function">
       <type>void</type>
@@ -22559,25 +22433,11 @@
       <arglist>(const KeyEvent &amp;ev)</arglist>
     </member>
     <member kind="function" protection="protected" virtualness="virtual">
-      <type>virtual void</type>
-      <name>onAddControl</name>
-      <anchorfile>classPt_1_1Forms_1_1DockingLayout.html</anchorfile>
-      <anchor>a6d50ab6edaf55db8437502ec1b4550d4</anchor>
-      <arglist>(Control &amp;control)</arglist>
-    </member>
-    <member kind="function" protection="protected" virtualness="virtual">
-      <type>virtual void</type>
-      <name>onRemoveControl</name>
-      <anchorfile>classPt_1_1Forms_1_1DockingLayout.html</anchorfile>
-      <anchor>a8a741e85b6d1289105032bcf39d42ac9</anchor>
-      <arglist>(Control &amp;control)</arglist>
-    </member>
-    <member kind="function" protection="protected" virtualness="virtual">
       <type>virtual Gfx::SizeF</type>
       <name>onMeasure</name>
       <anchorfile>classPt_1_1Forms_1_1DockingLayout.html</anchorfile>
-      <anchor>a912210d8dfc33e555b12402ee47ac406</anchor>
-      <arglist>(const SizePolicy &amp;policy)</arglist>
+      <anchor>af3b6dc8cc270069858a7a359882c8abe</anchor>
+      <arglist>(const SizeLimit &amp;limit)</arglist>
     </member>
     <member kind="function" protection="protected" virtualness="virtual">
       <type>virtual void</type>
@@ -22639,8 +22499,8 @@
       <type>virtual void</type>
       <name>onSetSizeLimits</name>
       <anchorfile>classPt_1_1Forms_1_1Control.html</anchorfile>
-      <anchor>abccc8a0761f6f0907ef85977a7c77197</anchor>
-      <arglist>(const Gfx::SizeF &amp;minSize, const Gfx::SizeF &amp;maxSize)</arglist>
+      <anchor>a1c3473b450f8bf4518413e3891d06acf</anchor>
+      <arglist>(const SizeLimit &amp;limit)</arglist>
     </member>
     <member kind="function" protection="protected" virtualness="virtual">
       <type>virtual void</type>
@@ -22648,6 +22508,20 @@
       <anchorfile>classPt_1_1Forms_1_1Control.html</anchorfile>
       <anchor>aa968bc05e2d75a948200066ec5ab2d23</anchor>
       <arglist>(PaintSurface *surface, const Gfx::PointF &amp;pos)</arglist>
+    </member>
+    <member kind="function" protection="protected" virtualness="virtual">
+      <type>virtual void</type>
+      <name>onAddControl</name>
+      <anchorfile>classPt_1_1Forms_1_1Control.html</anchorfile>
+      <anchor>a6d50ab6edaf55db8437502ec1b4550d4</anchor>
+      <arglist>(Control &amp;control)</arglist>
+    </member>
+    <member kind="function" protection="protected" virtualness="virtual">
+      <type>virtual void</type>
+      <name>onRemoveControl</name>
+      <anchorfile>classPt_1_1Forms_1_1Control.html</anchorfile>
+      <anchor>a8a741e85b6d1289105032bcf39d42ac9</anchor>
+      <arglist>(Control &amp;control)</arglist>
     </member>
     <member kind="function" protection="protected" virtualness="virtual">
       <type>virtual void</type>
@@ -27120,8 +26994,15 @@
       <type>Gfx::SizeF</type>
       <name>measure</name>
       <anchorfile>classPt_1_1Forms_1_1Control.html</anchorfile>
-      <anchor>aca083eb02e3c7fe7d0ad23b53a6102ec</anchor>
-      <arglist>(const SizePolicy &amp;policy)</arglist>
+      <anchor>affc8fc3f76531678f5c887d70e5cf3de</anchor>
+      <arglist>(const SizeLimit &amp;parentLimit)</arglist>
+    </member>
+    <member kind="function">
+      <type>Gfx::SizeF</type>
+      <name>layoutSize</name>
+      <anchorfile>classPt_1_1Forms_1_1Control.html</anchorfile>
+      <anchor>a80522927a5c068e91927ff46e4fbf62f</anchor>
+      <arglist>(const Gfx::SizeF &amp;cell) const</arglist>
     </member>
     <member kind="function">
       <type>void</type>
@@ -27446,25 +27327,18 @@
       <arglist>() const</arglist>
     </member>
     <member kind="function">
-      <type>const Gfx::SizeF &amp;</type>
-      <name>minimumSize</name>
+      <type>const SizeLimit &amp;</type>
+      <name>sizeLimit</name>
       <anchorfile>classPt_1_1Forms_1_1Widget.html</anchorfile>
-      <anchor>afc92889c084d4368634b025137a3317b</anchor>
+      <anchor>a7f6ff87af74e75face52649f545d9daf</anchor>
       <arglist>() const</arglist>
     </member>
     <member kind="function">
       <type>void</type>
-      <name>setMinimumSize</name>
+      <name>setSizeLimit</name>
       <anchorfile>classPt_1_1Forms_1_1Widget.html</anchorfile>
-      <anchor>ae299e2ebb8df4730701d06dfd76ae781</anchor>
-      <arglist>(const Gfx::SizeF &amp;s)</arglist>
-    </member>
-    <member kind="function">
-      <type>void</type>
-      <name>setMinimumSize</name>
-      <anchorfile>classPt_1_1Forms_1_1Widget.html</anchorfile>
-      <anchor>aa60298edf2e661348c75c298ede87d12</anchor>
-      <arglist>(double w, double h)</arglist>
+      <anchor>ac3601a5a96c365ad142ae6a8b626664a</anchor>
+      <arglist>(const SizeLimit &amp;limit)</arglist>
     </member>
     <member kind="function">
       <type>void</type>
@@ -27475,38 +27349,17 @@
     </member>
     <member kind="function">
       <type>void</type>
-      <name>setMinimumHeight</name>
-      <anchorfile>classPt_1_1Forms_1_1Widget.html</anchorfile>
-      <anchor>a310623fc286b6178b8690191bea4d0db</anchor>
-      <arglist>(double h)</arglist>
-    </member>
-    <member kind="function">
-      <type>const Gfx::SizeF &amp;</type>
-      <name>maximumSize</name>
-      <anchorfile>classPt_1_1Forms_1_1Widget.html</anchorfile>
-      <anchor>a4e7e6ae539f627c257d9d6a9fa3027fc</anchor>
-      <arglist>() const</arglist>
-    </member>
-    <member kind="function">
-      <type>void</type>
-      <name>setMaximumSize</name>
-      <anchorfile>classPt_1_1Forms_1_1Widget.html</anchorfile>
-      <anchor>ae076cafd0e51261a07900cabd69e15ba</anchor>
-      <arglist>(const Gfx::SizeF &amp;s)</arglist>
-    </member>
-    <member kind="function">
-      <type>void</type>
-      <name>setMaximumSize</name>
-      <anchorfile>classPt_1_1Forms_1_1Widget.html</anchorfile>
-      <anchor>ad49704c5914c29e87b258ddd1e59b1be</anchor>
-      <arglist>(double w, double h)</arglist>
-    </member>
-    <member kind="function">
-      <type>void</type>
       <name>setMaximumWidth</name>
       <anchorfile>classPt_1_1Forms_1_1Widget.html</anchorfile>
       <anchor>aa822cf1f3deede53e1546d13c38d2ae0</anchor>
       <arglist>(double w)</arglist>
+    </member>
+    <member kind="function">
+      <type>void</type>
+      <name>setMinimumHeight</name>
+      <anchorfile>classPt_1_1Forms_1_1Widget.html</anchorfile>
+      <anchor>a310623fc286b6178b8690191bea4d0db</anchor>
+      <arglist>(double h)</arglist>
     </member>
     <member kind="function">
       <type>void</type>
@@ -27603,8 +27456,8 @@
       <type>virtual Gfx::SizeF</type>
       <name>onMeasure</name>
       <anchorfile>classPt_1_1Forms_1_1FlowLayout.html</anchorfile>
-      <anchor>a912210d8dfc33e555b12402ee47ac406</anchor>
-      <arglist>(const SizePolicy &amp;policy)</arglist>
+      <anchor>af3b6dc8cc270069858a7a359882c8abe</anchor>
+      <arglist>(const SizeLimit &amp;limit)</arglist>
     </member>
     <member kind="function" protection="protected" virtualness="virtual">
       <type>virtual void</type>
@@ -27666,8 +27519,8 @@
       <type>virtual void</type>
       <name>onSetSizeLimits</name>
       <anchorfile>classPt_1_1Forms_1_1Control.html</anchorfile>
-      <anchor>abccc8a0761f6f0907ef85977a7c77197</anchor>
-      <arglist>(const Gfx::SizeF &amp;minSize, const Gfx::SizeF &amp;maxSize)</arglist>
+      <anchor>a1c3473b450f8bf4518413e3891d06acf</anchor>
+      <arglist>(const SizeLimit &amp;limit)</arglist>
     </member>
     <member kind="function" protection="protected" virtualness="virtual">
       <type>virtual void</type>
@@ -28875,8 +28728,8 @@
       <type>Gfx::SizeF</type>
       <name>measure</name>
       <anchorfile>classPt_1_1Forms_1_1Form.html</anchorfile>
-      <anchor>aca083eb02e3c7fe7d0ad23b53a6102ec</anchor>
-      <arglist>(const SizePolicy &amp;policy)</arglist>
+      <anchor>aaed452a86189b9b27da1247a19fce067</anchor>
+      <arglist>(const SizeLimit &amp;limit)</arglist>
     </member>
     <member kind="function">
       <type>void</type>
@@ -29166,25 +29019,18 @@
       <arglist>() const</arglist>
     </member>
     <member kind="function">
-      <type>const Gfx::SizeF &amp;</type>
-      <name>minimumSize</name>
+      <type>const SizeLimit &amp;</type>
+      <name>sizeLimit</name>
       <anchorfile>classPt_1_1Forms_1_1Widget.html</anchorfile>
-      <anchor>afc92889c084d4368634b025137a3317b</anchor>
+      <anchor>a7f6ff87af74e75face52649f545d9daf</anchor>
       <arglist>() const</arglist>
     </member>
     <member kind="function">
       <type>void</type>
-      <name>setMinimumSize</name>
+      <name>setSizeLimit</name>
       <anchorfile>classPt_1_1Forms_1_1Widget.html</anchorfile>
-      <anchor>ae299e2ebb8df4730701d06dfd76ae781</anchor>
-      <arglist>(const Gfx::SizeF &amp;s)</arglist>
-    </member>
-    <member kind="function">
-      <type>void</type>
-      <name>setMinimumSize</name>
-      <anchorfile>classPt_1_1Forms_1_1Widget.html</anchorfile>
-      <anchor>aa60298edf2e661348c75c298ede87d12</anchor>
-      <arglist>(double w, double h)</arglist>
+      <anchor>ac3601a5a96c365ad142ae6a8b626664a</anchor>
+      <arglist>(const SizeLimit &amp;limit)</arglist>
     </member>
     <member kind="function">
       <type>void</type>
@@ -29195,38 +29041,17 @@
     </member>
     <member kind="function">
       <type>void</type>
-      <name>setMinimumHeight</name>
-      <anchorfile>classPt_1_1Forms_1_1Widget.html</anchorfile>
-      <anchor>a310623fc286b6178b8690191bea4d0db</anchor>
-      <arglist>(double h)</arglist>
-    </member>
-    <member kind="function">
-      <type>const Gfx::SizeF &amp;</type>
-      <name>maximumSize</name>
-      <anchorfile>classPt_1_1Forms_1_1Widget.html</anchorfile>
-      <anchor>a4e7e6ae539f627c257d9d6a9fa3027fc</anchor>
-      <arglist>() const</arglist>
-    </member>
-    <member kind="function">
-      <type>void</type>
-      <name>setMaximumSize</name>
-      <anchorfile>classPt_1_1Forms_1_1Widget.html</anchorfile>
-      <anchor>ae076cafd0e51261a07900cabd69e15ba</anchor>
-      <arglist>(const Gfx::SizeF &amp;s)</arglist>
-    </member>
-    <member kind="function">
-      <type>void</type>
-      <name>setMaximumSize</name>
-      <anchorfile>classPt_1_1Forms_1_1Widget.html</anchorfile>
-      <anchor>ad49704c5914c29e87b258ddd1e59b1be</anchor>
-      <arglist>(double w, double h)</arglist>
-    </member>
-    <member kind="function">
-      <type>void</type>
       <name>setMaximumWidth</name>
       <anchorfile>classPt_1_1Forms_1_1Widget.html</anchorfile>
       <anchor>aa822cf1f3deede53e1546d13c38d2ae0</anchor>
       <arglist>(double w)</arglist>
+    </member>
+    <member kind="function">
+      <type>void</type>
+      <name>setMinimumHeight</name>
+      <anchorfile>classPt_1_1Forms_1_1Widget.html</anchorfile>
+      <anchor>a310623fc286b6178b8690191bea4d0db</anchor>
+      <arglist>(double h)</arglist>
     </member>
     <member kind="function">
       <type>void</type>
@@ -29358,8 +29183,8 @@
       <type>virtual Gfx::SizeF</type>
       <name>onMeasure</name>
       <anchorfile>classPt_1_1Forms_1_1Form.html</anchorfile>
-      <anchor>a912210d8dfc33e555b12402ee47ac406</anchor>
-      <arglist>(const SizePolicy &amp;policy)</arglist>
+      <anchor>af3b6dc8cc270069858a7a359882c8abe</anchor>
+      <arglist>(const SizeLimit &amp;limit)</arglist>
     </member>
     <member kind="function" protection="protected" virtualness="virtual">
       <type>virtual void</type>
@@ -29876,8 +29701,8 @@
       <type>virtual void</type>
       <name>onSetSizeLimits</name>
       <anchorfile>classPt_1_1Forms_1_1Widget.html</anchorfile>
-      <anchor>abccc8a0761f6f0907ef85977a7c77197</anchor>
-      <arglist>(const Gfx::SizeF &amp;minSize, const Gfx::SizeF &amp;maxSize)</arglist>
+      <anchor>a1c3473b450f8bf4518413e3891d06acf</anchor>
+      <arglist>(const SizeLimit &amp;limit)</arglist>
     </member>
     <member kind="function" protection="protected" virtualness="virtual">
       <type>virtual void</type>
@@ -31880,8 +31705,15 @@
       <type>Gfx::SizeF</type>
       <name>measure</name>
       <anchorfile>classPt_1_1Forms_1_1Control.html</anchorfile>
-      <anchor>aca083eb02e3c7fe7d0ad23b53a6102ec</anchor>
-      <arglist>(const SizePolicy &amp;policy)</arglist>
+      <anchor>affc8fc3f76531678f5c887d70e5cf3de</anchor>
+      <arglist>(const SizeLimit &amp;parentLimit)</arglist>
+    </member>
+    <member kind="function">
+      <type>Gfx::SizeF</type>
+      <name>layoutSize</name>
+      <anchorfile>classPt_1_1Forms_1_1Control.html</anchorfile>
+      <anchor>a80522927a5c068e91927ff46e4fbf62f</anchor>
+      <arglist>(const Gfx::SizeF &amp;cell) const</arglist>
     </member>
     <member kind="function">
       <type>void</type>
@@ -32206,25 +32038,18 @@
       <arglist>() const</arglist>
     </member>
     <member kind="function">
-      <type>const Gfx::SizeF &amp;</type>
-      <name>minimumSize</name>
+      <type>const SizeLimit &amp;</type>
+      <name>sizeLimit</name>
       <anchorfile>classPt_1_1Forms_1_1Widget.html</anchorfile>
-      <anchor>afc92889c084d4368634b025137a3317b</anchor>
+      <anchor>a7f6ff87af74e75face52649f545d9daf</anchor>
       <arglist>() const</arglist>
     </member>
     <member kind="function">
       <type>void</type>
-      <name>setMinimumSize</name>
+      <name>setSizeLimit</name>
       <anchorfile>classPt_1_1Forms_1_1Widget.html</anchorfile>
-      <anchor>ae299e2ebb8df4730701d06dfd76ae781</anchor>
-      <arglist>(const Gfx::SizeF &amp;s)</arglist>
-    </member>
-    <member kind="function">
-      <type>void</type>
-      <name>setMinimumSize</name>
-      <anchorfile>classPt_1_1Forms_1_1Widget.html</anchorfile>
-      <anchor>aa60298edf2e661348c75c298ede87d12</anchor>
-      <arglist>(double w, double h)</arglist>
+      <anchor>ac3601a5a96c365ad142ae6a8b626664a</anchor>
+      <arglist>(const SizeLimit &amp;limit)</arglist>
     </member>
     <member kind="function">
       <type>void</type>
@@ -32235,38 +32060,17 @@
     </member>
     <member kind="function">
       <type>void</type>
-      <name>setMinimumHeight</name>
-      <anchorfile>classPt_1_1Forms_1_1Widget.html</anchorfile>
-      <anchor>a310623fc286b6178b8690191bea4d0db</anchor>
-      <arglist>(double h)</arglist>
-    </member>
-    <member kind="function">
-      <type>const Gfx::SizeF &amp;</type>
-      <name>maximumSize</name>
-      <anchorfile>classPt_1_1Forms_1_1Widget.html</anchorfile>
-      <anchor>a4e7e6ae539f627c257d9d6a9fa3027fc</anchor>
-      <arglist>() const</arglist>
-    </member>
-    <member kind="function">
-      <type>void</type>
-      <name>setMaximumSize</name>
-      <anchorfile>classPt_1_1Forms_1_1Widget.html</anchorfile>
-      <anchor>ae076cafd0e51261a07900cabd69e15ba</anchor>
-      <arglist>(const Gfx::SizeF &amp;s)</arglist>
-    </member>
-    <member kind="function">
-      <type>void</type>
-      <name>setMaximumSize</name>
-      <anchorfile>classPt_1_1Forms_1_1Widget.html</anchorfile>
-      <anchor>ad49704c5914c29e87b258ddd1e59b1be</anchor>
-      <arglist>(double w, double h)</arglist>
-    </member>
-    <member kind="function">
-      <type>void</type>
       <name>setMaximumWidth</name>
       <anchorfile>classPt_1_1Forms_1_1Widget.html</anchorfile>
       <anchor>aa822cf1f3deede53e1546d13c38d2ae0</anchor>
       <arglist>(double w)</arglist>
+    </member>
+    <member kind="function">
+      <type>void</type>
+      <name>setMinimumHeight</name>
+      <anchorfile>classPt_1_1Forms_1_1Widget.html</anchorfile>
+      <anchor>a310623fc286b6178b8690191bea4d0db</anchor>
+      <arglist>(double h)</arglist>
     </member>
     <member kind="function">
       <type>void</type>
@@ -32363,8 +32167,8 @@
       <type>virtual Gfx::SizeF</type>
       <name>onMeasure</name>
       <anchorfile>classPt_1_1Forms_1_1GridLayout.html</anchorfile>
-      <anchor>a912210d8dfc33e555b12402ee47ac406</anchor>
-      <arglist>(const SizePolicy &amp;policy)</arglist>
+      <anchor>af3b6dc8cc270069858a7a359882c8abe</anchor>
+      <arglist>(const SizeLimit &amp;limit)</arglist>
     </member>
     <member kind="function" protection="protected" virtualness="virtual">
       <type>virtual void</type>
@@ -32426,8 +32230,8 @@
       <type>virtual void</type>
       <name>onSetSizeLimits</name>
       <anchorfile>classPt_1_1Forms_1_1Control.html</anchorfile>
-      <anchor>abccc8a0761f6f0907ef85977a7c77197</anchor>
-      <arglist>(const Gfx::SizeF &amp;minSize, const Gfx::SizeF &amp;maxSize)</arglist>
+      <anchor>a1c3473b450f8bf4518413e3891d06acf</anchor>
+      <arglist>(const SizeLimit &amp;limit)</arglist>
     </member>
     <member kind="function" protection="protected" virtualness="virtual">
       <type>virtual void</type>
@@ -39386,8 +39190,15 @@
       <type>Gfx::SizeF</type>
       <name>measure</name>
       <anchorfile>classPt_1_1Forms_1_1Control.html</anchorfile>
-      <anchor>aca083eb02e3c7fe7d0ad23b53a6102ec</anchor>
-      <arglist>(const SizePolicy &amp;policy)</arglist>
+      <anchor>affc8fc3f76531678f5c887d70e5cf3de</anchor>
+      <arglist>(const SizeLimit &amp;parentLimit)</arglist>
+    </member>
+    <member kind="function">
+      <type>Gfx::SizeF</type>
+      <name>layoutSize</name>
+      <anchorfile>classPt_1_1Forms_1_1Control.html</anchorfile>
+      <anchor>a80522927a5c068e91927ff46e4fbf62f</anchor>
+      <arglist>(const Gfx::SizeF &amp;cell) const</arglist>
     </member>
     <member kind="function">
       <type>void</type>
@@ -39712,25 +39523,18 @@
       <arglist>() const</arglist>
     </member>
     <member kind="function">
-      <type>const Gfx::SizeF &amp;</type>
-      <name>minimumSize</name>
+      <type>const SizeLimit &amp;</type>
+      <name>sizeLimit</name>
       <anchorfile>classPt_1_1Forms_1_1Widget.html</anchorfile>
-      <anchor>afc92889c084d4368634b025137a3317b</anchor>
+      <anchor>a7f6ff87af74e75face52649f545d9daf</anchor>
       <arglist>() const</arglist>
     </member>
     <member kind="function">
       <type>void</type>
-      <name>setMinimumSize</name>
+      <name>setSizeLimit</name>
       <anchorfile>classPt_1_1Forms_1_1Widget.html</anchorfile>
-      <anchor>ae299e2ebb8df4730701d06dfd76ae781</anchor>
-      <arglist>(const Gfx::SizeF &amp;s)</arglist>
-    </member>
-    <member kind="function">
-      <type>void</type>
-      <name>setMinimumSize</name>
-      <anchorfile>classPt_1_1Forms_1_1Widget.html</anchorfile>
-      <anchor>aa60298edf2e661348c75c298ede87d12</anchor>
-      <arglist>(double w, double h)</arglist>
+      <anchor>ac3601a5a96c365ad142ae6a8b626664a</anchor>
+      <arglist>(const SizeLimit &amp;limit)</arglist>
     </member>
     <member kind="function">
       <type>void</type>
@@ -39741,38 +39545,17 @@
     </member>
     <member kind="function">
       <type>void</type>
-      <name>setMinimumHeight</name>
-      <anchorfile>classPt_1_1Forms_1_1Widget.html</anchorfile>
-      <anchor>a310623fc286b6178b8690191bea4d0db</anchor>
-      <arglist>(double h)</arglist>
-    </member>
-    <member kind="function">
-      <type>const Gfx::SizeF &amp;</type>
-      <name>maximumSize</name>
-      <anchorfile>classPt_1_1Forms_1_1Widget.html</anchorfile>
-      <anchor>a4e7e6ae539f627c257d9d6a9fa3027fc</anchor>
-      <arglist>() const</arglist>
-    </member>
-    <member kind="function">
-      <type>void</type>
-      <name>setMaximumSize</name>
-      <anchorfile>classPt_1_1Forms_1_1Widget.html</anchorfile>
-      <anchor>ae076cafd0e51261a07900cabd69e15ba</anchor>
-      <arglist>(const Gfx::SizeF &amp;s)</arglist>
-    </member>
-    <member kind="function">
-      <type>void</type>
-      <name>setMaximumSize</name>
-      <anchorfile>classPt_1_1Forms_1_1Widget.html</anchorfile>
-      <anchor>ad49704c5914c29e87b258ddd1e59b1be</anchor>
-      <arglist>(double w, double h)</arglist>
-    </member>
-    <member kind="function">
-      <type>void</type>
       <name>setMaximumWidth</name>
       <anchorfile>classPt_1_1Forms_1_1Widget.html</anchorfile>
       <anchor>aa822cf1f3deede53e1546d13c38d2ae0</anchor>
       <arglist>(double w)</arglist>
+    </member>
+    <member kind="function">
+      <type>void</type>
+      <name>setMinimumHeight</name>
+      <anchorfile>classPt_1_1Forms_1_1Widget.html</anchorfile>
+      <anchor>a310623fc286b6178b8690191bea4d0db</anchor>
+      <arglist>(double h)</arglist>
     </member>
     <member kind="function">
       <type>void</type>
@@ -39869,8 +39652,8 @@
       <type>virtual Gfx::SizeF</type>
       <name>onMeasure</name>
       <anchorfile>classPt_1_1Forms_1_1Label.html</anchorfile>
-      <anchor>a912210d8dfc33e555b12402ee47ac406</anchor>
-      <arglist>(const SizePolicy &amp;policy)</arglist>
+      <anchor>af3b6dc8cc270069858a7a359882c8abe</anchor>
+      <arglist>(const SizeLimit &amp;limit)</arglist>
     </member>
     <member kind="function" protection="protected" virtualness="virtual">
       <type>virtual void</type>
@@ -39981,8 +39764,8 @@
       <type>virtual void</type>
       <name>onSetSizeLimits</name>
       <anchorfile>classPt_1_1Forms_1_1Control.html</anchorfile>
-      <anchor>abccc8a0761f6f0907ef85977a7c77197</anchor>
-      <arglist>(const Gfx::SizeF &amp;minSize, const Gfx::SizeF &amp;maxSize)</arglist>
+      <anchor>a1c3473b450f8bf4518413e3891d06acf</anchor>
+      <arglist>(const SizeLimit &amp;limit)</arglist>
     </member>
     <member kind="function" protection="protected" virtualness="virtual">
       <type>virtual void</type>
@@ -40974,8 +40757,15 @@
       <type>Gfx::SizeF</type>
       <name>measure</name>
       <anchorfile>classPt_1_1Forms_1_1Control.html</anchorfile>
-      <anchor>aca083eb02e3c7fe7d0ad23b53a6102ec</anchor>
-      <arglist>(const SizePolicy &amp;policy)</arglist>
+      <anchor>affc8fc3f76531678f5c887d70e5cf3de</anchor>
+      <arglist>(const SizeLimit &amp;parentLimit)</arglist>
+    </member>
+    <member kind="function">
+      <type>Gfx::SizeF</type>
+      <name>layoutSize</name>
+      <anchorfile>classPt_1_1Forms_1_1Control.html</anchorfile>
+      <anchor>a80522927a5c068e91927ff46e4fbf62f</anchor>
+      <arglist>(const Gfx::SizeF &amp;cell) const</arglist>
     </member>
     <member kind="function">
       <type>void</type>
@@ -41300,25 +41090,18 @@
       <arglist>() const</arglist>
     </member>
     <member kind="function">
-      <type>const Gfx::SizeF &amp;</type>
-      <name>minimumSize</name>
+      <type>const SizeLimit &amp;</type>
+      <name>sizeLimit</name>
       <anchorfile>classPt_1_1Forms_1_1Widget.html</anchorfile>
-      <anchor>afc92889c084d4368634b025137a3317b</anchor>
+      <anchor>a7f6ff87af74e75face52649f545d9daf</anchor>
       <arglist>() const</arglist>
     </member>
     <member kind="function">
       <type>void</type>
-      <name>setMinimumSize</name>
+      <name>setSizeLimit</name>
       <anchorfile>classPt_1_1Forms_1_1Widget.html</anchorfile>
-      <anchor>ae299e2ebb8df4730701d06dfd76ae781</anchor>
-      <arglist>(const Gfx::SizeF &amp;s)</arglist>
-    </member>
-    <member kind="function">
-      <type>void</type>
-      <name>setMinimumSize</name>
-      <anchorfile>classPt_1_1Forms_1_1Widget.html</anchorfile>
-      <anchor>aa60298edf2e661348c75c298ede87d12</anchor>
-      <arglist>(double w, double h)</arglist>
+      <anchor>ac3601a5a96c365ad142ae6a8b626664a</anchor>
+      <arglist>(const SizeLimit &amp;limit)</arglist>
     </member>
     <member kind="function">
       <type>void</type>
@@ -41329,38 +41112,17 @@
     </member>
     <member kind="function">
       <type>void</type>
-      <name>setMinimumHeight</name>
-      <anchorfile>classPt_1_1Forms_1_1Widget.html</anchorfile>
-      <anchor>a310623fc286b6178b8690191bea4d0db</anchor>
-      <arglist>(double h)</arglist>
-    </member>
-    <member kind="function">
-      <type>const Gfx::SizeF &amp;</type>
-      <name>maximumSize</name>
-      <anchorfile>classPt_1_1Forms_1_1Widget.html</anchorfile>
-      <anchor>a4e7e6ae539f627c257d9d6a9fa3027fc</anchor>
-      <arglist>() const</arglist>
-    </member>
-    <member kind="function">
-      <type>void</type>
-      <name>setMaximumSize</name>
-      <anchorfile>classPt_1_1Forms_1_1Widget.html</anchorfile>
-      <anchor>ae076cafd0e51261a07900cabd69e15ba</anchor>
-      <arglist>(const Gfx::SizeF &amp;s)</arglist>
-    </member>
-    <member kind="function">
-      <type>void</type>
-      <name>setMaximumSize</name>
-      <anchorfile>classPt_1_1Forms_1_1Widget.html</anchorfile>
-      <anchor>ad49704c5914c29e87b258ddd1e59b1be</anchor>
-      <arglist>(double w, double h)</arglist>
-    </member>
-    <member kind="function">
-      <type>void</type>
       <name>setMaximumWidth</name>
       <anchorfile>classPt_1_1Forms_1_1Widget.html</anchorfile>
       <anchor>aa822cf1f3deede53e1546d13c38d2ae0</anchor>
       <arglist>(double w)</arglist>
+    </member>
+    <member kind="function">
+      <type>void</type>
+      <name>setMinimumHeight</name>
+      <anchorfile>classPt_1_1Forms_1_1Widget.html</anchorfile>
+      <anchor>a310623fc286b6178b8690191bea4d0db</anchor>
+      <arglist>(double h)</arglist>
     </member>
     <member kind="function">
       <type>void</type>
@@ -41492,8 +41254,8 @@
       <type>virtual Gfx::SizeF</type>
       <name>onMeasure</name>
       <anchorfile>classPt_1_1Forms_1_1Control.html</anchorfile>
-      <anchor>a912210d8dfc33e555b12402ee47ac406</anchor>
-      <arglist>(const SizePolicy &amp;policy)</arglist>
+      <anchor>af3b6dc8cc270069858a7a359882c8abe</anchor>
+      <arglist>(const SizeLimit &amp;limit)</arglist>
     </member>
     <member kind="function" protection="protected" virtualness="virtual">
       <type>virtual void</type>
@@ -41520,8 +41282,8 @@
       <type>virtual void</type>
       <name>onSetSizeLimits</name>
       <anchorfile>classPt_1_1Forms_1_1Control.html</anchorfile>
-      <anchor>abccc8a0761f6f0907ef85977a7c77197</anchor>
-      <arglist>(const Gfx::SizeF &amp;minSize, const Gfx::SizeF &amp;maxSize)</arglist>
+      <anchor>a1c3473b450f8bf4518413e3891d06acf</anchor>
+      <arglist>(const SizeLimit &amp;limit)</arglist>
     </member>
     <member kind="function" protection="protected" virtualness="virtual">
       <type>virtual void</type>
@@ -42800,8 +42562,15 @@
       <type>Gfx::SizeF</type>
       <name>measure</name>
       <anchorfile>classPt_1_1Forms_1_1Control.html</anchorfile>
-      <anchor>aca083eb02e3c7fe7d0ad23b53a6102ec</anchor>
-      <arglist>(const SizePolicy &amp;policy)</arglist>
+      <anchor>affc8fc3f76531678f5c887d70e5cf3de</anchor>
+      <arglist>(const SizeLimit &amp;parentLimit)</arglist>
+    </member>
+    <member kind="function">
+      <type>Gfx::SizeF</type>
+      <name>layoutSize</name>
+      <anchorfile>classPt_1_1Forms_1_1Control.html</anchorfile>
+      <anchor>a80522927a5c068e91927ff46e4fbf62f</anchor>
+      <arglist>(const Gfx::SizeF &amp;cell) const</arglist>
     </member>
     <member kind="function">
       <type>void</type>
@@ -43126,25 +42895,18 @@
       <arglist>() const</arglist>
     </member>
     <member kind="function">
-      <type>const Gfx::SizeF &amp;</type>
-      <name>minimumSize</name>
+      <type>const SizeLimit &amp;</type>
+      <name>sizeLimit</name>
       <anchorfile>classPt_1_1Forms_1_1Widget.html</anchorfile>
-      <anchor>afc92889c084d4368634b025137a3317b</anchor>
+      <anchor>a7f6ff87af74e75face52649f545d9daf</anchor>
       <arglist>() const</arglist>
     </member>
     <member kind="function">
       <type>void</type>
-      <name>setMinimumSize</name>
+      <name>setSizeLimit</name>
       <anchorfile>classPt_1_1Forms_1_1Widget.html</anchorfile>
-      <anchor>ae299e2ebb8df4730701d06dfd76ae781</anchor>
-      <arglist>(const Gfx::SizeF &amp;s)</arglist>
-    </member>
-    <member kind="function">
-      <type>void</type>
-      <name>setMinimumSize</name>
-      <anchorfile>classPt_1_1Forms_1_1Widget.html</anchorfile>
-      <anchor>aa60298edf2e661348c75c298ede87d12</anchor>
-      <arglist>(double w, double h)</arglist>
+      <anchor>ac3601a5a96c365ad142ae6a8b626664a</anchor>
+      <arglist>(const SizeLimit &amp;limit)</arglist>
     </member>
     <member kind="function">
       <type>void</type>
@@ -43155,38 +42917,17 @@
     </member>
     <member kind="function">
       <type>void</type>
-      <name>setMinimumHeight</name>
-      <anchorfile>classPt_1_1Forms_1_1Widget.html</anchorfile>
-      <anchor>a310623fc286b6178b8690191bea4d0db</anchor>
-      <arglist>(double h)</arglist>
-    </member>
-    <member kind="function">
-      <type>const Gfx::SizeF &amp;</type>
-      <name>maximumSize</name>
-      <anchorfile>classPt_1_1Forms_1_1Widget.html</anchorfile>
-      <anchor>a4e7e6ae539f627c257d9d6a9fa3027fc</anchor>
-      <arglist>() const</arglist>
-    </member>
-    <member kind="function">
-      <type>void</type>
-      <name>setMaximumSize</name>
-      <anchorfile>classPt_1_1Forms_1_1Widget.html</anchorfile>
-      <anchor>ae076cafd0e51261a07900cabd69e15ba</anchor>
-      <arglist>(const Gfx::SizeF &amp;s)</arglist>
-    </member>
-    <member kind="function">
-      <type>void</type>
-      <name>setMaximumSize</name>
-      <anchorfile>classPt_1_1Forms_1_1Widget.html</anchorfile>
-      <anchor>ad49704c5914c29e87b258ddd1e59b1be</anchor>
-      <arglist>(double w, double h)</arglist>
-    </member>
-    <member kind="function">
-      <type>void</type>
       <name>setMaximumWidth</name>
       <anchorfile>classPt_1_1Forms_1_1Widget.html</anchorfile>
       <anchor>aa822cf1f3deede53e1546d13c38d2ae0</anchor>
       <arglist>(double w)</arglist>
+    </member>
+    <member kind="function">
+      <type>void</type>
+      <name>setMinimumHeight</name>
+      <anchorfile>classPt_1_1Forms_1_1Widget.html</anchorfile>
+      <anchor>a310623fc286b6178b8690191bea4d0db</anchor>
+      <arglist>(double h)</arglist>
     </member>
     <member kind="function">
       <type>void</type>
@@ -43283,8 +43024,8 @@
       <type>virtual Gfx::SizeF</type>
       <name>onMeasure</name>
       <anchorfile>classPt_1_1Forms_1_1LineEdit.html</anchorfile>
-      <anchor>a912210d8dfc33e555b12402ee47ac406</anchor>
-      <arglist>(const SizePolicy &amp;policy)</arglist>
+      <anchor>af3b6dc8cc270069858a7a359882c8abe</anchor>
+      <arglist>(const SizeLimit &amp;limit)</arglist>
     </member>
     <member kind="function" protection="protected" virtualness="virtual">
       <type>virtual void</type>
@@ -43402,8 +43143,8 @@
       <type>virtual void</type>
       <name>onSetSizeLimits</name>
       <anchorfile>classPt_1_1Forms_1_1Control.html</anchorfile>
-      <anchor>abccc8a0761f6f0907ef85977a7c77197</anchor>
-      <arglist>(const Gfx::SizeF &amp;minSize, const Gfx::SizeF &amp;maxSize)</arglist>
+      <anchor>a1c3473b450f8bf4518413e3891d06acf</anchor>
+      <arglist>(const SizeLimit &amp;limit)</arglist>
     </member>
     <member kind="function" protection="protected" virtualness="virtual">
       <type>virtual void</type>
@@ -44840,8 +44581,15 @@
       <type>Gfx::SizeF</type>
       <name>measure</name>
       <anchorfile>classPt_1_1Forms_1_1Control.html</anchorfile>
-      <anchor>aca083eb02e3c7fe7d0ad23b53a6102ec</anchor>
-      <arglist>(const SizePolicy &amp;policy)</arglist>
+      <anchor>affc8fc3f76531678f5c887d70e5cf3de</anchor>
+      <arglist>(const SizeLimit &amp;parentLimit)</arglist>
+    </member>
+    <member kind="function">
+      <type>Gfx::SizeF</type>
+      <name>layoutSize</name>
+      <anchorfile>classPt_1_1Forms_1_1Control.html</anchorfile>
+      <anchor>a80522927a5c068e91927ff46e4fbf62f</anchor>
+      <arglist>(const Gfx::SizeF &amp;cell) const</arglist>
     </member>
     <member kind="function">
       <type>void</type>
@@ -45166,25 +44914,18 @@
       <arglist>() const</arglist>
     </member>
     <member kind="function">
-      <type>const Gfx::SizeF &amp;</type>
-      <name>minimumSize</name>
+      <type>const SizeLimit &amp;</type>
+      <name>sizeLimit</name>
       <anchorfile>classPt_1_1Forms_1_1Widget.html</anchorfile>
-      <anchor>afc92889c084d4368634b025137a3317b</anchor>
+      <anchor>a7f6ff87af74e75face52649f545d9daf</anchor>
       <arglist>() const</arglist>
     </member>
     <member kind="function">
       <type>void</type>
-      <name>setMinimumSize</name>
+      <name>setSizeLimit</name>
       <anchorfile>classPt_1_1Forms_1_1Widget.html</anchorfile>
-      <anchor>ae299e2ebb8df4730701d06dfd76ae781</anchor>
-      <arglist>(const Gfx::SizeF &amp;s)</arglist>
-    </member>
-    <member kind="function">
-      <type>void</type>
-      <name>setMinimumSize</name>
-      <anchorfile>classPt_1_1Forms_1_1Widget.html</anchorfile>
-      <anchor>aa60298edf2e661348c75c298ede87d12</anchor>
-      <arglist>(double w, double h)</arglist>
+      <anchor>ac3601a5a96c365ad142ae6a8b626664a</anchor>
+      <arglist>(const SizeLimit &amp;limit)</arglist>
     </member>
     <member kind="function">
       <type>void</type>
@@ -45195,38 +44936,17 @@
     </member>
     <member kind="function">
       <type>void</type>
-      <name>setMinimumHeight</name>
-      <anchorfile>classPt_1_1Forms_1_1Widget.html</anchorfile>
-      <anchor>a310623fc286b6178b8690191bea4d0db</anchor>
-      <arglist>(double h)</arglist>
-    </member>
-    <member kind="function">
-      <type>const Gfx::SizeF &amp;</type>
-      <name>maximumSize</name>
-      <anchorfile>classPt_1_1Forms_1_1Widget.html</anchorfile>
-      <anchor>a4e7e6ae539f627c257d9d6a9fa3027fc</anchor>
-      <arglist>() const</arglist>
-    </member>
-    <member kind="function">
-      <type>void</type>
-      <name>setMaximumSize</name>
-      <anchorfile>classPt_1_1Forms_1_1Widget.html</anchorfile>
-      <anchor>ae076cafd0e51261a07900cabd69e15ba</anchor>
-      <arglist>(const Gfx::SizeF &amp;s)</arglist>
-    </member>
-    <member kind="function">
-      <type>void</type>
-      <name>setMaximumSize</name>
-      <anchorfile>classPt_1_1Forms_1_1Widget.html</anchorfile>
-      <anchor>ad49704c5914c29e87b258ddd1e59b1be</anchor>
-      <arglist>(double w, double h)</arglist>
-    </member>
-    <member kind="function">
-      <type>void</type>
       <name>setMaximumWidth</name>
       <anchorfile>classPt_1_1Forms_1_1Widget.html</anchorfile>
       <anchor>aa822cf1f3deede53e1546d13c38d2ae0</anchor>
       <arglist>(double w)</arglist>
+    </member>
+    <member kind="function">
+      <type>void</type>
+      <name>setMinimumHeight</name>
+      <anchorfile>classPt_1_1Forms_1_1Widget.html</anchorfile>
+      <anchor>a310623fc286b6178b8690191bea4d0db</anchor>
+      <arglist>(double h)</arglist>
     </member>
     <member kind="function">
       <type>void</type>
@@ -45330,8 +45050,8 @@
       <type>virtual Gfx::SizeF</type>
       <name>onMeasure</name>
       <anchorfile>classPt_1_1Forms_1_1ListBox.html</anchorfile>
-      <anchor>a912210d8dfc33e555b12402ee47ac406</anchor>
-      <arglist>(const SizePolicy &amp;policy)</arglist>
+      <anchor>af3b6dc8cc270069858a7a359882c8abe</anchor>
+      <arglist>(const SizeLimit &amp;limit)</arglist>
     </member>
     <member kind="function" protection="protected" virtualness="virtual">
       <type>virtual void</type>
@@ -45386,8 +45106,8 @@
       <type>virtual void</type>
       <name>onSetSizeLimits</name>
       <anchorfile>classPt_1_1Forms_1_1Control.html</anchorfile>
-      <anchor>abccc8a0761f6f0907ef85977a7c77197</anchor>
-      <arglist>(const Gfx::SizeF &amp;minSize, const Gfx::SizeF &amp;maxSize)</arglist>
+      <anchor>a1c3473b450f8bf4518413e3891d06acf</anchor>
+      <arglist>(const SizeLimit &amp;limit)</arglist>
     </member>
     <member kind="function" protection="protected" virtualness="virtual">
       <type>virtual void</type>
@@ -46295,8 +46015,15 @@
       <type>Gfx::SizeF</type>
       <name>measure</name>
       <anchorfile>classPt_1_1Forms_1_1Control.html</anchorfile>
-      <anchor>aca083eb02e3c7fe7d0ad23b53a6102ec</anchor>
-      <arglist>(const SizePolicy &amp;policy)</arglist>
+      <anchor>affc8fc3f76531678f5c887d70e5cf3de</anchor>
+      <arglist>(const SizeLimit &amp;parentLimit)</arglist>
+    </member>
+    <member kind="function">
+      <type>Gfx::SizeF</type>
+      <name>layoutSize</name>
+      <anchorfile>classPt_1_1Forms_1_1Control.html</anchorfile>
+      <anchor>a80522927a5c068e91927ff46e4fbf62f</anchor>
+      <arglist>(const Gfx::SizeF &amp;cell) const</arglist>
     </member>
     <member kind="function">
       <type>void</type>
@@ -46621,25 +46348,18 @@
       <arglist>() const</arglist>
     </member>
     <member kind="function">
-      <type>const Gfx::SizeF &amp;</type>
-      <name>minimumSize</name>
+      <type>const SizeLimit &amp;</type>
+      <name>sizeLimit</name>
       <anchorfile>classPt_1_1Forms_1_1Widget.html</anchorfile>
-      <anchor>afc92889c084d4368634b025137a3317b</anchor>
+      <anchor>a7f6ff87af74e75face52649f545d9daf</anchor>
       <arglist>() const</arglist>
     </member>
     <member kind="function">
       <type>void</type>
-      <name>setMinimumSize</name>
+      <name>setSizeLimit</name>
       <anchorfile>classPt_1_1Forms_1_1Widget.html</anchorfile>
-      <anchor>ae299e2ebb8df4730701d06dfd76ae781</anchor>
-      <arglist>(const Gfx::SizeF &amp;s)</arglist>
-    </member>
-    <member kind="function">
-      <type>void</type>
-      <name>setMinimumSize</name>
-      <anchorfile>classPt_1_1Forms_1_1Widget.html</anchorfile>
-      <anchor>aa60298edf2e661348c75c298ede87d12</anchor>
-      <arglist>(double w, double h)</arglist>
+      <anchor>ac3601a5a96c365ad142ae6a8b626664a</anchor>
+      <arglist>(const SizeLimit &amp;limit)</arglist>
     </member>
     <member kind="function">
       <type>void</type>
@@ -46650,38 +46370,17 @@
     </member>
     <member kind="function">
       <type>void</type>
-      <name>setMinimumHeight</name>
-      <anchorfile>classPt_1_1Forms_1_1Widget.html</anchorfile>
-      <anchor>a310623fc286b6178b8690191bea4d0db</anchor>
-      <arglist>(double h)</arglist>
-    </member>
-    <member kind="function">
-      <type>const Gfx::SizeF &amp;</type>
-      <name>maximumSize</name>
-      <anchorfile>classPt_1_1Forms_1_1Widget.html</anchorfile>
-      <anchor>a4e7e6ae539f627c257d9d6a9fa3027fc</anchor>
-      <arglist>() const</arglist>
-    </member>
-    <member kind="function">
-      <type>void</type>
-      <name>setMaximumSize</name>
-      <anchorfile>classPt_1_1Forms_1_1Widget.html</anchorfile>
-      <anchor>ae076cafd0e51261a07900cabd69e15ba</anchor>
-      <arglist>(const Gfx::SizeF &amp;s)</arglist>
-    </member>
-    <member kind="function">
-      <type>void</type>
-      <name>setMaximumSize</name>
-      <anchorfile>classPt_1_1Forms_1_1Widget.html</anchorfile>
-      <anchor>ad49704c5914c29e87b258ddd1e59b1be</anchor>
-      <arglist>(double w, double h)</arglist>
-    </member>
-    <member kind="function">
-      <type>void</type>
       <name>setMaximumWidth</name>
       <anchorfile>classPt_1_1Forms_1_1Widget.html</anchorfile>
       <anchor>aa822cf1f3deede53e1546d13c38d2ae0</anchor>
       <arglist>(double w)</arglist>
+    </member>
+    <member kind="function">
+      <type>void</type>
+      <name>setMinimumHeight</name>
+      <anchorfile>classPt_1_1Forms_1_1Widget.html</anchorfile>
+      <anchor>a310623fc286b6178b8690191bea4d0db</anchor>
+      <arglist>(double h)</arglist>
     </member>
     <member kind="function">
       <type>void</type>
@@ -46862,8 +46561,8 @@
       <type>virtual Gfx::SizeF</type>
       <name>onMeasure</name>
       <anchorfile>classPt_1_1Forms_1_1ListBoxItem.html</anchorfile>
-      <anchor>af46f7e4917e76a2f6f45e4f4aed40ab1</anchor>
-      <arglist>(const SizePolicy &amp;p)</arglist>
+      <anchor>af3b6dc8cc270069858a7a359882c8abe</anchor>
+      <arglist>(const SizeLimit &amp;limit)</arglist>
     </member>
     <member kind="function" protection="protected" virtualness="virtual">
       <type>virtual Gfx::SizeF</type>
@@ -46883,8 +46582,8 @@
       <type>virtual Gfx::SizeF</type>
       <name>onMeasureContent</name>
       <anchorfile>classPt_1_1Forms_1_1ListBoxItem.html</anchorfile>
-      <anchor>aa4344c53f0ebff05a094bd2256ddd113</anchor>
-      <arglist>(const SizePolicy &amp;policy, const Gfx::SizeF &amp;iconSz, const Gfx::SizeF &amp;textSz)</arglist>
+      <anchor>a654825f1ae80df2663cd53005584a4fb</anchor>
+      <arglist>(const SizeLimit &amp;limit, const Gfx::SizeF &amp;iconSz, const Gfx::SizeF &amp;textSz)</arglist>
     </member>
     <member kind="function" protection="protected" virtualness="virtual">
       <type>virtual void</type>
@@ -46981,8 +46680,8 @@
       <type>virtual void</type>
       <name>onSetSizeLimits</name>
       <anchorfile>classPt_1_1Forms_1_1Control.html</anchorfile>
-      <anchor>abccc8a0761f6f0907ef85977a7c77197</anchor>
-      <arglist>(const Gfx::SizeF &amp;minSize, const Gfx::SizeF &amp;maxSize)</arglist>
+      <anchor>a1c3473b450f8bf4518413e3891d06acf</anchor>
+      <arglist>(const SizeLimit &amp;limit)</arglist>
     </member>
     <member kind="function" protection="protected" virtualness="virtual">
       <type>virtual void</type>
@@ -47729,8 +47428,15 @@
       <type>Gfx::SizeF</type>
       <name>measure</name>
       <anchorfile>classPt_1_1Forms_1_1Control.html</anchorfile>
-      <anchor>aca083eb02e3c7fe7d0ad23b53a6102ec</anchor>
-      <arglist>(const SizePolicy &amp;policy)</arglist>
+      <anchor>affc8fc3f76531678f5c887d70e5cf3de</anchor>
+      <arglist>(const SizeLimit &amp;parentLimit)</arglist>
+    </member>
+    <member kind="function">
+      <type>Gfx::SizeF</type>
+      <name>layoutSize</name>
+      <anchorfile>classPt_1_1Forms_1_1Control.html</anchorfile>
+      <anchor>a80522927a5c068e91927ff46e4fbf62f</anchor>
+      <arglist>(const Gfx::SizeF &amp;cell) const</arglist>
     </member>
     <member kind="function">
       <type>void</type>
@@ -48055,25 +47761,18 @@
       <arglist>() const</arglist>
     </member>
     <member kind="function">
-      <type>const Gfx::SizeF &amp;</type>
-      <name>minimumSize</name>
+      <type>const SizeLimit &amp;</type>
+      <name>sizeLimit</name>
       <anchorfile>classPt_1_1Forms_1_1Widget.html</anchorfile>
-      <anchor>afc92889c084d4368634b025137a3317b</anchor>
+      <anchor>a7f6ff87af74e75face52649f545d9daf</anchor>
       <arglist>() const</arglist>
     </member>
     <member kind="function">
       <type>void</type>
-      <name>setMinimumSize</name>
+      <name>setSizeLimit</name>
       <anchorfile>classPt_1_1Forms_1_1Widget.html</anchorfile>
-      <anchor>ae299e2ebb8df4730701d06dfd76ae781</anchor>
-      <arglist>(const Gfx::SizeF &amp;s)</arglist>
-    </member>
-    <member kind="function">
-      <type>void</type>
-      <name>setMinimumSize</name>
-      <anchorfile>classPt_1_1Forms_1_1Widget.html</anchorfile>
-      <anchor>aa60298edf2e661348c75c298ede87d12</anchor>
-      <arglist>(double w, double h)</arglist>
+      <anchor>ac3601a5a96c365ad142ae6a8b626664a</anchor>
+      <arglist>(const SizeLimit &amp;limit)</arglist>
     </member>
     <member kind="function">
       <type>void</type>
@@ -48084,38 +47783,17 @@
     </member>
     <member kind="function">
       <type>void</type>
-      <name>setMinimumHeight</name>
-      <anchorfile>classPt_1_1Forms_1_1Widget.html</anchorfile>
-      <anchor>a310623fc286b6178b8690191bea4d0db</anchor>
-      <arglist>(double h)</arglist>
-    </member>
-    <member kind="function">
-      <type>const Gfx::SizeF &amp;</type>
-      <name>maximumSize</name>
-      <anchorfile>classPt_1_1Forms_1_1Widget.html</anchorfile>
-      <anchor>a4e7e6ae539f627c257d9d6a9fa3027fc</anchor>
-      <arglist>() const</arglist>
-    </member>
-    <member kind="function">
-      <type>void</type>
-      <name>setMaximumSize</name>
-      <anchorfile>classPt_1_1Forms_1_1Widget.html</anchorfile>
-      <anchor>ae076cafd0e51261a07900cabd69e15ba</anchor>
-      <arglist>(const Gfx::SizeF &amp;s)</arglist>
-    </member>
-    <member kind="function">
-      <type>void</type>
-      <name>setMaximumSize</name>
-      <anchorfile>classPt_1_1Forms_1_1Widget.html</anchorfile>
-      <anchor>ad49704c5914c29e87b258ddd1e59b1be</anchor>
-      <arglist>(double w, double h)</arglist>
-    </member>
-    <member kind="function">
-      <type>void</type>
       <name>setMaximumWidth</name>
       <anchorfile>classPt_1_1Forms_1_1Widget.html</anchorfile>
       <anchor>aa822cf1f3deede53e1546d13c38d2ae0</anchor>
       <arglist>(double w)</arglist>
+    </member>
+    <member kind="function">
+      <type>void</type>
+      <name>setMinimumHeight</name>
+      <anchorfile>classPt_1_1Forms_1_1Widget.html</anchorfile>
+      <anchor>a310623fc286b6178b8690191bea4d0db</anchor>
+      <arglist>(double h)</arglist>
     </member>
     <member kind="function">
       <type>void</type>
@@ -48210,13 +47888,6 @@
     </member>
     <member kind="function" protection="protected" virtualness="virtual">
       <type>virtual void</type>
-      <name>onAddControl</name>
-      <anchorfile>classPt_1_1Forms_1_1ListBoxLayout.html</anchorfile>
-      <anchor>a6d50ab6edaf55db8437502ec1b4550d4</anchor>
-      <arglist>(Control &amp;control)</arglist>
-    </member>
-    <member kind="function" protection="protected" virtualness="virtual">
-      <type>virtual void</type>
       <name>onRemoveControl</name>
       <anchorfile>classPt_1_1Forms_1_1ListBoxLayout.html</anchorfile>
       <anchor>a8a741e85b6d1289105032bcf39d42ac9</anchor>
@@ -48226,8 +47897,8 @@
       <type>virtual Gfx::SizeF</type>
       <name>onMeasure</name>
       <anchorfile>classPt_1_1Forms_1_1FlowLayout.html</anchorfile>
-      <anchor>a912210d8dfc33e555b12402ee47ac406</anchor>
-      <arglist>(const SizePolicy &amp;policy)</arglist>
+      <anchor>af3b6dc8cc270069858a7a359882c8abe</anchor>
+      <arglist>(const SizeLimit &amp;limit)</arglist>
     </member>
     <member kind="function" protection="protected" virtualness="virtual">
       <type>virtual void</type>
@@ -48289,8 +47960,8 @@
       <type>virtual void</type>
       <name>onSetSizeLimits</name>
       <anchorfile>classPt_1_1Forms_1_1Control.html</anchorfile>
-      <anchor>abccc8a0761f6f0907ef85977a7c77197</anchor>
-      <arglist>(const Gfx::SizeF &amp;minSize, const Gfx::SizeF &amp;maxSize)</arglist>
+      <anchor>a1c3473b450f8bf4518413e3891d06acf</anchor>
+      <arglist>(const SizeLimit &amp;limit)</arglist>
     </member>
     <member kind="function" protection="protected" virtualness="virtual">
       <type>virtual void</type>
@@ -48298,6 +47969,13 @@
       <anchorfile>classPt_1_1Forms_1_1Control.html</anchorfile>
       <anchor>aa968bc05e2d75a948200066ec5ab2d23</anchor>
       <arglist>(PaintSurface *surface, const Gfx::PointF &amp;pos)</arglist>
+    </member>
+    <member kind="function" protection="protected" virtualness="virtual">
+      <type>virtual void</type>
+      <name>onAddControl</name>
+      <anchorfile>classPt_1_1Forms_1_1Control.html</anchorfile>
+      <anchor>a6d50ab6edaf55db8437502ec1b4550d4</anchor>
+      <arglist>(Control &amp;control)</arglist>
     </member>
     <member kind="function" protection="protected" virtualness="virtual">
       <type>virtual void</type>
@@ -50649,8 +50327,8 @@
       <type>void</type>
       <name>autoSize</name>
       <anchorfile>classPt_1_1Forms_1_1Window.html</anchorfile>
-      <anchor>a2c5c7560e7016d6cd6a389f0adf185ab</anchor>
-      <arglist>(const SizePolicy &amp;policy)</arglist>
+      <anchor>a59b78238a29612074f62b61cf0e760c6</anchor>
+      <arglist>(const SizeLimit &amp;limit)</arglist>
     </member>
     <member kind="function">
       <type>void</type>
@@ -50789,8 +50467,8 @@
       <type>Gfx::SizeF</type>
       <name>measure</name>
       <anchorfile>classPt_1_1Forms_1_1Form.html</anchorfile>
-      <anchor>aca083eb02e3c7fe7d0ad23b53a6102ec</anchor>
-      <arglist>(const SizePolicy &amp;policy)</arglist>
+      <anchor>aaed452a86189b9b27da1247a19fce067</anchor>
+      <arglist>(const SizeLimit &amp;limit)</arglist>
     </member>
     <member kind="function">
       <type>void</type>
@@ -51080,25 +50758,18 @@
       <arglist>() const</arglist>
     </member>
     <member kind="function">
-      <type>const Gfx::SizeF &amp;</type>
-      <name>minimumSize</name>
+      <type>const SizeLimit &amp;</type>
+      <name>sizeLimit</name>
       <anchorfile>classPt_1_1Forms_1_1Widget.html</anchorfile>
-      <anchor>afc92889c084d4368634b025137a3317b</anchor>
+      <anchor>a7f6ff87af74e75face52649f545d9daf</anchor>
       <arglist>() const</arglist>
     </member>
     <member kind="function">
       <type>void</type>
-      <name>setMinimumSize</name>
+      <name>setSizeLimit</name>
       <anchorfile>classPt_1_1Forms_1_1Widget.html</anchorfile>
-      <anchor>ae299e2ebb8df4730701d06dfd76ae781</anchor>
-      <arglist>(const Gfx::SizeF &amp;s)</arglist>
-    </member>
-    <member kind="function">
-      <type>void</type>
-      <name>setMinimumSize</name>
-      <anchorfile>classPt_1_1Forms_1_1Widget.html</anchorfile>
-      <anchor>aa60298edf2e661348c75c298ede87d12</anchor>
-      <arglist>(double w, double h)</arglist>
+      <anchor>ac3601a5a96c365ad142ae6a8b626664a</anchor>
+      <arglist>(const SizeLimit &amp;limit)</arglist>
     </member>
     <member kind="function">
       <type>void</type>
@@ -51109,38 +50780,17 @@
     </member>
     <member kind="function">
       <type>void</type>
-      <name>setMinimumHeight</name>
-      <anchorfile>classPt_1_1Forms_1_1Widget.html</anchorfile>
-      <anchor>a310623fc286b6178b8690191bea4d0db</anchor>
-      <arglist>(double h)</arglist>
-    </member>
-    <member kind="function">
-      <type>const Gfx::SizeF &amp;</type>
-      <name>maximumSize</name>
-      <anchorfile>classPt_1_1Forms_1_1Widget.html</anchorfile>
-      <anchor>a4e7e6ae539f627c257d9d6a9fa3027fc</anchor>
-      <arglist>() const</arglist>
-    </member>
-    <member kind="function">
-      <type>void</type>
-      <name>setMaximumSize</name>
-      <anchorfile>classPt_1_1Forms_1_1Widget.html</anchorfile>
-      <anchor>ae076cafd0e51261a07900cabd69e15ba</anchor>
-      <arglist>(const Gfx::SizeF &amp;s)</arglist>
-    </member>
-    <member kind="function">
-      <type>void</type>
-      <name>setMaximumSize</name>
-      <anchorfile>classPt_1_1Forms_1_1Widget.html</anchorfile>
-      <anchor>ad49704c5914c29e87b258ddd1e59b1be</anchor>
-      <arglist>(double w, double h)</arglist>
-    </member>
-    <member kind="function">
-      <type>void</type>
       <name>setMaximumWidth</name>
       <anchorfile>classPt_1_1Forms_1_1Widget.html</anchorfile>
       <anchor>aa822cf1f3deede53e1546d13c38d2ae0</anchor>
       <arglist>(double w)</arglist>
+    </member>
+    <member kind="function">
+      <type>void</type>
+      <name>setMinimumHeight</name>
+      <anchorfile>classPt_1_1Forms_1_1Widget.html</anchorfile>
+      <anchor>a310623fc286b6178b8690191bea4d0db</anchor>
+      <arglist>(double h)</arglist>
     </member>
     <member kind="function">
       <type>void</type>
@@ -51328,8 +50978,8 @@
       <type>virtual Gfx::SizeF</type>
       <name>onMeasure</name>
       <anchorfile>classPt_1_1Forms_1_1Window.html</anchorfile>
-      <anchor>a912210d8dfc33e555b12402ee47ac406</anchor>
-      <arglist>(const SizePolicy &amp;policy)</arglist>
+      <anchor>af3b6dc8cc270069858a7a359882c8abe</anchor>
+      <arglist>(const SizeLimit &amp;limit)</arglist>
     </member>
     <member kind="function" protection="protected" virtualness="virtual">
       <type>virtual void</type>
@@ -51426,8 +51076,8 @@
       <type>virtual void</type>
       <name>onSetSizeLimits</name>
       <anchorfile>classPt_1_1Forms_1_1Window.html</anchorfile>
-      <anchor>abccc8a0761f6f0907ef85977a7c77197</anchor>
-      <arglist>(const Gfx::SizeF &amp;minSize, const Gfx::SizeF &amp;maxSize)</arglist>
+      <anchor>a1c3473b450f8bf4518413e3891d06acf</anchor>
+      <arglist>(const SizeLimit &amp;limit)</arglist>
     </member>
     <member kind="function" protection="protected" virtualness="virtual">
       <type>virtual void</type>
@@ -52224,8 +51874,15 @@
       <type>Gfx::SizeF</type>
       <name>measure</name>
       <anchorfile>classPt_1_1Forms_1_1Control.html</anchorfile>
-      <anchor>aca083eb02e3c7fe7d0ad23b53a6102ec</anchor>
-      <arglist>(const SizePolicy &amp;policy)</arglist>
+      <anchor>affc8fc3f76531678f5c887d70e5cf3de</anchor>
+      <arglist>(const SizeLimit &amp;parentLimit)</arglist>
+    </member>
+    <member kind="function">
+      <type>Gfx::SizeF</type>
+      <name>layoutSize</name>
+      <anchorfile>classPt_1_1Forms_1_1Control.html</anchorfile>
+      <anchor>a80522927a5c068e91927ff46e4fbf62f</anchor>
+      <arglist>(const Gfx::SizeF &amp;cell) const</arglist>
     </member>
     <member kind="function">
       <type>void</type>
@@ -52550,25 +52207,18 @@
       <arglist>() const</arglist>
     </member>
     <member kind="function">
-      <type>const Gfx::SizeF &amp;</type>
-      <name>minimumSize</name>
+      <type>const SizeLimit &amp;</type>
+      <name>sizeLimit</name>
       <anchorfile>classPt_1_1Forms_1_1Widget.html</anchorfile>
-      <anchor>afc92889c084d4368634b025137a3317b</anchor>
+      <anchor>a7f6ff87af74e75face52649f545d9daf</anchor>
       <arglist>() const</arglist>
     </member>
     <member kind="function">
       <type>void</type>
-      <name>setMinimumSize</name>
+      <name>setSizeLimit</name>
       <anchorfile>classPt_1_1Forms_1_1Widget.html</anchorfile>
-      <anchor>ae299e2ebb8df4730701d06dfd76ae781</anchor>
-      <arglist>(const Gfx::SizeF &amp;s)</arglist>
-    </member>
-    <member kind="function">
-      <type>void</type>
-      <name>setMinimumSize</name>
-      <anchorfile>classPt_1_1Forms_1_1Widget.html</anchorfile>
-      <anchor>aa60298edf2e661348c75c298ede87d12</anchor>
-      <arglist>(double w, double h)</arglist>
+      <anchor>ac3601a5a96c365ad142ae6a8b626664a</anchor>
+      <arglist>(const SizeLimit &amp;limit)</arglist>
     </member>
     <member kind="function">
       <type>void</type>
@@ -52579,38 +52229,17 @@
     </member>
     <member kind="function">
       <type>void</type>
-      <name>setMinimumHeight</name>
-      <anchorfile>classPt_1_1Forms_1_1Widget.html</anchorfile>
-      <anchor>a310623fc286b6178b8690191bea4d0db</anchor>
-      <arglist>(double h)</arglist>
-    </member>
-    <member kind="function">
-      <type>const Gfx::SizeF &amp;</type>
-      <name>maximumSize</name>
-      <anchorfile>classPt_1_1Forms_1_1Widget.html</anchorfile>
-      <anchor>a4e7e6ae539f627c257d9d6a9fa3027fc</anchor>
-      <arglist>() const</arglist>
-    </member>
-    <member kind="function">
-      <type>void</type>
-      <name>setMaximumSize</name>
-      <anchorfile>classPt_1_1Forms_1_1Widget.html</anchorfile>
-      <anchor>ae076cafd0e51261a07900cabd69e15ba</anchor>
-      <arglist>(const Gfx::SizeF &amp;s)</arglist>
-    </member>
-    <member kind="function">
-      <type>void</type>
-      <name>setMaximumSize</name>
-      <anchorfile>classPt_1_1Forms_1_1Widget.html</anchorfile>
-      <anchor>ad49704c5914c29e87b258ddd1e59b1be</anchor>
-      <arglist>(double w, double h)</arglist>
-    </member>
-    <member kind="function">
-      <type>void</type>
       <name>setMaximumWidth</name>
       <anchorfile>classPt_1_1Forms_1_1Widget.html</anchorfile>
       <anchor>aa822cf1f3deede53e1546d13c38d2ae0</anchor>
       <arglist>(double w)</arglist>
+    </member>
+    <member kind="function">
+      <type>void</type>
+      <name>setMinimumHeight</name>
+      <anchorfile>classPt_1_1Forms_1_1Widget.html</anchorfile>
+      <anchor>a310623fc286b6178b8690191bea4d0db</anchor>
+      <arglist>(double h)</arglist>
     </member>
     <member kind="function">
       <type>void</type>
@@ -52714,8 +52343,8 @@
       <type>virtual Pt::Gfx::SizeF</type>
       <name>onMeasure</name>
       <anchorfile>classPt_1_1Forms_1_1MenuBar.html</anchorfile>
-      <anchor>aa999890482d7772729416cca61297294</anchor>
-      <arglist>(const Pt::Forms::SizePolicy &amp;policy)</arglist>
+      <anchor>a1d875c4d22593400dc37418f367c1931</anchor>
+      <arglist>(const Pt::Forms::SizeLimit &amp;limit)</arglist>
     </member>
     <member kind="function" protection="protected" virtualness="virtual">
       <type>virtual void</type>
@@ -52791,8 +52420,8 @@
       <type>virtual void</type>
       <name>onSetSizeLimits</name>
       <anchorfile>classPt_1_1Forms_1_1Control.html</anchorfile>
-      <anchor>abccc8a0761f6f0907ef85977a7c77197</anchor>
-      <arglist>(const Gfx::SizeF &amp;minSize, const Gfx::SizeF &amp;maxSize)</arglist>
+      <anchor>a1c3473b450f8bf4518413e3891d06acf</anchor>
+      <arglist>(const SizeLimit &amp;limit)</arglist>
     </member>
     <member kind="function" protection="protected" virtualness="virtual">
       <type>virtual void</type>
@@ -53805,8 +53434,15 @@
       <type>Gfx::SizeF</type>
       <name>measure</name>
       <anchorfile>classPt_1_1Forms_1_1Control.html</anchorfile>
-      <anchor>aca083eb02e3c7fe7d0ad23b53a6102ec</anchor>
-      <arglist>(const SizePolicy &amp;policy)</arglist>
+      <anchor>affc8fc3f76531678f5c887d70e5cf3de</anchor>
+      <arglist>(const SizeLimit &amp;parentLimit)</arglist>
+    </member>
+    <member kind="function">
+      <type>Gfx::SizeF</type>
+      <name>layoutSize</name>
+      <anchorfile>classPt_1_1Forms_1_1Control.html</anchorfile>
+      <anchor>a80522927a5c068e91927ff46e4fbf62f</anchor>
+      <arglist>(const Gfx::SizeF &amp;cell) const</arglist>
     </member>
     <member kind="function">
       <type>void</type>
@@ -54131,25 +53767,18 @@
       <arglist>() const</arglist>
     </member>
     <member kind="function">
-      <type>const Gfx::SizeF &amp;</type>
-      <name>minimumSize</name>
+      <type>const SizeLimit &amp;</type>
+      <name>sizeLimit</name>
       <anchorfile>classPt_1_1Forms_1_1Widget.html</anchorfile>
-      <anchor>afc92889c084d4368634b025137a3317b</anchor>
+      <anchor>a7f6ff87af74e75face52649f545d9daf</anchor>
       <arglist>() const</arglist>
     </member>
     <member kind="function">
       <type>void</type>
-      <name>setMinimumSize</name>
+      <name>setSizeLimit</name>
       <anchorfile>classPt_1_1Forms_1_1Widget.html</anchorfile>
-      <anchor>ae299e2ebb8df4730701d06dfd76ae781</anchor>
-      <arglist>(const Gfx::SizeF &amp;s)</arglist>
-    </member>
-    <member kind="function">
-      <type>void</type>
-      <name>setMinimumSize</name>
-      <anchorfile>classPt_1_1Forms_1_1Widget.html</anchorfile>
-      <anchor>aa60298edf2e661348c75c298ede87d12</anchor>
-      <arglist>(double w, double h)</arglist>
+      <anchor>ac3601a5a96c365ad142ae6a8b626664a</anchor>
+      <arglist>(const SizeLimit &amp;limit)</arglist>
     </member>
     <member kind="function">
       <type>void</type>
@@ -54160,38 +53789,17 @@
     </member>
     <member kind="function">
       <type>void</type>
-      <name>setMinimumHeight</name>
-      <anchorfile>classPt_1_1Forms_1_1Widget.html</anchorfile>
-      <anchor>a310623fc286b6178b8690191bea4d0db</anchor>
-      <arglist>(double h)</arglist>
-    </member>
-    <member kind="function">
-      <type>const Gfx::SizeF &amp;</type>
-      <name>maximumSize</name>
-      <anchorfile>classPt_1_1Forms_1_1Widget.html</anchorfile>
-      <anchor>a4e7e6ae539f627c257d9d6a9fa3027fc</anchor>
-      <arglist>() const</arglist>
-    </member>
-    <member kind="function">
-      <type>void</type>
-      <name>setMaximumSize</name>
-      <anchorfile>classPt_1_1Forms_1_1Widget.html</anchorfile>
-      <anchor>ae076cafd0e51261a07900cabd69e15ba</anchor>
-      <arglist>(const Gfx::SizeF &amp;s)</arglist>
-    </member>
-    <member kind="function">
-      <type>void</type>
-      <name>setMaximumSize</name>
-      <anchorfile>classPt_1_1Forms_1_1Widget.html</anchorfile>
-      <anchor>ad49704c5914c29e87b258ddd1e59b1be</anchor>
-      <arglist>(double w, double h)</arglist>
-    </member>
-    <member kind="function">
-      <type>void</type>
       <name>setMaximumWidth</name>
       <anchorfile>classPt_1_1Forms_1_1Widget.html</anchorfile>
       <anchor>aa822cf1f3deede53e1546d13c38d2ae0</anchor>
       <arglist>(double w)</arglist>
+    </member>
+    <member kind="function">
+      <type>void</type>
+      <name>setMinimumHeight</name>
+      <anchorfile>classPt_1_1Forms_1_1Widget.html</anchorfile>
+      <anchor>a310623fc286b6178b8690191bea4d0db</anchor>
+      <arglist>(double h)</arglist>
     </member>
     <member kind="function">
       <type>void</type>
@@ -54288,8 +53896,8 @@
       <type>virtual Pt::Gfx::SizeF</type>
       <name>onMeasure</name>
       <anchorfile>classPt_1_1Forms_1_1MenuBarItem.html</anchorfile>
-      <anchor>aa999890482d7772729416cca61297294</anchor>
-      <arglist>(const Pt::Forms::SizePolicy &amp;policy)</arglist>
+      <anchor>a1d875c4d22593400dc37418f367c1931</anchor>
+      <arglist>(const Pt::Forms::SizeLimit &amp;limit)</arglist>
     </member>
     <member kind="function" protection="protected" virtualness="virtual">
       <type>virtual void</type>
@@ -54407,8 +54015,8 @@
       <type>virtual void</type>
       <name>onSetSizeLimits</name>
       <anchorfile>classPt_1_1Forms_1_1Control.html</anchorfile>
-      <anchor>abccc8a0761f6f0907ef85977a7c77197</anchor>
-      <arglist>(const Gfx::SizeF &amp;minSize, const Gfx::SizeF &amp;maxSize)</arglist>
+      <anchor>a1c3473b450f8bf4518413e3891d06acf</anchor>
+      <arglist>(const SizeLimit &amp;limit)</arglist>
     </member>
     <member kind="function" protection="protected" virtualness="virtual">
       <type>virtual void</type>
@@ -55341,8 +54949,15 @@
       <type>Gfx::SizeF</type>
       <name>measure</name>
       <anchorfile>classPt_1_1Forms_1_1Control.html</anchorfile>
-      <anchor>aca083eb02e3c7fe7d0ad23b53a6102ec</anchor>
-      <arglist>(const SizePolicy &amp;policy)</arglist>
+      <anchor>affc8fc3f76531678f5c887d70e5cf3de</anchor>
+      <arglist>(const SizeLimit &amp;parentLimit)</arglist>
+    </member>
+    <member kind="function">
+      <type>Gfx::SizeF</type>
+      <name>layoutSize</name>
+      <anchorfile>classPt_1_1Forms_1_1Control.html</anchorfile>
+      <anchor>a80522927a5c068e91927ff46e4fbf62f</anchor>
+      <arglist>(const Gfx::SizeF &amp;cell) const</arglist>
     </member>
     <member kind="function">
       <type>void</type>
@@ -55667,25 +55282,18 @@
       <arglist>() const</arglist>
     </member>
     <member kind="function">
-      <type>const Gfx::SizeF &amp;</type>
-      <name>minimumSize</name>
+      <type>const SizeLimit &amp;</type>
+      <name>sizeLimit</name>
       <anchorfile>classPt_1_1Forms_1_1Widget.html</anchorfile>
-      <anchor>afc92889c084d4368634b025137a3317b</anchor>
+      <anchor>a7f6ff87af74e75face52649f545d9daf</anchor>
       <arglist>() const</arglist>
     </member>
     <member kind="function">
       <type>void</type>
-      <name>setMinimumSize</name>
+      <name>setSizeLimit</name>
       <anchorfile>classPt_1_1Forms_1_1Widget.html</anchorfile>
-      <anchor>ae299e2ebb8df4730701d06dfd76ae781</anchor>
-      <arglist>(const Gfx::SizeF &amp;s)</arglist>
-    </member>
-    <member kind="function">
-      <type>void</type>
-      <name>setMinimumSize</name>
-      <anchorfile>classPt_1_1Forms_1_1Widget.html</anchorfile>
-      <anchor>aa60298edf2e661348c75c298ede87d12</anchor>
-      <arglist>(double w, double h)</arglist>
+      <anchor>ac3601a5a96c365ad142ae6a8b626664a</anchor>
+      <arglist>(const SizeLimit &amp;limit)</arglist>
     </member>
     <member kind="function">
       <type>void</type>
@@ -55696,38 +55304,17 @@
     </member>
     <member kind="function">
       <type>void</type>
-      <name>setMinimumHeight</name>
-      <anchorfile>classPt_1_1Forms_1_1Widget.html</anchorfile>
-      <anchor>a310623fc286b6178b8690191bea4d0db</anchor>
-      <arglist>(double h)</arglist>
-    </member>
-    <member kind="function">
-      <type>const Gfx::SizeF &amp;</type>
-      <name>maximumSize</name>
-      <anchorfile>classPt_1_1Forms_1_1Widget.html</anchorfile>
-      <anchor>a4e7e6ae539f627c257d9d6a9fa3027fc</anchor>
-      <arglist>() const</arglist>
-    </member>
-    <member kind="function">
-      <type>void</type>
-      <name>setMaximumSize</name>
-      <anchorfile>classPt_1_1Forms_1_1Widget.html</anchorfile>
-      <anchor>ae076cafd0e51261a07900cabd69e15ba</anchor>
-      <arglist>(const Gfx::SizeF &amp;s)</arglist>
-    </member>
-    <member kind="function">
-      <type>void</type>
-      <name>setMaximumSize</name>
-      <anchorfile>classPt_1_1Forms_1_1Widget.html</anchorfile>
-      <anchor>ad49704c5914c29e87b258ddd1e59b1be</anchor>
-      <arglist>(double w, double h)</arglist>
-    </member>
-    <member kind="function">
-      <type>void</type>
       <name>setMaximumWidth</name>
       <anchorfile>classPt_1_1Forms_1_1Widget.html</anchorfile>
       <anchor>aa822cf1f3deede53e1546d13c38d2ae0</anchor>
       <arglist>(double w)</arglist>
+    </member>
+    <member kind="function">
+      <type>void</type>
+      <name>setMinimumHeight</name>
+      <anchorfile>classPt_1_1Forms_1_1Widget.html</anchorfile>
+      <anchor>a310623fc286b6178b8690191bea4d0db</anchor>
+      <arglist>(double h)</arglist>
     </member>
     <member kind="function">
       <type>void</type>
@@ -55838,8 +55425,8 @@
       <type>virtual Pt::Gfx::SizeF</type>
       <name>onMeasure</name>
       <anchorfile>classPt_1_1Forms_1_1MenuItemBase.html</anchorfile>
-      <anchor>aa999890482d7772729416cca61297294</anchor>
-      <arglist>(const Pt::Forms::SizePolicy &amp;policy)</arglist>
+      <anchor>a1d875c4d22593400dc37418f367c1931</anchor>
+      <arglist>(const Pt::Forms::SizeLimit &amp;limit)</arglist>
     </member>
     <member kind="function" protection="protected" virtualness="virtual">
       <type>virtual void</type>
@@ -55922,8 +55509,8 @@
       <type>virtual void</type>
       <name>onSetSizeLimits</name>
       <anchorfile>classPt_1_1Forms_1_1Control.html</anchorfile>
-      <anchor>abccc8a0761f6f0907ef85977a7c77197</anchor>
-      <arglist>(const Gfx::SizeF &amp;minSize, const Gfx::SizeF &amp;maxSize)</arglist>
+      <anchor>a1c3473b450f8bf4518413e3891d06acf</anchor>
+      <arglist>(const SizeLimit &amp;limit)</arglist>
     </member>
     <member kind="function" protection="protected" virtualness="virtual">
       <type>virtual void</type>
@@ -56803,8 +56390,15 @@
       <type>Gfx::SizeF</type>
       <name>measure</name>
       <anchorfile>classPt_1_1Forms_1_1Control.html</anchorfile>
-      <anchor>aca083eb02e3c7fe7d0ad23b53a6102ec</anchor>
-      <arglist>(const SizePolicy &amp;policy)</arglist>
+      <anchor>affc8fc3f76531678f5c887d70e5cf3de</anchor>
+      <arglist>(const SizeLimit &amp;parentLimit)</arglist>
+    </member>
+    <member kind="function">
+      <type>Gfx::SizeF</type>
+      <name>layoutSize</name>
+      <anchorfile>classPt_1_1Forms_1_1Control.html</anchorfile>
+      <anchor>a80522927a5c068e91927ff46e4fbf62f</anchor>
+      <arglist>(const Gfx::SizeF &amp;cell) const</arglist>
     </member>
     <member kind="function">
       <type>void</type>
@@ -57129,25 +56723,18 @@
       <arglist>() const</arglist>
     </member>
     <member kind="function">
-      <type>const Gfx::SizeF &amp;</type>
-      <name>minimumSize</name>
+      <type>const SizeLimit &amp;</type>
+      <name>sizeLimit</name>
       <anchorfile>classPt_1_1Forms_1_1Widget.html</anchorfile>
-      <anchor>afc92889c084d4368634b025137a3317b</anchor>
+      <anchor>a7f6ff87af74e75face52649f545d9daf</anchor>
       <arglist>() const</arglist>
     </member>
     <member kind="function">
       <type>void</type>
-      <name>setMinimumSize</name>
+      <name>setSizeLimit</name>
       <anchorfile>classPt_1_1Forms_1_1Widget.html</anchorfile>
-      <anchor>ae299e2ebb8df4730701d06dfd76ae781</anchor>
-      <arglist>(const Gfx::SizeF &amp;s)</arglist>
-    </member>
-    <member kind="function">
-      <type>void</type>
-      <name>setMinimumSize</name>
-      <anchorfile>classPt_1_1Forms_1_1Widget.html</anchorfile>
-      <anchor>aa60298edf2e661348c75c298ede87d12</anchor>
-      <arglist>(double w, double h)</arglist>
+      <anchor>ac3601a5a96c365ad142ae6a8b626664a</anchor>
+      <arglist>(const SizeLimit &amp;limit)</arglist>
     </member>
     <member kind="function">
       <type>void</type>
@@ -57158,38 +56745,17 @@
     </member>
     <member kind="function">
       <type>void</type>
-      <name>setMinimumHeight</name>
-      <anchorfile>classPt_1_1Forms_1_1Widget.html</anchorfile>
-      <anchor>a310623fc286b6178b8690191bea4d0db</anchor>
-      <arglist>(double h)</arglist>
-    </member>
-    <member kind="function">
-      <type>const Gfx::SizeF &amp;</type>
-      <name>maximumSize</name>
-      <anchorfile>classPt_1_1Forms_1_1Widget.html</anchorfile>
-      <anchor>a4e7e6ae539f627c257d9d6a9fa3027fc</anchor>
-      <arglist>() const</arglist>
-    </member>
-    <member kind="function">
-      <type>void</type>
-      <name>setMaximumSize</name>
-      <anchorfile>classPt_1_1Forms_1_1Widget.html</anchorfile>
-      <anchor>ae076cafd0e51261a07900cabd69e15ba</anchor>
-      <arglist>(const Gfx::SizeF &amp;s)</arglist>
-    </member>
-    <member kind="function">
-      <type>void</type>
-      <name>setMaximumSize</name>
-      <anchorfile>classPt_1_1Forms_1_1Widget.html</anchorfile>
-      <anchor>ad49704c5914c29e87b258ddd1e59b1be</anchor>
-      <arglist>(double w, double h)</arglist>
-    </member>
-    <member kind="function">
-      <type>void</type>
       <name>setMaximumWidth</name>
       <anchorfile>classPt_1_1Forms_1_1Widget.html</anchorfile>
       <anchor>aa822cf1f3deede53e1546d13c38d2ae0</anchor>
       <arglist>(double w)</arglist>
+    </member>
+    <member kind="function">
+      <type>void</type>
+      <name>setMinimumHeight</name>
+      <anchorfile>classPt_1_1Forms_1_1Widget.html</anchorfile>
+      <anchor>a310623fc286b6178b8690191bea4d0db</anchor>
+      <arglist>(double h)</arglist>
     </member>
     <member kind="function">
       <type>void</type>
@@ -57300,8 +56866,8 @@
       <type>virtual Pt::Gfx::SizeF</type>
       <name>onMeasure</name>
       <anchorfile>classPt_1_1Forms_1_1MenuItemBase.html</anchorfile>
-      <anchor>aa999890482d7772729416cca61297294</anchor>
-      <arglist>(const Pt::Forms::SizePolicy &amp;policy)</arglist>
+      <anchor>a1d875c4d22593400dc37418f367c1931</anchor>
+      <arglist>(const Pt::Forms::SizeLimit &amp;limit)</arglist>
     </member>
     <member kind="function" protection="protected" virtualness="virtual">
       <type>virtual void</type>
@@ -57384,8 +56950,8 @@
       <type>virtual void</type>
       <name>onSetSizeLimits</name>
       <anchorfile>classPt_1_1Forms_1_1Control.html</anchorfile>
-      <anchor>abccc8a0761f6f0907ef85977a7c77197</anchor>
-      <arglist>(const Gfx::SizeF &amp;minSize, const Gfx::SizeF &amp;maxSize)</arglist>
+      <anchor>a1c3473b450f8bf4518413e3891d06acf</anchor>
+      <arglist>(const SizeLimit &amp;limit)</arglist>
     </member>
     <member kind="function" protection="protected" virtualness="virtual">
       <type>virtual void</type>
@@ -58321,8 +57887,15 @@
       <type>Gfx::SizeF</type>
       <name>measure</name>
       <anchorfile>classPt_1_1Forms_1_1Control.html</anchorfile>
-      <anchor>aca083eb02e3c7fe7d0ad23b53a6102ec</anchor>
-      <arglist>(const SizePolicy &amp;policy)</arglist>
+      <anchor>affc8fc3f76531678f5c887d70e5cf3de</anchor>
+      <arglist>(const SizeLimit &amp;parentLimit)</arglist>
+    </member>
+    <member kind="function">
+      <type>Gfx::SizeF</type>
+      <name>layoutSize</name>
+      <anchorfile>classPt_1_1Forms_1_1Control.html</anchorfile>
+      <anchor>a80522927a5c068e91927ff46e4fbf62f</anchor>
+      <arglist>(const Gfx::SizeF &amp;cell) const</arglist>
     </member>
     <member kind="function">
       <type>void</type>
@@ -58647,25 +58220,18 @@
       <arglist>() const</arglist>
     </member>
     <member kind="function">
-      <type>const Gfx::SizeF &amp;</type>
-      <name>minimumSize</name>
+      <type>const SizeLimit &amp;</type>
+      <name>sizeLimit</name>
       <anchorfile>classPt_1_1Forms_1_1Widget.html</anchorfile>
-      <anchor>afc92889c084d4368634b025137a3317b</anchor>
+      <anchor>a7f6ff87af74e75face52649f545d9daf</anchor>
       <arglist>() const</arglist>
     </member>
     <member kind="function">
       <type>void</type>
-      <name>setMinimumSize</name>
+      <name>setSizeLimit</name>
       <anchorfile>classPt_1_1Forms_1_1Widget.html</anchorfile>
-      <anchor>ae299e2ebb8df4730701d06dfd76ae781</anchor>
-      <arglist>(const Gfx::SizeF &amp;s)</arglist>
-    </member>
-    <member kind="function">
-      <type>void</type>
-      <name>setMinimumSize</name>
-      <anchorfile>classPt_1_1Forms_1_1Widget.html</anchorfile>
-      <anchor>aa60298edf2e661348c75c298ede87d12</anchor>
-      <arglist>(double w, double h)</arglist>
+      <anchor>ac3601a5a96c365ad142ae6a8b626664a</anchor>
+      <arglist>(const SizeLimit &amp;limit)</arglist>
     </member>
     <member kind="function">
       <type>void</type>
@@ -58676,38 +58242,17 @@
     </member>
     <member kind="function">
       <type>void</type>
-      <name>setMinimumHeight</name>
-      <anchorfile>classPt_1_1Forms_1_1Widget.html</anchorfile>
-      <anchor>a310623fc286b6178b8690191bea4d0db</anchor>
-      <arglist>(double h)</arglist>
-    </member>
-    <member kind="function">
-      <type>const Gfx::SizeF &amp;</type>
-      <name>maximumSize</name>
-      <anchorfile>classPt_1_1Forms_1_1Widget.html</anchorfile>
-      <anchor>a4e7e6ae539f627c257d9d6a9fa3027fc</anchor>
-      <arglist>() const</arglist>
-    </member>
-    <member kind="function">
-      <type>void</type>
-      <name>setMaximumSize</name>
-      <anchorfile>classPt_1_1Forms_1_1Widget.html</anchorfile>
-      <anchor>ae076cafd0e51261a07900cabd69e15ba</anchor>
-      <arglist>(const Gfx::SizeF &amp;s)</arglist>
-    </member>
-    <member kind="function">
-      <type>void</type>
-      <name>setMaximumSize</name>
-      <anchorfile>classPt_1_1Forms_1_1Widget.html</anchorfile>
-      <anchor>ad49704c5914c29e87b258ddd1e59b1be</anchor>
-      <arglist>(double w, double h)</arglist>
-    </member>
-    <member kind="function">
-      <type>void</type>
       <name>setMaximumWidth</name>
       <anchorfile>classPt_1_1Forms_1_1Widget.html</anchorfile>
       <anchor>aa822cf1f3deede53e1546d13c38d2ae0</anchor>
       <arglist>(double w)</arglist>
+    </member>
+    <member kind="function">
+      <type>void</type>
+      <name>setMinimumHeight</name>
+      <anchorfile>classPt_1_1Forms_1_1Widget.html</anchorfile>
+      <anchor>a310623fc286b6178b8690191bea4d0db</anchor>
+      <arglist>(double h)</arglist>
     </member>
     <member kind="function">
       <type>void</type>
@@ -58839,8 +58384,8 @@
       <type>virtual Pt::Gfx::SizeF</type>
       <name>onMeasure</name>
       <anchorfile>classPt_1_1Forms_1_1MenuItemBase.html</anchorfile>
-      <anchor>aa999890482d7772729416cca61297294</anchor>
-      <arglist>(const Pt::Forms::SizePolicy &amp;policy)</arglist>
+      <anchor>a1d875c4d22593400dc37418f367c1931</anchor>
+      <arglist>(const Pt::Forms::SizeLimit &amp;limit)</arglist>
     </member>
     <member kind="function" protection="protected" virtualness="virtual">
       <type>virtual void</type>
@@ -58923,8 +58468,8 @@
       <type>virtual void</type>
       <name>onSetSizeLimits</name>
       <anchorfile>classPt_1_1Forms_1_1Control.html</anchorfile>
-      <anchor>abccc8a0761f6f0907ef85977a7c77197</anchor>
-      <arglist>(const Gfx::SizeF &amp;minSize, const Gfx::SizeF &amp;maxSize)</arglist>
+      <anchor>a1c3473b450f8bf4518413e3891d06acf</anchor>
+      <arglist>(const SizeLimit &amp;limit)</arglist>
     </member>
     <member kind="function" protection="protected" virtualness="virtual">
       <type>virtual void</type>
@@ -59839,8 +59384,15 @@
       <type>Gfx::SizeF</type>
       <name>measure</name>
       <anchorfile>classPt_1_1Forms_1_1Control.html</anchorfile>
-      <anchor>aca083eb02e3c7fe7d0ad23b53a6102ec</anchor>
-      <arglist>(const SizePolicy &amp;policy)</arglist>
+      <anchor>affc8fc3f76531678f5c887d70e5cf3de</anchor>
+      <arglist>(const SizeLimit &amp;parentLimit)</arglist>
+    </member>
+    <member kind="function">
+      <type>Gfx::SizeF</type>
+      <name>layoutSize</name>
+      <anchorfile>classPt_1_1Forms_1_1Control.html</anchorfile>
+      <anchor>a80522927a5c068e91927ff46e4fbf62f</anchor>
+      <arglist>(const Gfx::SizeF &amp;cell) const</arglist>
     </member>
     <member kind="function">
       <type>void</type>
@@ -60165,25 +59717,18 @@
       <arglist>() const</arglist>
     </member>
     <member kind="function">
-      <type>const Gfx::SizeF &amp;</type>
-      <name>minimumSize</name>
+      <type>const SizeLimit &amp;</type>
+      <name>sizeLimit</name>
       <anchorfile>classPt_1_1Forms_1_1Widget.html</anchorfile>
-      <anchor>afc92889c084d4368634b025137a3317b</anchor>
+      <anchor>a7f6ff87af74e75face52649f545d9daf</anchor>
       <arglist>() const</arglist>
     </member>
     <member kind="function">
       <type>void</type>
-      <name>setMinimumSize</name>
+      <name>setSizeLimit</name>
       <anchorfile>classPt_1_1Forms_1_1Widget.html</anchorfile>
-      <anchor>ae299e2ebb8df4730701d06dfd76ae781</anchor>
-      <arglist>(const Gfx::SizeF &amp;s)</arglist>
-    </member>
-    <member kind="function">
-      <type>void</type>
-      <name>setMinimumSize</name>
-      <anchorfile>classPt_1_1Forms_1_1Widget.html</anchorfile>
-      <anchor>aa60298edf2e661348c75c298ede87d12</anchor>
-      <arglist>(double w, double h)</arglist>
+      <anchor>ac3601a5a96c365ad142ae6a8b626664a</anchor>
+      <arglist>(const SizeLimit &amp;limit)</arglist>
     </member>
     <member kind="function">
       <type>void</type>
@@ -60194,38 +59739,17 @@
     </member>
     <member kind="function">
       <type>void</type>
-      <name>setMinimumHeight</name>
-      <anchorfile>classPt_1_1Forms_1_1Widget.html</anchorfile>
-      <anchor>a310623fc286b6178b8690191bea4d0db</anchor>
-      <arglist>(double h)</arglist>
-    </member>
-    <member kind="function">
-      <type>const Gfx::SizeF &amp;</type>
-      <name>maximumSize</name>
-      <anchorfile>classPt_1_1Forms_1_1Widget.html</anchorfile>
-      <anchor>a4e7e6ae539f627c257d9d6a9fa3027fc</anchor>
-      <arglist>() const</arglist>
-    </member>
-    <member kind="function">
-      <type>void</type>
-      <name>setMaximumSize</name>
-      <anchorfile>classPt_1_1Forms_1_1Widget.html</anchorfile>
-      <anchor>ae076cafd0e51261a07900cabd69e15ba</anchor>
-      <arglist>(const Gfx::SizeF &amp;s)</arglist>
-    </member>
-    <member kind="function">
-      <type>void</type>
-      <name>setMaximumSize</name>
-      <anchorfile>classPt_1_1Forms_1_1Widget.html</anchorfile>
-      <anchor>ad49704c5914c29e87b258ddd1e59b1be</anchor>
-      <arglist>(double w, double h)</arglist>
-    </member>
-    <member kind="function">
-      <type>void</type>
       <name>setMaximumWidth</name>
       <anchorfile>classPt_1_1Forms_1_1Widget.html</anchorfile>
       <anchor>aa822cf1f3deede53e1546d13c38d2ae0</anchor>
       <arglist>(double w)</arglist>
+    </member>
+    <member kind="function">
+      <type>void</type>
+      <name>setMinimumHeight</name>
+      <anchorfile>classPt_1_1Forms_1_1Widget.html</anchorfile>
+      <anchor>a310623fc286b6178b8690191bea4d0db</anchor>
+      <arglist>(double h)</arglist>
     </member>
     <member kind="function">
       <type>void</type>
@@ -60364,8 +59888,8 @@
       <type>virtual Pt::Gfx::SizeF</type>
       <name>onMeasure</name>
       <anchorfile>classPt_1_1Forms_1_1MenuItemBase.html</anchorfile>
-      <anchor>aa999890482d7772729416cca61297294</anchor>
-      <arglist>(const Pt::Forms::SizePolicy &amp;policy)</arglist>
+      <anchor>a1d875c4d22593400dc37418f367c1931</anchor>
+      <arglist>(const Pt::Forms::SizeLimit &amp;limit)</arglist>
     </member>
     <member kind="function" protection="protected" virtualness="virtual">
       <type>virtual bool</type>
@@ -60441,8 +59965,8 @@
       <type>virtual void</type>
       <name>onSetSizeLimits</name>
       <anchorfile>classPt_1_1Forms_1_1Control.html</anchorfile>
-      <anchor>abccc8a0761f6f0907ef85977a7c77197</anchor>
-      <arglist>(const Gfx::SizeF &amp;minSize, const Gfx::SizeF &amp;maxSize)</arglist>
+      <anchor>a1c3473b450f8bf4518413e3891d06acf</anchor>
+      <arglist>(const SizeLimit &amp;limit)</arglist>
     </member>
     <member kind="function" protection="protected" virtualness="virtual">
       <type>virtual void</type>
@@ -64940,8 +64464,15 @@
       <type>Gfx::SizeF</type>
       <name>measure</name>
       <anchorfile>classPt_1_1Forms_1_1Control.html</anchorfile>
-      <anchor>aca083eb02e3c7fe7d0ad23b53a6102ec</anchor>
-      <arglist>(const SizePolicy &amp;policy)</arglist>
+      <anchor>affc8fc3f76531678f5c887d70e5cf3de</anchor>
+      <arglist>(const SizeLimit &amp;parentLimit)</arglist>
+    </member>
+    <member kind="function">
+      <type>Gfx::SizeF</type>
+      <name>layoutSize</name>
+      <anchorfile>classPt_1_1Forms_1_1Control.html</anchorfile>
+      <anchor>a80522927a5c068e91927ff46e4fbf62f</anchor>
+      <arglist>(const Gfx::SizeF &amp;cell) const</arglist>
     </member>
     <member kind="function">
       <type>void</type>
@@ -65266,25 +64797,18 @@
       <arglist>() const</arglist>
     </member>
     <member kind="function">
-      <type>const Gfx::SizeF &amp;</type>
-      <name>minimumSize</name>
+      <type>const SizeLimit &amp;</type>
+      <name>sizeLimit</name>
       <anchorfile>classPt_1_1Forms_1_1Widget.html</anchorfile>
-      <anchor>afc92889c084d4368634b025137a3317b</anchor>
+      <anchor>a7f6ff87af74e75face52649f545d9daf</anchor>
       <arglist>() const</arglist>
     </member>
     <member kind="function">
       <type>void</type>
-      <name>setMinimumSize</name>
+      <name>setSizeLimit</name>
       <anchorfile>classPt_1_1Forms_1_1Widget.html</anchorfile>
-      <anchor>ae299e2ebb8df4730701d06dfd76ae781</anchor>
-      <arglist>(const Gfx::SizeF &amp;s)</arglist>
-    </member>
-    <member kind="function">
-      <type>void</type>
-      <name>setMinimumSize</name>
-      <anchorfile>classPt_1_1Forms_1_1Widget.html</anchorfile>
-      <anchor>aa60298edf2e661348c75c298ede87d12</anchor>
-      <arglist>(double w, double h)</arglist>
+      <anchor>ac3601a5a96c365ad142ae6a8b626664a</anchor>
+      <arglist>(const SizeLimit &amp;limit)</arglist>
     </member>
     <member kind="function">
       <type>void</type>
@@ -65295,38 +64819,17 @@
     </member>
     <member kind="function">
       <type>void</type>
-      <name>setMinimumHeight</name>
-      <anchorfile>classPt_1_1Forms_1_1Widget.html</anchorfile>
-      <anchor>a310623fc286b6178b8690191bea4d0db</anchor>
-      <arglist>(double h)</arglist>
-    </member>
-    <member kind="function">
-      <type>const Gfx::SizeF &amp;</type>
-      <name>maximumSize</name>
-      <anchorfile>classPt_1_1Forms_1_1Widget.html</anchorfile>
-      <anchor>a4e7e6ae539f627c257d9d6a9fa3027fc</anchor>
-      <arglist>() const</arglist>
-    </member>
-    <member kind="function">
-      <type>void</type>
-      <name>setMaximumSize</name>
-      <anchorfile>classPt_1_1Forms_1_1Widget.html</anchorfile>
-      <anchor>ae076cafd0e51261a07900cabd69e15ba</anchor>
-      <arglist>(const Gfx::SizeF &amp;s)</arglist>
-    </member>
-    <member kind="function">
-      <type>void</type>
-      <name>setMaximumSize</name>
-      <anchorfile>classPt_1_1Forms_1_1Widget.html</anchorfile>
-      <anchor>ad49704c5914c29e87b258ddd1e59b1be</anchor>
-      <arglist>(double w, double h)</arglist>
-    </member>
-    <member kind="function">
-      <type>void</type>
       <name>setMaximumWidth</name>
       <anchorfile>classPt_1_1Forms_1_1Widget.html</anchorfile>
       <anchor>aa822cf1f3deede53e1546d13c38d2ae0</anchor>
       <arglist>(double w)</arglist>
+    </member>
+    <member kind="function">
+      <type>void</type>
+      <name>setMinimumHeight</name>
+      <anchorfile>classPt_1_1Forms_1_1Widget.html</anchorfile>
+      <anchor>a310623fc286b6178b8690191bea4d0db</anchor>
+      <arglist>(double h)</arglist>
     </member>
     <member kind="function">
       <type>void</type>
@@ -65451,8 +64954,8 @@
       <type>virtual Gfx::SizeF</type>
       <name>onMeasure</name>
       <anchorfile>classPt_1_1Forms_1_1Panel.html</anchorfile>
-      <anchor>a912210d8dfc33e555b12402ee47ac406</anchor>
-      <arglist>(const SizePolicy &amp;policy)</arglist>
+      <anchor>af3b6dc8cc270069858a7a359882c8abe</anchor>
+      <arglist>(const SizeLimit &amp;limit)</arglist>
     </member>
     <member kind="function" protection="protected" virtualness="virtual">
       <type>virtual void</type>
@@ -65528,8 +65031,8 @@
       <type>virtual void</type>
       <name>onSetSizeLimits</name>
       <anchorfile>classPt_1_1Forms_1_1Control.html</anchorfile>
-      <anchor>abccc8a0761f6f0907ef85977a7c77197</anchor>
-      <arglist>(const Gfx::SizeF &amp;minSize, const Gfx::SizeF &amp;maxSize)</arglist>
+      <anchor>a1c3473b450f8bf4518413e3891d06acf</anchor>
+      <arglist>(const SizeLimit &amp;limit)</arglist>
     </member>
     <member kind="function" protection="protected" virtualness="virtual">
       <type>virtual void</type>
@@ -68184,8 +67687,8 @@
       <type>void</type>
       <name>autoSize</name>
       <anchorfile>classPt_1_1Forms_1_1Window.html</anchorfile>
-      <anchor>a2c5c7560e7016d6cd6a389f0adf185ab</anchor>
-      <arglist>(const SizePolicy &amp;policy)</arglist>
+      <anchor>a59b78238a29612074f62b61cf0e760c6</anchor>
+      <arglist>(const SizeLimit &amp;limit)</arglist>
     </member>
     <member kind="function">
       <type>void</type>
@@ -68338,8 +67841,8 @@
       <type>Gfx::SizeF</type>
       <name>measure</name>
       <anchorfile>classPt_1_1Forms_1_1Form.html</anchorfile>
-      <anchor>aca083eb02e3c7fe7d0ad23b53a6102ec</anchor>
-      <arglist>(const SizePolicy &amp;policy)</arglist>
+      <anchor>aaed452a86189b9b27da1247a19fce067</anchor>
+      <arglist>(const SizeLimit &amp;limit)</arglist>
     </member>
     <member kind="function">
       <type>void</type>
@@ -68629,25 +68132,18 @@
       <arglist>() const</arglist>
     </member>
     <member kind="function">
-      <type>const Gfx::SizeF &amp;</type>
-      <name>minimumSize</name>
+      <type>const SizeLimit &amp;</type>
+      <name>sizeLimit</name>
       <anchorfile>classPt_1_1Forms_1_1Widget.html</anchorfile>
-      <anchor>afc92889c084d4368634b025137a3317b</anchor>
+      <anchor>a7f6ff87af74e75face52649f545d9daf</anchor>
       <arglist>() const</arglist>
     </member>
     <member kind="function">
       <type>void</type>
-      <name>setMinimumSize</name>
+      <name>setSizeLimit</name>
       <anchorfile>classPt_1_1Forms_1_1Widget.html</anchorfile>
-      <anchor>ae299e2ebb8df4730701d06dfd76ae781</anchor>
-      <arglist>(const Gfx::SizeF &amp;s)</arglist>
-    </member>
-    <member kind="function">
-      <type>void</type>
-      <name>setMinimumSize</name>
-      <anchorfile>classPt_1_1Forms_1_1Widget.html</anchorfile>
-      <anchor>aa60298edf2e661348c75c298ede87d12</anchor>
-      <arglist>(double w, double h)</arglist>
+      <anchor>ac3601a5a96c365ad142ae6a8b626664a</anchor>
+      <arglist>(const SizeLimit &amp;limit)</arglist>
     </member>
     <member kind="function">
       <type>void</type>
@@ -68658,38 +68154,17 @@
     </member>
     <member kind="function">
       <type>void</type>
-      <name>setMinimumHeight</name>
-      <anchorfile>classPt_1_1Forms_1_1Widget.html</anchorfile>
-      <anchor>a310623fc286b6178b8690191bea4d0db</anchor>
-      <arglist>(double h)</arglist>
-    </member>
-    <member kind="function">
-      <type>const Gfx::SizeF &amp;</type>
-      <name>maximumSize</name>
-      <anchorfile>classPt_1_1Forms_1_1Widget.html</anchorfile>
-      <anchor>a4e7e6ae539f627c257d9d6a9fa3027fc</anchor>
-      <arglist>() const</arglist>
-    </member>
-    <member kind="function">
-      <type>void</type>
-      <name>setMaximumSize</name>
-      <anchorfile>classPt_1_1Forms_1_1Widget.html</anchorfile>
-      <anchor>ae076cafd0e51261a07900cabd69e15ba</anchor>
-      <arglist>(const Gfx::SizeF &amp;s)</arglist>
-    </member>
-    <member kind="function">
-      <type>void</type>
-      <name>setMaximumSize</name>
-      <anchorfile>classPt_1_1Forms_1_1Widget.html</anchorfile>
-      <anchor>ad49704c5914c29e87b258ddd1e59b1be</anchor>
-      <arglist>(double w, double h)</arglist>
-    </member>
-    <member kind="function">
-      <type>void</type>
       <name>setMaximumWidth</name>
       <anchorfile>classPt_1_1Forms_1_1Widget.html</anchorfile>
       <anchor>aa822cf1f3deede53e1546d13c38d2ae0</anchor>
       <arglist>(double w)</arglist>
+    </member>
+    <member kind="function">
+      <type>void</type>
+      <name>setMinimumHeight</name>
+      <anchorfile>classPt_1_1Forms_1_1Widget.html</anchorfile>
+      <anchor>a310623fc286b6178b8690191bea4d0db</anchor>
+      <arglist>(double h)</arglist>
     </member>
     <member kind="function">
       <type>void</type>
@@ -68842,8 +68317,8 @@
       <type>virtual Gfx::SizeF</type>
       <name>onMeasure</name>
       <anchorfile>classPt_1_1Forms_1_1Window.html</anchorfile>
-      <anchor>a912210d8dfc33e555b12402ee47ac406</anchor>
-      <arglist>(const SizePolicy &amp;policy)</arglist>
+      <anchor>af3b6dc8cc270069858a7a359882c8abe</anchor>
+      <arglist>(const SizeLimit &amp;limit)</arglist>
     </member>
     <member kind="function" protection="protected" virtualness="virtual">
       <type>virtual void</type>
@@ -68940,8 +68415,8 @@
       <type>virtual void</type>
       <name>onSetSizeLimits</name>
       <anchorfile>classPt_1_1Forms_1_1Window.html</anchorfile>
-      <anchor>abccc8a0761f6f0907ef85977a7c77197</anchor>
-      <arglist>(const Gfx::SizeF &amp;minSize, const Gfx::SizeF &amp;maxSize)</arglist>
+      <anchor>a1c3473b450f8bf4518413e3891d06acf</anchor>
+      <arglist>(const SizeLimit &amp;limit)</arglist>
     </member>
     <member kind="function" protection="protected" virtualness="virtual">
       <type>virtual void</type>
@@ -70377,8 +69852,15 @@
       <type>Gfx::SizeF</type>
       <name>measure</name>
       <anchorfile>classPt_1_1Forms_1_1Control.html</anchorfile>
-      <anchor>aca083eb02e3c7fe7d0ad23b53a6102ec</anchor>
-      <arglist>(const SizePolicy &amp;policy)</arglist>
+      <anchor>affc8fc3f76531678f5c887d70e5cf3de</anchor>
+      <arglist>(const SizeLimit &amp;parentLimit)</arglist>
+    </member>
+    <member kind="function">
+      <type>Gfx::SizeF</type>
+      <name>layoutSize</name>
+      <anchorfile>classPt_1_1Forms_1_1Control.html</anchorfile>
+      <anchor>a80522927a5c068e91927ff46e4fbf62f</anchor>
+      <arglist>(const Gfx::SizeF &amp;cell) const</arglist>
     </member>
     <member kind="function">
       <type>void</type>
@@ -70703,25 +70185,18 @@
       <arglist>() const</arglist>
     </member>
     <member kind="function">
-      <type>const Gfx::SizeF &amp;</type>
-      <name>minimumSize</name>
+      <type>const SizeLimit &amp;</type>
+      <name>sizeLimit</name>
       <anchorfile>classPt_1_1Forms_1_1Widget.html</anchorfile>
-      <anchor>afc92889c084d4368634b025137a3317b</anchor>
+      <anchor>a7f6ff87af74e75face52649f545d9daf</anchor>
       <arglist>() const</arglist>
     </member>
     <member kind="function">
       <type>void</type>
-      <name>setMinimumSize</name>
+      <name>setSizeLimit</name>
       <anchorfile>classPt_1_1Forms_1_1Widget.html</anchorfile>
-      <anchor>ae299e2ebb8df4730701d06dfd76ae781</anchor>
-      <arglist>(const Gfx::SizeF &amp;s)</arglist>
-    </member>
-    <member kind="function">
-      <type>void</type>
-      <name>setMinimumSize</name>
-      <anchorfile>classPt_1_1Forms_1_1Widget.html</anchorfile>
-      <anchor>aa60298edf2e661348c75c298ede87d12</anchor>
-      <arglist>(double w, double h)</arglist>
+      <anchor>ac3601a5a96c365ad142ae6a8b626664a</anchor>
+      <arglist>(const SizeLimit &amp;limit)</arglist>
     </member>
     <member kind="function">
       <type>void</type>
@@ -70732,38 +70207,17 @@
     </member>
     <member kind="function">
       <type>void</type>
-      <name>setMinimumHeight</name>
-      <anchorfile>classPt_1_1Forms_1_1Widget.html</anchorfile>
-      <anchor>a310623fc286b6178b8690191bea4d0db</anchor>
-      <arglist>(double h)</arglist>
-    </member>
-    <member kind="function">
-      <type>const Gfx::SizeF &amp;</type>
-      <name>maximumSize</name>
-      <anchorfile>classPt_1_1Forms_1_1Widget.html</anchorfile>
-      <anchor>a4e7e6ae539f627c257d9d6a9fa3027fc</anchor>
-      <arglist>() const</arglist>
-    </member>
-    <member kind="function">
-      <type>void</type>
-      <name>setMaximumSize</name>
-      <anchorfile>classPt_1_1Forms_1_1Widget.html</anchorfile>
-      <anchor>ae076cafd0e51261a07900cabd69e15ba</anchor>
-      <arglist>(const Gfx::SizeF &amp;s)</arglist>
-    </member>
-    <member kind="function">
-      <type>void</type>
-      <name>setMaximumSize</name>
-      <anchorfile>classPt_1_1Forms_1_1Widget.html</anchorfile>
-      <anchor>ad49704c5914c29e87b258ddd1e59b1be</anchor>
-      <arglist>(double w, double h)</arglist>
-    </member>
-    <member kind="function">
-      <type>void</type>
       <name>setMaximumWidth</name>
       <anchorfile>classPt_1_1Forms_1_1Widget.html</anchorfile>
       <anchor>aa822cf1f3deede53e1546d13c38d2ae0</anchor>
       <arglist>(double w)</arglist>
+    </member>
+    <member kind="function">
+      <type>void</type>
+      <name>setMinimumHeight</name>
+      <anchorfile>classPt_1_1Forms_1_1Widget.html</anchorfile>
+      <anchor>a310623fc286b6178b8690191bea4d0db</anchor>
+      <arglist>(double h)</arglist>
     </member>
     <member kind="function">
       <type>void</type>
@@ -70867,8 +70321,8 @@
       <type>virtual Gfx::SizeF</type>
       <name>onMeasure</name>
       <anchorfile>classPt_1_1Forms_1_1ProgressBar.html</anchorfile>
-      <anchor>a912210d8dfc33e555b12402ee47ac406</anchor>
-      <arglist>(const SizePolicy &amp;policy)</arglist>
+      <anchor>af3b6dc8cc270069858a7a359882c8abe</anchor>
+      <arglist>(const SizeLimit &amp;limit)</arglist>
     </member>
     <member kind="function" protection="protected" virtualness="virtual">
       <type>virtual void</type>
@@ -70930,8 +70384,8 @@
       <type>virtual void</type>
       <name>onSetSizeLimits</name>
       <anchorfile>classPt_1_1Forms_1_1Control.html</anchorfile>
-      <anchor>abccc8a0761f6f0907ef85977a7c77197</anchor>
-      <arglist>(const Gfx::SizeF &amp;minSize, const Gfx::SizeF &amp;maxSize)</arglist>
+      <anchor>a1c3473b450f8bf4518413e3891d06acf</anchor>
+      <arglist>(const SizeLimit &amp;limit)</arglist>
     </member>
     <member kind="function" protection="protected" virtualness="virtual">
       <type>virtual void</type>
@@ -72518,8 +71972,15 @@
       <type>Gfx::SizeF</type>
       <name>measure</name>
       <anchorfile>classPt_1_1Forms_1_1Control.html</anchorfile>
-      <anchor>aca083eb02e3c7fe7d0ad23b53a6102ec</anchor>
-      <arglist>(const SizePolicy &amp;policy)</arglist>
+      <anchor>affc8fc3f76531678f5c887d70e5cf3de</anchor>
+      <arglist>(const SizeLimit &amp;parentLimit)</arglist>
+    </member>
+    <member kind="function">
+      <type>Gfx::SizeF</type>
+      <name>layoutSize</name>
+      <anchorfile>classPt_1_1Forms_1_1Control.html</anchorfile>
+      <anchor>a80522927a5c068e91927ff46e4fbf62f</anchor>
+      <arglist>(const Gfx::SizeF &amp;cell) const</arglist>
     </member>
     <member kind="function">
       <type>void</type>
@@ -72844,25 +72305,18 @@
       <arglist>() const</arglist>
     </member>
     <member kind="function">
-      <type>const Gfx::SizeF &amp;</type>
-      <name>minimumSize</name>
+      <type>const SizeLimit &amp;</type>
+      <name>sizeLimit</name>
       <anchorfile>classPt_1_1Forms_1_1Widget.html</anchorfile>
-      <anchor>afc92889c084d4368634b025137a3317b</anchor>
+      <anchor>a7f6ff87af74e75face52649f545d9daf</anchor>
       <arglist>() const</arglist>
     </member>
     <member kind="function">
       <type>void</type>
-      <name>setMinimumSize</name>
+      <name>setSizeLimit</name>
       <anchorfile>classPt_1_1Forms_1_1Widget.html</anchorfile>
-      <anchor>ae299e2ebb8df4730701d06dfd76ae781</anchor>
-      <arglist>(const Gfx::SizeF &amp;s)</arglist>
-    </member>
-    <member kind="function">
-      <type>void</type>
-      <name>setMinimumSize</name>
-      <anchorfile>classPt_1_1Forms_1_1Widget.html</anchorfile>
-      <anchor>aa60298edf2e661348c75c298ede87d12</anchor>
-      <arglist>(double w, double h)</arglist>
+      <anchor>ac3601a5a96c365ad142ae6a8b626664a</anchor>
+      <arglist>(const SizeLimit &amp;limit)</arglist>
     </member>
     <member kind="function">
       <type>void</type>
@@ -72873,38 +72327,17 @@
     </member>
     <member kind="function">
       <type>void</type>
-      <name>setMinimumHeight</name>
-      <anchorfile>classPt_1_1Forms_1_1Widget.html</anchorfile>
-      <anchor>a310623fc286b6178b8690191bea4d0db</anchor>
-      <arglist>(double h)</arglist>
-    </member>
-    <member kind="function">
-      <type>const Gfx::SizeF &amp;</type>
-      <name>maximumSize</name>
-      <anchorfile>classPt_1_1Forms_1_1Widget.html</anchorfile>
-      <anchor>a4e7e6ae539f627c257d9d6a9fa3027fc</anchor>
-      <arglist>() const</arglist>
-    </member>
-    <member kind="function">
-      <type>void</type>
-      <name>setMaximumSize</name>
-      <anchorfile>classPt_1_1Forms_1_1Widget.html</anchorfile>
-      <anchor>ae076cafd0e51261a07900cabd69e15ba</anchor>
-      <arglist>(const Gfx::SizeF &amp;s)</arglist>
-    </member>
-    <member kind="function">
-      <type>void</type>
-      <name>setMaximumSize</name>
-      <anchorfile>classPt_1_1Forms_1_1Widget.html</anchorfile>
-      <anchor>ad49704c5914c29e87b258ddd1e59b1be</anchor>
-      <arglist>(double w, double h)</arglist>
-    </member>
-    <member kind="function">
-      <type>void</type>
       <name>setMaximumWidth</name>
       <anchorfile>classPt_1_1Forms_1_1Widget.html</anchorfile>
       <anchor>aa822cf1f3deede53e1546d13c38d2ae0</anchor>
       <arglist>(double w)</arglist>
+    </member>
+    <member kind="function">
+      <type>void</type>
+      <name>setMinimumHeight</name>
+      <anchorfile>classPt_1_1Forms_1_1Widget.html</anchorfile>
+      <anchor>a310623fc286b6178b8690191bea4d0db</anchor>
+      <arglist>(double h)</arglist>
     </member>
     <member kind="function">
       <type>void</type>
@@ -73036,8 +72469,8 @@
       <type>virtual Gfx::SizeF</type>
       <name>onMeasure</name>
       <anchorfile>classPt_1_1Forms_1_1PushButton.html</anchorfile>
-      <anchor>a912210d8dfc33e555b12402ee47ac406</anchor>
-      <arglist>(const SizePolicy &amp;policy)</arglist>
+      <anchor>af3b6dc8cc270069858a7a359882c8abe</anchor>
+      <arglist>(const SizeLimit &amp;limit)</arglist>
     </member>
     <member kind="function" protection="protected" virtualness="virtual">
       <type>virtual void</type>
@@ -73190,8 +72623,8 @@
       <type>virtual void</type>
       <name>onSetSizeLimits</name>
       <anchorfile>classPt_1_1Forms_1_1Control.html</anchorfile>
-      <anchor>abccc8a0761f6f0907ef85977a7c77197</anchor>
-      <arglist>(const Gfx::SizeF &amp;minSize, const Gfx::SizeF &amp;maxSize)</arglist>
+      <anchor>a1c3473b450f8bf4518413e3891d06acf</anchor>
+      <arglist>(const SizeLimit &amp;limit)</arglist>
     </member>
     <member kind="function" protection="protected" virtualness="virtual">
       <type>virtual void</type>
@@ -76871,25 +76304,18 @@
       <arglist>() const</arglist>
     </member>
     <member kind="function">
-      <type>const Gfx::SizeF &amp;</type>
-      <name>minimumSize</name>
+      <type>const SizeLimit &amp;</type>
+      <name>sizeLimit</name>
       <anchorfile>classPt_1_1Forms_1_1Widget.html</anchorfile>
-      <anchor>afc92889c084d4368634b025137a3317b</anchor>
+      <anchor>a7f6ff87af74e75face52649f545d9daf</anchor>
       <arglist>() const</arglist>
     </member>
     <member kind="function">
       <type>void</type>
-      <name>setMinimumSize</name>
+      <name>setSizeLimit</name>
       <anchorfile>classPt_1_1Forms_1_1Widget.html</anchorfile>
-      <anchor>ae299e2ebb8df4730701d06dfd76ae781</anchor>
-      <arglist>(const Gfx::SizeF &amp;s)</arglist>
-    </member>
-    <member kind="function">
-      <type>void</type>
-      <name>setMinimumSize</name>
-      <anchorfile>classPt_1_1Forms_1_1Widget.html</anchorfile>
-      <anchor>aa60298edf2e661348c75c298ede87d12</anchor>
-      <arglist>(double w, double h)</arglist>
+      <anchor>ac3601a5a96c365ad142ae6a8b626664a</anchor>
+      <arglist>(const SizeLimit &amp;limit)</arglist>
     </member>
     <member kind="function">
       <type>void</type>
@@ -76900,38 +76326,17 @@
     </member>
     <member kind="function">
       <type>void</type>
-      <name>setMinimumHeight</name>
-      <anchorfile>classPt_1_1Forms_1_1Widget.html</anchorfile>
-      <anchor>a310623fc286b6178b8690191bea4d0db</anchor>
-      <arglist>(double h)</arglist>
-    </member>
-    <member kind="function">
-      <type>const Gfx::SizeF &amp;</type>
-      <name>maximumSize</name>
-      <anchorfile>classPt_1_1Forms_1_1Widget.html</anchorfile>
-      <anchor>a4e7e6ae539f627c257d9d6a9fa3027fc</anchor>
-      <arglist>() const</arglist>
-    </member>
-    <member kind="function">
-      <type>void</type>
-      <name>setMaximumSize</name>
-      <anchorfile>classPt_1_1Forms_1_1Widget.html</anchorfile>
-      <anchor>ae076cafd0e51261a07900cabd69e15ba</anchor>
-      <arglist>(const Gfx::SizeF &amp;s)</arglist>
-    </member>
-    <member kind="function">
-      <type>void</type>
-      <name>setMaximumSize</name>
-      <anchorfile>classPt_1_1Forms_1_1Widget.html</anchorfile>
-      <anchor>ad49704c5914c29e87b258ddd1e59b1be</anchor>
-      <arglist>(double w, double h)</arglist>
-    </member>
-    <member kind="function">
-      <type>void</type>
       <name>setMaximumWidth</name>
       <anchorfile>classPt_1_1Forms_1_1Widget.html</anchorfile>
       <anchor>aa822cf1f3deede53e1546d13c38d2ae0</anchor>
       <arglist>(double w)</arglist>
+    </member>
+    <member kind="function">
+      <type>void</type>
+      <name>setMinimumHeight</name>
+      <anchorfile>classPt_1_1Forms_1_1Widget.html</anchorfile>
+      <anchor>a310623fc286b6178b8690191bea4d0db</anchor>
+      <arglist>(double h)</arglist>
     </member>
     <member kind="function">
       <type>void</type>
@@ -77287,8 +76692,8 @@
       <type>virtual void</type>
       <name>onSetSizeLimits</name>
       <anchorfile>classPt_1_1Forms_1_1Widget.html</anchorfile>
-      <anchor>abccc8a0761f6f0907ef85977a7c77197</anchor>
-      <arglist>(const Gfx::SizeF &amp;minSize, const Gfx::SizeF &amp;maxSize)</arglist>
+      <anchor>a1c3473b450f8bf4518413e3891d06acf</anchor>
+      <arglist>(const SizeLimit &amp;limit)</arglist>
     </member>
     <member kind="function" protection="protected" virtualness="virtual">
       <type>virtual void</type>
@@ -78022,8 +77427,15 @@
       <type>Gfx::SizeF</type>
       <name>measure</name>
       <anchorfile>classPt_1_1Forms_1_1Control.html</anchorfile>
-      <anchor>aca083eb02e3c7fe7d0ad23b53a6102ec</anchor>
-      <arglist>(const SizePolicy &amp;policy)</arglist>
+      <anchor>affc8fc3f76531678f5c887d70e5cf3de</anchor>
+      <arglist>(const SizeLimit &amp;parentLimit)</arglist>
+    </member>
+    <member kind="function">
+      <type>Gfx::SizeF</type>
+      <name>layoutSize</name>
+      <anchorfile>classPt_1_1Forms_1_1Control.html</anchorfile>
+      <anchor>a80522927a5c068e91927ff46e4fbf62f</anchor>
+      <arglist>(const Gfx::SizeF &amp;cell) const</arglist>
     </member>
     <member kind="function">
       <type>void</type>
@@ -78334,25 +77746,18 @@
       <arglist>() const</arglist>
     </member>
     <member kind="function">
-      <type>const Gfx::SizeF &amp;</type>
-      <name>minimumSize</name>
+      <type>const SizeLimit &amp;</type>
+      <name>sizeLimit</name>
       <anchorfile>classPt_1_1Forms_1_1Widget.html</anchorfile>
-      <anchor>afc92889c084d4368634b025137a3317b</anchor>
+      <anchor>a7f6ff87af74e75face52649f545d9daf</anchor>
       <arglist>() const</arglist>
     </member>
     <member kind="function">
       <type>void</type>
-      <name>setMinimumSize</name>
+      <name>setSizeLimit</name>
       <anchorfile>classPt_1_1Forms_1_1Widget.html</anchorfile>
-      <anchor>ae299e2ebb8df4730701d06dfd76ae781</anchor>
-      <arglist>(const Gfx::SizeF &amp;s)</arglist>
-    </member>
-    <member kind="function">
-      <type>void</type>
-      <name>setMinimumSize</name>
-      <anchorfile>classPt_1_1Forms_1_1Widget.html</anchorfile>
-      <anchor>aa60298edf2e661348c75c298ede87d12</anchor>
-      <arglist>(double w, double h)</arglist>
+      <anchor>ac3601a5a96c365ad142ae6a8b626664a</anchor>
+      <arglist>(const SizeLimit &amp;limit)</arglist>
     </member>
     <member kind="function">
       <type>void</type>
@@ -78363,38 +77768,17 @@
     </member>
     <member kind="function">
       <type>void</type>
-      <name>setMinimumHeight</name>
-      <anchorfile>classPt_1_1Forms_1_1Widget.html</anchorfile>
-      <anchor>a310623fc286b6178b8690191bea4d0db</anchor>
-      <arglist>(double h)</arglist>
-    </member>
-    <member kind="function">
-      <type>const Gfx::SizeF &amp;</type>
-      <name>maximumSize</name>
-      <anchorfile>classPt_1_1Forms_1_1Widget.html</anchorfile>
-      <anchor>a4e7e6ae539f627c257d9d6a9fa3027fc</anchor>
-      <arglist>() const</arglist>
-    </member>
-    <member kind="function">
-      <type>void</type>
-      <name>setMaximumSize</name>
-      <anchorfile>classPt_1_1Forms_1_1Widget.html</anchorfile>
-      <anchor>ae076cafd0e51261a07900cabd69e15ba</anchor>
-      <arglist>(const Gfx::SizeF &amp;s)</arglist>
-    </member>
-    <member kind="function">
-      <type>void</type>
-      <name>setMaximumSize</name>
-      <anchorfile>classPt_1_1Forms_1_1Widget.html</anchorfile>
-      <anchor>ad49704c5914c29e87b258ddd1e59b1be</anchor>
-      <arglist>(double w, double h)</arglist>
-    </member>
-    <member kind="function">
-      <type>void</type>
       <name>setMaximumWidth</name>
       <anchorfile>classPt_1_1Forms_1_1Widget.html</anchorfile>
       <anchor>aa822cf1f3deede53e1546d13c38d2ae0</anchor>
       <arglist>(double w)</arglist>
+    </member>
+    <member kind="function">
+      <type>void</type>
+      <name>setMinimumHeight</name>
+      <anchorfile>classPt_1_1Forms_1_1Widget.html</anchorfile>
+      <anchor>a310623fc286b6178b8690191bea4d0db</anchor>
+      <arglist>(double h)</arglist>
     </member>
     <member kind="function">
       <type>void</type>
@@ -78515,12 +77899,12 @@
       <anchor>aca9d898b24c91de7ca0b532dda6512ca</anchor>
       <arglist>(PaintContext &amp;context, const Gfx::RectF &amp;rect, Direction direction, const Gfx::RectF &amp;trackRect, const Gfx::RectF &amp;handleRect, const Gfx::RectF &amp;decreaseRect, const Gfx::RectF &amp;increaseRect, const ScrollBarState &amp;state)</arglist>
     </member>
-    <member kind="function" protection="protected">
-      <type>Gfx::SizeF</type>
+    <member kind="function" protection="protected" virtualness="virtual">
+      <type>virtual Gfx::SizeF</type>
       <name>onMeasure</name>
       <anchorfile>classPt_1_1Forms_1_1ScrollBar.html</anchorfile>
-      <anchor>a67203b1ff1a949bb9b666b61e41f71da</anchor>
-      <arglist>(const SizePolicy &amp;s)</arglist>
+      <anchor>af3b6dc8cc270069858a7a359882c8abe</anchor>
+      <arglist>(const SizeLimit &amp;limit)</arglist>
     </member>
     <member kind="function" protection="protected" virtualness="virtual">
       <type>virtual bool</type>
@@ -78589,8 +77973,8 @@
       <type>virtual void</type>
       <name>onSetSizeLimits</name>
       <anchorfile>classPt_1_1Forms_1_1Control.html</anchorfile>
-      <anchor>abccc8a0761f6f0907ef85977a7c77197</anchor>
-      <arglist>(const Gfx::SizeF &amp;minSize, const Gfx::SizeF &amp;maxSize)</arglist>
+      <anchor>a1c3473b450f8bf4518413e3891d06acf</anchor>
+      <arglist>(const SizeLimit &amp;limit)</arglist>
     </member>
     <member kind="function" protection="protected" virtualness="virtual">
       <type>virtual void</type>
@@ -79476,6 +78860,20 @@
     </member>
     <member kind="function">
       <type>Gfx::SizeF</type>
+      <name>measureTrack</name>
+      <anchorfile>classPt_1_1Forms_1_1ScrollBarStyler.html</anchorfile>
+      <anchor>a335205e864b3207dae5ab9ee21dc0b0b</anchor>
+      <arglist>(PaintSurface &amp;surface, Direction direction) const</arglist>
+    </member>
+    <member kind="function">
+      <type>Gfx::SizeF</type>
+      <name>measureHandle</name>
+      <anchorfile>classPt_1_1Forms_1_1ScrollBarStyler.html</anchorfile>
+      <anchor>a524f8feb37c059b70d528e363469e8bd</anchor>
+      <arglist>(PaintSurface &amp;surface, Direction direction) const</arglist>
+    </member>
+    <member kind="function">
+      <type>Gfx::SizeF</type>
       <name>measureButton</name>
       <anchorfile>classPt_1_1Forms_1_1ScrollBarStyler.html</anchorfile>
       <anchor>a023afb924ac8ef0d3f3d0ce4f118a4f8</anchor>
@@ -79816,10 +79214,10 @@
     </member>
     <member kind="function">
       <type>void</type>
-      <name>setContentMode</name>
+      <name>setFitContent</name>
       <anchorfile>classPt_1_1Forms_1_1ScrollLayout.html</anchorfile>
-      <anchor>ad43daafd64e87c7fb9ee1d10aa685acc</anchor>
-      <arglist>(SizePolicy::Mode hmode, SizePolicy::Mode vmode)</arglist>
+      <anchor>a3845cba7811591b9bf9e09e6ec117a78</anchor>
+      <arglist>(bool horizontal, bool vertical)</arglist>
     </member>
     <member kind="function">
       <type>void</type>
@@ -80014,8 +79412,15 @@
       <type>Gfx::SizeF</type>
       <name>measure</name>
       <anchorfile>classPt_1_1Forms_1_1Control.html</anchorfile>
-      <anchor>aca083eb02e3c7fe7d0ad23b53a6102ec</anchor>
-      <arglist>(const SizePolicy &amp;policy)</arglist>
+      <anchor>affc8fc3f76531678f5c887d70e5cf3de</anchor>
+      <arglist>(const SizeLimit &amp;parentLimit)</arglist>
+    </member>
+    <member kind="function">
+      <type>Gfx::SizeF</type>
+      <name>layoutSize</name>
+      <anchorfile>classPt_1_1Forms_1_1Control.html</anchorfile>
+      <anchor>a80522927a5c068e91927ff46e4fbf62f</anchor>
+      <arglist>(const Gfx::SizeF &amp;cell) const</arglist>
     </member>
     <member kind="function">
       <type>void</type>
@@ -80340,25 +79745,18 @@
       <arglist>() const</arglist>
     </member>
     <member kind="function">
-      <type>const Gfx::SizeF &amp;</type>
-      <name>minimumSize</name>
+      <type>const SizeLimit &amp;</type>
+      <name>sizeLimit</name>
       <anchorfile>classPt_1_1Forms_1_1Widget.html</anchorfile>
-      <anchor>afc92889c084d4368634b025137a3317b</anchor>
+      <anchor>a7f6ff87af74e75face52649f545d9daf</anchor>
       <arglist>() const</arglist>
     </member>
     <member kind="function">
       <type>void</type>
-      <name>setMinimumSize</name>
+      <name>setSizeLimit</name>
       <anchorfile>classPt_1_1Forms_1_1Widget.html</anchorfile>
-      <anchor>ae299e2ebb8df4730701d06dfd76ae781</anchor>
-      <arglist>(const Gfx::SizeF &amp;s)</arglist>
-    </member>
-    <member kind="function">
-      <type>void</type>
-      <name>setMinimumSize</name>
-      <anchorfile>classPt_1_1Forms_1_1Widget.html</anchorfile>
-      <anchor>aa60298edf2e661348c75c298ede87d12</anchor>
-      <arglist>(double w, double h)</arglist>
+      <anchor>ac3601a5a96c365ad142ae6a8b626664a</anchor>
+      <arglist>(const SizeLimit &amp;limit)</arglist>
     </member>
     <member kind="function">
       <type>void</type>
@@ -80369,38 +79767,17 @@
     </member>
     <member kind="function">
       <type>void</type>
-      <name>setMinimumHeight</name>
-      <anchorfile>classPt_1_1Forms_1_1Widget.html</anchorfile>
-      <anchor>a310623fc286b6178b8690191bea4d0db</anchor>
-      <arglist>(double h)</arglist>
-    </member>
-    <member kind="function">
-      <type>const Gfx::SizeF &amp;</type>
-      <name>maximumSize</name>
-      <anchorfile>classPt_1_1Forms_1_1Widget.html</anchorfile>
-      <anchor>a4e7e6ae539f627c257d9d6a9fa3027fc</anchor>
-      <arglist>() const</arglist>
-    </member>
-    <member kind="function">
-      <type>void</type>
-      <name>setMaximumSize</name>
-      <anchorfile>classPt_1_1Forms_1_1Widget.html</anchorfile>
-      <anchor>ae076cafd0e51261a07900cabd69e15ba</anchor>
-      <arglist>(const Gfx::SizeF &amp;s)</arglist>
-    </member>
-    <member kind="function">
-      <type>void</type>
-      <name>setMaximumSize</name>
-      <anchorfile>classPt_1_1Forms_1_1Widget.html</anchorfile>
-      <anchor>ad49704c5914c29e87b258ddd1e59b1be</anchor>
-      <arglist>(double w, double h)</arglist>
-    </member>
-    <member kind="function">
-      <type>void</type>
       <name>setMaximumWidth</name>
       <anchorfile>classPt_1_1Forms_1_1Widget.html</anchorfile>
       <anchor>aa822cf1f3deede53e1546d13c38d2ae0</anchor>
       <arglist>(double w)</arglist>
+    </member>
+    <member kind="function">
+      <type>void</type>
+      <name>setMinimumHeight</name>
+      <anchorfile>classPt_1_1Forms_1_1Widget.html</anchorfile>
+      <anchor>a310623fc286b6178b8690191bea4d0db</anchor>
+      <arglist>(double h)</arglist>
     </member>
     <member kind="function">
       <type>void</type>
@@ -80497,8 +79874,8 @@
       <type>virtual Gfx::SizeF</type>
       <name>onMeasure</name>
       <anchorfile>classPt_1_1Forms_1_1ScrollLayout.html</anchorfile>
-      <anchor>a912210d8dfc33e555b12402ee47ac406</anchor>
-      <arglist>(const SizePolicy &amp;policy)</arglist>
+      <anchor>af3b6dc8cc270069858a7a359882c8abe</anchor>
+      <arglist>(const SizeLimit &amp;limit)</arglist>
     </member>
     <member kind="function" protection="protected" virtualness="virtual">
       <type>virtual void</type>
@@ -80581,8 +79958,8 @@
       <type>virtual void</type>
       <name>onSetSizeLimits</name>
       <anchorfile>classPt_1_1Forms_1_1Control.html</anchorfile>
-      <anchor>abccc8a0761f6f0907ef85977a7c77197</anchor>
-      <arglist>(const Gfx::SizeF &amp;minSize, const Gfx::SizeF &amp;maxSize)</arglist>
+      <anchor>a1c3473b450f8bf4518413e3891d06acf</anchor>
+      <arglist>(const SizeLimit &amp;limit)</arglist>
     </member>
     <member kind="function" protection="protected" virtualness="virtual">
       <type>virtual void</type>
@@ -81145,10 +80522,10 @@
     </member>
     <member kind="function">
       <type>void</type>
-      <name>setContentMode</name>
+      <name>setFitContent</name>
       <anchorfile>classPt_1_1Forms_1_1ScrollView.html</anchorfile>
-      <anchor>ae2a93ad4e2bc8163ce34f716a4cfc642</anchor>
-      <arglist>(SizePolicy::Mode horizontal, SizePolicy::Mode vertical)</arglist>
+      <anchor>a3845cba7811591b9bf9e09e6ec117a78</anchor>
+      <arglist>(bool horizontal, bool vertical)</arglist>
     </member>
     <member kind="function">
       <type>void</type>
@@ -81371,8 +80748,15 @@
       <type>Gfx::SizeF</type>
       <name>measure</name>
       <anchorfile>classPt_1_1Forms_1_1Control.html</anchorfile>
-      <anchor>aca083eb02e3c7fe7d0ad23b53a6102ec</anchor>
-      <arglist>(const SizePolicy &amp;policy)</arglist>
+      <anchor>affc8fc3f76531678f5c887d70e5cf3de</anchor>
+      <arglist>(const SizeLimit &amp;parentLimit)</arglist>
+    </member>
+    <member kind="function">
+      <type>Gfx::SizeF</type>
+      <name>layoutSize</name>
+      <anchorfile>classPt_1_1Forms_1_1Control.html</anchorfile>
+      <anchor>a80522927a5c068e91927ff46e4fbf62f</anchor>
+      <arglist>(const Gfx::SizeF &amp;cell) const</arglist>
     </member>
     <member kind="function">
       <type>void</type>
@@ -81697,25 +81081,18 @@
       <arglist>() const</arglist>
     </member>
     <member kind="function">
-      <type>const Gfx::SizeF &amp;</type>
-      <name>minimumSize</name>
+      <type>const SizeLimit &amp;</type>
+      <name>sizeLimit</name>
       <anchorfile>classPt_1_1Forms_1_1Widget.html</anchorfile>
-      <anchor>afc92889c084d4368634b025137a3317b</anchor>
+      <anchor>a7f6ff87af74e75face52649f545d9daf</anchor>
       <arglist>() const</arglist>
     </member>
     <member kind="function">
       <type>void</type>
-      <name>setMinimumSize</name>
+      <name>setSizeLimit</name>
       <anchorfile>classPt_1_1Forms_1_1Widget.html</anchorfile>
-      <anchor>ae299e2ebb8df4730701d06dfd76ae781</anchor>
-      <arglist>(const Gfx::SizeF &amp;s)</arglist>
-    </member>
-    <member kind="function">
-      <type>void</type>
-      <name>setMinimumSize</name>
-      <anchorfile>classPt_1_1Forms_1_1Widget.html</anchorfile>
-      <anchor>aa60298edf2e661348c75c298ede87d12</anchor>
-      <arglist>(double w, double h)</arglist>
+      <anchor>ac3601a5a96c365ad142ae6a8b626664a</anchor>
+      <arglist>(const SizeLimit &amp;limit)</arglist>
     </member>
     <member kind="function">
       <type>void</type>
@@ -81726,38 +81103,17 @@
     </member>
     <member kind="function">
       <type>void</type>
-      <name>setMinimumHeight</name>
-      <anchorfile>classPt_1_1Forms_1_1Widget.html</anchorfile>
-      <anchor>a310623fc286b6178b8690191bea4d0db</anchor>
-      <arglist>(double h)</arglist>
-    </member>
-    <member kind="function">
-      <type>const Gfx::SizeF &amp;</type>
-      <name>maximumSize</name>
-      <anchorfile>classPt_1_1Forms_1_1Widget.html</anchorfile>
-      <anchor>a4e7e6ae539f627c257d9d6a9fa3027fc</anchor>
-      <arglist>() const</arglist>
-    </member>
-    <member kind="function">
-      <type>void</type>
-      <name>setMaximumSize</name>
-      <anchorfile>classPt_1_1Forms_1_1Widget.html</anchorfile>
-      <anchor>ae076cafd0e51261a07900cabd69e15ba</anchor>
-      <arglist>(const Gfx::SizeF &amp;s)</arglist>
-    </member>
-    <member kind="function">
-      <type>void</type>
-      <name>setMaximumSize</name>
-      <anchorfile>classPt_1_1Forms_1_1Widget.html</anchorfile>
-      <anchor>ad49704c5914c29e87b258ddd1e59b1be</anchor>
-      <arglist>(double w, double h)</arglist>
-    </member>
-    <member kind="function">
-      <type>void</type>
       <name>setMaximumWidth</name>
       <anchorfile>classPt_1_1Forms_1_1Widget.html</anchorfile>
       <anchor>aa822cf1f3deede53e1546d13c38d2ae0</anchor>
       <arglist>(double w)</arglist>
+    </member>
+    <member kind="function">
+      <type>void</type>
+      <name>setMinimumHeight</name>
+      <anchorfile>classPt_1_1Forms_1_1Widget.html</anchorfile>
+      <anchor>a310623fc286b6178b8690191bea4d0db</anchor>
+      <arglist>(double h)</arglist>
     </member>
     <member kind="function">
       <type>void</type>
@@ -81882,8 +81238,8 @@
       <type>virtual Gfx::SizeF</type>
       <name>onMeasure</name>
       <anchorfile>classPt_1_1Forms_1_1ScrollView.html</anchorfile>
-      <anchor>a912210d8dfc33e555b12402ee47ac406</anchor>
-      <arglist>(const SizePolicy &amp;policy)</arglist>
+      <anchor>af3b6dc8cc270069858a7a359882c8abe</anchor>
+      <arglist>(const SizeLimit &amp;limit)</arglist>
     </member>
     <member kind="function" protection="protected" virtualness="virtual">
       <type>virtual void</type>
@@ -81945,8 +81301,8 @@
       <type>virtual void</type>
       <name>onSetSizeLimits</name>
       <anchorfile>classPt_1_1Forms_1_1Control.html</anchorfile>
-      <anchor>abccc8a0761f6f0907ef85977a7c77197</anchor>
-      <arglist>(const Gfx::SizeF &amp;minSize, const Gfx::SizeF &amp;maxSize)</arglist>
+      <anchor>a1c3473b450f8bf4518413e3891d06acf</anchor>
+      <arglist>(const SizeLimit &amp;limit)</arglist>
     </member>
     <member kind="function" protection="protected" virtualness="virtual">
       <type>virtual void</type>
@@ -85808,6 +85164,227 @@
     </member>
   </compound>
   <compound kind="class">
+    <name>Pt::Forms::SizeLimit</name>
+    <filename>classPt_1_1Forms_1_1SizeLimit.html</filename>
+    <member kind="function">
+      <type></type>
+      <name>SizeLimit</name>
+      <anchorfile>classPt_1_1Forms_1_1SizeLimit.html</anchorfile>
+      <anchor>a319ce7d6247d297a44299de6fd00d489</anchor>
+      <arglist>()</arglist>
+    </member>
+    <member kind="function">
+      <type>double</type>
+      <name>minimumWidth</name>
+      <anchorfile>classPt_1_1Forms_1_1SizeLimit.html</anchorfile>
+      <anchor>a1e1abb3517591d4bec587b209be8f9f4</anchor>
+      <arglist>() const</arglist>
+    </member>
+    <member kind="function">
+      <type>double</type>
+      <name>minimumHeight</name>
+      <anchorfile>classPt_1_1Forms_1_1SizeLimit.html</anchorfile>
+      <anchor>ae74b03305de5e184e68c3aeaf4ac4929</anchor>
+      <arglist>() const</arglist>
+    </member>
+    <member kind="function">
+      <type>double</type>
+      <name>maximumWidth</name>
+      <anchorfile>classPt_1_1Forms_1_1SizeLimit.html</anchorfile>
+      <anchor>a3133b9d9fa1f07aadc030be695cb5134</anchor>
+      <arglist>() const</arglist>
+    </member>
+    <member kind="function">
+      <type>double</type>
+      <name>maximumHeight</name>
+      <anchorfile>classPt_1_1Forms_1_1SizeLimit.html</anchorfile>
+      <anchor>acd0c7c373168f82c54c6c180296427a1</anchor>
+      <arglist>() const</arglist>
+    </member>
+    <member kind="function">
+      <type>bool</type>
+      <name>hasMaximumWidth</name>
+      <anchorfile>classPt_1_1Forms_1_1SizeLimit.html</anchorfile>
+      <anchor>addc752478f1f8c8eb02f40bdf2d50f0b</anchor>
+      <arglist>() const</arglist>
+    </member>
+    <member kind="function">
+      <type>bool</type>
+      <name>hasMaximumHeight</name>
+      <anchorfile>classPt_1_1Forms_1_1SizeLimit.html</anchorfile>
+      <anchor>a907dc832e8dc7a414ecf211e6d96ade3</anchor>
+      <arglist>() const</arglist>
+    </member>
+    <member kind="function">
+      <type>bool</type>
+      <name>hasExactWidth</name>
+      <anchorfile>classPt_1_1Forms_1_1SizeLimit.html</anchorfile>
+      <anchor>ad345e7ffeaa8112329318e7ecacc3895</anchor>
+      <arglist>() const</arglist>
+    </member>
+    <member kind="function">
+      <type>bool</type>
+      <name>hasExactHeight</name>
+      <anchorfile>classPt_1_1Forms_1_1SizeLimit.html</anchorfile>
+      <anchor>a93a446e8620f44e6dd42a1b0dc46a59c</anchor>
+      <arglist>() const</arglist>
+    </member>
+    <member kind="function">
+      <type>SizeLimit</type>
+      <name>withMinimumWidth</name>
+      <anchorfile>classPt_1_1Forms_1_1SizeLimit.html</anchorfile>
+      <anchor>a8b9a69f94e4797d6b556b548c61e7006</anchor>
+      <arglist>(double min) const</arglist>
+    </member>
+    <member kind="function">
+      <type>SizeLimit</type>
+      <name>withMinimumHeight</name>
+      <anchorfile>classPt_1_1Forms_1_1SizeLimit.html</anchorfile>
+      <anchor>a466025955e060069269258af4d9f0103</anchor>
+      <arglist>(double min) const</arglist>
+    </member>
+    <member kind="function">
+      <type>SizeLimit</type>
+      <name>withMaximumWidth</name>
+      <anchorfile>classPt_1_1Forms_1_1SizeLimit.html</anchorfile>
+      <anchor>a8faa99de132722a44d8e6b65c8952e68</anchor>
+      <arglist>(double max) const</arglist>
+    </member>
+    <member kind="function">
+      <type>SizeLimit</type>
+      <name>withMaximumHeight</name>
+      <anchorfile>classPt_1_1Forms_1_1SizeLimit.html</anchorfile>
+      <anchor>a32c95c9046b2f7228b4962fcbd4f2ee8</anchor>
+      <arglist>(double max) const</arglist>
+    </member>
+    <member kind="function">
+      <type>SizeLimit</type>
+      <name>withExactWidth</name>
+      <anchorfile>classPt_1_1Forms_1_1SizeLimit.html</anchorfile>
+      <anchor>a30e6e611eb8d14237122839f8574fbbb</anchor>
+      <arglist>(double width) const</arglist>
+    </member>
+    <member kind="function">
+      <type>SizeLimit</type>
+      <name>withExactHeight</name>
+      <anchorfile>classPt_1_1Forms_1_1SizeLimit.html</anchorfile>
+      <anchor>a1f7277e8e180aa2718460b0128dd83aa</anchor>
+      <arglist>(double height) const</arglist>
+    </member>
+    <member kind="function">
+      <type>SizeLimit</type>
+      <name>withUnboundedWidth</name>
+      <anchorfile>classPt_1_1Forms_1_1SizeLimit.html</anchorfile>
+      <anchor>acaf581542d4f6daf7dbffebac36e1823</anchor>
+      <arglist>() const</arglist>
+    </member>
+    <member kind="function">
+      <type>SizeLimit</type>
+      <name>withUnboundedHeight</name>
+      <anchorfile>classPt_1_1Forms_1_1SizeLimit.html</anchorfile>
+      <anchor>abe5c66db08dd5b2636e894e96effa957</anchor>
+      <arglist>() const</arglist>
+    </member>
+    <member kind="function">
+      <type>SizeLimit</type>
+      <name>inset</name>
+      <anchorfile>classPt_1_1Forms_1_1SizeLimit.html</anchorfile>
+      <anchor>ada6d2508c2c4c41748821aba838bb17c</anchor>
+      <arglist>(double horizontal, double vertical) const</arglist>
+    </member>
+    <member kind="function">
+      <type>SizeLimit</type>
+      <name>inset</name>
+      <anchorfile>classPt_1_1Forms_1_1SizeLimit.html</anchorfile>
+      <anchor>a683d145f90fb956707224fadd02ec36b</anchor>
+      <arglist>(const Spacing &amp;spacing) const</arglist>
+    </member>
+    <member kind="function">
+      <type>Gfx::SizeF</type>
+      <name>apply</name>
+      <anchorfile>classPt_1_1Forms_1_1SizeLimit.html</anchorfile>
+      <anchor>a94994b54136c1cec5258c5fe721ddcce</anchor>
+      <arglist>(const Gfx::SizeF &amp;size) const</arglist>
+    </member>
+    <member kind="function">
+      <type>SizeLimit</type>
+      <name>apply</name>
+      <anchorfile>classPt_1_1Forms_1_1SizeLimit.html</anchorfile>
+      <anchor>aaa4d5760faa5a2934c33ea3a7419debf</anchor>
+      <arglist>(const SizeLimit &amp;limit) const</arglist>
+    </member>
+    <member kind="function">
+      <type>bool</type>
+      <name>operator==</name>
+      <anchorfile>classPt_1_1Forms_1_1SizeLimit.html</anchorfile>
+      <anchor>a43612380a792c63835584db6c629a355</anchor>
+      <arglist>(const SizeLimit &amp;other) const</arglist>
+    </member>
+    <member kind="function">
+      <type>bool</type>
+      <name>operator!=</name>
+      <anchorfile>classPt_1_1Forms_1_1SizeLimit.html</anchorfile>
+      <anchor>aca74362d1c3bbb4fc802b754b3254b2f</anchor>
+      <arglist>(const SizeLimit &amp;other) const</arglist>
+    </member>
+    <member kind="function" static="yes">
+      <type>static SizeLimit</type>
+      <name>unbounded</name>
+      <anchorfile>classPt_1_1Forms_1_1SizeLimit.html</anchorfile>
+      <anchor>a7e41ed31b8839e8f08baa6849b3625f8</anchor>
+      <arglist>()</arglist>
+    </member>
+    <member kind="function" static="yes">
+      <type>static SizeLimit</type>
+      <name>atMost</name>
+      <anchorfile>classPt_1_1Forms_1_1SizeLimit.html</anchorfile>
+      <anchor>a96b78cb09d6452b2a38fcb5085f0d9d0</anchor>
+      <arglist>(const Gfx::SizeF &amp;max)</arglist>
+    </member>
+    <member kind="function" static="yes">
+      <type>static SizeLimit</type>
+      <name>atMost</name>
+      <anchorfile>classPt_1_1Forms_1_1SizeLimit.html</anchorfile>
+      <anchor>aee61538521d2ebaa2c28926a88224bc1</anchor>
+      <arglist>(double maxWidth, double maxHeight)</arglist>
+    </member>
+    <member kind="function" static="yes">
+      <type>static SizeLimit</type>
+      <name>atLeast</name>
+      <anchorfile>classPt_1_1Forms_1_1SizeLimit.html</anchorfile>
+      <anchor>ac1da68a942ac2fb0f2649ce0959085f7</anchor>
+      <arglist>(const Gfx::SizeF &amp;min)</arglist>
+    </member>
+    <member kind="function" static="yes">
+      <type>static SizeLimit</type>
+      <name>atLeast</name>
+      <anchorfile>classPt_1_1Forms_1_1SizeLimit.html</anchorfile>
+      <anchor>a7145a3f474776481562ee3c6b09084fb</anchor>
+      <arglist>(double minWidth, double minHeight)</arglist>
+    </member>
+    <member kind="function" static="yes">
+      <type>static SizeLimit</type>
+      <name>bounded</name>
+      <anchorfile>classPt_1_1Forms_1_1SizeLimit.html</anchorfile>
+      <anchor>a6d34d0d9b46f1452e55119fef037be07</anchor>
+      <arglist>(const Gfx::SizeF &amp;min, const Gfx::SizeF &amp;max)</arglist>
+    </member>
+    <member kind="function" static="yes">
+      <type>static SizeLimit</type>
+      <name>exactly</name>
+      <anchorfile>classPt_1_1Forms_1_1SizeLimit.html</anchorfile>
+      <anchor>ad6139f7e2ca5067be32c8a4ef4dc8ee5</anchor>
+      <arglist>(const Gfx::SizeF &amp;size)</arglist>
+    </member>
+    <member kind="function" static="yes">
+      <type>static SizeLimit</type>
+      <name>exactly</name>
+      <anchorfile>classPt_1_1Forms_1_1SizeLimit.html</anchorfile>
+      <anchor>ab92081650195bc216a5578e09eb234cf</anchor>
+      <arglist>(double width, double height)</arglist>
+    </member>
+  </compound>
+  <compound kind="class">
     <name>Pt::Forms::SizePolicy</name>
     <filename>classPt_1_1Forms_1_1SizePolicy.html</filename>
     <member kind="enumeration">
@@ -85818,21 +85395,9 @@
       <arglist></arglist>
     </member>
     <member kind="enumvalue">
-      <name>Any</name>
-      <anchorfile>classPt_1_1Forms_1_1SizePolicy.html</anchorfile>
-      <anchor>a46c8a310cf4c094f8c80e1cb8dc1f911a9e9c76d7349af6fa36f24efbb7e001d7</anchor>
-      <arglist></arglist>
-    </member>
-    <member kind="enumvalue">
       <name>Preferred</name>
       <anchorfile>classPt_1_1Forms_1_1SizePolicy.html</anchorfile>
       <anchor>a46c8a310cf4c094f8c80e1cb8dc1f911a71538626343dfb517a80453f42943e8a</anchor>
-      <arglist></arglist>
-    </member>
-    <member kind="enumvalue">
-      <name>Maximum</name>
-      <anchorfile>classPt_1_1Forms_1_1SizePolicy.html</anchorfile>
-      <anchor>a46c8a310cf4c094f8c80e1cb8dc1f911aed03f7fc78161f2338e73f1c92a5cdf5</anchor>
       <arglist></arglist>
     </member>
     <member kind="enumvalue">
@@ -85842,9 +85407,9 @@
       <arglist></arglist>
     </member>
     <member kind="enumvalue">
-      <name>Any</name>
+      <name>Fill</name>
       <anchorfile>classPt_1_1Forms_1_1SizePolicy.html</anchorfile>
-      <anchor>a46c8a310cf4c094f8c80e1cb8dc1f911a9e9c76d7349af6fa36f24efbb7e001d7</anchor>
+      <anchor>a46c8a310cf4c094f8c80e1cb8dc1f911a09da1e90dad0e3ab24a83e66bac15da6</anchor>
       <arglist></arglist>
     </member>
     <member kind="enumvalue">
@@ -85854,15 +85419,15 @@
       <arglist></arglist>
     </member>
     <member kind="enumvalue">
-      <name>Maximum</name>
-      <anchorfile>classPt_1_1Forms_1_1SizePolicy.html</anchorfile>
-      <anchor>a46c8a310cf4c094f8c80e1cb8dc1f911aed03f7fc78161f2338e73f1c92a5cdf5</anchor>
-      <arglist></arglist>
-    </member>
-    <member kind="enumvalue">
       <name>Fixed</name>
       <anchorfile>classPt_1_1Forms_1_1SizePolicy.html</anchorfile>
       <anchor>a46c8a310cf4c094f8c80e1cb8dc1f911a8da0283267b1c9960b792a579407ff02</anchor>
+      <arglist></arglist>
+    </member>
+    <member kind="enumvalue">
+      <name>Fill</name>
+      <anchorfile>classPt_1_1Forms_1_1SizePolicy.html</anchorfile>
+      <anchor>a46c8a310cf4c094f8c80e1cb8dc1f911a09da1e90dad0e3ab24a83e66bac15da6</anchor>
       <arglist></arglist>
     </member>
     <member kind="function">
@@ -85880,6 +85445,13 @@
       <arglist>(Mode horizontal, Mode vertical)</arglist>
     </member>
     <member kind="function">
+      <type></type>
+      <name>SizePolicy</name>
+      <anchorfile>classPt_1_1Forms_1_1SizePolicy.html</anchorfile>
+      <anchor>afa8b323211d080f2c46e9aec308406e4</anchor>
+      <arglist>(Mode horizontal, Mode vertical, const Gfx::SizeF &amp;size)</arglist>
+    </member>
+    <member kind="function">
       <type>Mode</type>
       <name>horizontal</name>
       <anchorfile>classPt_1_1Forms_1_1SizePolicy.html</anchorfile>
@@ -85890,8 +85462,15 @@
       <type>void</type>
       <name>setHorizontal</name>
       <anchorfile>classPt_1_1Forms_1_1SizePolicy.html</anchorfile>
-      <anchor>a84d44dc196149522f5feb7c9ee2fc216</anchor>
-      <arglist>(Mode m)</arglist>
+      <anchor>ab97d8918868870229a16fa10676d4028</anchor>
+      <arglist>(Mode mode)</arglist>
+    </member>
+    <member kind="function">
+      <type>void</type>
+      <name>setHorizontal</name>
+      <anchorfile>classPt_1_1Forms_1_1SizePolicy.html</anchorfile>
+      <anchor>a6ecc16de44f84cf5ac17d1f724c69102</anchor>
+      <arglist>(Mode mode, double width)</arglist>
     </member>
     <member kind="function">
       <type>Mode</type>
@@ -85904,8 +85483,15 @@
       <type>void</type>
       <name>setVertical</name>
       <anchorfile>classPt_1_1Forms_1_1SizePolicy.html</anchorfile>
-      <anchor>afce0feca5ce89a35dad1345c04d46925</anchor>
-      <arglist>(Mode m)</arglist>
+      <anchor>ade3130853bf4084d003dee3c6d1df4e2</anchor>
+      <arglist>(Mode mode)</arglist>
+    </member>
+    <member kind="function">
+      <type>void</type>
+      <name>setVertical</name>
+      <anchorfile>classPt_1_1Forms_1_1SizePolicy.html</anchorfile>
+      <anchor>ab9062f41c03a5cf8ae8d4cef939a2bf5</anchor>
+      <arglist>(Mode mode, double height)</arglist>
     </member>
     <member kind="function">
       <type>void</type>
@@ -85925,15 +85511,15 @@
       <type>void</type>
       <name>setSize</name>
       <anchorfile>classPt_1_1Forms_1_1SizePolicy.html</anchorfile>
-      <anchor>a8706b1c518eac66d20b17a495ba942a8</anchor>
-      <arglist>(const Gfx::SizeF &amp;hint)</arglist>
+      <anchor>ad727e35074ec1fb04b3c4c37ab412a6a</anchor>
+      <arglist>(const Gfx::SizeF &amp;size)</arglist>
     </member>
     <member kind="function">
       <type>void</type>
       <name>setSize</name>
       <anchorfile>classPt_1_1Forms_1_1SizePolicy.html</anchorfile>
-      <anchor>a7b7fc22a52f570e1e6ea1d709e5e4eaa</anchor>
-      <arglist>(double w, double h)</arglist>
+      <anchor>aca25d49481f9bf5fc8f7df4c086c4ce7</anchor>
+      <arglist>(double width, double height)</arglist>
     </member>
     <member kind="function">
       <type>double</type>
@@ -85946,8 +85532,8 @@
       <type>void</type>
       <name>setWidth</name>
       <anchorfile>classPt_1_1Forms_1_1SizePolicy.html</anchorfile>
-      <anchor>a6fce102a419153428be6620da22d1035</anchor>
-      <arglist>(double w)</arglist>
+      <anchor>aa3f3fba4cb131baa8696ba01e3bceca1</anchor>
+      <arglist>(double width)</arglist>
     </member>
     <member kind="function">
       <type>double</type>
@@ -85960,22 +85546,50 @@
       <type>void</type>
       <name>setHeight</name>
       <anchorfile>classPt_1_1Forms_1_1SizePolicy.html</anchorfile>
-      <anchor>ac51dbff71886ce61e6bd1c4e80053d00</anchor>
-      <arglist>(double h)</arglist>
+      <anchor>a9e280bfc4544dfaf8e4376c4e1a74357</anchor>
+      <arglist>(double height)</arglist>
     </member>
     <member kind="function">
       <type>bool</type>
       <name>operator==</name>
       <anchorfile>classPt_1_1Forms_1_1SizePolicy.html</anchorfile>
-      <anchor>a827cbae1039c9872e49ce229d5705093</anchor>
-      <arglist>(const SizePolicy &amp;s) const</arglist>
+      <anchor>ac57bd3f9cc65f86af9baa2e61b09db1b</anchor>
+      <arglist>(const SizePolicy &amp;other) const</arglist>
     </member>
     <member kind="function">
       <type>bool</type>
       <name>operator!=</name>
       <anchorfile>classPt_1_1Forms_1_1SizePolicy.html</anchorfile>
-      <anchor>aed480fe5fd83d4055f926ac3c8069965</anchor>
-      <arglist>(const SizePolicy &amp;s) const</arglist>
+      <anchor>aa082b3db617b69e594dfba4971c9611f</anchor>
+      <arglist>(const SizePolicy &amp;other) const</arglist>
+    </member>
+    <member kind="function" static="yes">
+      <type>static SizePolicy</type>
+      <name>fill</name>
+      <anchorfile>classPt_1_1Forms_1_1SizePolicy.html</anchorfile>
+      <anchor>a224cf8ed1ad2bf5374e405497e10270d</anchor>
+      <arglist>()</arglist>
+    </member>
+    <member kind="function" static="yes">
+      <type>static SizePolicy</type>
+      <name>preferred</name>
+      <anchorfile>classPt_1_1Forms_1_1SizePolicy.html</anchorfile>
+      <anchor>a9fd542c50ab3158878faf2e6b93826ce</anchor>
+      <arglist>()</arglist>
+    </member>
+    <member kind="function" static="yes">
+      <type>static SizePolicy</type>
+      <name>fixed</name>
+      <anchorfile>classPt_1_1Forms_1_1SizePolicy.html</anchorfile>
+      <anchor>a03fc78e4cddaf72ed45460654b60ddfa</anchor>
+      <arglist>(const Gfx::SizeF &amp;size)</arglist>
+    </member>
+    <member kind="function" static="yes">
+      <type>static SizePolicy</type>
+      <name>fixed</name>
+      <anchorfile>classPt_1_1Forms_1_1SizePolicy.html</anchorfile>
+      <anchor>acc10516de929aeb5b281393e22e376d9</anchor>
+      <arglist>(double width, double height)</arglist>
     </member>
   </compound>
   <compound kind="class">
@@ -86386,8 +86000,15 @@
       <type>Gfx::SizeF</type>
       <name>measure</name>
       <anchorfile>classPt_1_1Forms_1_1Control.html</anchorfile>
-      <anchor>aca083eb02e3c7fe7d0ad23b53a6102ec</anchor>
-      <arglist>(const SizePolicy &amp;policy)</arglist>
+      <anchor>affc8fc3f76531678f5c887d70e5cf3de</anchor>
+      <arglist>(const SizeLimit &amp;parentLimit)</arglist>
+    </member>
+    <member kind="function">
+      <type>Gfx::SizeF</type>
+      <name>layoutSize</name>
+      <anchorfile>classPt_1_1Forms_1_1Control.html</anchorfile>
+      <anchor>a80522927a5c068e91927ff46e4fbf62f</anchor>
+      <arglist>(const Gfx::SizeF &amp;cell) const</arglist>
     </member>
     <member kind="function">
       <type>void</type>
@@ -86705,25 +86326,18 @@
       <arglist>() const</arglist>
     </member>
     <member kind="function">
-      <type>const Gfx::SizeF &amp;</type>
-      <name>minimumSize</name>
+      <type>const SizeLimit &amp;</type>
+      <name>sizeLimit</name>
       <anchorfile>classPt_1_1Forms_1_1Widget.html</anchorfile>
-      <anchor>afc92889c084d4368634b025137a3317b</anchor>
+      <anchor>a7f6ff87af74e75face52649f545d9daf</anchor>
       <arglist>() const</arglist>
     </member>
     <member kind="function">
       <type>void</type>
-      <name>setMinimumSize</name>
+      <name>setSizeLimit</name>
       <anchorfile>classPt_1_1Forms_1_1Widget.html</anchorfile>
-      <anchor>ae299e2ebb8df4730701d06dfd76ae781</anchor>
-      <arglist>(const Gfx::SizeF &amp;s)</arglist>
-    </member>
-    <member kind="function">
-      <type>void</type>
-      <name>setMinimumSize</name>
-      <anchorfile>classPt_1_1Forms_1_1Widget.html</anchorfile>
-      <anchor>aa60298edf2e661348c75c298ede87d12</anchor>
-      <arglist>(double w, double h)</arglist>
+      <anchor>ac3601a5a96c365ad142ae6a8b626664a</anchor>
+      <arglist>(const SizeLimit &amp;limit)</arglist>
     </member>
     <member kind="function">
       <type>void</type>
@@ -86734,38 +86348,17 @@
     </member>
     <member kind="function">
       <type>void</type>
-      <name>setMinimumHeight</name>
-      <anchorfile>classPt_1_1Forms_1_1Widget.html</anchorfile>
-      <anchor>a310623fc286b6178b8690191bea4d0db</anchor>
-      <arglist>(double h)</arglist>
-    </member>
-    <member kind="function">
-      <type>const Gfx::SizeF &amp;</type>
-      <name>maximumSize</name>
-      <anchorfile>classPt_1_1Forms_1_1Widget.html</anchorfile>
-      <anchor>a4e7e6ae539f627c257d9d6a9fa3027fc</anchor>
-      <arglist>() const</arglist>
-    </member>
-    <member kind="function">
-      <type>void</type>
-      <name>setMaximumSize</name>
-      <anchorfile>classPt_1_1Forms_1_1Widget.html</anchorfile>
-      <anchor>ae076cafd0e51261a07900cabd69e15ba</anchor>
-      <arglist>(const Gfx::SizeF &amp;s)</arglist>
-    </member>
-    <member kind="function">
-      <type>void</type>
-      <name>setMaximumSize</name>
-      <anchorfile>classPt_1_1Forms_1_1Widget.html</anchorfile>
-      <anchor>ad49704c5914c29e87b258ddd1e59b1be</anchor>
-      <arglist>(double w, double h)</arglist>
-    </member>
-    <member kind="function">
-      <type>void</type>
       <name>setMaximumWidth</name>
       <anchorfile>classPt_1_1Forms_1_1Widget.html</anchorfile>
       <anchor>aa822cf1f3deede53e1546d13c38d2ae0</anchor>
       <arglist>(double w)</arglist>
+    </member>
+    <member kind="function">
+      <type>void</type>
+      <name>setMinimumHeight</name>
+      <anchorfile>classPt_1_1Forms_1_1Widget.html</anchorfile>
+      <anchor>a310623fc286b6178b8690191bea4d0db</anchor>
+      <arglist>(double h)</arglist>
     </member>
     <member kind="function">
       <type>void</type>
@@ -86862,8 +86455,8 @@
       <type>virtual Gfx::SizeF</type>
       <name>onMeasure</name>
       <anchorfile>classPt_1_1Forms_1_1Slider.html</anchorfile>
-      <anchor>a912210d8dfc33e555b12402ee47ac406</anchor>
-      <arglist>(const SizePolicy &amp;policy)</arglist>
+      <anchor>af3b6dc8cc270069858a7a359882c8abe</anchor>
+      <arglist>(const SizeLimit &amp;limit)</arglist>
     </member>
     <member kind="function" protection="protected" virtualness="virtual">
       <type>virtual void</type>
@@ -86960,8 +86553,8 @@
       <type>virtual void</type>
       <name>onSetSizeLimits</name>
       <anchorfile>classPt_1_1Forms_1_1Control.html</anchorfile>
-      <anchor>abccc8a0761f6f0907ef85977a7c77197</anchor>
-      <arglist>(const Gfx::SizeF &amp;minSize, const Gfx::SizeF &amp;maxSize)</arglist>
+      <anchor>a1c3473b450f8bf4518413e3891d06acf</anchor>
+      <arglist>(const SizeLimit &amp;limit)</arglist>
     </member>
     <member kind="function" protection="protected" virtualness="virtual">
       <type>virtual void</type>
@@ -88849,8 +88442,15 @@
       <type>Gfx::SizeF</type>
       <name>measure</name>
       <anchorfile>classPt_1_1Forms_1_1Control.html</anchorfile>
-      <anchor>aca083eb02e3c7fe7d0ad23b53a6102ec</anchor>
-      <arglist>(const SizePolicy &amp;policy)</arglist>
+      <anchor>affc8fc3f76531678f5c887d70e5cf3de</anchor>
+      <arglist>(const SizeLimit &amp;parentLimit)</arglist>
+    </member>
+    <member kind="function">
+      <type>Gfx::SizeF</type>
+      <name>layoutSize</name>
+      <anchorfile>classPt_1_1Forms_1_1Control.html</anchorfile>
+      <anchor>a80522927a5c068e91927ff46e4fbf62f</anchor>
+      <arglist>(const Gfx::SizeF &amp;cell) const</arglist>
     </member>
     <member kind="function">
       <type>void</type>
@@ -89175,25 +88775,18 @@
       <arglist>() const</arglist>
     </member>
     <member kind="function">
-      <type>const Gfx::SizeF &amp;</type>
-      <name>minimumSize</name>
+      <type>const SizeLimit &amp;</type>
+      <name>sizeLimit</name>
       <anchorfile>classPt_1_1Forms_1_1Widget.html</anchorfile>
-      <anchor>afc92889c084d4368634b025137a3317b</anchor>
+      <anchor>a7f6ff87af74e75face52649f545d9daf</anchor>
       <arglist>() const</arglist>
     </member>
     <member kind="function">
       <type>void</type>
-      <name>setMinimumSize</name>
+      <name>setSizeLimit</name>
       <anchorfile>classPt_1_1Forms_1_1Widget.html</anchorfile>
-      <anchor>ae299e2ebb8df4730701d06dfd76ae781</anchor>
-      <arglist>(const Gfx::SizeF &amp;s)</arglist>
-    </member>
-    <member kind="function">
-      <type>void</type>
-      <name>setMinimumSize</name>
-      <anchorfile>classPt_1_1Forms_1_1Widget.html</anchorfile>
-      <anchor>aa60298edf2e661348c75c298ede87d12</anchor>
-      <arglist>(double w, double h)</arglist>
+      <anchor>ac3601a5a96c365ad142ae6a8b626664a</anchor>
+      <arglist>(const SizeLimit &amp;limit)</arglist>
     </member>
     <member kind="function">
       <type>void</type>
@@ -89204,38 +88797,17 @@
     </member>
     <member kind="function">
       <type>void</type>
-      <name>setMinimumHeight</name>
-      <anchorfile>classPt_1_1Forms_1_1Widget.html</anchorfile>
-      <anchor>a310623fc286b6178b8690191bea4d0db</anchor>
-      <arglist>(double h)</arglist>
-    </member>
-    <member kind="function">
-      <type>const Gfx::SizeF &amp;</type>
-      <name>maximumSize</name>
-      <anchorfile>classPt_1_1Forms_1_1Widget.html</anchorfile>
-      <anchor>a4e7e6ae539f627c257d9d6a9fa3027fc</anchor>
-      <arglist>() const</arglist>
-    </member>
-    <member kind="function">
-      <type>void</type>
-      <name>setMaximumSize</name>
-      <anchorfile>classPt_1_1Forms_1_1Widget.html</anchorfile>
-      <anchor>ae076cafd0e51261a07900cabd69e15ba</anchor>
-      <arglist>(const Gfx::SizeF &amp;s)</arglist>
-    </member>
-    <member kind="function">
-      <type>void</type>
-      <name>setMaximumSize</name>
-      <anchorfile>classPt_1_1Forms_1_1Widget.html</anchorfile>
-      <anchor>ad49704c5914c29e87b258ddd1e59b1be</anchor>
-      <arglist>(double w, double h)</arglist>
-    </member>
-    <member kind="function">
-      <type>void</type>
       <name>setMaximumWidth</name>
       <anchorfile>classPt_1_1Forms_1_1Widget.html</anchorfile>
       <anchor>aa822cf1f3deede53e1546d13c38d2ae0</anchor>
       <arglist>(double w)</arglist>
+    </member>
+    <member kind="function">
+      <type>void</type>
+      <name>setMinimumHeight</name>
+      <anchorfile>classPt_1_1Forms_1_1Widget.html</anchorfile>
+      <anchor>a310623fc286b6178b8690191bea4d0db</anchor>
+      <arglist>(double h)</arglist>
     </member>
     <member kind="function">
       <type>void</type>
@@ -89360,8 +88932,8 @@
       <type>virtual Gfx::SizeF</type>
       <name>onMeasure</name>
       <anchorfile>classPt_1_1Forms_1_1SpinBox.html</anchorfile>
-      <anchor>a912210d8dfc33e555b12402ee47ac406</anchor>
-      <arglist>(const SizePolicy &amp;policy)</arglist>
+      <anchor>af3b6dc8cc270069858a7a359882c8abe</anchor>
+      <arglist>(const SizeLimit &amp;limit)</arglist>
     </member>
     <member kind="function" protection="protected" virtualness="virtual">
       <type>virtual void</type>
@@ -89479,8 +89051,8 @@
       <type>virtual void</type>
       <name>onSetSizeLimits</name>
       <anchorfile>classPt_1_1Forms_1_1Control.html</anchorfile>
-      <anchor>abccc8a0761f6f0907ef85977a7c77197</anchor>
-      <arglist>(const Gfx::SizeF &amp;minSize, const Gfx::SizeF &amp;maxSize)</arglist>
+      <anchor>a1c3473b450f8bf4518413e3891d06acf</anchor>
+      <arglist>(const SizeLimit &amp;limit)</arglist>
     </member>
     <member kind="function" protection="protected" virtualness="virtual">
       <type>virtual void</type>
@@ -90279,8 +89851,15 @@
       <type>Gfx::SizeF</type>
       <name>measure</name>
       <anchorfile>classPt_1_1Forms_1_1Control.html</anchorfile>
-      <anchor>aca083eb02e3c7fe7d0ad23b53a6102ec</anchor>
-      <arglist>(const SizePolicy &amp;policy)</arglist>
+      <anchor>affc8fc3f76531678f5c887d70e5cf3de</anchor>
+      <arglist>(const SizeLimit &amp;parentLimit)</arglist>
+    </member>
+    <member kind="function">
+      <type>Gfx::SizeF</type>
+      <name>layoutSize</name>
+      <anchorfile>classPt_1_1Forms_1_1Control.html</anchorfile>
+      <anchor>a80522927a5c068e91927ff46e4fbf62f</anchor>
+      <arglist>(const Gfx::SizeF &amp;cell) const</arglist>
     </member>
     <member kind="function">
       <type>void</type>
@@ -90605,25 +90184,18 @@
       <arglist>() const</arglist>
     </member>
     <member kind="function">
-      <type>const Gfx::SizeF &amp;</type>
-      <name>minimumSize</name>
+      <type>const SizeLimit &amp;</type>
+      <name>sizeLimit</name>
       <anchorfile>classPt_1_1Forms_1_1Widget.html</anchorfile>
-      <anchor>afc92889c084d4368634b025137a3317b</anchor>
+      <anchor>a7f6ff87af74e75face52649f545d9daf</anchor>
       <arglist>() const</arglist>
     </member>
     <member kind="function">
       <type>void</type>
-      <name>setMinimumSize</name>
+      <name>setSizeLimit</name>
       <anchorfile>classPt_1_1Forms_1_1Widget.html</anchorfile>
-      <anchor>ae299e2ebb8df4730701d06dfd76ae781</anchor>
-      <arglist>(const Gfx::SizeF &amp;s)</arglist>
-    </member>
-    <member kind="function">
-      <type>void</type>
-      <name>setMinimumSize</name>
-      <anchorfile>classPt_1_1Forms_1_1Widget.html</anchorfile>
-      <anchor>aa60298edf2e661348c75c298ede87d12</anchor>
-      <arglist>(double w, double h)</arglist>
+      <anchor>ac3601a5a96c365ad142ae6a8b626664a</anchor>
+      <arglist>(const SizeLimit &amp;limit)</arglist>
     </member>
     <member kind="function">
       <type>void</type>
@@ -90634,38 +90206,17 @@
     </member>
     <member kind="function">
       <type>void</type>
-      <name>setMinimumHeight</name>
-      <anchorfile>classPt_1_1Forms_1_1Widget.html</anchorfile>
-      <anchor>a310623fc286b6178b8690191bea4d0db</anchor>
-      <arglist>(double h)</arglist>
-    </member>
-    <member kind="function">
-      <type>const Gfx::SizeF &amp;</type>
-      <name>maximumSize</name>
-      <anchorfile>classPt_1_1Forms_1_1Widget.html</anchorfile>
-      <anchor>a4e7e6ae539f627c257d9d6a9fa3027fc</anchor>
-      <arglist>() const</arglist>
-    </member>
-    <member kind="function">
-      <type>void</type>
-      <name>setMaximumSize</name>
-      <anchorfile>classPt_1_1Forms_1_1Widget.html</anchorfile>
-      <anchor>ae076cafd0e51261a07900cabd69e15ba</anchor>
-      <arglist>(const Gfx::SizeF &amp;s)</arglist>
-    </member>
-    <member kind="function">
-      <type>void</type>
-      <name>setMaximumSize</name>
-      <anchorfile>classPt_1_1Forms_1_1Widget.html</anchorfile>
-      <anchor>ad49704c5914c29e87b258ddd1e59b1be</anchor>
-      <arglist>(double w, double h)</arglist>
-    </member>
-    <member kind="function">
-      <type>void</type>
       <name>setMaximumWidth</name>
       <anchorfile>classPt_1_1Forms_1_1Widget.html</anchorfile>
       <anchor>aa822cf1f3deede53e1546d13c38d2ae0</anchor>
       <arglist>(double w)</arglist>
+    </member>
+    <member kind="function">
+      <type>void</type>
+      <name>setMinimumHeight</name>
+      <anchorfile>classPt_1_1Forms_1_1Widget.html</anchorfile>
+      <anchor>a310623fc286b6178b8690191bea4d0db</anchor>
+      <arglist>(double h)</arglist>
     </member>
     <member kind="function">
       <type>void</type>
@@ -90881,8 +90432,8 @@
       <type>virtual Gfx::SizeF</type>
       <name>onMeasure</name>
       <anchorfile>classPt_1_1Forms_1_1Control.html</anchorfile>
-      <anchor>a912210d8dfc33e555b12402ee47ac406</anchor>
-      <arglist>(const SizePolicy &amp;policy)</arglist>
+      <anchor>af3b6dc8cc270069858a7a359882c8abe</anchor>
+      <arglist>(const SizeLimit &amp;limit)</arglist>
     </member>
     <member kind="function" protection="protected" virtualness="virtual">
       <type>virtual void</type>
@@ -90909,8 +90460,8 @@
       <type>virtual void</type>
       <name>onSetSizeLimits</name>
       <anchorfile>classPt_1_1Forms_1_1Control.html</anchorfile>
-      <anchor>abccc8a0761f6f0907ef85977a7c77197</anchor>
-      <arglist>(const Gfx::SizeF &amp;minSize, const Gfx::SizeF &amp;maxSize)</arglist>
+      <anchor>a1c3473b450f8bf4518413e3891d06acf</anchor>
+      <arglist>(const SizeLimit &amp;limit)</arglist>
     </member>
     <member kind="function" protection="protected" virtualness="virtual">
       <type>virtual void</type>
@@ -92461,8 +92012,15 @@
       <type>Gfx::SizeF</type>
       <name>measure</name>
       <anchorfile>classPt_1_1Forms_1_1Control.html</anchorfile>
-      <anchor>aca083eb02e3c7fe7d0ad23b53a6102ec</anchor>
-      <arglist>(const SizePolicy &amp;policy)</arglist>
+      <anchor>affc8fc3f76531678f5c887d70e5cf3de</anchor>
+      <arglist>(const SizeLimit &amp;parentLimit)</arglist>
+    </member>
+    <member kind="function">
+      <type>Gfx::SizeF</type>
+      <name>layoutSize</name>
+      <anchorfile>classPt_1_1Forms_1_1Control.html</anchorfile>
+      <anchor>a80522927a5c068e91927ff46e4fbf62f</anchor>
+      <arglist>(const Gfx::SizeF &amp;cell) const</arglist>
     </member>
     <member kind="function">
       <type>void</type>
@@ -92780,25 +92338,18 @@
       <arglist>() const</arglist>
     </member>
     <member kind="function">
-      <type>const Gfx::SizeF &amp;</type>
-      <name>minimumSize</name>
+      <type>const SizeLimit &amp;</type>
+      <name>sizeLimit</name>
       <anchorfile>classPt_1_1Forms_1_1Widget.html</anchorfile>
-      <anchor>afc92889c084d4368634b025137a3317b</anchor>
+      <anchor>a7f6ff87af74e75face52649f545d9daf</anchor>
       <arglist>() const</arglist>
     </member>
     <member kind="function">
       <type>void</type>
-      <name>setMinimumSize</name>
+      <name>setSizeLimit</name>
       <anchorfile>classPt_1_1Forms_1_1Widget.html</anchorfile>
-      <anchor>ae299e2ebb8df4730701d06dfd76ae781</anchor>
-      <arglist>(const Gfx::SizeF &amp;s)</arglist>
-    </member>
-    <member kind="function">
-      <type>void</type>
-      <name>setMinimumSize</name>
-      <anchorfile>classPt_1_1Forms_1_1Widget.html</anchorfile>
-      <anchor>aa60298edf2e661348c75c298ede87d12</anchor>
-      <arglist>(double w, double h)</arglist>
+      <anchor>ac3601a5a96c365ad142ae6a8b626664a</anchor>
+      <arglist>(const SizeLimit &amp;limit)</arglist>
     </member>
     <member kind="function">
       <type>void</type>
@@ -92809,38 +92360,17 @@
     </member>
     <member kind="function">
       <type>void</type>
-      <name>setMinimumHeight</name>
-      <anchorfile>classPt_1_1Forms_1_1Widget.html</anchorfile>
-      <anchor>a310623fc286b6178b8690191bea4d0db</anchor>
-      <arglist>(double h)</arglist>
-    </member>
-    <member kind="function">
-      <type>const Gfx::SizeF &amp;</type>
-      <name>maximumSize</name>
-      <anchorfile>classPt_1_1Forms_1_1Widget.html</anchorfile>
-      <anchor>a4e7e6ae539f627c257d9d6a9fa3027fc</anchor>
-      <arglist>() const</arglist>
-    </member>
-    <member kind="function">
-      <type>void</type>
-      <name>setMaximumSize</name>
-      <anchorfile>classPt_1_1Forms_1_1Widget.html</anchorfile>
-      <anchor>ae076cafd0e51261a07900cabd69e15ba</anchor>
-      <arglist>(const Gfx::SizeF &amp;s)</arglist>
-    </member>
-    <member kind="function">
-      <type>void</type>
-      <name>setMaximumSize</name>
-      <anchorfile>classPt_1_1Forms_1_1Widget.html</anchorfile>
-      <anchor>ad49704c5914c29e87b258ddd1e59b1be</anchor>
-      <arglist>(double w, double h)</arglist>
-    </member>
-    <member kind="function">
-      <type>void</type>
       <name>setMaximumWidth</name>
       <anchorfile>classPt_1_1Forms_1_1Widget.html</anchorfile>
       <anchor>aa822cf1f3deede53e1546d13c38d2ae0</anchor>
       <arglist>(double w)</arglist>
+    </member>
+    <member kind="function">
+      <type>void</type>
+      <name>setMinimumHeight</name>
+      <anchorfile>classPt_1_1Forms_1_1Widget.html</anchorfile>
+      <anchor>a310623fc286b6178b8690191bea4d0db</anchor>
+      <arglist>(double h)</arglist>
     </member>
     <member kind="function">
       <type>void</type>
@@ -92951,8 +92481,8 @@
       <type>virtual Gfx::SizeF</type>
       <name>onMeasure</name>
       <anchorfile>classPt_1_1Forms_1_1StackLayout.html</anchorfile>
-      <anchor>a912210d8dfc33e555b12402ee47ac406</anchor>
-      <arglist>(const SizePolicy &amp;policy)</arglist>
+      <anchor>af3b6dc8cc270069858a7a359882c8abe</anchor>
+      <arglist>(const SizeLimit &amp;limit)</arglist>
     </member>
     <member kind="function" protection="protected" virtualness="virtual">
       <type>virtual void</type>
@@ -93014,8 +92544,8 @@
       <type>virtual void</type>
       <name>onSetSizeLimits</name>
       <anchorfile>classPt_1_1Forms_1_1Control.html</anchorfile>
-      <anchor>abccc8a0761f6f0907ef85977a7c77197</anchor>
-      <arglist>(const Gfx::SizeF &amp;minSize, const Gfx::SizeF &amp;maxSize)</arglist>
+      <anchor>a1c3473b450f8bf4518413e3891d06acf</anchor>
+      <arglist>(const SizeLimit &amp;limit)</arglist>
     </member>
     <member kind="function" protection="protected" virtualness="virtual">
       <type>virtual void</type>
@@ -96478,8 +96008,15 @@
       <type>Gfx::SizeF</type>
       <name>measure</name>
       <anchorfile>classPt_1_1Forms_1_1Control.html</anchorfile>
-      <anchor>aca083eb02e3c7fe7d0ad23b53a6102ec</anchor>
-      <arglist>(const SizePolicy &amp;policy)</arglist>
+      <anchor>affc8fc3f76531678f5c887d70e5cf3de</anchor>
+      <arglist>(const SizeLimit &amp;parentLimit)</arglist>
+    </member>
+    <member kind="function">
+      <type>Gfx::SizeF</type>
+      <name>layoutSize</name>
+      <anchorfile>classPt_1_1Forms_1_1Control.html</anchorfile>
+      <anchor>a80522927a5c068e91927ff46e4fbf62f</anchor>
+      <arglist>(const Gfx::SizeF &amp;cell) const</arglist>
     </member>
     <member kind="function">
       <type>void</type>
@@ -96804,25 +96341,18 @@
       <arglist>() const</arglist>
     </member>
     <member kind="function">
-      <type>const Gfx::SizeF &amp;</type>
-      <name>minimumSize</name>
+      <type>const SizeLimit &amp;</type>
+      <name>sizeLimit</name>
       <anchorfile>classPt_1_1Forms_1_1Widget.html</anchorfile>
-      <anchor>afc92889c084d4368634b025137a3317b</anchor>
+      <anchor>a7f6ff87af74e75face52649f545d9daf</anchor>
       <arglist>() const</arglist>
     </member>
     <member kind="function">
       <type>void</type>
-      <name>setMinimumSize</name>
+      <name>setSizeLimit</name>
       <anchorfile>classPt_1_1Forms_1_1Widget.html</anchorfile>
-      <anchor>ae299e2ebb8df4730701d06dfd76ae781</anchor>
-      <arglist>(const Gfx::SizeF &amp;s)</arglist>
-    </member>
-    <member kind="function">
-      <type>void</type>
-      <name>setMinimumSize</name>
-      <anchorfile>classPt_1_1Forms_1_1Widget.html</anchorfile>
-      <anchor>aa60298edf2e661348c75c298ede87d12</anchor>
-      <arglist>(double w, double h)</arglist>
+      <anchor>ac3601a5a96c365ad142ae6a8b626664a</anchor>
+      <arglist>(const SizeLimit &amp;limit)</arglist>
     </member>
     <member kind="function">
       <type>void</type>
@@ -96833,38 +96363,17 @@
     </member>
     <member kind="function">
       <type>void</type>
-      <name>setMinimumHeight</name>
-      <anchorfile>classPt_1_1Forms_1_1Widget.html</anchorfile>
-      <anchor>a310623fc286b6178b8690191bea4d0db</anchor>
-      <arglist>(double h)</arglist>
-    </member>
-    <member kind="function">
-      <type>const Gfx::SizeF &amp;</type>
-      <name>maximumSize</name>
-      <anchorfile>classPt_1_1Forms_1_1Widget.html</anchorfile>
-      <anchor>a4e7e6ae539f627c257d9d6a9fa3027fc</anchor>
-      <arglist>() const</arglist>
-    </member>
-    <member kind="function">
-      <type>void</type>
-      <name>setMaximumSize</name>
-      <anchorfile>classPt_1_1Forms_1_1Widget.html</anchorfile>
-      <anchor>ae076cafd0e51261a07900cabd69e15ba</anchor>
-      <arglist>(const Gfx::SizeF &amp;s)</arglist>
-    </member>
-    <member kind="function">
-      <type>void</type>
-      <name>setMaximumSize</name>
-      <anchorfile>classPt_1_1Forms_1_1Widget.html</anchorfile>
-      <anchor>ad49704c5914c29e87b258ddd1e59b1be</anchor>
-      <arglist>(double w, double h)</arglist>
-    </member>
-    <member kind="function">
-      <type>void</type>
       <name>setMaximumWidth</name>
       <anchorfile>classPt_1_1Forms_1_1Widget.html</anchorfile>
       <anchor>aa822cf1f3deede53e1546d13c38d2ae0</anchor>
       <arglist>(double w)</arglist>
+    </member>
+    <member kind="function">
+      <type>void</type>
+      <name>setMinimumHeight</name>
+      <anchorfile>classPt_1_1Forms_1_1Widget.html</anchorfile>
+      <anchor>a310623fc286b6178b8690191bea4d0db</anchor>
+      <arglist>(double h)</arglist>
     </member>
     <member kind="function">
       <type>void</type>
@@ -96968,8 +96477,8 @@
       <type>virtual Gfx::SizeF</type>
       <name>onMeasure</name>
       <anchorfile>classPt_1_1Forms_1_1TableLayout.html</anchorfile>
-      <anchor>a912210d8dfc33e555b12402ee47ac406</anchor>
-      <arglist>(const SizePolicy &amp;policy)</arglist>
+      <anchor>af3b6dc8cc270069858a7a359882c8abe</anchor>
+      <arglist>(const SizeLimit &amp;limit)</arglist>
     </member>
     <member kind="function" protection="protected" virtualness="virtual">
       <type>virtual void</type>
@@ -97031,8 +96540,8 @@
       <type>virtual void</type>
       <name>onSetSizeLimits</name>
       <anchorfile>classPt_1_1Forms_1_1Control.html</anchorfile>
-      <anchor>abccc8a0761f6f0907ef85977a7c77197</anchor>
-      <arglist>(const Gfx::SizeF &amp;minSize, const Gfx::SizeF &amp;maxSize)</arglist>
+      <anchor>a1c3473b450f8bf4518413e3891d06acf</anchor>
+      <arglist>(const SizeLimit &amp;limit)</arglist>
     </member>
     <member kind="function" protection="protected" virtualness="virtual">
       <type>virtual void</type>
@@ -97919,8 +97428,15 @@
       <type>Gfx::SizeF</type>
       <name>measure</name>
       <anchorfile>classPt_1_1Forms_1_1Control.html</anchorfile>
-      <anchor>aca083eb02e3c7fe7d0ad23b53a6102ec</anchor>
-      <arglist>(const SizePolicy &amp;policy)</arglist>
+      <anchor>affc8fc3f76531678f5c887d70e5cf3de</anchor>
+      <arglist>(const SizeLimit &amp;parentLimit)</arglist>
+    </member>
+    <member kind="function">
+      <type>Gfx::SizeF</type>
+      <name>layoutSize</name>
+      <anchorfile>classPt_1_1Forms_1_1Control.html</anchorfile>
+      <anchor>a80522927a5c068e91927ff46e4fbf62f</anchor>
+      <arglist>(const Gfx::SizeF &amp;cell) const</arglist>
     </member>
     <member kind="function">
       <type>void</type>
@@ -98238,25 +97754,18 @@
       <arglist>() const</arglist>
     </member>
     <member kind="function">
-      <type>const Gfx::SizeF &amp;</type>
-      <name>minimumSize</name>
+      <type>const SizeLimit &amp;</type>
+      <name>sizeLimit</name>
       <anchorfile>classPt_1_1Forms_1_1Widget.html</anchorfile>
-      <anchor>afc92889c084d4368634b025137a3317b</anchor>
+      <anchor>a7f6ff87af74e75face52649f545d9daf</anchor>
       <arglist>() const</arglist>
     </member>
     <member kind="function">
       <type>void</type>
-      <name>setMinimumSize</name>
+      <name>setSizeLimit</name>
       <anchorfile>classPt_1_1Forms_1_1Widget.html</anchorfile>
-      <anchor>ae299e2ebb8df4730701d06dfd76ae781</anchor>
-      <arglist>(const Gfx::SizeF &amp;s)</arglist>
-    </member>
-    <member kind="function">
-      <type>void</type>
-      <name>setMinimumSize</name>
-      <anchorfile>classPt_1_1Forms_1_1Widget.html</anchorfile>
-      <anchor>aa60298edf2e661348c75c298ede87d12</anchor>
-      <arglist>(double w, double h)</arglist>
+      <anchor>ac3601a5a96c365ad142ae6a8b626664a</anchor>
+      <arglist>(const SizeLimit &amp;limit)</arglist>
     </member>
     <member kind="function">
       <type>void</type>
@@ -98267,38 +97776,17 @@
     </member>
     <member kind="function">
       <type>void</type>
-      <name>setMinimumHeight</name>
-      <anchorfile>classPt_1_1Forms_1_1Widget.html</anchorfile>
-      <anchor>a310623fc286b6178b8690191bea4d0db</anchor>
-      <arglist>(double h)</arglist>
-    </member>
-    <member kind="function">
-      <type>const Gfx::SizeF &amp;</type>
-      <name>maximumSize</name>
-      <anchorfile>classPt_1_1Forms_1_1Widget.html</anchorfile>
-      <anchor>a4e7e6ae539f627c257d9d6a9fa3027fc</anchor>
-      <arglist>() const</arglist>
-    </member>
-    <member kind="function">
-      <type>void</type>
-      <name>setMaximumSize</name>
-      <anchorfile>classPt_1_1Forms_1_1Widget.html</anchorfile>
-      <anchor>ae076cafd0e51261a07900cabd69e15ba</anchor>
-      <arglist>(const Gfx::SizeF &amp;s)</arglist>
-    </member>
-    <member kind="function">
-      <type>void</type>
-      <name>setMaximumSize</name>
-      <anchorfile>classPt_1_1Forms_1_1Widget.html</anchorfile>
-      <anchor>ad49704c5914c29e87b258ddd1e59b1be</anchor>
-      <arglist>(double w, double h)</arglist>
-    </member>
-    <member kind="function">
-      <type>void</type>
       <name>setMaximumWidth</name>
       <anchorfile>classPt_1_1Forms_1_1Widget.html</anchorfile>
       <anchor>aa822cf1f3deede53e1546d13c38d2ae0</anchor>
       <arglist>(double w)</arglist>
+    </member>
+    <member kind="function">
+      <type>void</type>
+      <name>setMinimumHeight</name>
+      <anchorfile>classPt_1_1Forms_1_1Widget.html</anchorfile>
+      <anchor>a310623fc286b6178b8690191bea4d0db</anchor>
+      <arglist>(double h)</arglist>
     </member>
     <member kind="function">
       <type>void</type>
@@ -98416,8 +97904,8 @@
       <type>virtual Gfx::SizeF</type>
       <name>onMeasure</name>
       <anchorfile>classPt_1_1Forms_1_1TabView.html</anchorfile>
-      <anchor>a912210d8dfc33e555b12402ee47ac406</anchor>
-      <arglist>(const SizePolicy &amp;policy)</arglist>
+      <anchor>af3b6dc8cc270069858a7a359882c8abe</anchor>
+      <arglist>(const SizeLimit &amp;limit)</arglist>
     </member>
     <member kind="function" protection="protected" virtualness="virtual">
       <type>virtual void</type>
@@ -98486,8 +97974,8 @@
       <type>virtual void</type>
       <name>onSetSizeLimits</name>
       <anchorfile>classPt_1_1Forms_1_1Control.html</anchorfile>
-      <anchor>abccc8a0761f6f0907ef85977a7c77197</anchor>
-      <arglist>(const Gfx::SizeF &amp;minSize, const Gfx::SizeF &amp;maxSize)</arglist>
+      <anchor>a1c3473b450f8bf4518413e3891d06acf</anchor>
+      <arglist>(const SizeLimit &amp;limit)</arglist>
     </member>
     <member kind="function" protection="protected" virtualness="virtual">
       <type>virtual void</type>
@@ -105061,25 +104549,18 @@
       <arglist>() const</arglist>
     </member>
     <member kind="function">
-      <type>const Gfx::SizeF &amp;</type>
-      <name>minimumSize</name>
+      <type>const SizeLimit &amp;</type>
+      <name>sizeLimit</name>
       <anchorfile>classPt_1_1Forms_1_1Widget.html</anchorfile>
-      <anchor>afc92889c084d4368634b025137a3317b</anchor>
+      <anchor>a7f6ff87af74e75face52649f545d9daf</anchor>
       <arglist>() const</arglist>
     </member>
     <member kind="function">
       <type>void</type>
-      <name>setMinimumSize</name>
+      <name>setSizeLimit</name>
       <anchorfile>classPt_1_1Forms_1_1Widget.html</anchorfile>
-      <anchor>ae299e2ebb8df4730701d06dfd76ae781</anchor>
-      <arglist>(const Gfx::SizeF &amp;s)</arglist>
-    </member>
-    <member kind="function">
-      <type>void</type>
-      <name>setMinimumSize</name>
-      <anchorfile>classPt_1_1Forms_1_1Widget.html</anchorfile>
-      <anchor>aa60298edf2e661348c75c298ede87d12</anchor>
-      <arglist>(double w, double h)</arglist>
+      <anchor>ac3601a5a96c365ad142ae6a8b626664a</anchor>
+      <arglist>(const SizeLimit &amp;limit)</arglist>
     </member>
     <member kind="function">
       <type>void</type>
@@ -105090,38 +104571,17 @@
     </member>
     <member kind="function">
       <type>void</type>
-      <name>setMinimumHeight</name>
-      <anchorfile>classPt_1_1Forms_1_1Widget.html</anchorfile>
-      <anchor>a310623fc286b6178b8690191bea4d0db</anchor>
-      <arglist>(double h)</arglist>
-    </member>
-    <member kind="function">
-      <type>const Gfx::SizeF &amp;</type>
-      <name>maximumSize</name>
-      <anchorfile>classPt_1_1Forms_1_1Widget.html</anchorfile>
-      <anchor>a4e7e6ae539f627c257d9d6a9fa3027fc</anchor>
-      <arglist>() const</arglist>
-    </member>
-    <member kind="function">
-      <type>void</type>
-      <name>setMaximumSize</name>
-      <anchorfile>classPt_1_1Forms_1_1Widget.html</anchorfile>
-      <anchor>ae076cafd0e51261a07900cabd69e15ba</anchor>
-      <arglist>(const Gfx::SizeF &amp;s)</arglist>
-    </member>
-    <member kind="function">
-      <type>void</type>
-      <name>setMaximumSize</name>
-      <anchorfile>classPt_1_1Forms_1_1Widget.html</anchorfile>
-      <anchor>ad49704c5914c29e87b258ddd1e59b1be</anchor>
-      <arglist>(double w, double h)</arglist>
-    </member>
-    <member kind="function">
-      <type>void</type>
       <name>setMaximumWidth</name>
       <anchorfile>classPt_1_1Forms_1_1Widget.html</anchorfile>
       <anchor>aa822cf1f3deede53e1546d13c38d2ae0</anchor>
       <arglist>(double w)</arglist>
+    </member>
+    <member kind="function">
+      <type>void</type>
+      <name>setMinimumHeight</name>
+      <anchorfile>classPt_1_1Forms_1_1Widget.html</anchorfile>
+      <anchor>a310623fc286b6178b8690191bea4d0db</anchor>
+      <arglist>(double h)</arglist>
     </member>
     <member kind="function">
       <type>void</type>
@@ -105463,8 +104923,8 @@
       <type>virtual void</type>
       <name>onSetSizeLimits</name>
       <anchorfile>classPt_1_1Forms_1_1Widget.html</anchorfile>
-      <anchor>abccc8a0761f6f0907ef85977a7c77197</anchor>
-      <arglist>(const Gfx::SizeF &amp;minSize, const Gfx::SizeF &amp;maxSize)</arglist>
+      <anchor>a1c3473b450f8bf4518413e3891d06acf</anchor>
+      <arglist>(const SizeLimit &amp;limit)</arglist>
     </member>
     <member kind="function" protection="protected" virtualness="virtual">
       <type>virtual void</type>
@@ -106860,25 +106320,18 @@
       <arglist>() const</arglist>
     </member>
     <member kind="function">
-      <type>const Gfx::SizeF &amp;</type>
-      <name>minimumSize</name>
+      <type>const SizeLimit &amp;</type>
+      <name>sizeLimit</name>
       <anchorfile>classPt_1_1Forms_1_1Widget.html</anchorfile>
-      <anchor>afc92889c084d4368634b025137a3317b</anchor>
+      <anchor>a7f6ff87af74e75face52649f545d9daf</anchor>
       <arglist>() const</arglist>
     </member>
     <member kind="function">
       <type>void</type>
-      <name>setMinimumSize</name>
+      <name>setSizeLimit</name>
       <anchorfile>classPt_1_1Forms_1_1Widget.html</anchorfile>
-      <anchor>ae299e2ebb8df4730701d06dfd76ae781</anchor>
-      <arglist>(const Gfx::SizeF &amp;s)</arglist>
-    </member>
-    <member kind="function">
-      <type>void</type>
-      <name>setMinimumSize</name>
-      <anchorfile>classPt_1_1Forms_1_1Widget.html</anchorfile>
-      <anchor>aa60298edf2e661348c75c298ede87d12</anchor>
-      <arglist>(double w, double h)</arglist>
+      <anchor>ac3601a5a96c365ad142ae6a8b626664a</anchor>
+      <arglist>(const SizeLimit &amp;limit)</arglist>
     </member>
     <member kind="function">
       <type>void</type>
@@ -106889,38 +106342,17 @@
     </member>
     <member kind="function">
       <type>void</type>
-      <name>setMinimumHeight</name>
-      <anchorfile>classPt_1_1Forms_1_1Widget.html</anchorfile>
-      <anchor>a310623fc286b6178b8690191bea4d0db</anchor>
-      <arglist>(double h)</arglist>
-    </member>
-    <member kind="function">
-      <type>const Gfx::SizeF &amp;</type>
-      <name>maximumSize</name>
-      <anchorfile>classPt_1_1Forms_1_1Widget.html</anchorfile>
-      <anchor>a4e7e6ae539f627c257d9d6a9fa3027fc</anchor>
-      <arglist>() const</arglist>
-    </member>
-    <member kind="function">
-      <type>void</type>
-      <name>setMaximumSize</name>
-      <anchorfile>classPt_1_1Forms_1_1Widget.html</anchorfile>
-      <anchor>ae076cafd0e51261a07900cabd69e15ba</anchor>
-      <arglist>(const Gfx::SizeF &amp;s)</arglist>
-    </member>
-    <member kind="function">
-      <type>void</type>
-      <name>setMaximumSize</name>
-      <anchorfile>classPt_1_1Forms_1_1Widget.html</anchorfile>
-      <anchor>ad49704c5914c29e87b258ddd1e59b1be</anchor>
-      <arglist>(double w, double h)</arglist>
-    </member>
-    <member kind="function">
-      <type>void</type>
       <name>setMaximumWidth</name>
       <anchorfile>classPt_1_1Forms_1_1Widget.html</anchorfile>
       <anchor>aa822cf1f3deede53e1546d13c38d2ae0</anchor>
       <arglist>(double w)</arglist>
+    </member>
+    <member kind="function">
+      <type>void</type>
+      <name>setMinimumHeight</name>
+      <anchorfile>classPt_1_1Forms_1_1Widget.html</anchorfile>
+      <anchor>a310623fc286b6178b8690191bea4d0db</anchor>
+      <arglist>(double h)</arglist>
     </member>
     <member kind="function">
       <type>void</type>
@@ -107129,8 +106561,8 @@
       <type>virtual void</type>
       <name>onSetSizeLimits</name>
       <anchorfile>classPt_1_1Forms_1_1Widget.html</anchorfile>
-      <anchor>abccc8a0761f6f0907ef85977a7c77197</anchor>
-      <arglist>(const Gfx::SizeF &amp;minSize, const Gfx::SizeF &amp;maxSize)</arglist>
+      <anchor>a1c3473b450f8bf4518413e3891d06acf</anchor>
+      <arglist>(const SizeLimit &amp;limit)</arglist>
     </member>
     <member kind="function" protection="protected" virtualness="virtual">
       <type>virtual void</type>
@@ -107541,8 +106973,8 @@
       <type>void</type>
       <name>autoSize</name>
       <anchorfile>classPt_1_1Forms_1_1Window.html</anchorfile>
-      <anchor>a2c5c7560e7016d6cd6a389f0adf185ab</anchor>
-      <arglist>(const SizePolicy &amp;policy)</arglist>
+      <anchor>a59b78238a29612074f62b61cf0e760c6</anchor>
+      <arglist>(const SizeLimit &amp;limit)</arglist>
     </member>
     <member kind="function">
       <type>void</type>
@@ -107695,8 +107127,8 @@
       <type>Gfx::SizeF</type>
       <name>measure</name>
       <anchorfile>classPt_1_1Forms_1_1Form.html</anchorfile>
-      <anchor>aca083eb02e3c7fe7d0ad23b53a6102ec</anchor>
-      <arglist>(const SizePolicy &amp;policy)</arglist>
+      <anchor>aaed452a86189b9b27da1247a19fce067</anchor>
+      <arglist>(const SizeLimit &amp;limit)</arglist>
     </member>
     <member kind="function">
       <type>void</type>
@@ -107986,25 +107418,18 @@
       <arglist>() const</arglist>
     </member>
     <member kind="function">
-      <type>const Gfx::SizeF &amp;</type>
-      <name>minimumSize</name>
+      <type>const SizeLimit &amp;</type>
+      <name>sizeLimit</name>
       <anchorfile>classPt_1_1Forms_1_1Widget.html</anchorfile>
-      <anchor>afc92889c084d4368634b025137a3317b</anchor>
+      <anchor>a7f6ff87af74e75face52649f545d9daf</anchor>
       <arglist>() const</arglist>
     </member>
     <member kind="function">
       <type>void</type>
-      <name>setMinimumSize</name>
+      <name>setSizeLimit</name>
       <anchorfile>classPt_1_1Forms_1_1Widget.html</anchorfile>
-      <anchor>ae299e2ebb8df4730701d06dfd76ae781</anchor>
-      <arglist>(const Gfx::SizeF &amp;s)</arglist>
-    </member>
-    <member kind="function">
-      <type>void</type>
-      <name>setMinimumSize</name>
-      <anchorfile>classPt_1_1Forms_1_1Widget.html</anchorfile>
-      <anchor>aa60298edf2e661348c75c298ede87d12</anchor>
-      <arglist>(double w, double h)</arglist>
+      <anchor>ac3601a5a96c365ad142ae6a8b626664a</anchor>
+      <arglist>(const SizeLimit &amp;limit)</arglist>
     </member>
     <member kind="function">
       <type>void</type>
@@ -108015,38 +107440,17 @@
     </member>
     <member kind="function">
       <type>void</type>
-      <name>setMinimumHeight</name>
-      <anchorfile>classPt_1_1Forms_1_1Widget.html</anchorfile>
-      <anchor>a310623fc286b6178b8690191bea4d0db</anchor>
-      <arglist>(double h)</arglist>
-    </member>
-    <member kind="function">
-      <type>const Gfx::SizeF &amp;</type>
-      <name>maximumSize</name>
-      <anchorfile>classPt_1_1Forms_1_1Widget.html</anchorfile>
-      <anchor>a4e7e6ae539f627c257d9d6a9fa3027fc</anchor>
-      <arglist>() const</arglist>
-    </member>
-    <member kind="function">
-      <type>void</type>
-      <name>setMaximumSize</name>
-      <anchorfile>classPt_1_1Forms_1_1Widget.html</anchorfile>
-      <anchor>ae076cafd0e51261a07900cabd69e15ba</anchor>
-      <arglist>(const Gfx::SizeF &amp;s)</arglist>
-    </member>
-    <member kind="function">
-      <type>void</type>
-      <name>setMaximumSize</name>
-      <anchorfile>classPt_1_1Forms_1_1Widget.html</anchorfile>
-      <anchor>ad49704c5914c29e87b258ddd1e59b1be</anchor>
-      <arglist>(double w, double h)</arglist>
-    </member>
-    <member kind="function">
-      <type>void</type>
       <name>setMaximumWidth</name>
       <anchorfile>classPt_1_1Forms_1_1Widget.html</anchorfile>
       <anchor>aa822cf1f3deede53e1546d13c38d2ae0</anchor>
       <arglist>(double w)</arglist>
+    </member>
+    <member kind="function">
+      <type>void</type>
+      <name>setMinimumHeight</name>
+      <anchorfile>classPt_1_1Forms_1_1Widget.html</anchorfile>
+      <anchor>a310623fc286b6178b8690191bea4d0db</anchor>
+      <arglist>(double h)</arglist>
     </member>
     <member kind="function">
       <type>void</type>
@@ -108157,8 +107561,8 @@
       <type>virtual Gfx::SizeF</type>
       <name>onMeasure</name>
       <anchorfile>classPt_1_1Forms_1_1Window.html</anchorfile>
-      <anchor>a912210d8dfc33e555b12402ee47ac406</anchor>
-      <arglist>(const SizePolicy &amp;policy)</arglist>
+      <anchor>af3b6dc8cc270069858a7a359882c8abe</anchor>
+      <arglist>(const SizeLimit &amp;limit)</arglist>
     </member>
     <member kind="function" protection="protected" virtualness="virtual">
       <type>virtual void</type>
@@ -108255,8 +107659,8 @@
       <type>virtual void</type>
       <name>onSetSizeLimits</name>
       <anchorfile>classPt_1_1Forms_1_1Window.html</anchorfile>
-      <anchor>abccc8a0761f6f0907ef85977a7c77197</anchor>
-      <arglist>(const Gfx::SizeF &amp;minSize, const Gfx::SizeF &amp;maxSize)</arglist>
+      <anchor>a1c3473b450f8bf4518413e3891d06acf</anchor>
+      <arglist>(const SizeLimit &amp;limit)</arglist>
     </member>
     <member kind="function" protection="protected" virtualness="virtual">
       <type>virtual void</type>
@@ -109034,25 +108438,18 @@
       <arglist>() const</arglist>
     </member>
     <member kind="function">
-      <type>const Gfx::SizeF &amp;</type>
-      <name>minimumSize</name>
+      <type>const SizeLimit &amp;</type>
+      <name>sizeLimit</name>
       <anchorfile>classPt_1_1Forms_1_1Widget.html</anchorfile>
-      <anchor>afc92889c084d4368634b025137a3317b</anchor>
+      <anchor>a7f6ff87af74e75face52649f545d9daf</anchor>
       <arglist>() const</arglist>
     </member>
     <member kind="function">
       <type>void</type>
-      <name>setMinimumSize</name>
+      <name>setSizeLimit</name>
       <anchorfile>classPt_1_1Forms_1_1Widget.html</anchorfile>
-      <anchor>ae299e2ebb8df4730701d06dfd76ae781</anchor>
-      <arglist>(const Gfx::SizeF &amp;s)</arglist>
-    </member>
-    <member kind="function">
-      <type>void</type>
-      <name>setMinimumSize</name>
-      <anchorfile>classPt_1_1Forms_1_1Widget.html</anchorfile>
-      <anchor>aa60298edf2e661348c75c298ede87d12</anchor>
-      <arglist>(double w, double h)</arglist>
+      <anchor>ac3601a5a96c365ad142ae6a8b626664a</anchor>
+      <arglist>(const SizeLimit &amp;limit)</arglist>
     </member>
     <member kind="function">
       <type>void</type>
@@ -109063,38 +108460,17 @@
     </member>
     <member kind="function">
       <type>void</type>
-      <name>setMinimumHeight</name>
-      <anchorfile>classPt_1_1Forms_1_1Widget.html</anchorfile>
-      <anchor>a310623fc286b6178b8690191bea4d0db</anchor>
-      <arglist>(double h)</arglist>
-    </member>
-    <member kind="function">
-      <type>const Gfx::SizeF &amp;</type>
-      <name>maximumSize</name>
-      <anchorfile>classPt_1_1Forms_1_1Widget.html</anchorfile>
-      <anchor>a4e7e6ae539f627c257d9d6a9fa3027fc</anchor>
-      <arglist>() const</arglist>
-    </member>
-    <member kind="function">
-      <type>void</type>
-      <name>setMaximumSize</name>
-      <anchorfile>classPt_1_1Forms_1_1Widget.html</anchorfile>
-      <anchor>ae076cafd0e51261a07900cabd69e15ba</anchor>
-      <arglist>(const Gfx::SizeF &amp;s)</arglist>
-    </member>
-    <member kind="function">
-      <type>void</type>
-      <name>setMaximumSize</name>
-      <anchorfile>classPt_1_1Forms_1_1Widget.html</anchorfile>
-      <anchor>ad49704c5914c29e87b258ddd1e59b1be</anchor>
-      <arglist>(double w, double h)</arglist>
-    </member>
-    <member kind="function">
-      <type>void</type>
       <name>setMaximumWidth</name>
       <anchorfile>classPt_1_1Forms_1_1Widget.html</anchorfile>
       <anchor>aa822cf1f3deede53e1546d13c38d2ae0</anchor>
       <arglist>(double w)</arglist>
+    </member>
+    <member kind="function">
+      <type>void</type>
+      <name>setMinimumHeight</name>
+      <anchorfile>classPt_1_1Forms_1_1Widget.html</anchorfile>
+      <anchor>a310623fc286b6178b8690191bea4d0db</anchor>
+      <arglist>(double h)</arglist>
     </member>
     <member kind="function">
       <type>void</type>
@@ -109345,8 +108721,8 @@
       <type>virtual void</type>
       <name>onSetSizeLimits</name>
       <anchorfile>classPt_1_1Forms_1_1Widget.html</anchorfile>
-      <anchor>abccc8a0761f6f0907ef85977a7c77197</anchor>
-      <arglist>(const Gfx::SizeF &amp;minSize, const Gfx::SizeF &amp;maxSize)</arglist>
+      <anchor>a1c3473b450f8bf4518413e3891d06acf</anchor>
+      <arglist>(const SizeLimit &amp;limit)</arglist>
     </member>
     <member kind="function" protection="protected" virtualness="virtual">
       <type>virtual void</type>
@@ -110148,8 +109524,15 @@
       <type>Gfx::SizeF</type>
       <name>measure</name>
       <anchorfile>classPt_1_1Forms_1_1Control.html</anchorfile>
-      <anchor>aca083eb02e3c7fe7d0ad23b53a6102ec</anchor>
-      <arglist>(const SizePolicy &amp;policy)</arglist>
+      <anchor>affc8fc3f76531678f5c887d70e5cf3de</anchor>
+      <arglist>(const SizeLimit &amp;parentLimit)</arglist>
+    </member>
+    <member kind="function">
+      <type>Gfx::SizeF</type>
+      <name>layoutSize</name>
+      <anchorfile>classPt_1_1Forms_1_1Control.html</anchorfile>
+      <anchor>a80522927a5c068e91927ff46e4fbf62f</anchor>
+      <arglist>(const Gfx::SizeF &amp;cell) const</arglist>
     </member>
     <member kind="function">
       <type>void</type>
@@ -110474,25 +109857,18 @@
       <arglist>() const</arglist>
     </member>
     <member kind="function">
-      <type>const Gfx::SizeF &amp;</type>
-      <name>minimumSize</name>
+      <type>const SizeLimit &amp;</type>
+      <name>sizeLimit</name>
       <anchorfile>classPt_1_1Forms_1_1Widget.html</anchorfile>
-      <anchor>afc92889c084d4368634b025137a3317b</anchor>
+      <anchor>a7f6ff87af74e75face52649f545d9daf</anchor>
       <arglist>() const</arglist>
     </member>
     <member kind="function">
       <type>void</type>
-      <name>setMinimumSize</name>
+      <name>setSizeLimit</name>
       <anchorfile>classPt_1_1Forms_1_1Widget.html</anchorfile>
-      <anchor>ae299e2ebb8df4730701d06dfd76ae781</anchor>
-      <arglist>(const Gfx::SizeF &amp;s)</arglist>
-    </member>
-    <member kind="function">
-      <type>void</type>
-      <name>setMinimumSize</name>
-      <anchorfile>classPt_1_1Forms_1_1Widget.html</anchorfile>
-      <anchor>aa60298edf2e661348c75c298ede87d12</anchor>
-      <arglist>(double w, double h)</arglist>
+      <anchor>ac3601a5a96c365ad142ae6a8b626664a</anchor>
+      <arglist>(const SizeLimit &amp;limit)</arglist>
     </member>
     <member kind="function">
       <type>void</type>
@@ -110503,38 +109879,17 @@
     </member>
     <member kind="function">
       <type>void</type>
-      <name>setMinimumHeight</name>
-      <anchorfile>classPt_1_1Forms_1_1Widget.html</anchorfile>
-      <anchor>a310623fc286b6178b8690191bea4d0db</anchor>
-      <arglist>(double h)</arglist>
-    </member>
-    <member kind="function">
-      <type>const Gfx::SizeF &amp;</type>
-      <name>maximumSize</name>
-      <anchorfile>classPt_1_1Forms_1_1Widget.html</anchorfile>
-      <anchor>a4e7e6ae539f627c257d9d6a9fa3027fc</anchor>
-      <arglist>() const</arglist>
-    </member>
-    <member kind="function">
-      <type>void</type>
-      <name>setMaximumSize</name>
-      <anchorfile>classPt_1_1Forms_1_1Widget.html</anchorfile>
-      <anchor>ae076cafd0e51261a07900cabd69e15ba</anchor>
-      <arglist>(const Gfx::SizeF &amp;s)</arglist>
-    </member>
-    <member kind="function">
-      <type>void</type>
-      <name>setMaximumSize</name>
-      <anchorfile>classPt_1_1Forms_1_1Widget.html</anchorfile>
-      <anchor>ad49704c5914c29e87b258ddd1e59b1be</anchor>
-      <arglist>(double w, double h)</arglist>
-    </member>
-    <member kind="function">
-      <type>void</type>
       <name>setMaximumWidth</name>
       <anchorfile>classPt_1_1Forms_1_1Widget.html</anchorfile>
       <anchor>aa822cf1f3deede53e1546d13c38d2ae0</anchor>
       <arglist>(double w)</arglist>
+    </member>
+    <member kind="function">
+      <type>void</type>
+      <name>setMinimumHeight</name>
+      <anchorfile>classPt_1_1Forms_1_1Widget.html</anchorfile>
+      <anchor>a310623fc286b6178b8690191bea4d0db</anchor>
+      <arglist>(double h)</arglist>
     </member>
     <member kind="function">
       <type>void</type>
@@ -110673,8 +110028,8 @@
       <type>virtual Gfx::SizeF</type>
       <name>onMeasure</name>
       <anchorfile>classPt_1_1Forms_1_1Workspace.html</anchorfile>
-      <anchor>a912210d8dfc33e555b12402ee47ac406</anchor>
-      <arglist>(const SizePolicy &amp;policy)</arglist>
+      <anchor>af3b6dc8cc270069858a7a359882c8abe</anchor>
+      <arglist>(const SizeLimit &amp;limit)</arglist>
     </member>
     <member kind="function" protection="protected" virtualness="virtual">
       <type>virtual void</type>
@@ -110799,8 +110154,8 @@
       <type>virtual void</type>
       <name>onSetSizeLimits</name>
       <anchorfile>classPt_1_1Forms_1_1Control.html</anchorfile>
-      <anchor>abccc8a0761f6f0907ef85977a7c77197</anchor>
-      <arglist>(const Gfx::SizeF &amp;minSize, const Gfx::SizeF &amp;maxSize)</arglist>
+      <anchor>a1c3473b450f8bf4518413e3891d06acf</anchor>
+      <arglist>(const SizeLimit &amp;limit)</arglist>
     </member>
     <member kind="function" protection="protected" virtualness="virtual">
       <type>virtual void</type>
@@ -111536,25 +110891,18 @@
       <arglist>() const</arglist>
     </member>
     <member kind="function">
-      <type>const Gfx::SizeF &amp;</type>
-      <name>minimumSize</name>
+      <type>const SizeLimit &amp;</type>
+      <name>sizeLimit</name>
       <anchorfile>classPt_1_1Forms_1_1Widget.html</anchorfile>
-      <anchor>afc92889c084d4368634b025137a3317b</anchor>
+      <anchor>a7f6ff87af74e75face52649f545d9daf</anchor>
       <arglist>() const</arglist>
     </member>
     <member kind="function">
       <type>void</type>
-      <name>setMinimumSize</name>
+      <name>setSizeLimit</name>
       <anchorfile>classPt_1_1Forms_1_1Widget.html</anchorfile>
-      <anchor>ae299e2ebb8df4730701d06dfd76ae781</anchor>
-      <arglist>(const Gfx::SizeF &amp;s)</arglist>
-    </member>
-    <member kind="function">
-      <type>void</type>
-      <name>setMinimumSize</name>
-      <anchorfile>classPt_1_1Forms_1_1Widget.html</anchorfile>
-      <anchor>aa60298edf2e661348c75c298ede87d12</anchor>
-      <arglist>(double w, double h)</arglist>
+      <anchor>ac3601a5a96c365ad142ae6a8b626664a</anchor>
+      <arglist>(const SizeLimit &amp;limit)</arglist>
     </member>
     <member kind="function">
       <type>void</type>
@@ -111565,38 +110913,17 @@
     </member>
     <member kind="function">
       <type>void</type>
-      <name>setMinimumHeight</name>
-      <anchorfile>classPt_1_1Forms_1_1Widget.html</anchorfile>
-      <anchor>a310623fc286b6178b8690191bea4d0db</anchor>
-      <arglist>(double h)</arglist>
-    </member>
-    <member kind="function">
-      <type>const Gfx::SizeF &amp;</type>
-      <name>maximumSize</name>
-      <anchorfile>classPt_1_1Forms_1_1Widget.html</anchorfile>
-      <anchor>a4e7e6ae539f627c257d9d6a9fa3027fc</anchor>
-      <arglist>() const</arglist>
-    </member>
-    <member kind="function">
-      <type>void</type>
-      <name>setMaximumSize</name>
-      <anchorfile>classPt_1_1Forms_1_1Widget.html</anchorfile>
-      <anchor>ae076cafd0e51261a07900cabd69e15ba</anchor>
-      <arglist>(const Gfx::SizeF &amp;s)</arglist>
-    </member>
-    <member kind="function">
-      <type>void</type>
-      <name>setMaximumSize</name>
-      <anchorfile>classPt_1_1Forms_1_1Widget.html</anchorfile>
-      <anchor>ad49704c5914c29e87b258ddd1e59b1be</anchor>
-      <arglist>(double w, double h)</arglist>
-    </member>
-    <member kind="function">
-      <type>void</type>
       <name>setMaximumWidth</name>
       <anchorfile>classPt_1_1Forms_1_1Widget.html</anchorfile>
       <anchor>aa822cf1f3deede53e1546d13c38d2ae0</anchor>
       <arglist>(double w)</arglist>
+    </member>
+    <member kind="function">
+      <type>void</type>
+      <name>setMinimumHeight</name>
+      <anchorfile>classPt_1_1Forms_1_1Widget.html</anchorfile>
+      <anchor>a310623fc286b6178b8690191bea4d0db</anchor>
+      <arglist>(double h)</arglist>
     </member>
     <member kind="function">
       <type>void</type>
@@ -111931,8 +111258,8 @@
       <type>virtual void</type>
       <name>onSetSizeLimits</name>
       <anchorfile>classPt_1_1Forms_1_1Widget.html</anchorfile>
-      <anchor>abccc8a0761f6f0907ef85977a7c77197</anchor>
-      <arglist>(const Gfx::SizeF &amp;minSize, const Gfx::SizeF &amp;maxSize)</arglist>
+      <anchor>a1c3473b450f8bf4518413e3891d06acf</anchor>
+      <arglist>(const SizeLimit &amp;limit)</arglist>
     </member>
     <member kind="function" protection="protected" virtualness="virtual">
       <type>virtual void</type>
@@ -115100,6 +114427,7 @@
     <class kind="class">Pt::Forms::ScrollLayout</class>
     <class kind="class">Pt::Forms::ScrollView</class>
     <class kind="class">Pt::Forms::ShowEvent</class>
+    <class kind="class">Pt::Forms::SizeLimit</class>
     <class kind="class">Pt::Forms::SizePolicy</class>
     <class kind="class">Pt::Forms::Slider</class>
     <class kind="class">Pt::Forms::SliderRenderer</class>
@@ -116630,6 +115958,7 @@
     <class kind="class">Pt::Forms::PaintSurface</class>
     <class kind="class">Pt::Forms::IPixmapImpl</class>
     <class kind="class">Pt::Forms::Pixmap</class>
+    <class kind="class">Pt::Forms::SizeLimit</class>
     <class kind="class">Pt::Forms::SizePolicy</class>
   </compound>
   <compound kind="group">
@@ -116932,13 +116261,13 @@
   </compound>
   <compound kind="group">
     <name>Pt-Http-WebSocket-Client</name>
-    <title>Client Sockets</title>
+    <title>WebSocket Client</title>
     <filename>group__Pt-Http-WebSocket-Client.html</filename>
     <class kind="class">Pt::Http::WebSocket</class>
   </compound>
   <compound kind="group">
     <name>Pt-Http-WebSocket-Server</name>
-    <title>Server Sessions</title>
+    <title>WebSocket Server</title>
     <filename>group__Pt-Http-WebSocket-Server.html</filename>
     <class kind="class">Pt::Http::WebSocketService</class>
     <class kind="class">Pt::Http::BasicWebSocketService</class>
@@ -117830,13 +117159,13 @@
     <docanchor file="Pt-Http-Page.html" title="Responder">Pt-Http-Page-Responder</docanchor>
     <docanchor file="Pt-Http-Page.html" title="Authorizer">Pt-Http-Page-Authorizer</docanchor>
     <docanchor file="Pt-Http-Page.html" title="WebSocket">Pt-Http-Page-WebSocket</docanchor>
-    <docanchor file="Pt-Http-Page.html" title="WebSocketMessage">Pt-Http-Page-WebSocketMessage</docanchor>
-    <docanchor file="Pt-Http-Page.html" title="Client Sockets">Pt-Http-Page-WebSocket-Client</docanchor>
+    <docanchor file="Pt-Http-Page.html" title="WebSocket Message">Pt-Http-Page-WebSocketMessage</docanchor>
+    <docanchor file="Pt-Http-Page.html" title="WebSocket Client">Pt-Http-Page-WebSocket-Client</docanchor>
     <docanchor file="Pt-Http-Page.html" title="WebSocket">Pt-Http-Page-WebSocketClass</docanchor>
-    <docanchor file="Pt-Http-Page.html" title="Server Sessions">Pt-Http-Page-WebSocket-Server</docanchor>
-    <docanchor file="Pt-Http-Page.html" title="WebSocketSession">Pt-Http-Page-WebSocketSession</docanchor>
-    <docanchor file="Pt-Http-Page.html" title="WebSocketService">Pt-Http-Page-WebSocketService</docanchor>
-    <docanchor file="Pt-Http-Page.html" title="WebSocketServlet">Pt-Http-Page-WebSocketServlet</docanchor>
+    <docanchor file="Pt-Http-Page.html" title="WebSocket Server">Pt-Http-Page-WebSocket-Server</docanchor>
+    <docanchor file="Pt-Http-Page.html" title="WebSocket Session">Pt-Http-Page-WebSocketSession</docanchor>
+    <docanchor file="Pt-Http-Page.html" title="WebSocket Service">Pt-Http-Page-WebSocketService</docanchor>
+    <docanchor file="Pt-Http-Page.html" title="WebSocket Servlet">Pt-Http-Page-WebSocketServlet</docanchor>
   </compound>
   <compound kind="page">
     <name>Pt-Lua-Page</name>

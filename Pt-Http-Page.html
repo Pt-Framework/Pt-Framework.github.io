@@ -82,8 +82,8 @@ document.addEventListener('DOMContentLoaded', codefold.init);
 <li><a class="el" href="#Pt-Http-Page-Clients" title="HTTP Clients">HTTP Clients</a></li>
 <li><a class="el" href="#Pt-Http-Page-Servers" title="HTTP Servers">HTTP Servers</a></li>
 <li><a class="el" href="#Pt-Http-Page-WebSocket" title="WebSocket">WebSocket</a></li>
-<li><a class="el" href="#Pt-Http-Page-WebSocket-Client" title="Client Sockets">Client Sockets</a></li>
-<li><a class="el" href="#Pt-Http-Page-WebSocket-Server" title="Server Sessions">Server Sessions</a></li>
+<li><a class="el" href="#Pt-Http-Page-WebSocket-Client" title="WebSocket Client">WebSocket Client</a></li>
+<li><a class="el" href="#Pt-Http-Page-WebSocket-Server" title="WebSocket Server">WebSocket Server</a></li>
 </ul>
 <h1 class="doxsection"><a class="anchor" id="Pt-Http-Page-Messages"></a>
 HTTP Messages</h1>
@@ -137,60 +137,84 @@ Client</h2>
 <p>The request is request(). Set the URL, the method, query parameters and header fields before the send starts, and write the body with request().body(). The default method is GET. The reply is reply() after a receive step has made it available. The client does not follow 3xx redirects; these replies are returned to the caller.</p>
 <p>Asynchronous receive is beginReceive() and endReceive(). replyReceived() is emitted when a step has completed. The slot calls endReceive(), which returns MessageProgress. If the header is available, the status can be read; if the body is available, it can be read from reply().body(); if the reply is not finished, beginReceive() continues the same reply. A short reply often completes in one step.</p>
 <p>The example is an asynchronous GET. The client is constructed with the loop and the host, the request URL is set, and beginReceive() starts the exchange. The slot ends each receive step and exits the loop when the reply is finished.</p>
-<div class="fragment"><div class="line">void onReplyReceived(Pt::Http::Client&amp; client)</div>
+<div class="fragment"><div class="line"><span class="keywordtype">void</span> onReplyReceived(<a class="code hl_class" href="classPt_1_1Http_1_1Client.html">Pt::Http::Client</a>&amp; client)</div>
 <div class="line">{</div>
-<div class="line">    Pt::Http::MessageProgress progress = client.endReceive();</div>
-<div class="line">    Pt::Http::Reply&amp; reply = client.reply();</div>
+<div class="line">    <a class="code hl_class" href="classPt_1_1Http_1_1MessageProgress.html">Pt::Http::MessageProgress</a> progress = client.<a class="code hl_function" href="classPt_1_1Http_1_1Client.html#aa4e20e6fcca8f2a5079e2027f5b364cd">endReceive</a>();</div>
+<div class="line">    <a class="code hl_class" href="classPt_1_1Http_1_1Reply.html">Pt::Http::Reply</a>&amp; reply = client.<a class="code hl_function" href="classPt_1_1Http_1_1Client.html#a06cb6fc8c0ea2091f9d192f0edb520b1">reply</a>();</div>
 <div class="line"> </div>
-<div class="line">    if( progress.header() )</div>
+<div class="line">    <span class="keywordflow">if</span>( progress.<a class="code hl_function" href="classPt_1_1Http_1_1MessageProgress.html#aad4b55a916dbc809ea6f08ad1517e8bf">header</a>() )</div>
 <div class="line">    {</div>
-<div class="line">        std::cout &lt;&lt; reply.statusCode() &lt;&lt; &#39; &#39;</div>
-<div class="line">                  &lt;&lt; reply.statusText() &lt;&lt; std::endl;</div>
+<div class="line">        std::cout &lt;&lt; reply.<a class="code hl_function" href="classPt_1_1Http_1_1Reply.html#ab4defe0336ad2d11a36b460652384041">statusCode</a>() &lt;&lt; <span class="charliteral">&#39; &#39;</span></div>
+<div class="line">                  &lt;&lt; reply.<a class="code hl_function" href="classPt_1_1Http_1_1Reply.html#aae2677833b57aac538cdea467d3086d6">statusText</a>() &lt;&lt; std::endl;</div>
 <div class="line">    }</div>
 <div class="line"> </div>
-<div class="line">    if( progress.body() )</div>
+<div class="line">    <span class="keywordflow">if</span>( progress.<a class="code hl_function" href="classPt_1_1Http_1_1MessageProgress.html#a4f77062fc013d7c504165011b7e0cedc">body</a>() )</div>
 <div class="line">    {</div>
-<div class="line">        while( reply.body().rdbuf()-&gt;in_avail() )</div>
-<div class="line">            std::cout &lt;&lt; reply.body().get();</div>
+<div class="line">        <span class="keywordflow">while</span>( reply.<a class="code hl_function" href="classPt_1_1Http_1_1Message.html#a7284f6bfc0de35e1fa016b5bed381356">body</a>().rdbuf()-&gt;in_avail() )</div>
+<div class="line">            std::cout &lt;&lt; reply.<a class="code hl_function" href="classPt_1_1Http_1_1Message.html#a7284f6bfc0de35e1fa016b5bed381356">body</a>().get();</div>
 <div class="line">    }</div>
 <div class="line"> </div>
-<div class="line">    if( progress.finished() )</div>
+<div class="line">    <span class="keywordflow">if</span>( progress.<a class="code hl_function" href="classPt_1_1Http_1_1MessageProgress.html#aebaed0be88cbcf45f1985b819c9dabb7">finished</a>() )</div>
 <div class="line">    {</div>
-<div class="line">        client.loop()-&gt;exit();</div>
-<div class="line">        return;</div>
+<div class="line">        client.<a class="code hl_function" href="classPt_1_1Http_1_1Client.html#a94ed638fd522d2c066da74e1d2e61927">loop</a>()-&gt;<a class="code hl_function" href="classPt_1_1System_1_1EventLoop.html#a358d2e2397ca11ccd17553e3c40e7901">exit</a>();</div>
+<div class="line">        <span class="keywordflow">return</span>;</div>
 <div class="line">    }</div>
 <div class="line"> </div>
-<div class="line">    client.beginReceive();</div>
+<div class="line">    client.<a class="code hl_function" href="classPt_1_1Http_1_1Client.html#a91151db77a69a3a7a4c3ae3cabd304b7">beginReceive</a>();</div>
 <div class="line">}</div>
 <div class="line"> </div>
-<div class="line">Pt::System::MainLoop loop;</div>
-<div class="line">Pt::Net::Endpoint ep(&quot;www.example.com&quot;, 80);</div>
-<div class="line">Pt::Http::Client client(loop, ep);</div>
+<div class="line"><a class="code hl_class" href="classPt_1_1System_1_1MainLoop.html">Pt::System::MainLoop</a> loop;</div>
+<div class="line"><a class="code hl_class" href="classPt_1_1Net_1_1Endpoint.html">Pt::Net::Endpoint</a> ep(<span class="stringliteral">&quot;www.example.com&quot;</span>, 80);</div>
+<div class="line"><a class="code hl_class" href="classPt_1_1Http_1_1Client.html">Pt::Http::Client</a> client(loop, ep);</div>
 <div class="line"> </div>
-<div class="line">client.request().setUrl(&quot;/index.html&quot;);</div>
-<div class="line">client.replyReceived() += Pt::slot(onReplyReceived);</div>
-<div class="line">client.beginReceive();</div>
-<div class="line">loop.run();</div>
+<div class="line">client.<a class="code hl_function" href="classPt_1_1Http_1_1Client.html#a46d4bc642034935b94671e6551499d9a">request</a>().<a class="code hl_function" href="classPt_1_1Http_1_1Request.html#a4db25e46537d49db296a9889d0f1b3bc">setUrl</a>(<span class="stringliteral">&quot;/index.html&quot;</span>);</div>
+<div class="line">client.<a class="code hl_function" href="classPt_1_1Http_1_1Client.html#aaa85c39c8d5a590f47a17e871ae8be3c">replyReceived</a>() += <a class="code hl_function" href="classPt_1_1Slot.html#a6fe36105ca29dc11b2f8ffb98cfffcf5">Pt::slot</a>(onReplyReceived);</div>
+<div class="line">client.<a class="code hl_function" href="classPt_1_1Http_1_1Client.html#a91151db77a69a3a7a4c3ae3cabd304b7">beginReceive</a>();</div>
+<div class="line">loop.<a class="code hl_function" href="classPt_1_1System_1_1EventLoop.html#a13a43e6d814de94978c515cb084873b1">run</a>();</div>
+<div class="ttc" id="aclassPt_1_1Http_1_1Client_html"><div class="ttname"><a href="classPt_1_1Http_1_1Client.html">Pt::Http::Client</a></div><div class="ttdoc">HTTP user agent.</div><div class="ttdef"><b>Definition</b> Client.h:199</div></div>
+<div class="ttc" id="aclassPt_1_1Http_1_1Client_html_a06cb6fc8c0ea2091f9d192f0edb520b1"><div class="ttname"><a href="classPt_1_1Http_1_1Client.html#a06cb6fc8c0ea2091f9d192f0edb520b1">Pt::Http::Client::reply</a></div><div class="ttdeci">Reply &amp; reply()</div><div class="ttdoc">Returns the received reply.</div></div>
+<div class="ttc" id="aclassPt_1_1Http_1_1Client_html_a46d4bc642034935b94671e6551499d9a"><div class="ttname"><a href="classPt_1_1Http_1_1Client.html#a46d4bc642034935b94671e6551499d9a">Pt::Http::Client::request</a></div><div class="ttdeci">Request &amp; request()</div><div class="ttdoc">Returns the request to send.</div></div>
+<div class="ttc" id="aclassPt_1_1Http_1_1Client_html_a91151db77a69a3a7a4c3ae3cabd304b7"><div class="ttname"><a href="classPt_1_1Http_1_1Client.html#a91151db77a69a3a7a4c3ae3cabd304b7">Pt::Http::Client::beginReceive</a></div><div class="ttdeci">void beginReceive()</div><div class="ttdoc">Begin receiving the reply.</div></div>
+<div class="ttc" id="aclassPt_1_1Http_1_1Client_html_a94ed638fd522d2c066da74e1d2e61927"><div class="ttname"><a href="classPt_1_1Http_1_1Client.html#a94ed638fd522d2c066da74e1d2e61927">Pt::Http::Client::loop</a></div><div class="ttdeci">System::EventLoop * loop() const</div><div class="ttdoc">Returns the used event loop.</div></div>
+<div class="ttc" id="aclassPt_1_1Http_1_1Client_html_aa4e20e6fcca8f2a5079e2027f5b364cd"><div class="ttname"><a href="classPt_1_1Http_1_1Client.html#aa4e20e6fcca8f2a5079e2027f5b364cd">Pt::Http::Client::endReceive</a></div><div class="ttdeci">MessageProgress endReceive()</div><div class="ttdoc">End receiving the reply.</div></div>
+<div class="ttc" id="aclassPt_1_1Http_1_1Client_html_aaa85c39c8d5a590f47a17e871ae8be3c"><div class="ttname"><a href="classPt_1_1Http_1_1Client.html#aaa85c39c8d5a590f47a17e871ae8be3c">Pt::Http::Client::replyReceived</a></div><div class="ttdeci">Signal&lt; Client &amp; &gt; &amp; replyReceived()</div><div class="ttdoc">Signals that a part of the reply was received.</div></div>
+<div class="ttc" id="aclassPt_1_1Http_1_1MessageProgress_html"><div class="ttname"><a href="classPt_1_1Http_1_1MessageProgress.html">Pt::Http::MessageProgress</a></div><div class="ttdoc">Progress of an asynchronous HTTP send or receive.</div><div class="ttdef"><b>Definition</b> Message.h:597</div></div>
+<div class="ttc" id="aclassPt_1_1Http_1_1MessageProgress_html_a4f77062fc013d7c504165011b7e0cedc"><div class="ttname"><a href="classPt_1_1Http_1_1MessageProgress.html#a4f77062fc013d7c504165011b7e0cedc">Pt::Http::MessageProgress::body</a></div><div class="ttdeci">bool body() const</div><div class="ttdoc">Returns true if the body was processed.</div><div class="ttdef"><b>Definition</b> Message.h:623</div></div>
+<div class="ttc" id="aclassPt_1_1Http_1_1MessageProgress_html_aad4b55a916dbc809ea6f08ad1517e8bf"><div class="ttname"><a href="classPt_1_1Http_1_1MessageProgress.html#aad4b55a916dbc809ea6f08ad1517e8bf">Pt::Http::MessageProgress::header</a></div><div class="ttdeci">bool header() const</div><div class="ttdoc">Returns true if the header was processed.</div><div class="ttdef"><b>Definition</b> Message.h:618</div></div>
+<div class="ttc" id="aclassPt_1_1Http_1_1MessageProgress_html_aebaed0be88cbcf45f1985b819c9dabb7"><div class="ttname"><a href="classPt_1_1Http_1_1MessageProgress.html#aebaed0be88cbcf45f1985b819c9dabb7">Pt::Http::MessageProgress::finished</a></div><div class="ttdeci">bool finished() const</div><div class="ttdoc">Returns true if message is complete.</div><div class="ttdef"><b>Definition</b> Message.h:633</div></div>
+<div class="ttc" id="aclassPt_1_1Http_1_1Message_html_a7284f6bfc0de35e1fa016b5bed381356"><div class="ttname"><a href="classPt_1_1Http_1_1Message.html#a7284f6bfc0de35e1fa016b5bed381356">Pt::Http::Message::body</a></div><div class="ttdeci">std::iostream &amp; body()</div><div class="ttdoc">Returns the body of the message.</div><div class="ttdef"><b>Definition</b> Message.h:740</div></div>
+<div class="ttc" id="aclassPt_1_1Http_1_1Reply_html"><div class="ttname"><a href="classPt_1_1Http_1_1Reply.html">Pt::Http::Reply</a></div><div class="ttdoc">HTTP reply message.</div><div class="ttdef"><b>Definition</b> Reply.h:64</div></div>
+<div class="ttc" id="aclassPt_1_1Http_1_1Reply_html_aae2677833b57aac538cdea467d3086d6"><div class="ttname"><a href="classPt_1_1Http_1_1Reply.html#aae2677833b57aac538cdea467d3086d6">Pt::Http::Reply::statusText</a></div><div class="ttdeci">const std::string &amp; statusText() const</div><div class="ttdoc">Returns the HTTP status text.</div><div class="ttdef"><b>Definition</b> Reply.h:117</div></div>
+<div class="ttc" id="aclassPt_1_1Http_1_1Reply_html_ab4defe0336ad2d11a36b460652384041"><div class="ttname"><a href="classPt_1_1Http_1_1Reply.html#ab4defe0336ad2d11a36b460652384041">Pt::Http::Reply::statusCode</a></div><div class="ttdeci">unsigned statusCode() const</div><div class="ttdoc">Returns the HTTP status code.</div><div class="ttdef"><b>Definition</b> Reply.h:113</div></div>
+<div class="ttc" id="aclassPt_1_1Http_1_1Request_html_a4db25e46537d49db296a9889d0f1b3bc"><div class="ttname"><a href="classPt_1_1Http_1_1Request.html#a4db25e46537d49db296a9889d0f1b3bc">Pt::Http::Request::setUrl</a></div><div class="ttdeci">void setUrl(const std::string &amp;u)</div><div class="ttdoc">Sets the request URL.</div><div class="ttdef"><b>Definition</b> Request.h:99</div></div>
+<div class="ttc" id="aclassPt_1_1Net_1_1Endpoint_html"><div class="ttname"><a href="classPt_1_1Net_1_1Endpoint.html">Pt::Net::Endpoint</a></div><div class="ttdoc">Host and service address.</div><div class="ttdef"><b>Definition</b> Endpoint.h:77</div></div>
+<div class="ttc" id="aclassPt_1_1Slot_html_a6fe36105ca29dc11b2f8ffb98cfffcf5"><div class="ttname"><a href="classPt_1_1Slot.html#a6fe36105ca29dc11b2f8ffb98cfffcf5">Pt::Slot::slot</a></div><div class="ttdeci">ConstMethodSlot&lt; R, ClassT, As... &gt; slot(ClassT &amp;object, R(BaseT::*method)(As...) const)</div><div class="ttdoc">Returns a slot object for the given object/member pair.</div><div class="ttdef"><b>Definition</b> ConstMethod.h:172</div></div>
+<div class="ttc" id="aclassPt_1_1System_1_1EventLoop_html_a13a43e6d814de94978c515cb084873b1"><div class="ttname"><a href="classPt_1_1System_1_1EventLoop.html#a13a43e6d814de94978c515cb084873b1">Pt::System::EventLoop::run</a></div><div class="ttdeci">void run()</div><div class="ttdoc">Starts the loop.</div></div>
+<div class="ttc" id="aclassPt_1_1System_1_1EventLoop_html_a358d2e2397ca11ccd17553e3c40e7901"><div class="ttname"><a href="classPt_1_1System_1_1EventLoop.html#a358d2e2397ca11ccd17553e3c40e7901">Pt::System::EventLoop::exit</a></div><div class="ttdeci">void exit()</div><div class="ttdoc">Stops the loop.</div></div>
+<div class="ttc" id="aclassPt_1_1System_1_1MainLoop_html"><div class="ttname"><a href="classPt_1_1System_1_1MainLoop.html">Pt::System::MainLoop</a></div><div class="ttdoc">Platform event loop.</div><div class="ttdef"><b>Definition</b> MainLoop.h:51</div></div>
 </div><!-- fragment --><dl class="section user"><dt>Pipelining</dt><dd></dd></dl>
 <p>Pipelining sends several requests before receiving the matching replies, which needs a persistent connection. Set the keep-alive header on the request, connect requestSent() as well as replyReceived(), and start with beginSend() rather than beginReceive(). The send slot calls endSend(); if that send is not finished, beginSend() continues it, and if it is finished, the next request can be filled and sent. When no further request will be pipelined, beginReceive() starts reading the replies. Identify each reply by order or by application state, because Reply does not store the request URL.</p>
-<div class="fragment"><div class="line">void onRequestSent(Pt::Http::Client&amp; client)</div>
+<div class="fragment"><div class="line"><span class="keywordtype">void</span> onRequestSent(<a class="code hl_class" href="classPt_1_1Http_1_1Client.html">Pt::Http::Client</a>&amp; client)</div>
 <div class="line">{</div>
-<div class="line">    Pt::Http::MessageProgress progress = client.endSend();</div>
-<div class="line">    if( ! progress.finished() )</div>
+<div class="line">    <a class="code hl_class" href="classPt_1_1Http_1_1MessageProgress.html">Pt::Http::MessageProgress</a> progress = client.<a class="code hl_function" href="classPt_1_1Http_1_1Client.html#abd47018d0d4fbae7e1a15807bb728662">endSend</a>();</div>
+<div class="line">    <span class="keywordflow">if</span>( ! progress.<a class="code hl_function" href="classPt_1_1Http_1_1MessageProgress.html#aebaed0be88cbcf45f1985b819c9dabb7">finished</a>() )</div>
 <div class="line">    {</div>
-<div class="line">        client.beginSend();</div>
-<div class="line">        return;</div>
+<div class="line">        client.<a class="code hl_function" href="classPt_1_1Http_1_1Client.html#a51f5e3c115973b763ec7ced957bc7c7c">beginSend</a>();</div>
+<div class="line">        <span class="keywordflow">return</span>;</div>
 <div class="line">    }</div>
 <div class="line"> </div>
-<div class="line">    if( client.request().url() == &quot;/cat.png&quot; )</div>
+<div class="line">    <span class="keywordflow">if</span>( client.<a class="code hl_function" href="classPt_1_1Http_1_1Client.html#a46d4bc642034935b94671e6551499d9a">request</a>().<a class="code hl_function" href="classPt_1_1Http_1_1Request.html#ad78acda1ee886aae714d476f1ecb9780">url</a>() == <span class="stringliteral">&quot;/cat.png&quot;</span> )</div>
 <div class="line">    {</div>
-<div class="line">        client.request().setUrl(&quot;/dog.png&quot;);</div>
-<div class="line">        client.beginSend();</div>
-<div class="line">        return;</div>
+<div class="line">        client.<a class="code hl_function" href="classPt_1_1Http_1_1Client.html#a46d4bc642034935b94671e6551499d9a">request</a>().<a class="code hl_function" href="classPt_1_1Http_1_1Request.html#a4db25e46537d49db296a9889d0f1b3bc">setUrl</a>(<span class="stringliteral">&quot;/dog.png&quot;</span>);</div>
+<div class="line">        client.<a class="code hl_function" href="classPt_1_1Http_1_1Client.html#a51f5e3c115973b763ec7ced957bc7c7c">beginSend</a>();</div>
+<div class="line">        <span class="keywordflow">return</span>;</div>
 <div class="line">    }</div>
 <div class="line"> </div>
-<div class="line">    client.beginReceive();</div>
+<div class="line">    client.<a class="code hl_function" href="classPt_1_1Http_1_1Client.html#a91151db77a69a3a7a4c3ae3cabd304b7">beginReceive</a>();</div>
 <div class="line">}</div>
+<div class="ttc" id="aclassPt_1_1Http_1_1Client_html_a51f5e3c115973b763ec7ced957bc7c7c"><div class="ttname"><a href="classPt_1_1Http_1_1Client.html#a51f5e3c115973b763ec7ced957bc7c7c">Pt::Http::Client::beginSend</a></div><div class="ttdeci">void beginSend(bool finished=true)</div><div class="ttdoc">Begins sending the request.</div></div>
+<div class="ttc" id="aclassPt_1_1Http_1_1Client_html_abd47018d0d4fbae7e1a15807bb728662"><div class="ttname"><a href="classPt_1_1Http_1_1Client.html#abd47018d0d4fbae7e1a15807bb728662">Pt::Http::Client::endSend</a></div><div class="ttdeci">MessageProgress endSend()</div><div class="ttdoc">End sending the request.</div></div>
+<div class="ttc" id="aclassPt_1_1Http_1_1Request_html_ad78acda1ee886aae714d476f1ecb9780"><div class="ttname"><a href="classPt_1_1Http_1_1Request.html#ad78acda1ee886aae714d476f1ecb9780">Pt::Http::Request::url</a></div><div class="ttdeci">const std::string &amp; url() const</div><div class="ttdoc">Returns the HTTP request URL.</div><div class="ttdef"><b>Definition</b> Request.h:94</div></div>
 </div><!-- fragment --><dl class="section user"><dt>Chunked bodies</dt><dd></dd></dl>
 <p>A chunked request body is sent with beginSend(false) until the last chunk, so the completion flag is false while more body data will be written. endSend() reports whether the current chunk has left the socket, not whether the whole request is complete. When a chunk has finished and more data remains, write it to request().body() and call beginSend(false) again. When no more chunks remain, beginReceive() finishes the request correctly. To pipeline another chunked request after this one, call beginSend(true) so the request body is terminated.</p>
 <dl class="section user"><dt>Persistent connections and HTTPS</dt><dd></dd></dl>
@@ -202,11 +226,15 @@ Authenticator</h2>
 <p>Authenticator prepares a request after a 401 reply so the client can send it again. It is not the server-side authorizer. Store credentials per realm with setCredential(), then call authenticate() with the rejected request and the 401 reply. The method writes the authentication headers onto the request and returns true when that is possible. It returns false when no credentials are available for the realm, or when the challenge cannot be met.</p>
 <p>Basic authentication is registered by default. Other Authentication methods can be added with addAuthentication(). The authenticator does not send the request; the caller sends it again through the client.</p>
 <p>The example stores a realm credential and applies it to a request that just received 401.</p>
-<div class="fragment"><div class="line">Pt::Http::Authenticator auth;</div>
-<div class="line">auth.setCredential(&quot;some-realm&quot;, Pt::Http::Credential(&quot;john&quot;, &quot;12345&quot;));</div>
+<div class="fragment"><div class="line"><a class="code hl_class" href="classPt_1_1Http_1_1Authenticator.html">Pt::Http::Authenticator</a> auth;</div>
+<div class="line">auth.<a class="code hl_function" href="classPt_1_1Http_1_1Authenticator.html#a80eb96a705cdbaf9537334ed985898aa">setCredential</a>(<span class="stringliteral">&quot;some-realm&quot;</span>, <a class="code hl_class" href="classPt_1_1Http_1_1Credential.html">Pt::Http::Credential</a>(<span class="stringliteral">&quot;john&quot;</span>, <span class="stringliteral">&quot;12345&quot;</span>));</div>
 <div class="line"> </div>
-<div class="line">Pt::Http::Client&amp; client = ...;</div>
-<div class="line">bool isAuth = auth.authenticate(client.request(), client.reply());</div>
+<div class="line"><a class="code hl_class" href="classPt_1_1Http_1_1Client.html">Pt::Http::Client</a>&amp; client = ...;</div>
+<div class="line"><span class="keywordtype">bool</span> isAuth = auth.<a class="code hl_function" href="classPt_1_1Http_1_1Authenticator.html#addf52f8547e4a20826317bfee1abf863">authenticate</a>(client.<a class="code hl_function" href="classPt_1_1Http_1_1Client.html#a46d4bc642034935b94671e6551499d9a">request</a>(), client.<a class="code hl_function" href="classPt_1_1Http_1_1Client.html#a06cb6fc8c0ea2091f9d192f0edb520b1">reply</a>());</div>
+<div class="ttc" id="aclassPt_1_1Http_1_1Authenticator_html"><div class="ttname"><a href="classPt_1_1Http_1_1Authenticator.html">Pt::Http::Authenticator</a></div><div class="ttdoc">Client-side authentication.</div><div class="ttdef"><b>Definition</b> Authenticator.h:152</div></div>
+<div class="ttc" id="aclassPt_1_1Http_1_1Authenticator_html_a80eb96a705cdbaf9537334ed985898aa"><div class="ttname"><a href="classPt_1_1Http_1_1Authenticator.html#a80eb96a705cdbaf9537334ed985898aa">Pt::Http::Authenticator::setCredential</a></div><div class="ttdeci">void setCredential(const std::string &amp;realm, const Credential &amp;cred)</div><div class="ttdoc">Set credential for a realm.</div></div>
+<div class="ttc" id="aclassPt_1_1Http_1_1Authenticator_html_addf52f8547e4a20826317bfee1abf863"><div class="ttname"><a href="classPt_1_1Http_1_1Authenticator.html#addf52f8547e4a20826317bfee1abf863">Pt::Http::Authenticator::authenticate</a></div><div class="ttdeci">bool authenticate(Request &amp;request, const Reply &amp;reply)</div><div class="ttdoc">Authenticate a request in response to a reply.</div></div>
+<div class="ttc" id="aclassPt_1_1Http_1_1Credential_html"><div class="ttname"><a href="classPt_1_1Http_1_1Credential.html">Pt::Http::Credential</a></div><div class="ttdoc">Credentials for authorization and authentication.</div><div class="ttdef"><b>Definition</b> Credentials.h:45</div></div>
 </div><!-- fragment -->   <h1 class="doxsection"><a class="anchor" id="Pt-Http-Page-Servers"></a>
 HTTP Servers</h1>
 <p>Server is the listening HTTP service. It binds a local Endpoint and accepts connections, but it does not implement a resource. Incoming requests are mapped by servlets. Each Servlet combines a mapping rule, a Service, an ordered list of Validator objects, and an optional Authorizer. addServlet() registers the servlet, and the first servlet that maps the request handles it.</p>
@@ -220,17 +248,23 @@ HTTP Servers</h1>
 <p>Validators are synchronous checks on server threads. Their shared mutable state must be thread-safe and they must not wait for I/O. OriginValidator is one reusable policy: it compares Origin against an allowlist, including for WebSocket opening requests. It is not authentication and does not generate CORS headers. Checks that need asynchronous work remain the responsibility of an Authorizer.</p>
 <p>Authorizer is the server-side access check. It is attached to a servlet, not to the server as a whole, and the same authorizer may be shared. BasicAuthorizer implements HTTP Basic authentication and asks a derived class whether the credentials are granted. Authorization may complete immediately or through an asynchronous Authorization object.</p>
 <p>The example is the listening server and a URL mapping. The service is a BasicService for a responder type that the next sections implement, and the loop runs the server.</p>
-<div class="fragment"><div class="line">Pt::System::MainLoop loop;</div>
-<div class="line">Pt::Http::Server server(loop, Pt::Net::Endpoint::ip4Any(80));</div>
+<div class="fragment"><div class="line"><a class="code hl_class" href="classPt_1_1System_1_1MainLoop.html">Pt::System::MainLoop</a> loop;</div>
+<div class="line"><a class="code hl_class" href="classPt_1_1Http_1_1Server.html">Pt::Http::Server</a> server(loop, <a class="code hl_function" href="classPt_1_1Net_1_1Endpoint.html#a3e2a1ad7afd80765b91aaa1dac44dfad">Pt::Net::Endpoint::ip4Any</a>(80));</div>
 <div class="line"> </div>
 <div class="line">HelloService hello;</div>
-<div class="line">Pt::Http::OriginValidator origin;</div>
-<div class="line">origin.addOrigin(&quot;https://example.test&quot;);</div>
-<div class="line">Pt::Http::Validator* validators[] = {&amp;origin};</div>
-<div class="line">Pt::Http::MapUrl mapHello(&quot;/hello&quot;, hello, validators, validators + 1);</div>
+<div class="line"><a class="code hl_class" href="classPt_1_1Http_1_1OriginValidator.html">Pt::Http::OriginValidator</a> origin;</div>
+<div class="line">origin.<a class="code hl_function" href="classPt_1_1Http_1_1OriginValidator.html#ae764fc80922ee62ac5b5de4fb46d5b02">addOrigin</a>(<span class="stringliteral">&quot;https://example.test&quot;</span>);</div>
+<div class="line"><a class="code hl_class" href="classPt_1_1Http_1_1Validator.html">Pt::Http::Validator</a>* validators[] = {&amp;origin};</div>
+<div class="line"><a class="code hl_class" href="classPt_1_1Http_1_1MapUrl.html">Pt::Http::MapUrl</a> mapHello(<span class="stringliteral">&quot;/hello&quot;</span>, hello, validators, validators + 1);</div>
 <div class="line">server.addServlet(mapHello);</div>
 <div class="line"> </div>
-<div class="line">loop.run();</div>
+<div class="line">loop.<a class="code hl_function" href="classPt_1_1System_1_1EventLoop.html#a13a43e6d814de94978c515cb084873b1">run</a>();</div>
+<div class="ttc" id="aclassPt_1_1Http_1_1MapUrl_html"><div class="ttname"><a href="classPt_1_1Http_1_1MapUrl.html">Pt::Http::MapUrl</a></div><div class="ttdoc">Maps requests to a service by URL.</div><div class="ttdef"><b>Definition</b> Servlet.h:200</div></div>
+<div class="ttc" id="aclassPt_1_1Http_1_1OriginValidator_html"><div class="ttname"><a href="classPt_1_1Http_1_1OriginValidator.html">Pt::Http::OriginValidator</a></div><div class="ttdoc">Checks the Origin of requests mapped to an HTTP servlet.</div><div class="ttdef"><b>Definition</b> OriginValidator.h:91</div></div>
+<div class="ttc" id="aclassPt_1_1Http_1_1OriginValidator_html_ae764fc80922ee62ac5b5de4fb46d5b02"><div class="ttname"><a href="classPt_1_1Http_1_1OriginValidator.html#ae764fc80922ee62ac5b5de4fb46d5b02">Pt::Http::OriginValidator::addOrigin</a></div><div class="ttdeci">void addOrigin(const std::string &amp;origin)</div><div class="ttdoc">Adds an accepted Origin value.</div></div>
+<div class="ttc" id="aclassPt_1_1Http_1_1Server_html"><div class="ttname"><a href="classPt_1_1Http_1_1Server.html">Pt::Http::Server</a></div><div class="ttdoc">HTTP server that listens for incoming connections.</div><div class="ttdef"><b>Definition</b> Server.h:77</div></div>
+<div class="ttc" id="aclassPt_1_1Http_1_1Validator_html"><div class="ttname"><a href="classPt_1_1Http_1_1Validator.html">Pt::Http::Validator</a></div><div class="ttdoc">Synchronous request policy for an HTTP servlet.</div><div class="ttdef"><b>Definition</b> Validator.h:51</div></div>
+<div class="ttc" id="aclassPt_1_1Net_1_1Endpoint_html_a3e2a1ad7afd80765b91aaa1dac44dfad"><div class="ttname"><a href="classPt_1_1Net_1_1Endpoint.html#a3e2a1ad7afd80765b91aaa1dac44dfad">Pt::Net::Endpoint::ip4Any</a></div><div class="ttdeci">static Endpoint ip4Any(unsigned short port)</div><div class="ttdoc">Creates the IPv4 any-address for port.</div></div>
 </div><!-- fragment -->   <h2 class="doxsection"><a class="anchor" id="Pt-Http-Page-Server"></a>
 Server</h2>
 <p>Server binds a local Endpoint and routes each incoming request to the first registered servlet that maps it. The server itself does not provide a resource. Use addServlet() to register a servlet and removeServlet() to unregister it.</p>
@@ -247,9 +281,9 @@ Servlet</h2>
 <p>setShutdown() marks the servlet so it stops taking new work, and isIdle() is true when no exchange is using it. detach() unregisters it from the server that holds it.</p>
 <p>The example is the usual mapping: one URL, one service. The optional authorizer is passed as a third argument. The OriginValidator accepts same-origin requests by default; use OriginValidator::addOrigin() only to allow additional Origins.</p>
 <div class="fragment"><div class="line">HelloService hello;</div>
-<div class="line">Pt::Http::OriginValidator origin;</div>
-<div class="line">Pt::Http::Validator* validators[] = {&amp;origin};</div>
-<div class="line">Pt::Http::MapUrl mapHello(&quot;/hello&quot;, hello, validators, validators + 1);</div>
+<div class="line"><a class="code hl_class" href="classPt_1_1Http_1_1OriginValidator.html">Pt::Http::OriginValidator</a> origin;</div>
+<div class="line"><a class="code hl_class" href="classPt_1_1Http_1_1Validator.html">Pt::Http::Validator</a>* validators[] = {&amp;origin};</div>
+<div class="line"><a class="code hl_class" href="classPt_1_1Http_1_1MapUrl.html">Pt::Http::MapUrl</a> mapHello(<span class="stringliteral">&quot;/hello&quot;</span>, hello, validators, validators + 1);</div>
 <div class="line">server.addServlet(mapHello);</div>
 </div><!-- fragment -->   <h2 class="doxsection"><a class="anchor" id="Pt-Http-Page-Validator"></a>
 Request Validation</h2>
@@ -261,9 +295,9 @@ Request Validation</h2>
 Origin Policy</h2>
 <p>Browsers send Origin to identify the origin that initiated a request, normally a scheme, host and optional port. By default, this validator accepts an Origin matching the request's Host header. The allowlist adds accepted Origins to that same-origin rule. Same-origin matching is enabled, the allowlist is empty and isRequired() returns true. The validator protects browser requests, including WebSocket handshakes, but does not replace authentication: a non-browser client can choose the header. This validator does not generate CORS response headers.</p>
 <p>Pass the validator's pointer in the HTTP mapping servlet's constructor range. The servlet does not own it. Keep it alive while registered and until its calls have finished. For WebSocket, use the mapping Servlet, not the WebSocketServlet that owns sessions.</p>
-<div class="fragment"><div class="line">Pt::Http::OriginValidator policy;</div>
-<div class="line">Pt::Http::Validator* validators[] = {&amp;policy};</div>
-<div class="line">Pt::Http::MapUrl mapping(&quot;/resource&quot;, service, validators, validators + 1);</div>
+<div class="fragment"><div class="line"><a class="code hl_class" href="classPt_1_1Http_1_1OriginValidator.html">Pt::Http::OriginValidator</a> policy;</div>
+<div class="line"><a class="code hl_class" href="classPt_1_1Http_1_1Validator.html">Pt::Http::Validator</a>* validators[] = {&amp;policy};</div>
+<div class="line"><a class="code hl_class" href="classPt_1_1Http_1_1MapUrl.html">Pt::Http::MapUrl</a> mapping(<span class="stringliteral">&quot;/resource&quot;</span>, service, validators, validators + 1);</div>
 <div class="line">server.addServlet(mapping);</div>
 </div><!-- fragment --><dl class="section user"><dt>Validation policy</dt><dd>One empty Origin field or multiple Origin fields are always rejected with 400 Bad Request, before any policy decisions. The policy is active when same-origin matching is enabled or the allowlist is not empty. setSameOrigin(false) with an empty list explicitly permits every other Origin value and a missing header, regardless of isRequired().</dd></dl>
 <p>With an active policy, a missing Origin is rejected with 403 Forbidden unless setRequired(false) permits it. A present Origin is accepted first by an allowlist match, then by the enabled same-origin rule. Otherwise the request is rejected with 403. addOrigin() adds a whole stored value, compared ignoring ASCII case without URI normalization, wildcards or substring matching. The literal null and invalid Origin URIs cannot match Host, but may be explicitly listed. Neither is a missing header. Accepted requests leave the reply unchanged.</p>
@@ -277,412 +311,389 @@ Service</h2>
 <p>BasicService is that factory for a single responder type, using an allocator that defaults to new and delete. Use a custom Service when the responder type depends on the request headers, or when responders are pooled.</p>
 <p>A responder upgrades the connection by finishing the reply with status 101. The server keeps the TCP connection and calls onUpgrade() on the server thread with the Stream it owns, the request that opened the upgrade, and the reply that finished it. Those two references are valid until the call returns. The responder is released after the call returns. onUpgrade() returns true when the service keeps the stream. It returns false to decline it, and the server closes it. The stream stays alive until that call returns. Stream::protocol() is the value of the request's Upgrade header. The stream buffer is Stream::buffer(). beginInput() and beginOutput() transfer that buffer.</p>
 <p>The example is the usual factory: a BasicService for a responder type. The equivalent hand-written service implements onGetResponder() and onReleaseResponder() in the same way.</p>
-<div class="fragment"><div class="line">typedef Pt::Http::BasicService&lt;HelloResponder&gt; HelloService;</div>
+<div class="fragment"><div class="line"><span class="keyword">typedef</span> <a class="code hl_class" href="classPt_1_1Http_1_1BasicService.html">Pt::Http::BasicService&lt;HelloResponder&gt;</a> HelloService;</div>
+<div class="ttc" id="aclassPt_1_1Http_1_1BasicService_html"><div class="ttname"><a href="classPt_1_1Http_1_1BasicService.html">Pt::Http::BasicService</a></div><div class="ttdoc">Basic HTTP service implementation.</div><div class="ttdef"><b>Definition</b> Service.h:141</div></div>
 </div><!-- fragment -->   <h2 class="doxsection"><a class="anchor" id="Pt-Http-Page-Responder"></a>
 Responder</h2>
 <p>Responder is the per-exchange handler in the server model. A Service creates it for a mapped request and releases it when the reply has been sent. Derive from it and implement the four callbacks, which the server calls in order.</p>
 <p>onBeginRequest() runs when the request header is available, so the responder can inspect fields and prepare the reply. onReadRequest() runs for each chunk of the request body, and may be called more than once. onBeginReply() runs when the request is complete and the reply should start. onWriteReply() runs when a previous Reply::beginSend(false) needs another chunk of the reply body, which is how a large reply is written in chunked encoding.</p>
 <p>Finish the reply with Reply::beginSend() and the completion flag set to true. That call may be made from an earlier callback, in which case the remaining callbacks are skipped and the rest of the request is ignored. service() is the service that created this responder.</p>
 <p>The example is a responder that ignores the request body and writes a fixed reply. beginSend(true) completes the reply in onBeginReply(), so onWriteReply() stays empty.</p>
-<div class="fragment"><div class="line">class HelloResponder : public Pt::Http::Responder</div>
+<div class="fragment"><div class="line"><span class="keyword">class </span>HelloResponder : <span class="keyword">public</span> <a class="code hl_class" href="classPt_1_1Http_1_1Responder.html">Pt::Http::Responder</a></div>
 <div class="line">{</div>
-<div class="line">    public:</div>
-<div class="line">        explicit HelloResponder(Pt::Http::Service&amp; s)</div>
-<div class="line">        : Pt::Http::Responder(s)</div>
+<div class="line">    <span class="keyword">public</span>:</div>
+<div class="line">        <span class="keyword">explicit</span> HelloResponder(<a class="code hl_class" href="classPt_1_1Http_1_1Service.html">Pt::Http::Service</a>&amp; s)</div>
+<div class="line">        : <a class="code hl_namespace" href="namespacePt.html">Pt</a>::Http::Responder(s)</div>
 <div class="line">        {}</div>
 <div class="line"> </div>
-<div class="line">    protected:</div>
-<div class="line">        virtual void onBeginRequest(Pt::Http::Request&amp; request,</div>
-<div class="line">                                    Pt::Http::Reply&amp; reply,</div>
-<div class="line">                                    Pt::System::EventLoop&amp; loop)</div>
+<div class="line">    <span class="keyword">protected</span>:</div>
+<div class="line">        <span class="keyword">virtual</span> <span class="keywordtype">void</span> onBeginRequest(<a class="code hl_class" href="classPt_1_1Http_1_1Request.html">Pt::Http::Request</a>&amp; request,</div>
+<div class="line">                                    <a class="code hl_class" href="classPt_1_1Http_1_1Reply.html">Pt::Http::Reply</a>&amp; reply,</div>
+<div class="line">                                    <a class="code hl_class" href="classPt_1_1System_1_1EventLoop.html">Pt::System::EventLoop</a>&amp; loop)</div>
 <div class="line">        {}</div>
 <div class="line"> </div>
-<div class="line">        virtual void onReadRequest(Pt::Http::Request&amp; request,</div>
+<div class="line">        <span class="keyword">virtual</span> <span class="keywordtype">void</span> onReadRequest(Pt::Http::Request&amp; request,</div>
 <div class="line">                                   Pt::Http::Reply&amp; reply,</div>
 <div class="line">                                   Pt::System::EventLoop&amp; loop)</div>
 <div class="line">        {}</div>
 <div class="line"> </div>
-<div class="line">        virtual void onBeginReply(const Pt::Http::Request&amp; request,</div>
+<div class="line">        <span class="keyword">virtual</span> <span class="keywordtype">void</span> onBeginReply(<span class="keyword">const</span> Pt::Http::Request&amp; request,</div>
 <div class="line">                                  Pt::Http::Reply&amp; reply,</div>
 <div class="line">                                  Pt::System::EventLoop&amp; loop)</div>
 <div class="line">        {</div>
-<div class="line">            reply.body() &lt;&lt; &quot;Hello World!&quot;;</div>
-<div class="line">            reply.beginSend(true);</div>
+<div class="line">            reply.<a class="code hl_function" href="classPt_1_1Http_1_1Message.html#a7284f6bfc0de35e1fa016b5bed381356">body</a>() &lt;&lt; <span class="stringliteral">&quot;Hello World!&quot;</span>;</div>
+<div class="line">            reply.<a class="code hl_function" href="classPt_1_1Http_1_1Reply.html#ae7e1db76e3a5162a4cf8c80b8a9289d8">beginSend</a>(<span class="keyword">true</span>);</div>
 <div class="line">        }</div>
 <div class="line"> </div>
-<div class="line">        virtual void onWriteReply(const Pt::Http::Request&amp; request,</div>
+<div class="line">        <span class="keyword">virtual</span> <span class="keywordtype">void</span> onWriteReply(<span class="keyword">const</span> Pt::Http::Request&amp; request,</div>
 <div class="line">                                  Pt::Http::Reply&amp; reply,</div>
 <div class="line">                                  Pt::System::EventLoop&amp; loop)</div>
 <div class="line">        {}</div>
 <div class="line">};</div>
+<div class="ttc" id="aclassPt_1_1Http_1_1Reply_html_ae7e1db76e3a5162a4cf8c80b8a9289d8"><div class="ttname"><a href="classPt_1_1Http_1_1Reply.html#ae7e1db76e3a5162a4cf8c80b8a9289d8">Pt::Http::Reply::beginSend</a></div><div class="ttdeci">void beginSend(bool finish=true)</div><div class="ttdoc">Begins sending the reply.</div></div>
+<div class="ttc" id="aclassPt_1_1Http_1_1Request_html"><div class="ttname"><a href="classPt_1_1Http_1_1Request.html">Pt::Http::Request</a></div><div class="ttdoc">HTTP request message.</div><div class="ttdef"><b>Definition</b> Request.h:65</div></div>
+<div class="ttc" id="aclassPt_1_1Http_1_1Responder_html"><div class="ttname"><a href="classPt_1_1Http_1_1Responder.html">Pt::Http::Responder</a></div><div class="ttdoc">Handles one HTTP request and writes the reply.</div><div class="ttdef"><b>Definition</b> Responder.h:109</div></div>
+<div class="ttc" id="aclassPt_1_1Http_1_1Service_html"><div class="ttname"><a href="classPt_1_1Http_1_1Service.html">Pt::Http::Service</a></div><div class="ttdoc">Factory for request responders.</div><div class="ttdef"><b>Definition</b> Service.h:84</div></div>
+<div class="ttc" id="aclassPt_1_1System_1_1EventLoop_html"><div class="ttname"><a href="classPt_1_1System_1_1EventLoop.html">Pt::System::EventLoop</a></div><div class="ttdoc">Event loop of a thread or process.</div><div class="ttdef"><b>Definition</b> EventLoop.h:83</div></div>
+<div class="ttc" id="anamespacePt_html"><div class="ttname"><a href="namespacePt.html">Pt</a></div><div class="ttdoc">Core module.</div><div class="ttdef"><b>Definition</b> Allocator.h:33</div></div>
 </div><!-- fragment -->   <h2 class="doxsection"><a class="anchor" id="Pt-Http-Page-Authorizer"></a>
 Authorizer</h2>
 <p>Authorizer is the access check in the server model. It is attached to a Servlet, not to the server as a whole, and the same authorizer may be shared by several servlets. It is not the client-side Authenticator. The realm is passed to the constructor and returned by realm().</p>
 <p>beginAuthorize() starts the check for a request and reply. When the result is already known, <em class="arg">granted</em> is set and a null pointer is returned. When the check needs I/O, an Authorization object is returned; endAuthorization() completes it, and cancelAuthorization() aborts it. The authorizer releases that object in onReleaseAuthorization().</p>
 <p>BasicAuthorizer implements HTTP Basic authentication. A derived class implements onAuthorizeCredentials() and either sets <em class="arg">granted</em> immediately or returns an Authorization for later completion. BasicUserListAuthorizer is that check against an in-memory user list.</p>
 <p>The example grants or denies access from credentials in one step, so it returns a null pointer and does not need to release an authorization object.</p>
-<div class="fragment"><div class="line">class AccessAuthorizer : public Pt::Http::BasicAuthorizer</div>
+<div class="fragment"><div class="line"><span class="keyword">class </span>AccessAuthorizer : <span class="keyword">public</span> <a class="code hl_class" href="classPt_1_1Http_1_1BasicAuthorizer.html">Pt::Http::BasicAuthorizer</a></div>
 <div class="line">{</div>
-<div class="line">    public:</div>
-<div class="line">        explicit AccessAuthorizer(const std::string&amp; realm)</div>
-<div class="line">        : Pt::Http::BasicAuthorizer(realm)</div>
+<div class="line">    <span class="keyword">public</span>:</div>
+<div class="line">        <span class="keyword">explicit</span> AccessAuthorizer(<span class="keyword">const</span> std::string&amp; realm)</div>
+<div class="line">        : <a class="code hl_namespace" href="namespacePt.html">Pt</a>::Http::BasicAuthorizer(realm)</div>
 <div class="line">        {}</div>
 <div class="line"> </div>
-<div class="line">    protected:</div>
-<div class="line">        virtual Pt::Http::Authorization* onAuthorizeCredentials(</div>
-<div class="line">            const Pt::Http::Credential&amp; cred, bool&amp; granted)</div>
+<div class="line">    <span class="keyword">protected</span>:</div>
+<div class="line">        <span class="keyword">virtual</span> <a class="code hl_class" href="classPt_1_1Http_1_1Authorization.html">Pt::Http::Authorization</a>* onAuthorizeCredentials(</div>
+<div class="line">            <span class="keyword">const</span> <a class="code hl_class" href="classPt_1_1Http_1_1Credential.html">Pt::Http::Credential</a>&amp; cred, <span class="keywordtype">bool</span>&amp; granted)</div>
 <div class="line">        {</div>
-<div class="line">            granted = checkCredentials(cred.user(), cred.password());</div>
-<div class="line">            return 0;</div>
+<div class="line">            granted = checkCredentials(cred.<a class="code hl_function" href="classPt_1_1Http_1_1Credential.html#a6fd8efd3dff779b555dca5e4ca6d6551">user</a>(), cred.<a class="code hl_function" href="classPt_1_1Http_1_1Credential.html#a5ea439bc1cf193b573e0f7c919fa6c9d">password</a>());</div>
+<div class="line">            <span class="keywordflow">return</span> 0;</div>
 <div class="line">        }</div>
 <div class="line"> </div>
-<div class="line">        virtual void onReleaseAuthorization(Pt::Http::Authorization* auth)</div>
+<div class="line">        <span class="keyword">virtual</span> <span class="keywordtype">void</span> onReleaseAuthorization(Pt::Http::Authorization* auth)</div>
 <div class="line">        {}</div>
 <div class="line">};</div>
 <div class="line"> </div>
-<div class="line">AccessAuthorizer auth(&quot;some-realm&quot;);</div>
+<div class="line">AccessAuthorizer auth(<span class="stringliteral">&quot;some-realm&quot;</span>);</div>
 <div class="line">HelloService hello;</div>
-<div class="line">Pt::Http::MapUrl mapHello(&quot;/hello&quot;, hello, auth);</div>
+<div class="line"><a class="code hl_class" href="classPt_1_1Http_1_1MapUrl.html">Pt::Http::MapUrl</a> mapHello(<span class="stringliteral">&quot;/hello&quot;</span>, hello, auth);</div>
 <div class="line">server.addServlet(mapHello);</div>
+<div class="ttc" id="aclassPt_1_1Http_1_1Authorization_html"><div class="ttname"><a href="classPt_1_1Http_1_1Authorization.html">Pt::Http::Authorization</a></div><div class="ttdoc">Asynchronous HTTP authorization operation.</div><div class="ttdef"><b>Definition</b> Authorizer.h:52</div></div>
+<div class="ttc" id="aclassPt_1_1Http_1_1BasicAuthorizer_html"><div class="ttname"><a href="classPt_1_1Http_1_1BasicAuthorizer.html">Pt::Http::BasicAuthorizer</a></div><div class="ttdoc">Server-side basic HTTP authorization.</div><div class="ttdef"><b>Definition</b> Authorizer.h:194</div></div>
+<div class="ttc" id="aclassPt_1_1Http_1_1Credential_html_a5ea439bc1cf193b573e0f7c919fa6c9d"><div class="ttname"><a href="classPt_1_1Http_1_1Credential.html#a5ea439bc1cf193b573e0f7c919fa6c9d">Pt::Http::Credential::password</a></div><div class="ttdeci">std::string &amp; password()</div><div class="ttdoc">Returns the password.</div><div class="ttdef"><b>Definition</b> Credentials.h:94</div></div>
+<div class="ttc" id="aclassPt_1_1Http_1_1Credential_html_a6fd8efd3dff779b555dca5e4ca6d6551"><div class="ttname"><a href="classPt_1_1Http_1_1Credential.html#a6fd8efd3dff779b555dca5e4ca6d6551">Pt::Http::Credential::user</a></div><div class="ttdeci">std::string &amp; user()</div><div class="ttdoc">Returns the user name.</div><div class="ttdef"><b>Definition</b> Credentials.h:84</div></div>
 </div><!-- fragment -->   <h1 class="doxsection"><a class="anchor" id="Pt-Http-Page-WebSocket"></a>
 WebSocket</h1>
 <p>WebSocket is a protocol that begins as HTTP and then uses the same connection as a bidirectional message channel. HTTP is a sequence of request and reply exchanges, and the client always starts the next exchange. After a WebSocket handshake the two sides send complete payloads independently, for as long as the connection remains open. That is the reason to upgrade: a live feed, a remote editor, or any conversation that cannot wait for the next request.</p>
 <p>The handshake is still HTTP. The client sends a GET whose Connection field contains Upgrade, whose Upgrade field is websocket, and whose Sec-WebSocket-Key is sixteen random bytes encoded as Base64. Sec-WebSocket-Version is 13, the version of RFC 6455. An Origin field is common when a browser is the client. The server answers with status 101 Switching Protocols, repeats the Upgrade, and returns Sec-WebSocket-Accept, which is the Base64 encoding of the SHA-1 of that key concatenated with the RFC 6455 GUID. Sec-WebSocket-Protocol offers subprotocol names. The server selects at most one of those names and writes that one name back. No echo means no subprotocol was agreed. After that 101 the bytes on the connection are WebSocket frames, not HTTP messages. A later HTTP request on the same connection would be a protocol error.</p>
 <p>On the wire a frame has an opcode, a FIN bit, a payload length, and, on every frame a client writes, a four-byte masking key. Opcode 1 is a text message, opcode 2 is a binary message, and opcode 0 continues the data message that is already open. Opcode 8 is close, 9 is ping, and 10 is pong. FIN false means more frames of the same message follow. The application unit is the message: every frame from the first data opcode through the frame that has FIN set. The engine may split one payload into several frames. The application does not read an opcode, a FIN bit, or a continuation.</p>
 <p>Masking is a client-to-server rule of the protocol. Every frame a client writes is XOR-masked with a 32-bit key so that a misbehaving client cannot inject a crafted frame that looks like an HTTP request to an intervening proxy. A server writes unmasked frames. The mode is fixed when the upgraded stream opens. The engine applies it. The application does not supply a mask.</p>
-<p>A text message is UTF-8 over the whole message, not per frame. A binary message is an uninterpreted payload. Ping, pong, and close are control frames. They are not messages. A ping asks the peer to answer with a pong of the same payload, at most 125 bytes. A close frame carries a status code and an optional UTF-8 reason, at most 123 bytes of reason text, and starts the close handshake. After a local close, no more data frames are sent. Receive continues until the peer close arrives or the close timeout fires.</p>
-<p>This API keeps the HTTP split between the message and the connection. The HTTP owner keeps the TCP connection and the upgraded stream. The framing layer writes frames into that stream. Callers never construct a payload object. Each side of the conversation holds two payloads for the life of the stream: one that a receive fills, and one that a send writes. Those two payloads may move at the same time. One send or one receive is outstanding until it completes. Starting a second operation on the same direction while the first is still outstanding is an error.</p>
-<p>The example writes a text payload, completes a send step, and reads an incoming payload after a receive step.</p>
-<div class="fragment"><div class="line">void onOutputReady(Pt::Http::WebSocket&amp; socket)</div>
-<div class="line">{</div>
-<div class="line">    Pt::Http::WebSocketProgress progress = socket.endSend();</div>
-<div class="line">    if( ! progress.finished() )</div>
-<div class="line">        socket.beginSend();</div>
-<div class="line">}</div>
+<p>A text message is UTF-8 over the whole message, not per frame. A binary message is an uninterpreted payload. Ping, pong, and close are control frames. They are not messages. A ping asks the peer to answer with a pong of the same payload, at most 125 bytes. A close frame carries a status code and an optional UTF-8 reason, at most 123 bytes of reason text, and starts the close handshake.</p>
+<p>This API keeps the HTTP split between the message and the connection. The HTTP owner keeps the TCP connection and the upgraded stream. The framing layer writes frames into that stream. Callers never construct a payload object. Each side of the conversation holds two payloads for the life of the stream: one that a receive fills, and one that a send writes. Those two payloads may move at the same time. One send and one receive may be outstanding concurrently; starting a second operation on the same direction while the first is still outstanding is an error.</p>
+<dl class="section user"><dt>Streaming messages</dt><dd>The example streams a two-part text message with beginSend(false) followed by beginSend(true), and reads an incoming message incrementally across receive steps.</dd></dl>
+<div class="fragment"><div class="line"><span class="keywordtype">bool</span> sendFinalPart = <span class="keyword">false</span>;</div>
 <div class="line"> </div>
-<div class="line">void onInputReady(Pt::Http::WebSocket&amp; socket)</div>
+<div class="line"><span class="keywordtype">void</span> onOutputReady(<a class="code hl_class" href="classPt_1_1Http_1_1WebSocket.html">Pt::Http::WebSocket</a>&amp; socket)</div>
 <div class="line">{</div>
-<div class="line">    Pt::Http::WebSocketProgress progress = socket.endReceive();</div>
-<div class="line">    if(progress.body())</div>
+<div class="line">    <a class="code hl_class" href="classPt_1_1Http_1_1WebSocketProgress.html">Pt::Http::WebSocketProgress</a> progress = socket.<a class="code hl_function" href="classPt_1_1Http_1_1WebSocket.html#af80403be730cc7349af84302cb63245a">endSend</a>();</div>
+<div class="line">    <span class="keywordflow">if</span>( ! progress.<a class="code hl_function" href="classPt_1_1Http_1_1WebSocketProgress.html#aebaed0be88cbcf45f1985b819c9dabb7">finished</a>() )</div>
 <div class="line">    {</div>
-<div class="line">        std::string text;</div>
-<div class="line">        text.resize( socket.incoming().available() );</div>
-<div class="line">        if( ! text.empty() )</div>
-<div class="line">            socket.incoming().body().read(&amp;text[0], text.size());</div>
+<div class="line">        socket.<a class="code hl_function" href="classPt_1_1Http_1_1WebSocket.html#a51f5e3c115973b763ec7ced957bc7c7c">beginSend</a>(sendFinalPart);</div>
+<div class="line">        <span class="keywordflow">return</span>;</div>
 <div class="line">    }</div>
 <div class="line"> </div>
-<div class="line">    if( ! progress.finished() )</div>
+<div class="line">    <span class="keywordflow">if</span>( ! sendFinalPart )</div>
 <div class="line">    {</div>
-<div class="line">        socket.incoming().discard();</div>
-<div class="line">        socket.beginReceive();</div>
-<div class="line">        return;</div>
+<div class="line">        sendFinalPart = <span class="keyword">true</span>;</div>
+<div class="line">        socket.<a class="code hl_function" href="classPt_1_1Http_1_1WebSocket.html#a9c75f2b0e02a68d89f12bcdebe7a7474">outgoing</a>().<a class="code hl_function" href="classPt_1_1Http_1_1WebSocketMessage.html#a7284f6bfc0de35e1fa016b5bed381356">body</a>() &lt;&lt; <span class="stringliteral">&quot; world&quot;</span>;</div>
+<div class="line">        socket.<a class="code hl_function" href="classPt_1_1Http_1_1WebSocket.html#a51f5e3c115973b763ec7ced957bc7c7c">beginSend</a>(<span class="keyword">true</span>);</div>
+<div class="line">        <span class="keywordflow">return</span>;</div>
 <div class="line">    }</div>
 <div class="line"> </div>
-<div class="line">    socket.incoming().clear();</div>
-<div class="line">    socket.beginReceive();</div>
+<div class="line">    socket.<a class="code hl_function" href="classPt_1_1Http_1_1WebSocket.html#a9c75f2b0e02a68d89f12bcdebe7a7474">outgoing</a>().<a class="code hl_function" href="classPt_1_1Http_1_1WebSocketMessage.html#ac8bb3912a3ce86b15842e79d0b421204">clear</a>();</div>
 <div class="line">}</div>
 <div class="line"> </div>
-<div class="line">socket.outgoing().setType(Pt::Http::WebSocketMessage::Text);</div>
-<div class="line">socket.outgoing().body() &lt;&lt; &quot;hello&quot;;</div>
-<div class="line">socket.beginSend();</div>
-<div class="line">socket.beginReceive();</div>
-</div><!-- fragment --><p>The outgoing payload is outgoing() and the incoming payload is incoming(). Both are WebSocketMessage objects. Set the type to Text or Binary, write the body, and call beginSend(). Call beginSend(false) while more body will be written, then beginSend(true) for the last part. outputReady() reports that data bytes were sent. endSend() returns WebSocketProgress. If the send step is not finished, beginSend() continues it with the same completion flag. beginReceive() fills incoming(). inputReady() reports that data bytes were received. endReceive() returns progress. header() means this step processed the opening data opcode, so the type is known. continuation() means this step processed a later data frame of the same message. body() means payload bytes were processed on this step. finished() means the data message is complete. If the receive is not finished, discard the consumed body and call beginReceive() again. After finished(), clear() drops the body so the same object can carry the next message. The server session exposes the same begin and end methods and the same ready signals, with WebSocketSession&amp;.</p>
-<p>Heartbeats, shutdown and close are socket operations, not payloads.</p>
-<div class="fragment"><div class="line">socket.beginPing(&quot;are you there&quot;, 13);</div>
-<div class="line">socket.beginShutdown(1000, &quot;done&quot;);</div>
-<div class="line">socket.close();</div>
-</div><!-- fragment --><p>beginPing() enqueues a ping frame and reports completion through pingReady() and endPing(). A received ping is answered by the engine with a pong of the same payload, and a received pong is reported through pong(). Neither is delivered through incoming(), and neither emits inputReady() or outputReady(). beginShutdown() enqueues a close frame with a status code and a reason, and reports completion through shutdownReady() and endShutdown(). Only codes 1000 to 1003, 1007 to 1014 and 3000 to 4999 can be sent. The others are reserved or undefined, and a received close frame with one of them fails the stream with code</p><ol type="1">
-<li>A received close is answered by the engine; a peer code that must not be written is answered with 1000 rather than echoed. If an incoming data message was open, its buffered body is discarded. After a local shutdown, no more data frames are sent, and while no receive is outstanding the engine discards incoming data frames (including unread bytes still buffered in incoming()) until the peer close arrives. close() releases the stream and writes no frame. It does not block. The destructor calls it. A pending transfer is cancelled and the buffer is discarded. The framed stream is not resumed. beginSend() and beginReceive() then throw.</li>
+<div class="line"><span class="keywordtype">void</span> onInputReady(<a class="code hl_class" href="classPt_1_1Http_1_1WebSocket.html">Pt::Http::WebSocket</a>&amp; socket)</div>
+<div class="line">{</div>
+<div class="line">    <a class="code hl_class" href="classPt_1_1Http_1_1WebSocketProgress.html">Pt::Http::WebSocketProgress</a> progress = socket.<a class="code hl_function" href="classPt_1_1Http_1_1WebSocket.html#abe0dc92fd484c642704c74dde8f83b48">endReceive</a>();</div>
+<div class="line">    <span class="keywordflow">if</span>(progress.<a class="code hl_function" href="classPt_1_1Http_1_1WebSocketProgress.html#a4f77062fc013d7c504165011b7e0cedc">body</a>())</div>
+<div class="line">    {</div>
+<div class="line">        std::string chunk(socket.<a class="code hl_function" href="classPt_1_1Http_1_1WebSocket.html#abdb55a070341c321499f3d31cf0232d6">incoming</a>().<a class="code hl_function" href="classPt_1_1Http_1_1WebSocketMessage.html#ad5c9429b0801a1d185530cea161d4c3e">available</a>(), <span class="charliteral">&#39;\0&#39;</span>);</div>
+<div class="line">        <span class="keywordflow">if</span>( ! chunk.empty() )</div>
+<div class="line">            socket.<a class="code hl_function" href="classPt_1_1Http_1_1WebSocket.html#abdb55a070341c321499f3d31cf0232d6">incoming</a>().<a class="code hl_function" href="classPt_1_1Http_1_1WebSocketMessage.html#a7284f6bfc0de35e1fa016b5bed381356">body</a>().read(&amp;chunk[0], chunk.size());</div>
+<div class="line">    }</div>
+<div class="line"> </div>
+<div class="line">    <span class="keywordflow">if</span>( ! progress.<a class="code hl_function" href="classPt_1_1Http_1_1WebSocketProgress.html#aebaed0be88cbcf45f1985b819c9dabb7">finished</a>() )</div>
+<div class="line">    {</div>
+<div class="line">        socket.<a class="code hl_function" href="classPt_1_1Http_1_1WebSocket.html#abdb55a070341c321499f3d31cf0232d6">incoming</a>().<a class="code hl_function" href="classPt_1_1Http_1_1WebSocketMessage.html#a482de369e242eac519fd5e208a37320c">discard</a>();</div>
+<div class="line">        socket.<a class="code hl_function" href="classPt_1_1Http_1_1WebSocket.html#a91151db77a69a3a7a4c3ae3cabd304b7">beginReceive</a>();</div>
+<div class="line">        <span class="keywordflow">return</span>;</div>
+<div class="line">    }</div>
+<div class="line"> </div>
+<div class="line">    socket.<a class="code hl_function" href="classPt_1_1Http_1_1WebSocket.html#abdb55a070341c321499f3d31cf0232d6">incoming</a>().<a class="code hl_function" href="classPt_1_1Http_1_1WebSocketMessage.html#ac8bb3912a3ce86b15842e79d0b421204">clear</a>();</div>
+<div class="line">    socket.<a class="code hl_function" href="classPt_1_1Http_1_1WebSocket.html#a91151db77a69a3a7a4c3ae3cabd304b7">beginReceive</a>();</div>
+<div class="line">}</div>
+<div class="line"> </div>
+<div class="line">socket.<a class="code hl_function" href="classPt_1_1Http_1_1WebSocket.html#a9c75f2b0e02a68d89f12bcdebe7a7474">outgoing</a>().<a class="code hl_function" href="classPt_1_1Http_1_1WebSocketMessage.html#a608e58a2f9fb7e497f91662a6e9ae4cc">setType</a>(<a class="code hl_enumvalue" href="classPt_1_1Http_1_1WebSocketMessage.html#a1d1cfd8ffb84e947f82999c682b666a7a35d0dd9a40755601b657244976bfc14b">Pt::Http::WebSocketMessage::Text</a>);</div>
+<div class="line">socket.<a class="code hl_function" href="classPt_1_1Http_1_1WebSocket.html#a9c75f2b0e02a68d89f12bcdebe7a7474">outgoing</a>().<a class="code hl_function" href="classPt_1_1Http_1_1WebSocketMessage.html#a7284f6bfc0de35e1fa016b5bed381356">body</a>() &lt;&lt; <span class="stringliteral">&quot;hello&quot;</span>;</div>
+<div class="line">socket.<a class="code hl_function" href="classPt_1_1Http_1_1WebSocket.html#a51f5e3c115973b763ec7ced957bc7c7c">beginSend</a>(<span class="keyword">false</span>);</div>
+<div class="line">socket.<a class="code hl_function" href="classPt_1_1Http_1_1WebSocket.html#a91151db77a69a3a7a4c3ae3cabd304b7">beginReceive</a>();</div>
+<div class="ttc" id="aclassPt_1_1Http_1_1WebSocketMessage_html_a1d1cfd8ffb84e947f82999c682b666a7a35d0dd9a40755601b657244976bfc14b"><div class="ttname"><a href="classPt_1_1Http_1_1WebSocketMessage.html#a1d1cfd8ffb84e947f82999c682b666a7a35d0dd9a40755601b657244976bfc14b">Pt::Http::WebSocketMessage::Text</a></div><div class="ttdeci">@ Text</div><div class="ttdoc">UTF-8 text.</div><div class="ttdef"><b>Definition</b> WebSocketMessage.h:195</div></div>
+<div class="ttc" id="aclassPt_1_1Http_1_1WebSocketMessage_html_a482de369e242eac519fd5e208a37320c"><div class="ttname"><a href="classPt_1_1Http_1_1WebSocketMessage.html#a482de369e242eac519fd5e208a37320c">Pt::Http::WebSocketMessage::discard</a></div><div class="ttdeci">void discard()</div><div class="ttdoc">Drops the buffered body and leaves the type.</div></div>
+<div class="ttc" id="aclassPt_1_1Http_1_1WebSocketMessage_html_a608e58a2f9fb7e497f91662a6e9ae4cc"><div class="ttname"><a href="classPt_1_1Http_1_1WebSocketMessage.html#a608e58a2f9fb7e497f91662a6e9ae4cc">Pt::Http::WebSocketMessage::setType</a></div><div class="ttdeci">void setType(Type type)</div><div class="ttdoc">Sets the data type of an outgoing message.</div></div>
+<div class="ttc" id="aclassPt_1_1Http_1_1WebSocketMessage_html_a7284f6bfc0de35e1fa016b5bed381356"><div class="ttname"><a href="classPt_1_1Http_1_1WebSocketMessage.html#a7284f6bfc0de35e1fa016b5bed381356">Pt::Http::WebSocketMessage::body</a></div><div class="ttdeci">std::iostream &amp; body()</div><div class="ttdoc">Returns the payload stream.</div><div class="ttdef"><b>Definition</b> WebSocketMessage.h:218</div></div>
+<div class="ttc" id="aclassPt_1_1Http_1_1WebSocketMessage_html_ac8bb3912a3ce86b15842e79d0b421204"><div class="ttname"><a href="classPt_1_1Http_1_1WebSocketMessage.html#ac8bb3912a3ce86b15842e79d0b421204">Pt::Http::WebSocketMessage::clear</a></div><div class="ttdeci">void clear()</div><div class="ttdoc">Drops the buffered body and sets the type to Unknown.</div></div>
+<div class="ttc" id="aclassPt_1_1Http_1_1WebSocketMessage_html_ad5c9429b0801a1d185530cea161d4c3e"><div class="ttname"><a href="classPt_1_1Http_1_1WebSocketMessage.html#ad5c9429b0801a1d185530cea161d4c3e">Pt::Http::WebSocketMessage::available</a></div><div class="ttdeci">std::size_t available() const</div><div class="ttdoc">Returns how many payload bytes can be read.</div></div>
+<div class="ttc" id="aclassPt_1_1Http_1_1WebSocketProgress_html"><div class="ttname"><a href="classPt_1_1Http_1_1WebSocketProgress.html">Pt::Http::WebSocketProgress</a></div><div class="ttdoc">Progress of one WebSocket send or receive step.</div><div class="ttdef"><b>Definition</b> WebSocketMessage.h:87</div></div>
+<div class="ttc" id="aclassPt_1_1Http_1_1WebSocketProgress_html_a4f77062fc013d7c504165011b7e0cedc"><div class="ttname"><a href="classPt_1_1Http_1_1WebSocketProgress.html#a4f77062fc013d7c504165011b7e0cedc">Pt::Http::WebSocketProgress::body</a></div><div class="ttdeci">bool body() const</div><div class="ttdoc">Returns true if payload bytes were processed on this step.</div><div class="ttdef"><b>Definition</b> WebSocketMessage.h:117</div></div>
+<div class="ttc" id="aclassPt_1_1Http_1_1WebSocketProgress_html_aebaed0be88cbcf45f1985b819c9dabb7"><div class="ttname"><a href="classPt_1_1Http_1_1WebSocketProgress.html#aebaed0be88cbcf45f1985b819c9dabb7">Pt::Http::WebSocketProgress::finished</a></div><div class="ttdeci">bool finished() const</div><div class="ttdoc">Returns true if the data message is complete.</div><div class="ttdef"><b>Definition</b> WebSocketMessage.h:122</div></div>
+<div class="ttc" id="aclassPt_1_1Http_1_1WebSocket_html"><div class="ttname"><a href="classPt_1_1Http_1_1WebSocket.html">Pt::Http::WebSocket</a></div><div class="ttdoc">Client handshake and messages on an upgraded stream.</div><div class="ttdef"><b>Definition</b> WebSocket.h:169</div></div>
+<div class="ttc" id="aclassPt_1_1Http_1_1WebSocket_html_a51f5e3c115973b763ec7ced957bc7c7c"><div class="ttname"><a href="classPt_1_1Http_1_1WebSocket.html#a51f5e3c115973b763ec7ced957bc7c7c">Pt::Http::WebSocket::beginSend</a></div><div class="ttdeci">void beginSend(bool finished=true)</div><div class="ttdoc">Begins sending outgoing().</div></div>
+<div class="ttc" id="aclassPt_1_1Http_1_1WebSocket_html_a91151db77a69a3a7a4c3ae3cabd304b7"><div class="ttname"><a href="classPt_1_1Http_1_1WebSocket.html#a91151db77a69a3a7a4c3ae3cabd304b7">Pt::Http::WebSocket::beginReceive</a></div><div class="ttdeci">void beginReceive()</div><div class="ttdoc">Begins receiving into incoming().</div></div>
+<div class="ttc" id="aclassPt_1_1Http_1_1WebSocket_html_a9c75f2b0e02a68d89f12bcdebe7a7474"><div class="ttname"><a href="classPt_1_1Http_1_1WebSocket.html#a9c75f2b0e02a68d89f12bcdebe7a7474">Pt::Http::WebSocket::outgoing</a></div><div class="ttdeci">WebSocketMessage &amp; outgoing()</div><div class="ttdoc">Returns the outgoing message.</div></div>
+<div class="ttc" id="aclassPt_1_1Http_1_1WebSocket_html_abdb55a070341c321499f3d31cf0232d6"><div class="ttname"><a href="classPt_1_1Http_1_1WebSocket.html#abdb55a070341c321499f3d31cf0232d6">Pt::Http::WebSocket::incoming</a></div><div class="ttdeci">WebSocketMessage &amp; incoming()</div><div class="ttdoc">Returns the incoming message.</div></div>
+<div class="ttc" id="aclassPt_1_1Http_1_1WebSocket_html_abe0dc92fd484c642704c74dde8f83b48"><div class="ttname"><a href="classPt_1_1Http_1_1WebSocket.html#abe0dc92fd484c642704c74dde8f83b48">Pt::Http::WebSocket::endReceive</a></div><div class="ttdeci">WebSocketProgress endReceive()</div><div class="ttdoc">Completes the receive started by beginReceive().</div></div>
+<div class="ttc" id="aclassPt_1_1Http_1_1WebSocket_html_af80403be730cc7349af84302cb63245a"><div class="ttname"><a href="classPt_1_1Http_1_1WebSocket.html#af80403be730cc7349af84302cb63245a">Pt::Http::WebSocket::endSend</a></div><div class="ttdeci">WebSocketProgress endSend()</div><div class="ttdoc">Completes the send started by beginSend().</div></div>
+</div><!-- fragment --><p>The outgoing payload is outgoing() and the incoming payload is incoming(). Both are WebSocketMessage objects. Set the type to Text or Binary, write the body, and call beginSend(). Call beginSend(false) while more body will be written, then beginSend(true) for the last part. outputReady() reports that data bytes were sent, and endSend() returns WebSocketProgress. If the current send step is not finished, call beginSend() again with the same completion flag.</p>
+<p>beginReceive() starts frame processing and fills incoming(). inputReady() reports that data bytes were received, and endReceive() returns WebSocketProgress. header() means this step processed the opening data opcode, so the type is known. continuation() means this step processed a later data frame of the same message. body() means payload bytes were processed on this step. finished() means the data message is complete. While a receive is not finished, discard the consumed body and call beginReceive() again. After finished(), clear() drops the body and resets the type so the same object can carry the next message. The server facade WebSocketSession exposes the same begin and end methods and the same ready signals, with WebSocketSession&amp;.</p>
+<dl class="section user"><dt>Control frames and shutdown</dt><dd>Heartbeats, shutdown, and close are socket operations, not data messages.</dd></dl>
+<div class="fragment"><div class="line"><span class="keywordtype">void</span> onShutdownReady(<a class="code hl_class" href="classPt_1_1Http_1_1WebSocket.html">Pt::Http::WebSocket</a>&amp; socket)</div>
+<div class="line">{</div>
+<div class="line">    <span class="keywordflow">try</span></div>
+<div class="line">    {</div>
+<div class="line">        socket.<a class="code hl_function" href="classPt_1_1Http_1_1WebSocket.html#aafa25c54a2e03205877efafa43f6307e">endShutdown</a>();</div>
+<div class="line">    }</div>
+<div class="line">    <span class="keywordflow">catch</span>(<span class="keyword">const</span> <a class="code hl_class" href="classPt_1_1IOError.html">Pt::System::IOError</a>&amp;)</div>
+<div class="line">    {</div>
+<div class="line">        <span class="comment">// inspect socket.closeCode() / socket.closeReason() if needed</span></div>
+<div class="line">    }</div>
+<div class="line"> </div>
+<div class="line">    socket.<a class="code hl_function" href="classPt_1_1Http_1_1WebSocket.html#a5ae591df94fc66ccb85cbb6565368bca">close</a>();</div>
+<div class="line">}</div>
+<div class="line"> </div>
+<div class="line">socket.<a class="code hl_function" href="classPt_1_1Http_1_1WebSocket.html#a6d66e8ae606149af2db0565c4b7db40f">beginPing</a>(<span class="stringliteral">&quot;are you there&quot;</span>, 13);</div>
+<div class="line">socket.<a class="code hl_function" href="classPt_1_1Http_1_1WebSocket.html#afe2bdfcbb534bfd081819bff65806345">beginShutdown</a>(1000, <span class="stringliteral">&quot;done&quot;</span>);</div>
+<div class="ttc" id="aclassPt_1_1Http_1_1WebSocket_html_a5ae591df94fc66ccb85cbb6565368bca"><div class="ttname"><a href="classPt_1_1Http_1_1WebSocket.html#a5ae591df94fc66ccb85cbb6565368bca">Pt::Http::WebSocket::close</a></div><div class="ttdeci">void close()</div><div class="ttdoc">Releases the stream and writes no frame.</div></div>
+<div class="ttc" id="aclassPt_1_1Http_1_1WebSocket_html_a6d66e8ae606149af2db0565c4b7db40f"><div class="ttname"><a href="classPt_1_1Http_1_1WebSocket.html#a6d66e8ae606149af2db0565c4b7db40f">Pt::Http::WebSocket::beginPing</a></div><div class="ttdeci">void beginPing(const char *payload=0, std::size_t n=0)</div><div class="ttdoc">Begins writing a ping with an optional payload of at most 125 bytes.</div></div>
+<div class="ttc" id="aclassPt_1_1Http_1_1WebSocket_html_aafa25c54a2e03205877efafa43f6307e"><div class="ttname"><a href="classPt_1_1Http_1_1WebSocket.html#aafa25c54a2e03205877efafa43f6307e">Pt::Http::WebSocket::endShutdown</a></div><div class="ttdeci">void endShutdown()</div><div class="ttdoc">Completes the shutdown started by beginShutdown().</div></div>
+<div class="ttc" id="aclassPt_1_1Http_1_1WebSocket_html_afe2bdfcbb534bfd081819bff65806345"><div class="ttname"><a href="classPt_1_1Http_1_1WebSocket.html#afe2bdfcbb534bfd081819bff65806345">Pt::Http::WebSocket::beginShutdown</a></div><div class="ttdeci">void beginShutdown(unsigned code=1000, const std::string &amp;reason=std::string())</div><div class="ttdoc">Begins a close handshake.</div></div>
+<div class="ttc" id="aclassPt_1_1IOError_html"><div class="ttname"><a href="classPt_1_1IOError.html">Pt::IOError</a></div><div class="ttdoc">I/O error.</div><div class="ttdef"><b>Definition</b> IOError.h:44</div></div>
+</div><!-- fragment --><p>beginPing() enqueues a ping frame and reports completion through pingReady() and endPing(). A received ping is answered by the engine with a pong of the same payload, and a received pong is reported through pong(). Neither is delivered through incoming(), and neither emits inputReady() or outputReady().</p>
+<p>beginShutdown() enqueues a close frame with a status code and an optional UTF-8 reason, and reports completion through shutdownReady() and endShutdown(). Only codes 1000 to 1003, 1007 to 1014 and 3000 to 4999 can be sent; others are reserved or undefined, and a received close frame with one of them fails the stream with code 1002. A received close is answered by the engine; a peer code that must not be written is answered with 1000 rather than echoed. After a local shutdown, no more data frames or pings are sent, and while no receive is outstanding the engine discards incoming data frames (including unread bytes still buffered in incoming()) until the peer close arrives or the close timeout expires.</p>
+<p>close() releases the stream immediately and writes no frame. It does not block and emits no ready signals. The destructor calls it. Pending transfers are cancelled and buffers are discarded. The framed stream is not resumed, and subsequent beginSend() or beginReceive() calls throw.</p>
+<dl class="section user"><dt>Error reporting and lifecycle</dt><dd>One protocol-end event has one reporter. An active shutdown reports the handshake outcome, including a protocol or I/O error while waiting for the peer close. In the open state, an I/O or protocol error on an active receive reports that receive. When neither reports the end, closed() runs on the client and peerClosed() runs on the session. On the client, closed() releases the stream before emitting, so calling close() there is optional; call close() after endShutdown() completes a local shutdown. On the server session, close() runs automatically after peerClosed() or shutdownReady() returns, and released() runs once the bind has ended so the servlet can release the session.</dd></dl>
+<p>A transport I/O error on one direction is retained for subsequent begin calls on that same direction without cancelling the other direction. By contrast, a WebSocket protocol violation fails the framed stream immediately and is reported as WebSocketError, which derives from IOError. Framing violations (RSV bits without a negotiated extension, a reserved opcode, a continuation with no open message, a new data opcode before FIN, a masking error, or an unwritable close status code) fail the stream with code 1002. Invalid UTF-8 in a text message, checked incrementally across fragments even after discard(), fails the stream with code 1007. A received data message whose declared size from the first data opcode to FIN exceeds the configured limit, including bytes already discarded, fails the stream with code 1009 before that payload is buffered. Handshake failures before the framed stream opens throw HttpError.</p>
+<p>On the client, an exception thrown by a ready slot leaves the event loop without becoming a transfer failure or setting code</p><ol type="1">
+<li>On the server session, an IOError from inputReady(), outputReady(), pingReady() or shutdownReady() closes the session instead of propagating to the event loop. closeCode() and closeReason() report the close frame received from the peer; the code and reason passed to beginShutdown() are only sent. No close frame leaves the code at 1006 and the reason empty, except that a protocol violation detected while reading reports the code of the violation.</li>
 </ol>
-<p>One protocol-end event has one reporter. An active shutdown reports the handshake outcome, including a protocol or I/O error while waiting for the peer close. In the open state, an I/O or protocol error on an active receive reports that receive. When neither reports the end, closed() runs on the client and peerClosed() runs on the session. The application calls close() on the client, or after endShutdown(). On the session, close() runs automatically after peerClosed() or shutdownReady() returns, and released() runs once the bind has ended so the servlet can release the session. A direction that fails with an I/O error keeps that error for subsequent begin calls on the same direction without affecting the other direction. On the client, an exception thrown by a ready slot leaves the event loop without becoming a transfer failure or setting code 1006. On the session, an IOError from inputReady(), outputReady(), pingReady() or shutdownReady() closes the session. closeCode() and closeReason() report the close frame received from the peer; the code and reason passed to beginShutdown() are only sent. No close frame leaves the code at 1006 and the reason empty, except that a protocol violation detected while reading reports the code of the violation.</p>
-<p>The handshake uses the HTTP timeout of the client or the server. A finished 101 stops it on the connection. After that, the engine enforces the configured data-message limit and four clocks: idle timeout, keepalive ping interval, ping timeout, and close timeout. Zero disables a limit or clock. On the client, idle, ping interval and ping timeout default to zero; on the server service, ping interval defaults to 30000 ms while idle and ping timeout default to zero. Both default the close timeout to ten seconds. Incoming data, pings and pongs restart the idle timeout and the ping interval. Sending restarts neither. After interval silence the engine writes an empty keepalive ping while open, even without an outstanding receive. Only a processed pong stops a ping wait; an incoming ping does not. Maintain a receive loop whenever timeouts or keepalive are enabled so pongs and peer closes are processed. Before shutdown, each successful beginReceive() restarts the idle timeout and renews an already running ping wait.</p>
-<p>A protocol error specific to WebSocket is a WebSocketError, which is an I/O error. Framing violations (RSV bits without a negotiated extension, a reserved opcode, a continuation with no open message, a new data opcode before FIN, a masking error, or an unwritable close status code) fail the stream with code 1002. Invalid UTF-8 in a text message, checked incrementally across fragments even after discard(), fails the stream with code 1007. A received data message whose declared size from the first data opcode to FIN exceeds the configured limit, including bytes already discarded, fails the stream with code 1009 before that payload is buffered. Handshake failures before the framed stream opens are HttpError.</p>
-<p>The HTTP owner still owns the stream. Opening a client socket uses the HTTP user agent of the client chapter. Accepting a server session uses the service mapping of the server chapter. The client and server sections of this chapter take those two reader tasks from the handshake onward.   </p>
+<dl class="section user"><dt>Timeouts, keepalive and limits</dt><dd>The handshake uses the HTTP timeout of the client or server. A finished 101 stops that timeout on the connection. After that, the engine enforces the configured incoming data-message limit and four clocks: idle timeout, keepalive ping interval, ping timeout, and close timeout. Zero disables a limit or clock.</dd></dl>
+<p>Both client and server default the incoming data-message limit to 1 MiB and the close timeout to 10000 ms. On the client, idle timeout, ping interval, and ping timeout default to zero; on the server service, ping interval defaults to 30000 ms while idle and ping timeout default to zero.</p>
+<p>Incoming data, received pings, and received pongs restart the idle timeout and keepalive interval; sending restarts neither. After interval silence the engine writes an empty keepalive ping while open, even without an outstanding receive, and does not emit pingReady(). Only a processed pong stops a ping wait; an incoming ping does not. Because incoming control frames are processed only while input is pumped, maintain a receive loop whenever timeouts or keepalive are enabled &ndash; even for send-only traffic &ndash; so pongs and peer closes are read promptly. Before shutdown, each successful beginReceive() restarts the idle timeout and renews an already running ping wait, without starting a new ping wait or changing the keepalive interval or close timeout.</p>
+<p>The HTTP owner still owns the stream. Opening a client socket uses the HTTP user agent of the client chapter. Accepting a server session uses the service mapping of the server chapter. The following client and server sections cover those two tasks from the handshake onward.   </p>
 <h2 class="doxsection"><a class="anchor" id="Pt-Http-Page-WebSocketMessage"></a>
-WebSocketMessage</h2>
-<p>WebSocketMessage is the payload of one WebSocket data message. It is the peer of an HTTP message, not of a request or a reply. There is no header and no URL. The only type it exposes is the data type of the payload: UTF-8 text, or an uninterpreted binary body. Callers do not construct this object. The socket holds two of them for the life of the stream, one that a receive fills and one that a send writes.</p>
-<p>The example writes a text payload on the outgoing message and reads an incoming payload after a receive step.</p>
-<div class="fragment"><div class="line">socket.outgoing().setType(Pt::Http::WebSocketMessage::Text);</div>
-<div class="line">socket.outgoing().body() &lt;&lt; &quot;hello&quot;;</div>
-<div class="line">socket.beginSend();</div>
-<div class="line"> </div>
-<div class="line">Pt::Http::WebSocketProgress progress = socket.endReceive();</div>
-<div class="line">if(progress.body())</div>
-<div class="line">{</div>
-<div class="line">    std::string text;</div>
-<div class="line">    text.resize( socket.incoming().available() );</div>
-<div class="line">    if( ! text.empty() )</div>
-<div class="line">        socket.incoming().body().read(&amp;text[0], text.size());</div>
-<div class="line">}</div>
-<div class="line">if( ! progress.finished() )</div>
-<div class="line">    socket.incoming().discard();</div>
-<div class="line">else</div>
-<div class="line">    socket.incoming().clear();</div>
-</div><!-- fragment --><p>type() is Unknown until a data type is set. setType() is for the outgoing message and accepts Text or Binary. The engine sets the type of the incoming message when it has parsed the first data frame of that message. A text body must be valid UTF-8 over the whole message. body() is the iostream. Write it before the send begins. After a receive step, read the bytes that step delivered. available() is how many payload bytes can be read. pending() is how many payload bytes are waiting to be sent.</p>
-<p>discard() drops the buffered body and leaves the type. That is the call during a message that is not finished, after the application has consumed what body() holds. clear() drops the body and sets the type to Unknown, so the same object can carry the next message. After a receive that reports finished, the application calls clear().   </p>
+WebSocket Message</h2>
+<p>WebSocketMessage is the data-message container in the <a class="el" href="#Pt-Http-Page-WebSocket" title="WebSocket">WebSocket</a> model. Unlike an HTTP Message, it has no header and no URL &ndash; only a payload type (Text or Binary) and a streaming body(). Callers do not construct this type; WebSocket and WebSocketSession each own one incoming() and one outgoing() instance for the life of the stream.</p>
+<p>type() is Unknown until set. For an outgoing message, call setType() with Text or Binary before sending; passing Unknown throws std::invalid_argument. For an incoming message, the engine sets the type when it parses the opening data frame. A Text payload must be valid UTF-8 across the whole message, not per frame, or the peer closes the stream with status code 1007.</p>
+<p>body() is the std::iostream holding the payload bytes. Write outgoing bytes to body() before calling beginSend(), and query pending() for bytes still waiting to be written. After a receive step completes, query available() for readable payload bytes and read them from body().</p>
+<p>discard() drops all buffered body bytes while preserving type(), and discard(std::size_t) drops up to a given byte count; use discard() between incomplete receive steps once the current chunk has been consumed. clear() drops the buffered body and resets type() to Unknown so the same instance can carry the next message after WebSocketProgress::finished() is reported.   </p>
 <h1 class="doxsection"><a class="anchor" id="Pt-Http-Page-WebSocket-Client"></a>
-Client Sockets</h1>
-<p>A client WebSocket is the handshake plus the message surface on the stream that handshake produces. Host, port, event loop, timeout and TLS stay settings of the HTTP user agent. The socket stores a reference to that agent and does not own it, so the agent must outlive the socket, including a handshake that is still waiting on the loop. After a finished 101 the socket formats the stream the client already owns. The client still owns the connection. Closing the socket closes the stream. The socket does not own the stream.</p>
-<p>The example completes the handshake and then writes a text message.</p>
-<div class="fragment"><div class="line">void onConnected(Pt::Http::WebSocket&amp; socket)</div>
-<div class="line">{</div>
-<div class="line">    socket.endConnect();</div>
-<div class="line">    socket.outgoing().setType(Pt::Http::WebSocketMessage::Text);</div>
-<div class="line">    socket.outgoing().body() &lt;&lt; &quot;hello&quot;;</div>
-<div class="line">    socket.beginSend();</div>
-<div class="line">    socket.beginReceive();</div>
-<div class="line">}</div>
-<div class="line"> </div>
-<div class="line">Pt::System::MainLoop loop;</div>
-<div class="line">Pt::Net::Endpoint ep(&quot;localhost&quot;, 80);</div>
-<div class="line">Pt::Http::Client client(loop, ep);</div>
-<div class="line">client.setTimeout(10000);</div>
-<div class="line">Pt::Http::WebSocket socket(client);</div>
-<div class="line">socket.connected() += Pt::slot(onConnected);</div>
-<div class="line">socket.beginConnect(&quot;/ws&quot;);</div>
-<div class="line">loop.run();</div>
-</div><!-- fragment --><p>Construct WebSocket with the Client that performs the handshake. Connect connected() and call beginConnect() with a request path, or with a ws:// URL whose host and port are already the client's endpoint. The path and query of that URL become the request URL; the client does not take the host from the URL. The optional second argument is the Origin header.</p>
-<p>WebSocket::header() refers directly to Client::request()'s header. Set Authorization, Cookie or other application fields before the handshake, while the client is idle. Those fields remain in the request; the socket keeps no separate copy. beginConnect() discards a prepared body and query parameters from an earlier request, sets HTTP/1.1 and the new target, and resets Trailer for an empty GET. The writer determines Content-Length and Transfer-Encoding. The Upgrade fields, key, version and protocol offer are controlled by the socket. A nonempty Origin argument replaces a prepared Origin field; otherwise it is preserved. Do not modify the header while the handshake is pending.</p>
-<p>beginConnect() fills a GET with Connection, Upgrade, Sec-WebSocket-Version 13 and Sec-WebSocket-Key, and sends it through the client. addProtocol() offers one Sec-WebSocket-Protocol name before that send. Several calls offer several names, in order. The names remain until clearProtocols(). The protocol offer is built from these names rather than a manually prepared protocol field.</p>
-<p>The server confirms the handshake with Sec-WebSocket-Accept: the Base64-encoded SHA-1 digest of the transmitted key followed by the fixed WebSocket GUID. The client requires status 101, Connection and Upgrade naming the upgrade to websocket, no Sec-WebSocket-Extensions, and that exact Accept value before it opens a stream. The client offers no extension, so a Sec-WebSocket-Extensions field in the reply, even an empty one, is unsolicited and fails the handshake. Leading and trailing HTTP whitespace is ignored; the digest is case-sensitive. A missing, empty or different Accept fails the handshake. connected() reports completion for success and failure alike; call endConnect() to observe the result. A handshake rejection throws HttpError, and repeated calls keep reporting that error until the next beginConnect(). The error does not carry the reply. WebSocket::reply() refers directly to Client::reply(), like header() does for the request, so the application reads the status and fields such as Retry-After or Set-Cookie there. The reply belongs to the client and is not copied. It is the reply of this handshake once connected() reports a finished receive. If the handshake failed earlier, it is the last finished reply of that client, or status 200 with an empty header if there was none. Another request on the same client replaces it.</p>
-<p>protocol() is the single name the server echoed, or empty when the server selected none. An echo that was not offered fails the handshake. After that success the socket no longer uses the client for messages. A client masks every frame it writes. beginConnect() throws if a handshake is still pending or a stream is still bound. After close(), a later beginConnect() starts a new handshake on the same socket.</p>
-<p>close() releases the stream and writes no frame. The destructor calls it. A later beginConnect() is then allowed. When the peer closes the connection and no local shutdown is outstanding, closed() runs while a receive is pumping input; call close() from that signal. An outstanding shutdown completes through shutdownReady(), and an I/O or protocol error during an active receive is reported through inputReady() and endReceive(). Without an outstanding receive or shutdown, incoming control frames and peer closes are not processed. Destruction of the stream detaches the channel. It ends an outstanding send or receive. The owner deletes this socket. Destroying it from a ready slot is safe. The handshake uses the timeout of the client. After the upgrade that timeout is stopped. setIdleTimeout() bounds inbound silence, setPingInterval() a keepalive ping after inbound silence, setPingTimeout() an unanswered ping, and setCloseTimeout() a close handshake the peer never answers.   </p>
+WebSocket Client</h1>
+<p>A client WebSocket combines the HTTP opening handshake with the bidirectional message surface described in <a class="el" href="#Pt-Http-Page-WebSocket" title="WebSocket">WebSocket</a>. Host, port, event loop, handshake timeout, and TLS remain settings of the Client user agent. WebSocket stores a non-owning reference to that Client, so the client must outlive the socket, including while a handshake is pending on the loop.</p>
+<p>After a finished 101 reply, the Client keeps ownership of the TCP connection and upgraded Stream while WebSocket masks and frames messages on that stream. Closing the socket releases the stream without taking ownership of the client, allowing a later handshake on the same socket.   </p>
 <h2 class="doxsection"><a class="anchor" id="Pt-Http-Page-WebSocketClass"></a>
 WebSocket</h2>
-<p>WebSocket is the client side of a WebSocket upgrade. It performs the HTTP handshake through an HTTP user agent and then sends and receives payloads on the stream that handshake produces. Host, port, event loop, timeout and TLS are settings of that agent. The handshake uses the client's timeout. The socket stores a reference and does not own it, so the agent must outlive the socket, including a handshake that is still waiting on the loop. After a finished 101 the socket formats the stream the client already owns. setIdleTimeout() bounds inbound silence, setPingInterval() a keepalive ping after inbound silence, setPingTimeout() an unanswered ping, and setCloseTimeout() a close handshake the peer never answers. The client still owns the connection. Closing the socket closes the stream. The socket does not own the stream. A client masks every frame it writes.</p>
-<p>The example completes the handshake and then writes a text message.</p>
-<div class="fragment"><div class="line">void onOutputReady(Pt::Http::WebSocket&amp; socket)</div>
+<p>WebSocket is the client facade in the <a class="el" href="#Pt-Http-Page-WebSocket" title="WebSocket">WebSocket</a> model. It drives the HTTP upgrade handshake through an existing Client and then formats messages on the upgraded Stream that the client owns, masking every outgoing frame. On the server, use WebSocketSession instead.</p>
+<p>The example performs the handshake, sends a text message, and maintains a receive loop.</p>
+<div class="fragment"><div class="line"><span class="keywordtype">void</span> onOutputReady(<a class="code hl_class" href="classPt_1_1Http_1_1WebSocket.html">Pt::Http::WebSocket</a>&amp; socket)</div>
 <div class="line">{</div>
-<div class="line">    Pt::Http::WebSocketProgress progress = socket.endSend();</div>
-<div class="line">    if( ! progress.finished() )</div>
-<div class="line">        socket.beginSend();</div>
+<div class="line">    <a class="code hl_class" href="classPt_1_1Http_1_1WebSocketProgress.html">Pt::Http::WebSocketProgress</a> progress = socket.<a class="code hl_function" href="classPt_1_1Http_1_1WebSocket.html#af80403be730cc7349af84302cb63245a">endSend</a>();</div>
+<div class="line">    <span class="keywordflow">if</span>( ! progress.<a class="code hl_function" href="classPt_1_1Http_1_1WebSocketProgress.html#aebaed0be88cbcf45f1985b819c9dabb7">finished</a>() )</div>
+<div class="line">        socket.<a class="code hl_function" href="classPt_1_1Http_1_1WebSocket.html#a51f5e3c115973b763ec7ced957bc7c7c">beginSend</a>();</div>
 <div class="line">}</div>
 <div class="line"> </div>
-<div class="line">void onInputReady(Pt::Http::WebSocket&amp; socket)</div>
+<div class="line"><span class="keywordtype">void</span> onInputReady(<a class="code hl_class" href="classPt_1_1Http_1_1WebSocket.html">Pt::Http::WebSocket</a>&amp; socket)</div>
 <div class="line">{</div>
-<div class="line">    Pt::Http::WebSocketProgress progress = socket.endReceive();</div>
-<div class="line">    if( ! progress.finished() )</div>
+<div class="line">    <a class="code hl_class" href="classPt_1_1Http_1_1WebSocketProgress.html">Pt::Http::WebSocketProgress</a> progress = socket.<a class="code hl_function" href="classPt_1_1Http_1_1WebSocket.html#abe0dc92fd484c642704c74dde8f83b48">endReceive</a>();</div>
+<div class="line">    <span class="keywordflow">if</span>( ! progress.<a class="code hl_function" href="classPt_1_1Http_1_1WebSocketProgress.html#aebaed0be88cbcf45f1985b819c9dabb7">finished</a>() )</div>
 <div class="line">    {</div>
-<div class="line">        socket.incoming().discard();</div>
-<div class="line">        socket.beginReceive();</div>
-<div class="line">        return;</div>
+<div class="line">        socket.<a class="code hl_function" href="classPt_1_1Http_1_1WebSocket.html#abdb55a070341c321499f3d31cf0232d6">incoming</a>().<a class="code hl_function" href="classPt_1_1Http_1_1WebSocketMessage.html#a482de369e242eac519fd5e208a37320c">discard</a>();</div>
+<div class="line">        socket.<a class="code hl_function" href="classPt_1_1Http_1_1WebSocket.html#a91151db77a69a3a7a4c3ae3cabd304b7">beginReceive</a>();</div>
+<div class="line">        <span class="keywordflow">return</span>;</div>
 <div class="line">    }</div>
 <div class="line"> </div>
-<div class="line">    socket.incoming().clear();</div>
-<div class="line">    socket.beginReceive();</div>
+<div class="line">    socket.<a class="code hl_function" href="classPt_1_1Http_1_1WebSocket.html#abdb55a070341c321499f3d31cf0232d6">incoming</a>().<a class="code hl_function" href="classPt_1_1Http_1_1WebSocketMessage.html#ac8bb3912a3ce86b15842e79d0b421204">clear</a>();</div>
+<div class="line">    socket.<a class="code hl_function" href="classPt_1_1Http_1_1WebSocket.html#a91151db77a69a3a7a4c3ae3cabd304b7">beginReceive</a>();</div>
 <div class="line">}</div>
 <div class="line"> </div>
-<div class="line">void onConnected(Pt::Http::WebSocket&amp; socket)</div>
+<div class="line"><span class="keywordtype">void</span> onConnected(<a class="code hl_class" href="classPt_1_1Http_1_1WebSocket.html">Pt::Http::WebSocket</a>&amp; socket)</div>
 <div class="line">{</div>
-<div class="line">    socket.endConnect();</div>
-<div class="line">    socket.outgoing().setType(Pt::Http::WebSocketMessage::Text);</div>
-<div class="line">    socket.outgoing().body() &lt;&lt; &quot;hello&quot;;</div>
-<div class="line">    socket.beginSend();</div>
-<div class="line">    socket.beginReceive();</div>
+<div class="line">    socket.<a class="code hl_function" href="classPt_1_1Http_1_1WebSocket.html#a18ddd0ea533304dc70208ee7a00a8e0a">endConnect</a>();</div>
+<div class="line">    socket.<a class="code hl_function" href="classPt_1_1Http_1_1WebSocket.html#a9c75f2b0e02a68d89f12bcdebe7a7474">outgoing</a>().<a class="code hl_function" href="classPt_1_1Http_1_1WebSocketMessage.html#a608e58a2f9fb7e497f91662a6e9ae4cc">setType</a>(<a class="code hl_enumvalue" href="classPt_1_1Http_1_1WebSocketMessage.html#a1d1cfd8ffb84e947f82999c682b666a7a35d0dd9a40755601b657244976bfc14b">Pt::Http::WebSocketMessage::Text</a>);</div>
+<div class="line">    socket.<a class="code hl_function" href="classPt_1_1Http_1_1WebSocket.html#a9c75f2b0e02a68d89f12bcdebe7a7474">outgoing</a>().<a class="code hl_function" href="classPt_1_1Http_1_1WebSocketMessage.html#a7284f6bfc0de35e1fa016b5bed381356">body</a>() &lt;&lt; <span class="stringliteral">&quot;hello&quot;</span>;</div>
+<div class="line">    socket.<a class="code hl_function" href="classPt_1_1Http_1_1WebSocket.html#a51f5e3c115973b763ec7ced957bc7c7c">beginSend</a>();</div>
+<div class="line">    socket.<a class="code hl_function" href="classPt_1_1Http_1_1WebSocket.html#a91151db77a69a3a7a4c3ae3cabd304b7">beginReceive</a>();</div>
 <div class="line">}</div>
 <div class="line"> </div>
-<div class="line">Pt::System::MainLoop loop;</div>
-<div class="line">Pt::Net::Endpoint ep(&quot;localhost&quot;, 80);</div>
-<div class="line">Pt::Http::Client client(loop, ep);</div>
-<div class="line">Pt::Http::WebSocket socket(client);</div>
-<div class="line">socket.connected() += Pt::slot(onConnected);</div>
-<div class="line">socket.outputReady() += Pt::slot(onOutputReady);</div>
-<div class="line">socket.inputReady() += Pt::slot(onInputReady);</div>
-<div class="line">socket.beginConnect(&quot;/ws&quot;);</div>
-<div class="line">loop.run();</div>
-</div><!-- fragment --><p>Construct the socket with the Client that performs the handshake. Connect connected() and call beginConnect() with a request path, or with a ws:// or wss:// URL. A request path is empty or begins with /; an empty path selects /. The URL scheme is compared ignoring ASCII case: ws requires a plaintext client, and wss requires a client configured for TLS. Only the path and query of that URL become the request URL. Host and port come from the client; the URL host is not compared with the client's host. The optional second argument is the Origin header.</p>
-<p>header() accesses the client's request header directly. Set Authorization, Cookie or other application fields there before beginConnect(), while the client is idle. No separate header copy is held by the socket. reply() likewise refers to the client's reply. beginConnect() preserves these fields, discards a prepared body, and sends an empty HTTP/1.1 GET. It resets body-framing fields and sets the Upgrade fields, version, key and protocol offer itself. A nonempty Origin argument replaces an existing Origin field; otherwise that field is preserved. Do not edit the header during a handshake.</p>
-<p>connected() reports the handshake's completion, including a failure. endConnect() accepts only status 101 with the Sec-WebSocket-Accept value for the key this socket sent. The reply must also list Upgrade in Connection and websocket in Upgrade, ignoring case. A Sec-WebSocket-Extensions field in the reply, even an empty one, fails the handshake, because the socket offers no extension. A missing, empty or different Accept fails before any stream is opened. HTTP whitespace around the value is ignored; the value itself is case-sensitive. endConnect() throws HttpError if the handshake failed. The error does not carry the reply. reply() is the reply of the client, with the status and the header fields such as Retry-After or Set-Cookie. Read it from the connected() slot, before or after endConnect(). It belongs to the client and is not copied. It is the reply of this handshake once connected() reports a finished receive. The client's reply is reset to status 200 with an empty header when the handshake request finishes sending. A subsequent timeout or connection loss before a reply arrives leaves these defaults. Only a failure while sending can leave an earlier client reply visible. After a rejected handshake, status and headers remain readable until the next request on the same client finishes sending. Redirects are not followed. addProtocol() offers one Sec-WebSocket-Protocol name before beginConnect(). Several calls offer several names, in order. The names remain until clearProtocols(). After a finished handshake protocol() is the single name the server echoed, or empty when the server selected none. An echo that was not offered fails the handshake. After that success the socket no longer uses the client for messages. close() unbinds the stream. A later beginConnect() starts a new handshake on the same socket. beginConnect() throws if a handshake is still pending or a stream is still bound.</p>
-<p>The socket owns two WebSocketMessage objects, incoming() and outgoing(), the way a client owns a request and a reply. Set the type, write the body, and call beginSend(). Call beginSend(false) while more body will be written, then beginSend(true) for the last part. outputReady() reports that data bytes were sent. endSend() returns WebSocketProgress. If the send step is not finished, beginSend() continues it with the same completion flag. beginReceive() fills incoming(). inputReady() reports that data bytes were received. endReceive() returns progress. After finished(), clear() drops the body so the same object can carry the next message. beginReceive() starts frame processing. Until then, incoming frames stay in the stream. Control frames are processed while a receive is outstanding. A local beginShutdown() also keeps input running until the peer replies with its close frame. The two are independent: a receive started before or during a shutdown still delivers what the peer sent before that reply.</p>
-<p>Incoming data, received pings and received pongs restart the idle timeout and keepalive interval. Sending restarts neither.</p>
-<p>Applications using the idle timeout, keepalive interval or ping timeout must maintain a receive loop, even when they only send messages. Complete each receive with endReceive(), consume or discard its payload, and promptly start the next beginReceive(). Otherwise pong and peer-close frames remain unread, even if the peer has already sent them. Keepalive pings are still written and enabled timeouts keep running during gaps between receives, so a live peer can be disconnected when the application does not read.</p>
-<p>Before shutdown, each successful beginReceive() restarts the idle timeout and renews an already running ping timeout, for either a manual or a keepalive ping. This gives the next read a full observation window after application processing, at the cost of delaying detection of an unresponsive peer on each renewal. It neither starts a new ping wait nor changes the keepalive interval or close timeout. A receive cannot revive a protocol that a timeout has already ended.</p>
-<p>setPingInterval() writes an empty keepalive ping after inbound silence. It does not emit pingReady(). No further ping is written while a ping operation or timed pong wait is outstanding. setPingTimeout() bounds the pong wait for both keepalive and manual pings. The wait starts at beginPing() or at a keepalive ping. A processed pong stops it; an incoming ping does not. With a zero ping timeout, periodic pings can continue after preceding writes complete, even without receives or replies. They establish no failure deadline; an enabled idle timeout still applies. Interval, ping and idle default to zero on this type.</p>
-<p>Ping, pong, shutdown and close are socket operations, not messages.</p>
-<div class="fragment"><div class="line">socket.beginPing();</div>
-<div class="line">socket.beginShutdown(1000, &quot;done&quot;);</div>
-<div class="line">socket.close();</div>
-</div><!-- fragment --><p>beginPing() enqueues a ping. pingReady() reports that its frame was written; call endPing() from that signal to observe a write error. A received ping is answered by the engine. After a close frame is queued nothing further is written, so beginPing() throws and a received ping is no longer answered. A received pong is reported by pong(). Neither is delivered through incoming(). beginShutdown() enqueues a close frame with a status code and a reason, then keeps reading until the peer replies. shutdownReady() reports the completed handshake; call endShutdown() from that signal to observe an error. A peer that never starts a receive never replies, so setCloseTimeout() bounds that wait. It defaults to ten seconds. Zero leaves the wait unbounded. A received close is answered by the engine. When no local shutdown is outstanding, closed() reports that the protocol has ended. The stream is already released when that signal is emitted. beginReceive() and beginShutdown() then throw. Calling close() is optional. An outstanding shutdown completes through shutdownReady(); call endShutdown() and then close(). closeCode() and closeReason() report the close frame received from the peer and remain readable after the stream is released. The code and reason passed to beginShutdown() are only sent. No close frame leaves the code at 1006 and the reason empty. close() releases the stream and writes no frame. It does not block and emits nothing. The destructor calls it. A later beginConnect() starts a new handshake on this socket. Destruction of the stream detaches the channel. The owner deletes this socket. Destroying it from a ready slot is safe.</p>
-<p>On the server the application does not construct this type. The server facade is WebSocketSession, which exposes the same message operations and the same ready signals without a client handshake.   </p>
+<div class="line"><a class="code hl_class" href="classPt_1_1System_1_1MainLoop.html">Pt::System::MainLoop</a> loop;</div>
+<div class="line"><a class="code hl_class" href="classPt_1_1Net_1_1Endpoint.html">Pt::Net::Endpoint</a> ep(<span class="stringliteral">&quot;localhost&quot;</span>, 80);</div>
+<div class="line"><a class="code hl_class" href="classPt_1_1Http_1_1Client.html">Pt::Http::Client</a> client(loop, ep);</div>
+<div class="line">client.<a class="code hl_function" href="classPt_1_1Http_1_1Client.html#a4e6264069bc112d5f7a636525f88a396">setTimeout</a>(10000);</div>
+<div class="line"><a class="code hl_class" href="classPt_1_1Http_1_1WebSocket.html">Pt::Http::WebSocket</a> socket(client);</div>
+<div class="line">socket.<a class="code hl_function" href="classPt_1_1Http_1_1WebSocket.html#a5f127e10469b629cc0cb35a7c75707c3">connected</a>() += <a class="code hl_function" href="classPt_1_1Slot.html#a6fe36105ca29dc11b2f8ffb98cfffcf5">Pt::slot</a>(onConnected);</div>
+<div class="line">socket.<a class="code hl_function" href="classPt_1_1Http_1_1WebSocket.html#a33f94d9b65546ead3264779babf7c804">outputReady</a>() += <a class="code hl_function" href="classPt_1_1Slot.html#a6fe36105ca29dc11b2f8ffb98cfffcf5">Pt::slot</a>(onOutputReady);</div>
+<div class="line">socket.<a class="code hl_function" href="classPt_1_1Http_1_1WebSocket.html#aa7d5e7467d444d57c86ea90e1a80c010">inputReady</a>() += <a class="code hl_function" href="classPt_1_1Slot.html#a6fe36105ca29dc11b2f8ffb98cfffcf5">Pt::slot</a>(onInputReady);</div>
+<div class="line">socket.<a class="code hl_function" href="classPt_1_1Http_1_1WebSocket.html#ae26548d592b451c870cf7b71fad30777">beginConnect</a>(<span class="stringliteral">&quot;/ws&quot;</span>);</div>
+<div class="line">loop.<a class="code hl_function" href="classPt_1_1System_1_1EventLoop.html#a13a43e6d814de94978c515cb084873b1">run</a>();</div>
+<div class="ttc" id="aclassPt_1_1Http_1_1Client_html_a4e6264069bc112d5f7a636525f88a396"><div class="ttname"><a href="classPt_1_1Http_1_1Client.html#a4e6264069bc112d5f7a636525f88a396">Pt::Http::Client::setTimeout</a></div><div class="ttdeci">void setTimeout(std::size_t timeout)</div><div class="ttdoc">Set timeout for I/O operations.</div></div>
+<div class="ttc" id="aclassPt_1_1Http_1_1WebSocket_html_a18ddd0ea533304dc70208ee7a00a8e0a"><div class="ttname"><a href="classPt_1_1Http_1_1WebSocket.html#a18ddd0ea533304dc70208ee7a00a8e0a">Pt::Http::WebSocket::endConnect</a></div><div class="ttdeci">void endConnect()</div><div class="ttdoc">Completes the client handshake.</div></div>
+<div class="ttc" id="aclassPt_1_1Http_1_1WebSocket_html_a33f94d9b65546ead3264779babf7c804"><div class="ttname"><a href="classPt_1_1Http_1_1WebSocket.html#a33f94d9b65546ead3264779babf7c804">Pt::Http::WebSocket::outputReady</a></div><div class="ttdeci">Pt::Signal&lt; WebSocket &amp; &gt; &amp; outputReady()</div><div class="ttdoc">Returns the signal emitted when data bytes were sent.</div><div class="ttdef"><b>Definition</b> WebSocket.h:417</div></div>
+<div class="ttc" id="aclassPt_1_1Http_1_1WebSocket_html_a5f127e10469b629cc0cb35a7c75707c3"><div class="ttname"><a href="classPt_1_1Http_1_1WebSocket.html#a5f127e10469b629cc0cb35a7c75707c3">Pt::Http::WebSocket::connected</a></div><div class="ttdeci">Pt::Signal&lt; WebSocket &amp; &gt; &amp; connected()</div><div class="ttdoc">Returns the signal emitted when the handshake finishes.</div><div class="ttdef"><b>Definition</b> WebSocket.h:254</div></div>
+<div class="ttc" id="aclassPt_1_1Http_1_1WebSocket_html_aa7d5e7467d444d57c86ea90e1a80c010"><div class="ttname"><a href="classPt_1_1Http_1_1WebSocket.html#aa7d5e7467d444d57c86ea90e1a80c010">Pt::Http::WebSocket::inputReady</a></div><div class="ttdeci">Pt::Signal&lt; WebSocket &amp; &gt; &amp; inputReady()</div><div class="ttdoc">Returns the signal emitted when data bytes were received.</div><div class="ttdef"><b>Definition</b> WebSocket.h:412</div></div>
+<div class="ttc" id="aclassPt_1_1Http_1_1WebSocket_html_ae26548d592b451c870cf7b71fad30777"><div class="ttname"><a href="classPt_1_1Http_1_1WebSocket.html#ae26548d592b451c870cf7b71fad30777">Pt::Http::WebSocket::beginConnect</a></div><div class="ttdeci">void beginConnect(const std::string &amp;url, const std::string &amp;origin=std::string())</div><div class="ttdoc">Begins a client handshake for url.</div></div>
+</div><!-- fragment --><dl class="section user"><dt>Handshake and URLs</dt><dd>Construct WebSocket with the Client that performs the handshake. Connect connected() and call beginConnect() with a request path or a ws:// or wss:// URL. A request path is empty or begins with <span class="tt">/</span>; an empty path selects <span class="tt">/</span>. The URL scheme is compared ignoring ASCII case: <span class="tt">ws</span> requires a plaintext client, and <span class="tt">wss</span> requires a client configured for TLS. Only the path and query of the URL become the request target; host and port always come from the client without comparing the URL host. The optional second argument sets the Origin header.</dd></dl>
+<p>header() accesses Client::request()'s header directly, with no separate copy. Set Authorization, Cookie, or other application fields there before beginConnect(), while the client is idle. beginConnect() preserves application fields, discards any prepared request body and query parameters, sets HTTP/1.1 GET, resets Trailer, and writes Connection, Upgrade, Sec-WebSocket-Version 13, Sec-WebSocket-Key, and the protocol offer. A nonempty Origin argument replaces a prepared Origin field; otherwise an existing Origin header is preserved. Do not modify the header while the handshake is pending.</p>
+<p>addProtocol() offers one Sec-WebSocket-Protocol name in order, persisting across handshakes until clearProtocols(). After a successful upgrade, protocol() returns the single name echoed by the server, or empty when none was selected. An echoed protocol that was not offered fails the handshake.</p>
+<p>connected() runs when the handshake finishes, for both success and failure. Call endConnect() to observe the result. It requires status 101, Upgrade and Connection naming websocket (case-insensitive), no Sec-WebSocket-Extensions field (even empty, because no extension is offered), and the exact case-sensitive Sec-WebSocket-Accept digest (ignoring surrounding HTTP whitespace). Redirects are not followed. A failure throws HttpError or IOError, and repeated calls rethrow that error until the next beginConnect().</p>
+<p>reply() refers directly to Client::reply(), so status codes and headers such as Retry-After or Set-Cookie remain inspectable from the connected() slot before or after endConnect(). The client resets its reply to status 200 with an empty header once the handshake request finishes sending; a subsequent timeout or connection loss leaves those defaults, and only a failure while sending can leave an earlier reply visible. After a rejected handshake, the reply stays readable until the next request on the same client finishes sending.</p>
+<dl class="section user"><dt>Messages, control frames and lifecycle</dt><dd>Once endConnect() succeeds, WebSocket uses the upgraded stream directly for incoming(), outgoing(), beginSend()/endSend(), beginReceive()/endReceive(), beginPing()/endPing(), pong(), and beginShutdown()/endShutdown() as described in <a class="el" href="#Pt-Http-Page-WebSocket" title="WebSocket">WebSocket</a>.</dd></dl>
+<p>When the protocol ends without an outstanding local shutdown, closed() runs after the stream has already been released, so calling close() there is optional and closeCode()/closeReason() remain readable. When a local shutdown completes through shutdownReady(), call endShutdown() and then close(). close() releases the stream without writing a frame and allows a later beginConnect() on the same socket. beginConnect() throws if a handshake is pending or a stream is still bound.</p>
+<p>Destruction of the underlying stream detaches the channel and ends pending transfers. Destroying WebSocket from a ready slot is safe. Exceptions thrown from ready slots propagate out of the event loop rather than closing the stream with code 1006.</p>
+<dl class="section user"><dt>Defaults and timeouts</dt><dd>The handshake uses the timeout of Client; after a finished 101 that HTTP timeout stops and the WebSocket engine clocks take over. By default, WebSocket sets the incoming data-message limit to 1 MiB, the close timeout to 10000 ms, and disables the idle timeout, keepalive ping interval, and ping timeout (zero).</dd></dl>
+<p>Configure them with setMaxMessageSize(), setIdleTimeout(), setPingInterval(), setPingTimeout(), and setCloseTimeout(). No further ping is written while a manual ping or timed pong wait is outstanding. With a zero ping timeout, periodic keepalive pings may repeat after prior ping writes complete without establishing a failure deadline; an enabled idle timeout still applies. Whenever any timeout or keepalive is enabled, maintain a receive loop so pongs and peer closes are processed.   </p>
 <h1 class="doxsection"><a class="anchor" id="Pt-Http-Page-WebSocket-Server"></a>
-Server Sessions</h1>
-<p>A server WebSocket is an HTTP service that answers the handshake and a session object that lasts for the life of the upgraded stream. The HTTP server still owns the connection. The service is the factory. The service owns the endpoint policy and the allocator. WebSocketServlet owns the live sessions. On destruction it releases remaining sessions while the factory is still fully constructed. Derive the session to keep the state that must survive from one message to the next: a subscription, a cursor, a user, or a reference into the application domain.</p>
-<p>The example is one session type. The constructor connects the ready signals and starts the receive. The input slot reads the payload. The mapping servlet and the session owner are different objects.</p>
-<div class="fragment"><div class="line">class EchoSession : public Pt::Http::WebSocketSession</div>
+WebSocket Server</h1>
+<p>A server WebSocket divides responsibilities across three types, while the HTTP Server continues to own the TCP connection and upgraded Stream:</p>
+<ul>
+<li>WebSocketService is the mapped HTTP Service. It validates the upgrade handshake, holds endpoint policy (session limits, subprotocols, timeouts, and message-size limit), and acts as the session factory and allocator.</li>
+<li>WebSocketServlet owns the live sessions of one service and must be destroyed before that service, so remaining sessions are released while the derived service and its allocator are still intact.</li>
+<li>WebSocketSession is the per-stream facade. Derive from it to store domain state that outlives a single message, such as a user, cursor, or subscription. A server writes unmasked frames.</li>
+</ul>
+<p>The example defines an echo session and wires it to an HTTP server with an OriginValidator and a WebSocketServlet.</p>
+<div class="fragment"><div class="line"><span class="keyword">class </span>EchoSession : <span class="keyword">public</span> <a class="code hl_class" href="classPt_1_1Http_1_1WebSocketSession.html">Pt::Http::WebSocketSession</a></div>
 <div class="line">{</div>
-<div class="line">    public:</div>
-<div class="line">        EchoSession(Pt::Http::WebSocketService&amp; service,</div>
-<div class="line">                    Pt::Http::Stream&amp; stream,</div>
-<div class="line">                    const Pt::Http::Reply&amp; reply)</div>
-<div class="line">        : Pt::Http::WebSocketSession(service, stream, reply)</div>
+<div class="line">    <span class="keyword">public</span>:</div>
+<div class="line">        EchoSession(<a class="code hl_class" href="classPt_1_1Http_1_1WebSocketService.html">Pt::Http::WebSocketService</a>&amp; service,</div>
+<div class="line">                    <a class="code hl_class" href="classPt_1_1Http_1_1Stream.html">Pt::Http::Stream</a>&amp; stream,</div>
+<div class="line">                    <span class="keyword">const</span> <a class="code hl_class" href="classPt_1_1Http_1_1Reply.html">Pt::Http::Reply</a>&amp; reply)</div>
+<div class="line">        : <a class="code hl_namespace" href="namespacePt.html">Pt</a>::Http::WebSocketSession(service, stream, reply)</div>
 <div class="line">        {</div>
-<div class="line">            inputReady() += Pt::slot(*this, &amp;EchoSession::onInputReady);</div>
-<div class="line">            outputReady() += Pt::slot(*this, &amp;EchoSession::onOutputReady);</div>
+<div class="line">            inputReady() += <a class="code hl_function" href="classPt_1_1Slot.html#a6fe36105ca29dc11b2f8ffb98cfffcf5">Pt::slot</a>(*<span class="keyword">this</span>, &amp;EchoSession::onInputReady);</div>
+<div class="line">            outputReady() += <a class="code hl_function" href="classPt_1_1Slot.html#a6fe36105ca29dc11b2f8ffb98cfffcf5">Pt::slot</a>(*<span class="keyword">this</span>, &amp;EchoSession::onOutputReady);</div>
 <div class="line">            beginReceive();</div>
 <div class="line">        }</div>
 <div class="line"> </div>
-<div class="line">    private:</div>
-<div class="line">        void onInputReady(Pt::Http::WebSocketSession&amp;)</div>
+<div class="line">    <span class="keyword">private</span>:</div>
+<div class="line">        <span class="keywordtype">void</span> onInputReady(<a class="code hl_class" href="classPt_1_1Http_1_1WebSocketSession.html">Pt::Http::WebSocketSession</a>&amp;)</div>
 <div class="line">        {</div>
-<div class="line">            Pt::Http::WebSocketProgress progress = endReceive();</div>
-<div class="line">            if( ! progress.finished() )</div>
+<div class="line">            <a class="code hl_class" href="classPt_1_1Http_1_1WebSocketProgress.html">Pt::Http::WebSocketProgress</a> progress = endReceive();</div>
+<div class="line">            <span class="keywordflow">if</span>( ! progress.<a class="code hl_function" href="classPt_1_1Http_1_1WebSocketProgress.html#aebaed0be88cbcf45f1985b819c9dabb7">finished</a>() )</div>
 <div class="line">            {</div>
-<div class="line">                incoming().discard();</div>
 <div class="line">                beginReceive();</div>
-<div class="line">                return;</div>
+<div class="line">                <span class="keywordflow">return</span>;</div>
 <div class="line">            }</div>
 <div class="line"> </div>
+<div class="line">            outgoing().setType( incoming().type() );</div>
+<div class="line">            <span class="keywordflow">if</span>( incoming().available() &gt; 0 )</div>
+<div class="line">                outgoing().body() &lt;&lt; incoming().body().rdbuf();</div>
 <div class="line">            incoming().clear();</div>
-<div class="line">            beginReceive();</div>
+<div class="line">            beginSend();</div>
 <div class="line">        }</div>
 <div class="line"> </div>
-<div class="line">        void onOutputReady(Pt::Http::WebSocketSession&amp;)</div>
+<div class="line">        <span class="keywordtype">void</span> onOutputReady(Pt::Http::WebSocketSession&amp;)</div>
 <div class="line">        {</div>
-<div class="line">            endSend();</div>
+<div class="line">            Pt::Http::WebSocketProgress progress = endSend();</div>
+<div class="line">            <span class="keywordflow">if</span>( ! progress.<a class="code hl_function" href="classPt_1_1Http_1_1WebSocketProgress.html#aebaed0be88cbcf45f1985b819c9dabb7">finished</a>() )</div>
+<div class="line">            {</div>
+<div class="line">                beginSend();</div>
+<div class="line">                <span class="keywordflow">return</span>;</div>
+<div class="line">            }</div>
+<div class="line"> </div>
+<div class="line">            outgoing().clear();</div>
+<div class="line">            beginReceive();</div>
 <div class="line">        }</div>
 <div class="line">};</div>
 <div class="line"> </div>
-<div class="line">typedef Pt::Http::BasicWebSocketService&lt;EchoSession&gt; EchoService;</div>
+<div class="line"><span class="keyword">typedef</span> <a class="code hl_class" href="classPt_1_1Http_1_1BasicWebSocketService.html">Pt::Http::BasicWebSocketService&lt;EchoSession&gt;</a> EchoService;</div>
 <div class="line"> </div>
 <div class="line">EchoService service;</div>
-<div class="line">service.setMaxSockets(100);</div>
+<div class="line">service.<a class="code hl_function" href="classPt_1_1Http_1_1WebSocketService.html#a482542923f006197b1b8abfcf2584e70">setMaxSockets</a>(100);</div>
 <div class="line">service.setIdleTimeout(60000);</div>
 <div class="line">service.setMaxMessageSize(1 &lt;&lt; 20);</div>
-<div class="line">Pt::Http::OriginValidator origin;</div>
-<div class="line">origin.addOrigin(&quot;https://example.test&quot;);</div>
-<div class="line">Pt::Http::WebSocketServlet sockets(service);</div>
-<div class="line">Pt::Http::Validator* validators[] = {&amp;origin};</div>
-<div class="line">Pt::Http::MapUrl mapUrl(&quot;/ws&quot;, service, validators, validators + 1);</div>
-<div class="line">server.addServlet(mapUrl);</div>
-</div><!-- fragment --><p>WebSocketService is an HTTP Service, mapped with a Servlet like any other service. Its handshake responder answers a WebSocket Upgrade request with 101 Switching Protocols, with 405 and Allow: GET when the method is not GET, with 400 when the HTTP version is below 1.1, with 426 when the request neither lists upgrade in Connection nor has an Upgrade value, with 400 when only one of the two is present or Upgrade does not list websocket, with 503 when no WebSocketServlet is attached or the accepted-session limit is already reached, with 400 when Sec-WebSocket-Key is missing or invalid, with 426 and Sec-WebSocket-Version: 13 when Sec-WebSocket-Version is not 13. After those checks, and after a place has been taken from the session limit, onHandshake() may reject the opening request. A false return sends the reply the service described, closes the connection, and opens no stream. A status below 300 on that reply is sent as 500. A missing servlet or a reached session limit is still 503 and does not call onHandshake(). The responder is not the session. addProtocol() names one Sec-WebSocket-Protocol value this endpoint accepts. Several calls name several accepted values. An empty list accepts the upgrade and selects no name. A non-empty list selects the first offered name that is also accepted, and a request that offers none of them is answered with 400.</p>
-<p>Origin protection belongs to an OriginValidator passed in the HTTP mapping servlet's constructor range, not to this service or the WebSocketServlet that owns sessions. The example registers the constructed mapping with Server::addServlet(). Validators run before authorization and before the handshake responder exists, so their rejection takes no session place and never calls onHandshake(). They send an ordinary HTTP rejection reply without requiring the connection-close policy of the handshake responder. Without such a validator, the service does not check Origin.</p>
-<p>The registered validator defaults to same-origin Host and port matching with Origin required. The example uses OriginValidator::addOrigin() to accept an additional Origin. See <a class="el" href="OriginValidator_8h_source.html">OriginValidator.h</a> for the validation policy and WebSocketService for browser, reverse-proxy and native-client setup.</p>
-<p>setMaxSockets(), setIdleTimeout(), setPingInterval(), setPingTimeout(), setCloseTimeout() and setMaxMessageSize() are endpoint policy of the WebSocketService. The handshake takes a place from the session limit only after the field checks have passed, so an invalid handshake never takes a place and is answered with its own status. onHandshake() runs after that place is taken. A rejection there holds the place until the responder is released. The limit covers socketCount() and the handshakes that hold a place. A place stays taken until the server releases the responder, which is after it has handed over the stream. socketCount() is the number of sessions getSession() returned and releaseSession() has not yet released. A missing servlet is still 503 when maxSockets() is zero. The session base copies the idle, ping-interval, ping and close timeouts and the data-message limit onto the connection before the derived constructor runs. It also copies the single Sec-WebSocket-Protocol name from the opening reply, or leaves that name empty when the reply selected none.</p>
-<p>After a finished 101 the HTTP server keeps the connection and delivers the upgraded stream to this service. The service asks the attached WebSocketServlet to accept it. The servlet calls getSession() with the stream, the opening request, and the opening reply, and retains a non-null result as a live session. getSession() calls onGetSession() and counts that result. A null return is not counted. Both messages are valid for that call. The session binds the stream in its constructor, which accepts the upgrade. It reads the selected subprotocol from the reply and does not store the reply. A null session leaves the stream unbound, and the HTTP server closes it. No attached servlet is a 503 from the handshake. A server does not mask the frames it writes.</p>
-<p>WebSocketSession exposes incoming(), outgoing(), beginSend(), endSend(), beginReceive() and endReceive() directly, and the same ready signals as WebSocket. inputReady() runs when data bytes were received. outputReady() runs when data bytes were sent. A ping or a pong does not emit those signals. peerClosed() runs when the engine has ended the protocol and no local shutdown is outstanding. After that signal returns the session closes. Closing the stream ends the bind. released() runs when that bind has ended. The stream is gone. After that signal returns, the servlet releases the session. An IOError from inputReady(), outputReady(), pingReady() or shutdownReady() closes the session and does not reach the event loop. peerClosed(), released() and pong() are notifications. Those slots do not throw. After shutdownReady() returns the session closes. The session does not own the stream or the connection.</p>
-<p>WebSocketServlet owns the live sessions of one service. The service owns the endpoint policy and the allocator. Construct the servlet with the service and destroy it before the service. The destructor releases every session it still owns while the derived service is fully constructed. The derived service destructor has not run yet, so the virtual release call and the allocator are still there. Constructing a second servlet for the same service throws std::logic_error.</p>
-<p>BasicWebSocketService is this factory for one session type. Derive WebSocketService when the session type depends on the upgrade, or when the session constructor needs more than the service, the stream, and the opening reply.</p>
-<div class="fragment"><div class="line">Pt::Http::WebSocketSession* ChatService::onGetSession(</div>
-<div class="line">    Pt::Http::Stream&amp; stream,</div>
-<div class="line">    const Pt::Http::Request&amp; request,</div>
-<div class="line">    const Pt::Http::Reply&amp; reply)</div>
-<div class="line">{</div>
-<div class="line">    const char* user = request.header().get(&quot;X-User&quot;);</div>
-<div class="line">    return new ChatSession(*this, stream, reply, _rooms,</div>
-<div class="line">                           user ? user : &quot;&quot;);</div>
-<div class="line">}</div>
 <div class="line"> </div>
-<div class="line">void ChatService::onReleaseSession(Pt::Http::WebSocketSession* session)</div>
-<div class="line">{</div>
-<div class="line">    delete session;</div>
-<div class="line">}</div>
-</div><!-- fragment --><p>getSession() calls onGetSession() and counts a non-null session. releaseSession() calls onReleaseSession() and drops that count. onGetSession() creates the session and onReleaseSession() destroys it. The request argument is the opening request. The reply argument is the opening reply. Both are valid for that call. Copy any header the session must keep. The session does not store the request or the reply. The two methods must use the same allocator, as onGetResponder() and onReleaseResponder() must match. A pool, or any other detach, lives in the derived service. Return null from onGetSession() to decline the upgrade. The servlet releases a session after released(), when close() is called, and from its destructor for every remaining session it owns. The service does not keep a session list. It counts the sessions getSession() returned.   </p>
+<div class="line"><a class="code hl_class" href="classPt_1_1Http_1_1OriginValidator.html">Pt::Http::OriginValidator</a> origin;</div>
+<div class="line">origin.<a class="code hl_function" href="classPt_1_1Http_1_1OriginValidator.html#ae764fc80922ee62ac5b5de4fb46d5b02">addOrigin</a>(<span class="stringliteral">&quot;https://example.test&quot;</span>);</div>
+<div class="line"><a class="code hl_class" href="classPt_1_1Http_1_1WebSocketServlet.html">Pt::Http::WebSocketServlet</a> sockets(service);</div>
+<div class="line"><a class="code hl_class" href="classPt_1_1Http_1_1Validator.html">Pt::Http::Validator</a>* validators[] = {&amp;origin};</div>
+<div class="line"><a class="code hl_class" href="classPt_1_1Http_1_1MapUrl.html">Pt::Http::MapUrl</a> mapUrl(<span class="stringliteral">&quot;/ws&quot;</span>, service, validators, validators + 1);</div>
+<div class="line">server.addServlet(mapUrl);</div>
+<div class="ttc" id="aclassPt_1_1Http_1_1BasicWebSocketService_html"><div class="ttname"><a href="classPt_1_1Http_1_1BasicWebSocketService.html">Pt::Http::BasicWebSocketService</a></div><div class="ttdoc">WebSocket service for one session type.</div><div class="ttdef"><b>Definition</b> WebSocketService.h:466</div></div>
+<div class="ttc" id="aclassPt_1_1Http_1_1Stream_html"><div class="ttname"><a href="classPt_1_1Http_1_1Stream.html">Pt::Http::Stream</a></div><div class="ttdoc">One HTTP stream on a connection.</div><div class="ttdef"><b>Definition</b> Stream.h:93</div></div>
+<div class="ttc" id="aclassPt_1_1Http_1_1WebSocketService_html"><div class="ttname"><a href="classPt_1_1Http_1_1WebSocketService.html">Pt::Http::WebSocketService</a></div><div class="ttdoc">Mapped service and factory for WebSocket sessions.</div><div class="ttdef"><b>Definition</b> WebSocketService.h:139</div></div>
+<div class="ttc" id="aclassPt_1_1Http_1_1WebSocketService_html_a482542923f006197b1b8abfcf2584e70"><div class="ttname"><a href="classPt_1_1Http_1_1WebSocketService.html#a482542923f006197b1b8abfcf2584e70">Pt::Http::WebSocketService::setMaxSockets</a></div><div class="ttdeci">void setMaxSockets(std::size_t n)</div><div class="ttdoc">Sets the maximum number of live sessions.</div></div>
+<div class="ttc" id="aclassPt_1_1Http_1_1WebSocketServlet_html"><div class="ttname"><a href="classPt_1_1Http_1_1WebSocketServlet.html">Pt::Http::WebSocketServlet</a></div><div class="ttdoc">Owner of the sessions one WebSocket service creates.</div><div class="ttdef"><b>Definition</b> WebSocketServlet.h:59</div></div>
+<div class="ttc" id="aclassPt_1_1Http_1_1WebSocketSession_html"><div class="ttname"><a href="classPt_1_1Http_1_1WebSocketSession.html">Pt::Http::WebSocketSession</a></div><div class="ttdoc">Server facade of one accepted WebSocket stream.</div><div class="ttdef"><b>Definition</b> WebSocketSession.h:89</div></div>
+</div><!-- fragment --><dl class="section user"><dt>Upgrade and session lifecycle</dt><dd>Request-level HTTP checks such as OriginValidator (see <a class="el" href="#Pt-Http-Page-OriginValidator" title="Origin Policy">Origin Policy</a>) and Authorizer run on the mapping Servlet before WebSocketService creates a handshake responder or reserves a session slot. After the handshake sends 101 Switching Protocols, the server delivers the upgraded Stream together with the transient opening Request and Reply to WebSocketService, which delegates acceptance to its attached WebSocketServlet.</dd></dl>
+<p>The servlet invokes WebSocketService::getSession() and retains a non-null WebSocketSession as a live session. Returning null leaves the stream unbound so the server closes it. The session constructor binds the stream, copies policy and the selected subprotocol from the service and opening reply, and starts receiving.</p>
+<p>When the protocol ends through peerClosed(), shutdownReady(), an IOError from a ready slot, or close(), the session unbinds the stream and emits released(). The servlet then destroys the session on a later turn of the server event loop, keeping close() safe from any callback.   </p>
 <h2 class="doxsection"><a class="anchor" id="Pt-Http-Page-WebSocketSession"></a>
-WebSocketSession</h2>
-<p>WebSocketSession is the application object of one upgraded stream. Derive from it to keep the state that must survive from one message to the next: a subscription, a cursor, a user, or a reference into the application domain. The HTTP server already owns the connection and the stream. This session formats messages on that stream. It is not a channel bind the application performs, and it is not a request responder. The handshake responder has already been released when the session begins. A server does not mask the frames it writes.</p>
-<p>The example connects the ready signals in the constructor and starts a receive. Domain state belongs in the derived session.</p>
-<div class="fragment"><div class="line">class EchoSession : public Pt::Http::WebSocketSession</div>
-<div class="line">{</div>
-<div class="line">    public:</div>
-<div class="line">        EchoSession(Pt::Http::WebSocketService&amp; service,</div>
-<div class="line">                    Pt::Http::Stream&amp; stream,</div>
-<div class="line">                    const Pt::Http::Reply&amp; reply)</div>
-<div class="line">        : Pt::Http::WebSocketSession(service, stream, reply)</div>
-<div class="line">        {</div>
-<div class="line">            inputReady() += Pt::slot(*this, &amp;EchoSession::onInputReady);</div>
-<div class="line">            outputReady() += Pt::slot(*this, &amp;EchoSession::onOutputReady);</div>
-<div class="line">            beginReceive();</div>
-<div class="line">        }</div>
-<div class="line"> </div>
-<div class="line">    private:</div>
-<div class="line">        void onInputReady(Pt::Http::WebSocketSession&amp;)</div>
-<div class="line">        {</div>
-<div class="line">            Pt::Http::WebSocketProgress progress = endReceive();</div>
-<div class="line">            if( ! progress.finished() )</div>
-<div class="line">            {</div>
-<div class="line">                incoming().discard();</div>
-<div class="line">                beginReceive();</div>
-<div class="line">                return;</div>
-<div class="line">            }</div>
-<div class="line"> </div>
-<div class="line">            incoming().clear();</div>
-<div class="line">            beginReceive();</div>
-<div class="line">        }</div>
-<div class="line"> </div>
-<div class="line">        void onOutputReady(Pt::Http::WebSocketSession&amp;)</div>
-<div class="line">        {</div>
-<div class="line">            endSend();</div>
-<div class="line">        }</div>
-<div class="line">};</div>
-</div><!-- fragment --><p>The service factory constructs the session with the service, with the stream of this upgrade, and with the opening reply. The reply is valid for the constructor call. The base constructor reads the selected subprotocol from that reply, binds the stream, and copies the service idle, ping-interval, ping and close timeouts and the data-message limit onto the connection. It does not store the reply. The derived constructor runs after that. Its members are initialized and the stream is open. Connect ready slots there, then start the first beginReceive() or beginSend(). There is no separate accept callback. By the time the derived constructor body runs, the base has already bound the stream.</p>
-<p>incoming() and outgoing() are the two payloads. beginSend() writes outgoing(). Call beginSend(false) while more body will be written. beginReceive() reads into incoming(). inputReady() runs when data bytes were received. Call endReceive(), read incoming() when progress reports body bytes, and start the next receive if the message is not finished. A ping does not emit inputReady(). A pong runs pong() and does not change incoming(). outputReady() runs when data bytes were sent. Call endSend() and continue the send when progress is not finished. peerClosed() runs when the engine has ended the protocol and no local shutdown is outstanding. The stream stays bound for that call. After peerClosed() returns, the session closes. Closing the stream ends the bind. released() runs when that bind has ended. The stream is gone. After released() returns, the servlet releases this session. A session that connects no slot is still released. An IOError from inputReady(), outputReady(), pingReady() or shutdownReady() closes the session and does not reach the event loop. Call endReceive(), endSend(), endPing() or endShutdown() from those signals to observe a transfer error. peerClosed(), released() and pong() are notifications, not transfers. Those slots do not throw. close() is safe from a ready slot of this session. After shutdownReady() returns, the session closes. Call endShutdown() from that signal to observe an error. The servlet also releases remaining sessions when it is destroyed.</p>
-<p>beginReceive() starts frame processing. Until then, incoming frames stay in the stream. Control frames are processed while a receive is outstanding. A local beginShutdown() also keeps input running until the peer replies with its close frame. The two are independent: a receive started before or during a shutdown still delivers what the peer sent before that reply.</p>
-<p>Sessions using the idle timeout, keepalive interval or ping timeout copied from the WebSocketService must maintain a receive loop, including sessions that only send application messages. Complete each receive with endReceive(), consume or discard its payload, and promptly start the next beginReceive(). Without an outstanding receive, pong and peer-close frames remain unread. Keepalive pings are still written and enabled timeouts keep running between receives, so even a peer that has replied can be disconnected.</p>
-<p>Before shutdown, each successful beginReceive() restarts the idle timeout and renews an already running ping timeout, for both manual and keepalive pings. The new observation windows allow application processing between reads, but each renewal can delay detection of an unresponsive peer. A receive does not start a ping wait or change the keepalive interval or close timeout. Sending renews neither observation window. A timeout that already ended the protocol cannot be undone by a later receive. With a zero ping timeout, keepalive pings can repeat without receives or replies; they establish no failure deadline, but an enabled idle timeout still applies.</p>
-<p>protocol() is the single name the responder wrote as Sec-WebSocket-Protocol on the 101, or empty when none was selected. The base copies it from the opening reply before the derived constructor body runs. It is not the list the client offered. A reply that echoes more than one token, or a value that is not one protocol token, fails construction. The server then closes the stream. service() reaches state shared by every connection of this endpoint. The idle, ping-interval, ping and close timeouts and the data-message limit are copied from the WebSocketService before the derived constructor runs. Closing the session closes the stream. The session does not own the stream or the connection. The destructor closes the stream and does not release the session again. A derived constructor that throws still runs this destructor, so a failed construction does not leave an accepted stream without an owner. close() during construction closes the stream. The servlet does not list that session and releases it after construction returns.</p>
-<p>Ping, shutdown and close stay control operations on this type.</p>
-<div class="fragment"><div class="line">beginPing();</div>
-<div class="line">beginShutdown(1000, &quot;done&quot;);</div>
-<div class="line">close();</div>
-</div><!-- fragment --><p>beginPing() enqueues a ping. pingReady() reports that its frame was written; call endPing() from that signal to observe a write error. A received ping is answered by the engine. After a close frame is queued nothing further is written, so beginPing() throws and a received ping is no longer answered. beginShutdown() enqueues a close frame and keeps reading until the peer replies. A peer that never starts a receive never replies, so the close timeout copied from the WebSocketService bounds that wait. Zero leaves it unbounded. shutdownReady() reports the completed handshake; call endShutdown() from that signal to observe an error. After the signal returns the session closes. close() closes the stream and writes no frame. The servlet then releases this session. The destructor unbinds the stream. beginSend() and beginReceive() then throw. closeCode() and closeReason() report the close frame received from the peer; the code and reason passed to beginShutdown() are only sent. No close frame leaves the code at 1006 and the reason empty.   </p>
+WebSocket Session</h2>
+<p>WebSocketSession is the per-stream application object in the <a class="el" href="#Pt-Http-Page-WebSocket-Server" title="WebSocket Server">WebSocket Server</a> model. Derive from it to keep state that survives across messages while the HTTP Server keeps ownership of the connection and Stream. A server session writes unmasked frames and exposes the same message and control-frame surface as WebSocket (see <a class="el" href="#Pt-Http-Page-WebSocket" title="WebSocket">WebSocket</a>).</p>
+<dl class="section user"><dt>Construction and lifetime</dt><dd>The service factory constructs a session with its WebSocketService, the upgraded Stream, and the transient opening Reply. The base constructor validates and copies the selected Sec-WebSocket-Protocol token from the reply (throwing HttpError if the reply contains more than one value), binds the stream, and copies the service's idle, ping-interval, ping, and close timeouts and data-message limit onto the channel. The reply is not stored.</dd></dl>
+<p>There is no separate accept callback: when the derived constructor body runs, the stream is already bound. Connect ready slots there and start the initial beginReceive() or beginSend(). Use service() to access shared endpoint state and protocol() for the negotiated subprotocol.</p>
+<p>If a derived constructor throws, the base destructor closes the stream so no accepted stream is left without an owner. Calling close() during construction closes the stream cleanly, and the servlet releases the session after construction returns without adding it to its live list. The session does not own the stream or the connection; its destructor unbinds the stream without releasing the session a second time.</p>
+<dl class="section user"><dt>Signals and error handling</dt><dd>inputReady(), outputReady(), pingReady(), and shutdownReady() report completed operations; call the matching end method from each slot to observe transfer or protocol errors. Unlike WebSocket on the client, an IOError thrown from any of those four ready slots closes the session and does not propagate to the event loop.</dd></dl>
+<p>peerClosed() runs when the protocol ends with no local shutdown outstanding; the stream stays bound during the call and closes automatically after it returns. Likewise, the session closes automatically after shutdownReady() returns. Closing ends the bind and emits released() once the stream is gone, after which the WebSocketServlet destroys the session on a later event-loop turn. A session that connects no slots is still released. peerClosed(), released(), and pong() are notifications rather than transfer completions; those slots must not throw. Calling close() from any ready slot of the session is safe.</p>
+<dl class="section user"><dt>Receive loop and timers</dt><dd>Incoming frames remain buffered in the stream until beginReceive() starts frame processing, and control frames are processed only while a receive or a local beginShutdown() is active. Because a WebSocketService defaults to a 30000 ms keepalive ping interval, sessions using keepalive, idle timeout, or ping timeout must maintain a receive loop even when application traffic is send-only. Before shutdown, each successful beginReceive() restarts the idle timeout and renews an already running ping timeout without starting a new ping wait or changing the keepalive interval or close timeout.   </dd></dl>
 <h2 class="doxsection"><a class="anchor" id="Pt-Http-Page-WebSocketService"></a>
-WebSocketService</h2>
-<p>WebSocketService is the server-side factory. Map it with an HTTP servlet like any other service, so the handshake request reaches it. This service owns the endpoint policy and the allocator. A separate WebSocketServlet owns the live sessions. Destroy that servlet before this service. Its destruction releases every remaining session while the derived service is still fully constructed. This destructor does not release sessions. By then the derived destructor has already run, and the virtual release call and the allocator are gone. This service keeps a non-owning pointer to its one active servlet.</p>
-<p>The example is the usual server setup. The mapping servlet and the session owner are different objects. The setters are endpoint policy of this service.</p>
-<div class="fragment"><div class="line">typedef Pt::Http::BasicWebSocketService&lt;EchoSession&gt; EchoService;</div>
-<div class="line"> </div>
-<div class="line">EchoService service;</div>
-<div class="line">service.setMaxSockets(100);</div>
-<div class="line">service.setIdleTimeout(60000);</div>
-<div class="line">service.setMaxMessageSize(1 &lt;&lt; 20);</div>
-<div class="line">Pt::Http::OriginValidator origin;</div>
-<div class="line">Pt::Http::WebSocketServlet sockets(service);</div>
-<div class="line">Pt::Http::Validator* validators[] = {&amp;origin};</div>
-<div class="line">Pt::Http::MapUrl mapUrl(&quot;/ws&quot;, service, validators, validators + 1);</div>
-<div class="line">server.addServlet(mapUrl);</div>
-</div><!-- fragment --><p>The handshake responder answers a WebSocket upgrade with 101, with 405 and Allow: GET when the method is not GET, with 400 when the HTTP version is below 1.1, with 426 when the request neither lists upgrade in Connection nor has an Upgrade value, with 400 when only one of the two is present or Upgrade does not list websocket, with 503 when no servlet is attached or the session limit is reached, with 400 when Sec-WebSocket-Key is missing or invalid, with 426 and Sec-WebSocket-Version: 13 when Sec-WebSocket-Version is not 13. The responder is not the session. addProtocol() names one Sec-WebSocket-Protocol value this endpoint accepts. Several calls name several accepted values. An empty list accepts the upgrade and selects no name. A non-empty list selects the first offered name that is also accepted, and a request that offers none of them is answered with 400. setMaxSockets(), setIdleTimeout(), setPingInterval(), setPingTimeout(), setCloseTimeout() and setMaxMessageSize() are endpoint policy of this service. The handshake takes a place from the session limit only after all other checks have passed, so an invalid handshake never takes a place and is answered with its own status. The handshake responder holds that place until the server releases it, which is after the server has handed over the stream. Between getSession() and that release the upgrade is counted twice, so the limit is reached early and never late. The counters, the servlet, the protocol list and the policy values are guarded by a mutex, because the handshake may run in a server thread while getSession() and releaseSession() run in the thread of the server loop. The session base copies the idle, ping-interval, ping and close timeouts and the data-message limit onto the connection before the derived constructor runs. A missing servlet is still 503 when maxSockets() is zero. One service has one active WebSocketServlet. Constructing a second servlet throws std::logic_error.</p>
-<p>After a finished 101 the HTTP server keeps the connection and delivers the upgraded stream to this service. This class implements that delivery and asks the servlet to create a session through getSession() with the stream, the opening request, and the opening reply. getSession() calls onGetSession() and counts a non-null session. The session binds the stream in its constructor, which accepts the upgrade. A null session leaves the stream unbound, and the HTTP server closes it. A null return is not counted. No attached servlet is a 503 from the handshake. The null check here covers only the window after a finished 101 and before the stream is delivered.</p>
-<p>BasicWebSocketService is this factory for one session type. Derive this class when the session type depends on the upgrade, or when the session constructor needs more than the service, the stream, and the opening reply.</p>
-<div class="fragment"><div class="line">Pt::Http::WebSocketSession* ChatService::onGetSession(</div>
-<div class="line">    Pt::Http::Stream&amp; stream,</div>
-<div class="line">    const Pt::Http::Request&amp; request,</div>
-<div class="line">    const Pt::Http::Reply&amp; reply)</div>
+WebSocket Service</h2>
+<p>WebSocketService is the HTTP Service and session factory in the <a class="el" href="#Pt-Http-Page-WebSocket-Server" title="WebSocket Server">WebSocket Server</a> model. It validates opening handshakes, owns endpoint policy and the session allocator, and keeps a non-owning pointer to its one active WebSocketServlet. Destroy the servlet before this service: this destructor does not release sessions because by then the derived destructor and its allocator have already run.</p>
+<dl class="section user"><dt>Handshake validation and capacity</dt><dd>The handshake responder validates each incoming request before reserving a session slot:</dd></dl>
+<ul>
+<li><span class="tt">405</span> with <span class="tt">Allow: GET</span> when the method is not <span class="tt">GET</span>,</li>
+<li><span class="tt">400</span> when the HTTP version is below <span class="tt">1.1</span>,</li>
+<li><span class="tt">400</span> when the request carries a body (<span class="tt">Content-Length &gt; 0</span> or <span class="tt">Transfer-Encoding: chunked</span>),</li>
+<li><span class="tt">426</span> when neither <span class="tt">Connection: upgrade</span> nor an <span class="tt">Upgrade</span> header is present,</li>
+<li><span class="tt">400</span> when only one of those headers is present or <span class="tt">Upgrade</span> does not list <span class="tt">websocket</span>,</li>
+<li><span class="tt">426</span> with <span class="tt">Sec-WebSocket-Version: 13</span> when the version is not <span class="tt">13</span>,</li>
+<li><span class="tt">400</span> when <span class="tt">Sec-WebSocket-Key</span> is missing or invalid,</li>
+<li><span class="tt">400</span> when accepted protocols are configured via addProtocol() and the request offers none of them (an empty list accepts the upgrade and selects no subprotocol; a non-empty list selects the first offered match),</li>
+<li><span class="tt">503</span> when no WebSocketServlet is attached (even if maxSockets() is zero) or the session limit is reached.</li>
+</ul>
+<p>Because capacity is reserved only after those field checks pass, an invalid request never consumes a session slot. The responder holds its reserved slot until the server releases the responder after stream handoff. Between getSession() and that release the upgrade is counted twice, so maxSockets() is enforced early rather than late. socketCount() counts live sessions returned by getSession() and not yet passed to releaseSession(). All policy values, protocol names, counters, and the servlet pointer are mutex-protected because handshakes may run on server worker threads while sessions run on the server event loop.</p>
+<p>After a slot is reserved and before <span class="tt">101</span> is written, onHandshake() lets a derived service inspect the request and reject the upgrade with an HTTP status (closing the connection and opening no stream; a status below <span class="tt">300</span> is rewritten to <span class="tt">500</span>).</p>
+<dl class="section user"><dt>Custom session factories</dt><dd>Use BasicWebSocketService for a single session type constructed with <span class="tt">(service, stream, reply)</span>. Derive WebSocketService directly when session creation depends on the opening request or needs extra domain dependencies or a custom allocator.</dd></dl>
+<div class="fragment"><div class="line"><a class="code hl_class" href="classPt_1_1Http_1_1WebSocketSession.html">Pt::Http::WebSocketSession</a>* ChatService::onGetSession(</div>
+<div class="line">    <a class="code hl_class" href="classPt_1_1Http_1_1Stream.html">Pt::Http::Stream</a>&amp; stream,</div>
+<div class="line">    <span class="keyword">const</span> <a class="code hl_class" href="classPt_1_1Http_1_1Request.html">Pt::Http::Request</a>&amp; request,</div>
+<div class="line">    <span class="keyword">const</span> <a class="code hl_class" href="classPt_1_1Http_1_1Reply.html">Pt::Http::Reply</a>&amp; reply)</div>
 <div class="line">{</div>
-<div class="line">    const char* user = request.header().get(&quot;X-User&quot;);</div>
-<div class="line">    return new ChatSession(*this, stream, reply, _rooms,</div>
-<div class="line">                           user ? user : &quot;&quot;);</div>
+<div class="line">    <span class="keyword">const</span> <span class="keywordtype">char</span>* user = request.<a class="code hl_function" href="classPt_1_1Http_1_1Message.html#a80184e6957e8e9e0f13d6bdaf8196dd3">header</a>().<a class="code hl_function" href="classPt_1_1Http_1_1MessageHeader.html#a0931f43c5c8e638311426b25b3d21b43">get</a>(<span class="stringliteral">&quot;X-User&quot;</span>);</div>
+<div class="line">    <span class="keywordflow">return</span> <span class="keyword">new</span> ChatSession(*<span class="keyword">this</span>, stream, reply, _rooms,</div>
+<div class="line">                           user ? user : <span class="stringliteral">&quot;&quot;</span>);</div>
 <div class="line">}</div>
 <div class="line"> </div>
-<div class="line">void ChatService::onReleaseSession(Pt::Http::WebSocketSession* session)</div>
+<div class="line"><span class="keywordtype">void</span> ChatService::onReleaseSession(<a class="code hl_class" href="classPt_1_1Http_1_1WebSocketSession.html">Pt::Http::WebSocketSession</a>* session)</div>
 <div class="line">{</div>
-<div class="line">    delete session;</div>
+<div class="line">    <span class="keyword">delete</span> session;</div>
 <div class="line">}</div>
-</div><!-- fragment --><p>onHandshake() runs before the 101 is written. Return false there to reject the opening request with an HTTP status. The handshake responder sends that reply and closes the connection. No stream is opened. onGetSession() does not run.</p>
-<p>getSession() is the factory call. It calls onGetSession() and counts a non-null session. releaseSession() calls onReleaseSession() and drops that count. onGetSession() creates the session and onReleaseSession() destroys it. The request argument is the opening request. The reply argument is the opening reply. Both are valid for that call. Copy any header the session must keep. The session does not store the request or the reply. The two methods must use the same allocator. A pool, or any other detach, lives in the derived service. A null return from onGetSession() closes the stream after the 101 and carries no HTTP status. A rejection that needs a status uses onHandshake(). The servlet owns the live sessions only. This service owns the endpoint policy, the allocator, and the count of sessions getSession() returned and releaseSession() has not yet released. This service does not keep a session list. socketCount() is that count.</p>
-<dl class="section user"><dt>Security</dt><dd>This service does not check Origin. A browser-accessible endpoint needs an OriginValidator registered in the mapping Servlet's constructor range. Without a validator, every Origin is accepted.</dd></dl>
-<div class="fragment"><div class="line">Pt::Http::OriginValidator origin;</div>
-<div class="line">Pt::Http::Validator* validators[] = {&amp;origin};</div>
-<div class="line">Pt::Http::MapUrl mapUrl(&quot;/ws&quot;, service, validators, validators + 1);</div>
-<div class="line">server.addServlet(mapUrl);</div>
-</div><!-- fragment --><p>Same-origin matching compares the Origin host and port with the Host header. Behind a reverse proxy that rewrites Host, use OriginValidator::addOrigin() for the public Origin or OriginValidator::setSameOrigin(false) with an explicit allowlist. Native clients without Origin need OriginValidator::setRequired(false). See <a class="el" href="OriginValidator_8h_source.html">OriginValidator.h</a> for the validation policy. The validator runs before authorization and handshake responder creation; a rejection follows the ordinary HTTP reply lifecycle.</p>
+<div class="ttc" id="aclassPt_1_1Http_1_1MessageHeader_html_a0931f43c5c8e638311426b25b3d21b43"><div class="ttname"><a href="classPt_1_1Http_1_1MessageHeader.html#a0931f43c5c8e638311426b25b3d21b43">Pt::Http::MessageHeader::get</a></div><div class="ttdeci">const char * get(const char *key) const</div><div class="ttdoc">Returns a field value.</div></div>
+<div class="ttc" id="aclassPt_1_1Http_1_1Message_html_a80184e6957e8e9e0f13d6bdaf8196dd3"><div class="ttname"><a href="classPt_1_1Http_1_1Message.html#a80184e6957e8e9e0f13d6bdaf8196dd3">Pt::Http::Message::header</a></div><div class="ttdeci">MessageHeader &amp; header()</div><div class="ttdoc">Returns the header of the message.</div><div class="ttdef"><b>Definition</b> Message.h:732</div></div>
+</div><!-- fragment --><p>getSession() delegates to onGetSession() and increments socketCount() for a non-null result; releaseSession() delegates to onReleaseSession() and decrements the count. Both Request and Reply are valid only for the duration of onGetSession(), so copy any header fields the session must keep. onGetSession() and onReleaseSession() must use matching allocators. Returning null from onGetSession() closes the stream after the <span class="tt">101</span> with no HTTP status; use onHandshake() whenever an HTTP rejection status is needed.</p>
+<dl class="section user"><dt>Security</dt><dd>This service does not check <span class="tt">Origin</span>. A browser-accessible endpoint requires an OriginValidator passed to the mapping Servlet constructor (see <a class="el" href="#Pt-Http-Page-OriginValidator" title="Origin Policy">Origin Policy</a>). Without a validator, every Origin is accepted. Same-origin matching compares the Origin host and port with the <span class="tt">Host</span> header. Behind a reverse proxy that rewrites <span class="tt">Host</span>, add the public Origin with OriginValidator::addOrigin() or disable same-origin matching with an explicit allowlist. Native clients that omit <span class="tt">Origin</span> require OriginValidator::setRequired(false). Validators run before authorization and handshake responder creation.</dd></dl>
 <dl class="section user"><dt>Defaults</dt><dd>The endpoint defaults to 1024 sessions, no idle timeout, a 30000 ms ping interval, no ping timeout, a 10000 ms close timeout, and a 1 MiB incoming data-message limit. setPingInterval(0) disables automatic keepalive pings. The zero ping timeout is the safe default for sessions that pause reading; it does not guarantee detection of dead peers or release of their session slots. A positive setPingTimeout() requires a receive loop, even for sessions that only send application messages.</dd></dl>
-<dl class="section see"><dt>See also</dt><dd>OriginValidator, <a class="el" href="OriginValidator_8h_source.html">OriginValidator.h</a>   </dd></dl>
+<dl class="section see"><dt>See also</dt><dd>OriginValidator   </dd></dl>
 <h2 class="doxsection"><a class="anchor" id="Pt-Http-Page-WebSocketServlet"></a>
-WebSocketServlet</h2>
-<p>WebSocketServlet owns the live sessions of one WebSocketService. The service owns the endpoint policy and the allocator, and stays the mapped HTTP service and the factory. Destroy this servlet before the service, so each remaining session is released while the derived service, its virtual release call, and its allocator are still available. It is not a server and does not map a URL. A URL mapping is still required so the handshake reaches the service.</p>
-<p>The example registers the servlet before the server starts taking upgrades. The three setters are endpoint policy of the service. Destroy the servlet before the service.</p>
-<div class="fragment"><div class="line">EchoService service;</div>
-<div class="line">service.setMaxSockets(100);</div>
-<div class="line">service.setIdleTimeout(60000);</div>
-<div class="line">service.setMaxMessageSize(1 &lt;&lt; 20);</div>
-<div class="line">Pt::Http::OriginValidator origin;</div>
-<div class="line">Pt::Http::WebSocketServlet sockets(service);</div>
-<div class="line">Pt::Http::Validator* validators[] = {&amp;origin};</div>
-<div class="line">Pt::Http::MapUrl mapUrl(&quot;/ws&quot;, service, validators, validators + 1);</div>
-<div class="line">server.addServlet(mapUrl);</div>
-</div><!-- fragment --><p>Construct it with the WebSocketService, and destroy it before that service. The constructor attaches this servlet, so the handshake can accept upgrades. The destructor detaches it and releases every remaining session. That order is required. The service destructor cannot release sessions, because by then the derived object is already gone.</p>
-<p>A session that closes is released later on the event loop, after the slot that closed it has returned. The servlet takes that loop from the stream of its first upgrade, which is the loop of the Server, and does not own it. An upgrade whose stream runs on another loop is declined. When the loop is destroyed first, loop() is null and the servlet keeps its sessions until detach() or the destructor releases them. The next upgrade binds the servlet again.</p>
-<p>One service has one active servlet. Constructing a second WebSocketServlet for the same service throws std::logic_error. With no servlet, the handshake answers the upgrade with 503 and opens no stream. The service owns setMaxSockets(), setIdleTimeout(), setPingInterval(), setPingTimeout(), setCloseTimeout() and setMaxMessageSize(). The handshake takes a place from the session limit of the service only after all other checks have passed. The limit covers socketCount() and the handshakes that hold a place. socketCount() is the number of sessions getSession() returned and releaseSession() has not yet released. The session base copies the idle, ping-interval, ping and close timeouts and the data-message limit from the service onto the connection before the derived constructor runs.    </p>
+WebSocket Servlet</h2>
+<p>WebSocketServlet owns the live WebSocketSession instances of one WebSocketService in the <a class="el" href="#Pt-Http-Page-WebSocket-Server" title="WebSocket Server">WebSocket Server</a> model. It is not a Server and does not map a URL; register an HTTP mapping Servlet (such as MapUrl) separately so handshake requests reach the service.</p>
+<p>Construct this servlet with its WebSocketService and destroy it before that service. The constructor attaches the servlet so upgrades can be accepted; the destructor detaches it and releases every remaining session while the derived service, its virtual onReleaseSession() override, and its allocator are still intact. One service allows at most one active WebSocketServlet &ndash; constructing a second throws std::logic_error, and with no attached servlet handshakes answer with <span class="tt">503</span>.</p>
+<p>Closed sessions are released on a later turn of the event loop, after the callback that closed them has returned. The servlet binds to the EventLoop of the stream from its first upgrade (the Server loop) without owning it, and declines upgrades whose stream runs on a different loop. If that event loop is destroyed first, loop() becomes null and remaining sessions stay owned until detach() or destruction releases them; the next upgrade binds the servlet to a loop again.    </p>
 </div></div><!-- contents -->
 </div><!-- PageDoc -->
 <!-- HTML footer for doxygen 1.18.0-->

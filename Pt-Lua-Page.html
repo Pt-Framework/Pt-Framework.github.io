@@ -186,41 +186,46 @@ Native Calls</h1>
 <p>A function or method whose return type is AsyncCall* is an asynchronous native call. Lua invokes it, the function returns a heap AsyncCall, and the script takes ownership. The script must be attached to an EventLoop. It binds the call, starts it with the loop, and resumes when finished() is emitted. Blocking advance() throws if such a call is pending.</p>
 <p>Implement async work by subclassing BasicAsyncCall. For a result type R, override onBeginCall() to start work on the loop, onResult() to produce R, and onCancel() to abort. For void, there is no onResult(). Call setReady() when the work is done, or setError() if it failed. AsyncFunction is a Reflex function helper whose return type is already AsyncCall*.</p>
 <p>The example is a timer wait registered as a Lua global. The script must use beginAdvance() on an event loop.</p>
-<div class="fragment"><div class="line">class WaitCall : public Pt::Lua::BasicAsyncCall&lt;void&gt;</div>
-<div class="line">               , public Pt::Connectable</div>
+<div class="fragment"><div class="line"><span class="keyword">class </span>WaitCall : <span class="keyword">public</span> <a class="code hl_class" href="classPt_1_1Lua_1_1BasicAsyncCall.html">Pt::Lua::BasicAsyncCall</a>&lt;void&gt;</div>
+<div class="line">               , <span class="keyword">public</span> <a class="code hl_class" href="classPt_1_1Connectable.html">Pt::Connectable</a></div>
 <div class="line">{</div>
-<div class="line">  public:</div>
-<div class="line">    explicit WaitCall(int ms)</div>
+<div class="line">  <span class="keyword">public</span>:</div>
+<div class="line">    <span class="keyword">explicit</span> WaitCall(<span class="keywordtype">int</span> ms)</div>
 <div class="line">    : _ms(ms)</div>
 <div class="line">    {}</div>
 <div class="line"> </div>
-<div class="line">  private:</div>
-<div class="line">    void onBeginCall(Pt::System::EventLoop&amp; loop) override</div>
-<div class="line">    {</div>
+<div class="line">  <span class="keyword">private</span>:</div>
+<div class="line">    <span class="keywordtype">void</span> onBeginCall(<a class="code hl_class" href="classPt_1_1System_1_1EventLoop.html">Pt::System::EventLoop</a>&amp; loop)<span class="keyword"> override</span></div>
+<div class="line"><span class="keyword">    </span>{</div>
 <div class="line">        _timer.setActive(loop);</div>
-<div class="line">        _timer.timeout() += Pt::slot(*this, &amp;WaitCall::onTimeout);</div>
-<div class="line">        _timer.start(static_cast&lt;std::size_t&gt;(_ms));</div>
+<div class="line">        _timer.timeout() += <a class="code hl_function" href="classPt_1_1Slot.html#a6fe36105ca29dc11b2f8ffb98cfffcf5">Pt::slot</a>(*<span class="keyword">this</span>, &amp;WaitCall::onTimeout);</div>
+<div class="line">        _timer.start(<span class="keyword">static_cast&lt;</span>std::size_t<span class="keyword">&gt;</span>(_ms));</div>
 <div class="line">    }</div>
 <div class="line"> </div>
-<div class="line">    void onCancel() override</div>
-<div class="line">    { _timer.stop(); }</div>
+<div class="line">    <span class="keywordtype">void</span> onCancel()<span class="keyword"> override</span></div>
+<div class="line"><span class="keyword">    </span>{ _timer.stop(); }</div>
 <div class="line"> </div>
-<div class="line">    void onTimeout()</div>
+<div class="line">    <span class="keywordtype">void</span> onTimeout()</div>
 <div class="line">    {</div>
 <div class="line">        _timer.stop();</div>
 <div class="line">        setReady();</div>
 <div class="line">    }</div>
 <div class="line"> </div>
-<div class="line">    int _ms;</div>
+<div class="line">    <span class="keywordtype">int</span> _ms;</div>
 <div class="line">    Pt::System::Timer _timer;</div>
 <div class="line">};</div>
 <div class="line"> </div>
-<div class="line">Pt::Lua::AsyncCall* waitAsync(int ms)</div>
+<div class="line"><a class="code hl_class" href="classPt_1_1Lua_1_1AsyncCall.html">Pt::Lua::AsyncCall</a>* waitAsync(<span class="keywordtype">int</span> ms)</div>
 <div class="line">{</div>
-<div class="line">    return new WaitCall(ms);</div>
+<div class="line">    <span class="keywordflow">return</span> <span class="keyword">new</span> WaitCall(ms);</div>
 <div class="line">}</div>
 <div class="line"> </div>
-<div class="line">tm.registerFunction(&quot;wait&quot;, &amp;waitAsync);</div>
+<div class="line">tm.registerFunction(<span class="stringliteral">&quot;wait&quot;</span>, &amp;waitAsync);</div>
+<div class="ttc" id="aclassPt_1_1Connectable_html"><div class="ttname"><a href="classPt_1_1Connectable.html">Pt::Connectable</a></div><div class="ttdoc">Connection Management for Signal and Slot Objects.</div><div class="ttdef"><b>Definition</b> Connectable.h:50</div></div>
+<div class="ttc" id="aclassPt_1_1Lua_1_1AsyncCall_html"><div class="ttname"><a href="classPt_1_1Lua_1_1AsyncCall.html">Pt::Lua::AsyncCall</a></div><div class="ttdoc">Asynchronous native call from Lua.</div><div class="ttdef"><b>Definition</b> AsyncCall.h:42</div></div>
+<div class="ttc" id="aclassPt_1_1Lua_1_1BasicAsyncCall_html"><div class="ttname"><a href="classPt_1_1Lua_1_1BasicAsyncCall.html">Pt::Lua::BasicAsyncCall</a></div><div class="ttdoc">Asynchronous native call with result type R.</div><div class="ttdef"><b>Definition</b> AsyncCall.h:121</div></div>
+<div class="ttc" id="aclassPt_1_1Slot_html_a6fe36105ca29dc11b2f8ffb98cfffcf5"><div class="ttname"><a href="classPt_1_1Slot.html#a6fe36105ca29dc11b2f8ffb98cfffcf5">Pt::Slot::slot</a></div><div class="ttdeci">ConstMethodSlot&lt; R, ClassT, As... &gt; slot(ClassT &amp;object, R(BaseT::*method)(As...) const)</div><div class="ttdoc">Returns a slot object for the given object/member pair.</div><div class="ttdef"><b>Definition</b> ConstMethod.h:172</div></div>
+<div class="ttc" id="aclassPt_1_1System_1_1EventLoop_html"><div class="ttname"><a href="classPt_1_1System_1_1EventLoop.html">Pt::System::EventLoop</a></div><div class="ttdoc">Event loop of a thread or process.</div><div class="ttdef"><b>Definition</b> EventLoop.h:83</div></div>
 </div><!-- fragment -->   <h2 class="doxsection"><a class="anchor" id="Pt-Lua-Page-AsyncCall"></a>
 AsyncCall</h2>
 <p>AsyncCall is native work that Lua starts and that finishes later on an EventLoop. A reflected function or method whose return type is AsyncCall* returns a heap instance; the Script takes ownership, binds it, starts it, and resumes when finished() is emitted.</p>

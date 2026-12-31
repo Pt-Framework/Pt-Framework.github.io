@@ -91,10 +91,12 @@ Connections</h1>
 <p>C++20 awaitables wrap those pairs: openAsync(), closeAsync(), executeAsync(), selectAsync() and pingAsync() are used with co_await and complete through the same signals.</p>
 <p>Only one async operation may be in flight on a connection, a statement, or a cursor that uses it. Starting another while one is pending throws InvalidConnection or ConnectionError. An unknown driver name throws InvalidConnection from the constructor.</p>
 <p>hasTransaction() is true while a Transaction is active on this connection. Begin, commit and rollback are operations of Transaction, not of Connection.</p>
-<div class="fragment"><div class="line">Pt::Db::Connection conn(&quot;sqlite&quot;);</div>
-<div class="line">conn.open(&quot;file:app.db&quot;);</div>
-<div class="line">Pt::Db::Result users = conn.select(&quot;SELECT id, name FROM users&quot;);</div>
+<div class="fragment"><div class="line"><a class="code hl_class" href="classPt_1_1Db_1_1Connection.html">Pt::Db::Connection</a> conn(<span class="stringliteral">&quot;sqlite&quot;</span>);</div>
+<div class="line">conn.open(<span class="stringliteral">&quot;file:app.db&quot;</span>);</div>
+<div class="line"><a class="code hl_class" href="classPt_1_1Db_1_1Result.html">Pt::Db::Result</a> users = conn.select(<span class="stringliteral">&quot;SELECT id, name FROM users&quot;</span>);</div>
 <div class="line">conn.close();</div>
+<div class="ttc" id="aclassPt_1_1Db_1_1Connection_html"><div class="ttname"><a href="classPt_1_1Db_1_1Connection.html">Pt::Db::Connection</a></div><div class="ttdoc">Database session for a registered driver.</div><div class="ttdef"><b>Definition</b> Connection.h:98</div></div>
+<div class="ttc" id="aclassPt_1_1Db_1_1Result_html"><div class="ttname"><a href="classPt_1_1Db_1_1Result.html">Pt::Db::Result</a></div><div class="ttdoc">Buffered query result with random-access rows.</div><div class="ttdef"><b>Definition</b> Result.h:42</div></div>
 </div><!-- fragment -->   <h2 class="doxsection"><a class="anchor" id="Pt-Db-Page-Connection"></a>
 Connection</h2>
 <p>Connection is the database handle the group described: a driver name allocates a backend, and open() establishes the session. The object is not copyable. Destroying it cancels a pending async operation and releases the backend.</p>
@@ -104,10 +106,10 @@ Connection</h2>
 <p>setActive() attaches an EventLoop for asynchronous work. The loop does not own the connection. Each async operation is a begin/end pair and a finished signal; the slot calls the matching end method. isIdle() is true when none is pending. cancel() aborts a pending connection operation, not one owned by a statement, cursor or transaction. Starting another while one is pending throws InvalidConnection or ConnectionError.</p>
 <p>When C++20 is available, openAsync(), closeAsync(), executeAsync(), selectAsync() and pingAsync() wrap those pairs for co_await.</p>
 <p>hasTransaction() is true while a Transaction is active. Begin, commit and rollback are operations of that type.</p>
-<div class="fragment"><div class="line">Pt::Db::Connection conn(&quot;sqlite&quot;);</div>
-<div class="line">conn.open(&quot;file:app.db&quot;);</div>
-<div class="line">conn.execute(&quot;CREATE TABLE IF NOT EXISTS t(id INTEGER)&quot;);</div>
-<div class="line">Pt::Db::Result r = conn.select(&quot;SELECT id FROM t&quot;);</div>
+<div class="fragment"><div class="line"><a class="code hl_class" href="classPt_1_1Db_1_1Connection.html">Pt::Db::Connection</a> conn(<span class="stringliteral">&quot;sqlite&quot;</span>);</div>
+<div class="line">conn.open(<span class="stringliteral">&quot;file:app.db&quot;</span>);</div>
+<div class="line">conn.execute(<span class="stringliteral">&quot;CREATE TABLE IF NOT EXISTS t(id INTEGER)&quot;</span>);</div>
+<div class="line"><a class="code hl_class" href="classPt_1_1Db_1_1Result.html">Pt::Db::Result</a> r = conn.select(<span class="stringliteral">&quot;SELECT id FROM t&quot;</span>);</div>
 <div class="line">conn.close();</div>
 </div><!-- fragment -->   <h1 class="doxsection"><a class="anchor" id="Pt-Db-Page-Statements"></a>
 Statements</h1>
@@ -116,21 +118,27 @@ Statements</h1>
 <p>execute() runs a statement that does not return rows, typically INSERT, UPDATE or DELETE, and returns how many rows changed. lastInsertId() is the generated row id after that execute. select() runs a query and returns a fully buffered Result. selectRow() returns the first row and discards the rest; it throws InvalidQuery when the query returns no row. selectValue() returns the first column of the first row, with the same empty-result error.</p>
 <p>For a result that should not be fully buffered, getCursor() opens a batch Cursor on this statement. Cursor use is documented with that type.</p>
 <p>Asynchronous execute and select follow the connection model: beginExecute() / endExecute() / executeFinished(), and beginSelect() / endSelect() / selectFinished(). cancel() aborts a pending operation on this statement. The connection must have been attached with setActive() first.</p>
-<div class="fragment"><div class="line">Pt::Db::Statement stmt = conn.prepare(</div>
-<div class="line">    &quot;INSERT INTO users(name) VALUES(:name)&quot;);</div>
-<div class="line">stmt.set(&quot;name&quot;, std::string(&quot;Ada&quot;));</div>
-<div class="line">stmt.execute();</div>
-<div class="line">long long id = stmt.lastInsertId();</div>
+<div class="fragment"><div class="line"><a class="code hl_class" href="classPt_1_1Db_1_1Statement.html">Pt::Db::Statement</a> stmt = conn.prepare(</div>
+<div class="line">    <span class="stringliteral">&quot;INSERT INTO users(name) VALUES(:name)&quot;</span>);</div>
+<div class="line">stmt.<a class="code hl_function" href="classPt_1_1Db_1_1Statement.html#a2b6d1fbe860acbb2ed6ec2b0f88fc5ac">set</a>(<span class="stringliteral">&quot;name&quot;</span>, std::string(<span class="stringliteral">&quot;Ada&quot;</span>));</div>
+<div class="line">stmt.<a class="code hl_function" href="classPt_1_1Db_1_1Statement.html#a52f0ed1cb523c2fcd47b41ff503e9b5b">execute</a>();</div>
+<div class="line"><span class="keywordtype">long</span> <span class="keywordtype">long</span> <span class="keywordtype">id</span> = stmt.<a class="code hl_function" href="classPt_1_1Db_1_1Statement.html#a23d47df409cc3a39990d81aa738b330b">lastInsertId</a>();</div>
+<div class="ttc" id="aclassPt_1_1Db_1_1Statement_html"><div class="ttname"><a href="classPt_1_1Db_1_1Statement.html">Pt::Db::Statement</a></div><div class="ttdoc">Prepared SQL statement with named host variables.</div><div class="ttdef"><b>Definition</b> Statement.h:65</div></div>
+<div class="ttc" id="aclassPt_1_1Db_1_1Statement_html_a23d47df409cc3a39990d81aa738b330b"><div class="ttname"><a href="classPt_1_1Db_1_1Statement.html#a23d47df409cc3a39990d81aa738b330b">Pt::Db::Statement::lastInsertId</a></div><div class="ttdeci">long long lastInsertId() const</div><div class="ttdoc">Returns the generated row id of the last insert.</div></div>
+<div class="ttc" id="aclassPt_1_1Db_1_1Statement_html_a2b6d1fbe860acbb2ed6ec2b0f88fc5ac"><div class="ttname"><a href="classPt_1_1Db_1_1Statement.html#a2b6d1fbe860acbb2ed6ec2b0f88fc5ac">Pt::Db::Statement::set</a></div><div class="ttdeci">Statement &amp; set(const std::string &amp;col, bool data)</div><div class="ttdoc">Sets the host variable col to data.</div><div class="ttdef"><b>Definition</b> Statement.h:102</div></div>
+<div class="ttc" id="aclassPt_1_1Db_1_1Statement_html_a52f0ed1cb523c2fcd47b41ff503e9b5b"><div class="ttname"><a href="classPt_1_1Db_1_1Statement.html#a52f0ed1cb523c2fcd47b41ff503e9b5b">Pt::Db::Statement::execute</a></div><div class="ttdeci">size_type execute()</div><div class="ttdoc">Executes the statement and returns the number of rows changed.</div></div>
 </div><!-- fragment -->   <h2 class="doxsection"><a class="anchor" id="Pt-Db-Page-Statement"></a>
 Statement</h2>
 <p>Statement is the compiled query the group described. Obtain it from Connection::prepare() or Connection::prepareCached(). It is a shared value. An unbound statement is empty; operator!() is true then. The constructor that takes an IStatement takes ownership of that backend.</p>
 <p>Host variables are <span class="tt">:name</span>. Bind them with set() before execute or select. setNull() binds SQL NULL. clear() sets every host variable to NULL. A const char pointer that is 0 is bound as NULL.</p>
 <p>execute() runs a statement that does not return rows and returns how many rows changed. lastInsertId() is the generated id after that execute. select() returns a buffered Result. selectRow() returns the first row and discards the rest. selectValue() returns the first column of the first row. Both throw InvalidQuery when the query returns no row.</p>
 <p>getCursor() opens a batch cursor on this statement. beginExecute() / endExecute() / executeFinished() and beginSelect() / endSelect() / selectFinished() are the async forms. cancel() aborts a pending operation.</p>
-<div class="fragment"><div class="line">Pt::Db::Statement stmt = conn.prepare(</div>
-<div class="line">    &quot;SELECT name FROM users WHERE id = :id&quot;);</div>
-<div class="line">stmt.set(&quot;id&quot;, 1);</div>
-<div class="line">Pt::Db::Value name = stmt.selectValue();</div>
+<div class="fragment"><div class="line"><a class="code hl_class" href="classPt_1_1Db_1_1Statement.html">Pt::Db::Statement</a> stmt = conn.prepare(</div>
+<div class="line">    <span class="stringliteral">&quot;SELECT name FROM users WHERE id = :id&quot;</span>);</div>
+<div class="line">stmt.<a class="code hl_function" href="classPt_1_1Db_1_1Statement.html#a2b6d1fbe860acbb2ed6ec2b0f88fc5ac">set</a>(<span class="stringliteral">&quot;id&quot;</span>, 1);</div>
+<div class="line"><a class="code hl_class" href="classPt_1_1Db_1_1Value.html">Pt::Db::Value</a> name = stmt.<a class="code hl_function" href="classPt_1_1Db_1_1Statement.html#a63ff3dda1221a44d545c02804955d425">selectValue</a>();</div>
+<div class="ttc" id="aclassPt_1_1Db_1_1Statement_html_a63ff3dda1221a44d545c02804955d425"><div class="ttname"><a href="classPt_1_1Db_1_1Statement.html#a63ff3dda1221a44d545c02804955d425">Pt::Db::Statement::selectValue</a></div><div class="ttdeci">Value selectValue()</div><div class="ttdoc">Executes the statement and returns the first column of the first row.</div></div>
+<div class="ttc" id="aclassPt_1_1Db_1_1Value_html"><div class="ttname"><a href="classPt_1_1Db_1_1Value.html">Pt::Db::Value</a></div><div class="ttdoc">One column value of a query result.</div><div class="ttdef"><b>Definition</b> Value.h:35</div></div>
 </div><!-- fragment -->   <h1 class="doxsection"><a class="anchor" id="Pt-Db-Page-Results"></a>
 Results</h1>
 <p>A Result is a query result held entirely in memory. Rows are addressed by index and visited with a random-access iterator, so the set can be walked more than once and in any order. size() is the number of rows. getFieldCount() is the number of columns. empty() is true when there are no rows. operator[] and getRow() return a Row at an index without range checking.</p>
@@ -139,13 +147,17 @@ Results</h1>
 <p>Blob is a copy-on-write binary value. data() and size() describe the bytes. assign() replaces them. Equality compares the bytes.</p>
 <p>Result, Row, Value and Blob are shared values. Copying is cheap. They do not keep the connection busy: once a Result is returned, the connection can run another statement.</p>
 <p>Use a Result when the whole set fits in memory and random access is useful. Use a Cursor when the set is large and rows should arrive in batches.</p>
-<div class="fragment"><div class="line">Pt::Db::Result result = conn.select(&quot;SELECT id, name FROM users&quot;);</div>
-<div class="line">for(Pt::Db::Result::ConstIterator it = result.begin();</div>
-<div class="line">    it != result.end(); ++it)</div>
+<div class="fragment"><div class="line"><a class="code hl_class" href="classPt_1_1Db_1_1Result.html">Pt::Db::Result</a> result = conn.select(<span class="stringliteral">&quot;SELECT id, name FROM users&quot;</span>);</div>
+<div class="line"><span class="keywordflow">for</span>(<a class="code hl_class" href="classPt_1_1Db_1_1Result_1_1ConstIterator.html">Pt::Db::Result::ConstIterator</a> it = result.<a class="code hl_function" href="classPt_1_1Db_1_1Result.html#ad5fee900c7aee90671038c79225bf8ec">begin</a>();</div>
+<div class="line">    it != result.<a class="code hl_function" href="classPt_1_1Db_1_1Result.html#a69b6e2a03c835ca5d658a1f16acbaa9c">end</a>(); ++it)</div>
 <div class="line">{</div>
-<div class="line">    int id = it-&gt;getInt(0);</div>
-<div class="line">    std::string name = it-&gt;getString(1);</div>
+<div class="line">    <span class="keywordtype">int</span> <span class="keywordtype">id</span> = it-&gt;getInt(0);</div>
+<div class="line">    std::string name = it-&gt;<a class="code hl_function" href="classPt_1_1Db_1_1Value.html#a23bdc20544ca28878b1ffea144ac2730">getString</a>(1);</div>
 <div class="line">}</div>
+<div class="ttc" id="aclassPt_1_1Db_1_1Result_1_1ConstIterator_html"><div class="ttname"><a href="classPt_1_1Db_1_1Result_1_1ConstIterator.html">Pt::Db::Result::ConstIterator</a></div><div class="ttdoc">Random-access iterator over the rows of a Result.</div><div class="ttdef"><b>Definition</b> Result.h:108</div></div>
+<div class="ttc" id="aclassPt_1_1Db_1_1Result_html_a69b6e2a03c835ca5d658a1f16acbaa9c"><div class="ttname"><a href="classPt_1_1Db_1_1Result.html#a69b6e2a03c835ca5d658a1f16acbaa9c">Pt::Db::Result::end</a></div><div class="ttdeci">ConstIterator end() const</div><div class="ttdoc">Returns a random-access iterator past the last row.</div></div>
+<div class="ttc" id="aclassPt_1_1Db_1_1Result_html_ad5fee900c7aee90671038c79225bf8ec"><div class="ttname"><a href="classPt_1_1Db_1_1Result.html#ad5fee900c7aee90671038c79225bf8ec">Pt::Db::Result::begin</a></div><div class="ttdeci">ConstIterator begin() const</div><div class="ttdoc">Returns a random-access iterator to the first row.</div></div>
+<div class="ttc" id="aclassPt_1_1Db_1_1Value_html_a23bdc20544ca28878b1ffea144ac2730"><div class="ttname"><a href="classPt_1_1Db_1_1Value.html#a23bdc20544ca28878b1ffea144ac2730">Pt::Db::Value::getString</a></div><div class="ttdeci">std::string getString() const</div><div class="ttdoc">Returns the value as string.</div><div class="ttdef"><b>Definition</b> Value.h:95</div></div>
 </div><!-- fragment -->   <h2 class="doxsection"><a class="anchor" id="Pt-Db-Page-Result"></a>
 Result</h2>
 <p>Result is the in-memory result the group described. Rows are addressed by index and visited with a random-access iterator. The set can be walked more than once. It is a shared value. An unbound result is empty; operator!() is true then.</p>
@@ -170,9 +182,12 @@ Cursors</h1>
 <p>fetch() loads the next batch into the cursor's buffer and returns true while the batch is not empty. result() is that buffer, a Result with random access to the rows of the current batch only. When fetch() returns false, no more rows are available.</p>
 <p>Asynchronous fetch needs a connection that was attached with setActive(). Connect to fetchFinished(), then call beginFetch(). In the slot, endFetch() returns the batch. isOpen() is true while the cursor can still produce rows; when it becomes false, the cursor has closed itself. Call beginFetch() again for the next batch while it stays open.</p>
 <p>A cursor holds the statement's result stream. Do not run another operation on the same connection until the cursor is closed.</p>
-<div class="fragment"><div class="line">Pt::Db::Cursor cursor = stmt.getCursor(100);</div>
-<div class="line">for(const Pt::Db::Row&amp; row : cursor)</div>
+<div class="fragment"><div class="line"><a class="code hl_class" href="classPt_1_1Db_1_1Cursor.html">Pt::Db::Cursor</a> cursor = stmt.<a class="code hl_function" href="classPt_1_1Db_1_1Statement.html#a8b78be1d17b691c9bd5c9ec8cbe3d953">getCursor</a>(100);</div>
+<div class="line"><span class="keywordflow">for</span>(<span class="keyword">const</span> <a class="code hl_class" href="classPt_1_1Db_1_1Row.html">Pt::Db::Row</a>&amp; row : cursor)</div>
 <div class="line">    process(row);</div>
+<div class="ttc" id="aclassPt_1_1Db_1_1Cursor_html"><div class="ttname"><a href="classPt_1_1Db_1_1Cursor.html">Pt::Db::Cursor</a></div><div class="ttdoc">Batch cursor for large query results.</div><div class="ttdef"><b>Definition</b> Cursor.h:58</div></div>
+<div class="ttc" id="aclassPt_1_1Db_1_1Row_html"><div class="ttname"><a href="classPt_1_1Db_1_1Row.html">Pt::Db::Row</a></div><div class="ttdoc">One row of a buffered query result.</div><div class="ttdef"><b>Definition</b> Row.h:34</div></div>
+<div class="ttc" id="aclassPt_1_1Db_1_1Statement_html_a8b78be1d17b691c9bd5c9ec8cbe3d953"><div class="ttname"><a href="classPt_1_1Db_1_1Statement.html#a8b78be1d17b691c9bd5c9ec8cbe3d953">Pt::Db::Statement::getCursor</a></div><div class="ttdeci">Cursor getCursor(size_type batchSize)</div><div class="ttdoc">Opens a batch cursor that fetches batchSize rows at a time.</div></div>
 </div><!-- fragment -->   <h2 class="doxsection"><a class="anchor" id="Pt-Db-Page-Cursor"></a>
 Cursor</h2>
 <p>Cursor is the batch reader the group described. Obtain it from Statement::getCursor() with the number of rows per batch. It is a shared value. The backend cursor is closed when the last copy is destroyed or when close() is called. A default-constructed cursor is closed.</p>
@@ -180,7 +195,7 @@ Cursor</h2>
 <p>fetch() loads the next batch into the cursor's buffer and returns true while the batch is not empty. result() is that buffer, a Result of the current batch only.</p>
 <p>Asynchronous fetch needs a connection attached with setActive(). Connect to fetchFinished(), then call beginFetch(). In the slot, endFetch() returns the batch. isOpen() is true while the cursor can still produce rows. Call beginFetch() again for the next batch while it stays open. close() cancels a fetch in progress.</p>
 <p>Do not run another operation on the same connection until the cursor is closed.</p>
-<div class="fragment"><div class="line">for(const Pt::Db::Row&amp; row : stmt.getCursor(100))</div>
+<div class="fragment"><div class="line"><span class="keywordflow">for</span>(<span class="keyword">const</span> <a class="code hl_class" href="classPt_1_1Db_1_1Row.html">Pt::Db::Row</a>&amp; row : stmt.<a class="code hl_function" href="classPt_1_1Db_1_1Statement.html#a8b78be1d17b691c9bd5c9ec8cbe3d953">getCursor</a>(100))</div>
 <div class="line">    process(row);</div>
 </div><!-- fragment -->   <h1 class="doxsection"><a class="anchor" id="Pt-Db-Page-Transactions"></a>
 Transactions</h1>
@@ -189,10 +204,11 @@ Transactions</h1>
 <p>Asynchronous begin, commit and rollback follow the connection model and need setActive() on that connection. beginStart() / endStart() / startFinished() begin the transaction. beginCommit() / endCommit() / commitFinished() commit it. beginRollback() / endRollback() / rollbackFinished() roll it back. endStart() is the call that marks the transaction active on the async path.</p>
 <p>C++20 awaitables wrap those pairs: beginAsync(), commitAsync() and rollbackAsync() are used with co_await and complete through the same signals. Only one awaitable may be pending on the connection. Destroying the Transaction while one is in flight detaches it; a later resume throws std::logic_error.</p>
 <p>Override onGetBeginSql(), onGetCommitSql() and onGetRollbackSql() to supply backend-specific SQL. A null return lets the backend use its default. SqliteTransaction() uses that hook to run <span class="tt">BEGIN IMMEDIATE TRANSACTION</span> when immediate locking is requested.</p>
-<div class="fragment"><div class="line">Pt::Db::Transaction txn(conn);</div>
-<div class="line">conn.execute(&quot;UPDATE accounts SET balance = balance - 10 WHERE id = 1&quot;);</div>
-<div class="line">conn.execute(&quot;UPDATE accounts SET balance = balance + 10 WHERE id = 2&quot;);</div>
+<div class="fragment"><div class="line"><a class="code hl_class" href="classPt_1_1Db_1_1Transaction.html">Pt::Db::Transaction</a> txn(conn);</div>
+<div class="line">conn.execute(<span class="stringliteral">&quot;UPDATE accounts SET balance = balance - 10 WHERE id = 1&quot;</span>);</div>
+<div class="line">conn.execute(<span class="stringliteral">&quot;UPDATE accounts SET balance = balance + 10 WHERE id = 2&quot;</span>);</div>
 <div class="line">txn.commit();</div>
+<div class="ttc" id="aclassPt_1_1Db_1_1Transaction_html"><div class="ttname"><a href="classPt_1_1Db_1_1Transaction.html">Pt::Db::Transaction</a></div><div class="ttdoc">Unit of work on a database connection.</div><div class="ttdef"><b>Definition</b> Transaction.h:79</div></div>
 </div><!-- fragment -->   <h2 class="doxsection"><a class="anchor" id="Pt-Db-Page-Transaction"></a>
 Transaction</h2>
 <p>Transaction is the unit of work the group described. The constructor begins a deferred transaction unless <em class="arg">starttransaction</em> is false. The object is not copyable and does not own the connection.</p>
@@ -200,13 +216,13 @@ Transaction</h2>
 <p>Asynchronous begin, commit and rollback need setActive() on the connection. beginStart() / endStart() / startFinished() begin the transaction; endStart() is the call that marks it active. beginCommit() / endCommit() / commitFinished() commit. beginRollback() / endRollback() / rollbackFinished() roll back. cancel() synchronously aborts a pending operation owned by this transaction and suppresses its finished signal. It does not undo SQL effects already applied. Destruction cancels pending work before the normal rollback of an active transaction.</p>
 <p>When C++20 is available, beginAsync(), commitAsync() and rollbackAsync() wrap those pairs for co_await. Only one awaitable may be pending on the connection. Destroying the transaction while one is in flight detaches it; a later resume throws std::logic_error. Cancel the waiting task rather than calling cancel() directly; direct cancellation would leave the task suspended.</p>
 <p>Override onGetBeginSql(), onGetCommitSql() and onGetRollbackSql() to supply backend-specific SQL. A null return lets the backend use its default.</p>
-<div class="fragment"><div class="line">Pt::Db::Transaction txn(conn);</div>
-<div class="line">conn.execute(&quot;UPDATE t SET n = n + 1&quot;);</div>
+<div class="fragment"><div class="line"><a class="code hl_class" href="classPt_1_1Db_1_1Transaction.html">Pt::Db::Transaction</a> txn(conn);</div>
+<div class="line">conn.execute(<span class="stringliteral">&quot;UPDATE t SET n = n + 1&quot;</span>);</div>
 <div class="line">txn.commit();</div>
-</div><!-- fragment --><div class="fragment"><div class="line">Pt::Db::Transaction txn(conn, false);</div>
-<div class="line">co_await txn.beginAsync();</div>
-<div class="line">co_await conn.executeAsync(&quot;INSERT INTO t VALUES (1)&quot;);</div>
-<div class="line">co_await txn.commitAsync();</div>
+</div><!-- fragment --><div class="fragment"><div class="line"><a class="code hl_class" href="classPt_1_1Db_1_1Transaction.html">Pt::Db::Transaction</a> txn(conn, <span class="keyword">false</span>);</div>
+<div class="line"><span class="keyword">co_await</span> txn.beginAsync();</div>
+<div class="line"><span class="keyword">co_await</span> conn.executeAsync(<span class="stringliteral">&quot;INSERT INTO t VALUES (1)&quot;</span>);</div>
+<div class="line"><span class="keyword">co_await</span> txn.commitAsync();</div>
 </div><!-- fragment -->   <h2 class="doxsection"><a class="anchor" id="Pt-Db-Page-SqliteTransaction"></a>
 SqliteTransaction</h2>
 <p>SqliteTransaction is a Transaction that can start with <span class="tt">BEGIN IMMEDIATE TRANSACTION</span> instead of the backend default. Pass <em class="arg">immediate</em> true for that locking. <em class="arg">start</em> still controls whether the constructor begins the transaction.    </p>

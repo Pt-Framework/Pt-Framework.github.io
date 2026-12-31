@@ -88,21 +88,23 @@ Images and Image Views</h1>
 <p>JPEG and PNG codecs read and write Image values on iostreams. JpegReader and PngReader attach a stream and an image, then get() fills that image. PngWriter attaches an output stream and write() emits the image. The reader owns neither the stream nor the image.</p>
 <p>Add a format by deriving it from ImageFormat, implementing its pixel storage operations, and providing the matching concrete pixel types and an ImageTraits specialization. Typed images then use the format as a BasicImage argument, and the runtime image API uses it through ImageFormat.</p>
 <p>The example decodes a JPEG into a runtime Image and opens a crop that does not copy pixels.</p>
-<div class="fragment"><div class="line">std::ifstream in(&quot;photo.jpg&quot;, std::ios::binary);</div>
+<div class="fragment"><div class="line">std::ifstream in(<span class="stringliteral">&quot;photo.jpg&quot;</span>, std::ios::binary);</div>
 <div class="line">Pt::Gfx::Image image;</div>
-<div class="line">Pt::Gfx::JpegReader reader(in, image);</div>
+<div class="line"><a class="code hl_class" href="classPt_1_1Gfx_1_1JpegReader.html">Pt::Gfx::JpegReader</a> reader(in, image);</div>
 <div class="line">reader.get();</div>
 <div class="line"> </div>
 <div class="line">Pt::Gfx::ImageView crop = Pt::Gfx::view(image, 10, 10, 64, 64);</div>
+<div class="ttc" id="aclassPt_1_1Gfx_1_1JpegReader_html"><div class="ttname"><a href="classPt_1_1Gfx_1_1JpegReader.html">Pt::Gfx::JpegReader</a></div><div class="ttdoc">JPEG image reader.</div><div class="ttdef"><b>Definition</b> JpegReader.h:55</div></div>
 </div><!-- fragment -->   <h2 class="doxsection"><a class="anchor" id="Pt-Gfx-Page-BasicImage"></a>
 Image</h2>
 <p>BasicImage is the image type both families use. A typed image such as Argb32Image is this template with a concrete format. Image is this template with ImageFormat, so the format is chosen at run time. Width, height, and stride come from ViewBase.</p>
 <p>Constructors that take width and height allocate a buffer the image owns. Constructors that take a data pointer wrap that buffer without copying it; the caller keeps the memory valid for the lifetime of the image. The optional padding is extra bytes after each row. reset() repeats either construction. clear() releases an owned buffer or drops a wrap. Copying an owning image copies the pixels. Copying a wrapped image copies the pointer, not the pixels, and does not take ownership.</p>
 <p>data() is the first byte of the first row. format() is the format used to interpret those bytes. Use the free functions view(), pixelView(), and lineView() to look at a region without copying.</p>
 <p>The example allocates an ARGB-32 image and wraps the same dimensions over an external buffer. The second image does not own <em class="arg">bits</em>.</p>
-<div class="fragment"><div class="line">Pt::Gfx::Argb32Image owned(64, 48);</div>
+<div class="fragment"><div class="line"><a class="code hl_class" href="classPt_1_1Gfx_1_1Argb32Image.html">Pt::Gfx::Argb32Image</a> owned(64, 48);</div>
 <div class="line">std::vector&lt;Pt::uint8_t&gt; bits(64 * 48 * 4);</div>
-<div class="line">Pt::Gfx::Argb32Image wrapped(bits.data(), 64, 48);</div>
+<div class="line"><a class="code hl_class" href="classPt_1_1Gfx_1_1Argb32Image.html">Pt::Gfx::Argb32Image</a> wrapped(bits.data(), 64, 48);</div>
+<div class="ttc" id="aclassPt_1_1Gfx_1_1Argb32Image_html"><div class="ttname"><a href="classPt_1_1Gfx_1_1Argb32Image.html">Pt::Gfx::Argb32Image</a></div><div class="ttdoc">ARGB-32 image.</div><div class="ttdef"><b>Definition</b> Api-Argb32Image.h:30</div></div>
 </div><!-- fragment -->   <h2 class="doxsection"><a class="anchor" id="Pt-Gfx-Page-Argb32Image"></a>
 Argb32Image</h2>
 <p>Argb32Image is BasicImage with the Argb32 format bound at compile time. Each pixel is 32 bits with 8-bit alpha, red, green, and blue, and the matching cursor is Argb32Pixel. Use this type when the calling code already knows the layout. Use Image when the format comes from a decoder or other runtime input.</p>
@@ -127,8 +129,9 @@ Color</h2>
 <p>Color is the packed ARGB value painters, pens, brushes, and 8-bit pixels use. It is not a pixel in an image and it does not refer to a buffer. Alpha is straight, not premultiplied. Channel accessors return 8-bit components. The three-argument constructor sets alpha to 255.</p>
 <p>Convert to and from ColorF when float channels are required. Conversion clamps ColorF channels to the 8-bit range.</p>
 <p>The example constructs an opaque red and a half-transparent blue.</p>
-<div class="fragment"><div class="line">Pt::Gfx::Color red(255, 0, 0);</div>
-<div class="line">Pt::Gfx::Color blue(128, 0, 0, 255);</div>
+<div class="fragment"><div class="line"><a class="code hl_class" href="classPt_1_1Gfx_1_1Color.html">Pt::Gfx::Color</a> red(255, 0, 0);</div>
+<div class="line"><a class="code hl_class" href="classPt_1_1Gfx_1_1Color.html">Pt::Gfx::Color</a> blue(128, 0, 0, 255);</div>
+<div class="ttc" id="aclassPt_1_1Gfx_1_1Color_html"><div class="ttname"><a href="classPt_1_1Gfx_1_1Color.html">Pt::Gfx::Color</a></div><div class="ttdoc">8-bit ARGB color.</div><div class="ttdef"><b>Definition</b> Color.h:65</div></div>
 </div><!-- fragment -->   <h2 class="doxsection"><a class="anchor" id="Pt-Gfx-Page-JpegReader"></a>
 JpegReader</h2>
 <p>JpegReader decodes JPEG data from an iostream into an Image. Attach a stream and an image, then call get() to read the whole image, or advance() to consume bytes as they become available. The reader does not own the stream or the image. detach() releases both. reset() starts a new decode on the same pair.</p>
@@ -151,16 +154,22 @@ Drawing Graphics and Text</h1>
 <p>drawImage() and drawBitmap() composite image content onto the current target. The image and bitmap APIs remain the storage model; these operations only sample them.</p>
 <p>Canvas is the backend that executes commands. Its constructor is protected. Ordinary callers do not create a canvas; the surface creates one while a painter is active.</p>
 <p>The example paints into a bitmap, then reads the result as an image. The painter does not own the bitmap.</p>
-<div class="fragment"><div class="line">Pt::Gfx::Bitmap bitmap(Pt::Gfx::SizeF(320, 240));</div>
-<div class="line">Pt::Gfx::Painter painter(bitmap);</div>
-<div class="line">painter.setBrush(Pt::Gfx::Brush(Pt::Gfx::Color(255, 255, 255)));</div>
+<div class="fragment"><div class="line"><a class="code hl_class" href="classPt_1_1Gfx_1_1Bitmap.html">Pt::Gfx::Bitmap</a> bitmap(Pt::Gfx::SizeF(320, 240));</div>
+<div class="line"><a class="code hl_class" href="classPt_1_1Gfx_1_1Painter.html">Pt::Gfx::Painter</a> painter(bitmap);</div>
+<div class="line">painter.setBrush(<a class="code hl_class" href="classPt_1_1Gfx_1_1Brush.html">Pt::Gfx::Brush</a>(<a class="code hl_class" href="classPt_1_1Gfx_1_1Color.html">Pt::Gfx::Color</a>(255, 255, 255)));</div>
 <div class="line">painter.fillRect(Pt::Gfx::RectF(Pt::Gfx::SizeF(320, 240)));</div>
-<div class="line">painter.setPen(Pt::Gfx::Pen(Pt::Gfx::Color(0, 0, 0)));</div>
+<div class="line">painter.setPen(<a class="code hl_class" href="classPt_1_1Gfx_1_1Pen.html">Pt::Gfx::Pen</a>(<a class="code hl_class" href="classPt_1_1Gfx_1_1Color.html">Pt::Gfx::Color</a>(0, 0, 0)));</div>
 <div class="line">painter.drawLine(Pt::Gfx::PointF(0, 0), Pt::Gfx::PointF(320, 240));</div>
-<div class="line">painter.setFont(Pt::Gfx::Font(&quot;Sans&quot;, 12));</div>
-<div class="line">painter.drawText(Pt::Gfx::PointF(10, 24), Pt::String(&quot;Hello&quot;));</div>
+<div class="line">painter.setFont(<a class="code hl_class" href="classPt_1_1Gfx_1_1Font.html">Pt::Gfx::Font</a>(<span class="stringliteral">&quot;Sans&quot;</span>, 12));</div>
+<div class="line">painter.drawText(Pt::Gfx::PointF(10, 24), <a class="code hl_class" href="classPt_1_1String.html">Pt::String</a>(<span class="stringliteral">&quot;Hello&quot;</span>));</div>
 <div class="line">painter.finish();</div>
-<div class="line">const Pt::Gfx::Image&amp; image = bitmap.image();</div>
+<div class="line"><span class="keyword">const</span> Pt::Gfx::Image&amp; image = bitmap.image();</div>
+<div class="ttc" id="aclassPt_1_1Gfx_1_1Bitmap_html"><div class="ttname"><a href="classPt_1_1Gfx_1_1Bitmap.html">Pt::Gfx::Bitmap</a></div><div class="ttdoc">Off-screen image that can be painted.</div><div class="ttdef"><b>Definition</b> Bitmap.h:71</div></div>
+<div class="ttc" id="aclassPt_1_1Gfx_1_1Brush_html"><div class="ttname"><a href="classPt_1_1Gfx_1_1Brush.html">Pt::Gfx::Brush</a></div><div class="ttdoc">Fill color, gradient or texture.</div><div class="ttdef"><b>Definition</b> Brush.h:151</div></div>
+<div class="ttc" id="aclassPt_1_1Gfx_1_1Font_html"><div class="ttname"><a href="classPt_1_1Gfx_1_1Font.html">Pt::Gfx::Font</a></div><div class="ttdoc">Font family, size and style.</div><div class="ttdef"><b>Definition</b> Font.h:63</div></div>
+<div class="ttc" id="aclassPt_1_1Gfx_1_1Painter_html"><div class="ttname"><a href="classPt_1_1Gfx_1_1Painter.html">Pt::Gfx::Painter</a></div><div class="ttdoc">Painter for a surface or a paint context.</div><div class="ttdef"><b>Definition</b> Painter.h:62</div></div>
+<div class="ttc" id="aclassPt_1_1Gfx_1_1Pen_html"><div class="ttname"><a href="classPt_1_1Gfx_1_1Pen.html">Pt::Gfx::Pen</a></div><div class="ttdoc">Outline color, width and style.</div><div class="ttdef"><b>Definition</b> Pen.h:59</div></div>
+<div class="ttc" id="aclassPt_1_1String_html"><div class="ttname"><a href="classPt_1_1String.html">Pt::String</a></div><div class="ttdoc">Unicode capable basic_string.</div><div class="ttdef"><b>Definition</b> Api-String.h:67</div></div>
 </div><!-- fragment -->   <h2 class="doxsection"><a class="anchor" id="Pt-Gfx-Page-Painter"></a>
 Painter</h2>
 <p>Painter is the type a caller constructs to draw. It begins a session on a PaintSurface or on an existing PaintContext, through a constructor or begin(). Drawing commands live on PainterBase. This type does not own the surface or the context. One painter is bound to at most one target at a time. finish() ends the session.</p>
@@ -170,10 +179,6 @@ Painter</h2>
 <div class="line">painter.setBrush(<a class="code hl_class" href="classPt_1_1Gfx_1_1Brush.html">Pt::Gfx::Brush</a>(<a class="code hl_class" href="classPt_1_1Gfx_1_1Color.html">Pt::Gfx::Color</a>(255, 255, 255)));</div>
 <div class="line">painter.fillRect(Pt::Gfx::RectF(Pt::Gfx::SizeF(64, 64)));</div>
 <div class="line">painter.finish();</div>
-<div class="ttc" id="aclassPt_1_1Gfx_1_1Bitmap_html"><div class="ttname"><a href="classPt_1_1Gfx_1_1Bitmap.html">Pt::Gfx::Bitmap</a></div><div class="ttdoc">Off-screen image that can be painted.</div><div class="ttdef"><b>Definition</b> Bitmap.h:71</div></div>
-<div class="ttc" id="aclassPt_1_1Gfx_1_1Brush_html"><div class="ttname"><a href="classPt_1_1Gfx_1_1Brush.html">Pt::Gfx::Brush</a></div><div class="ttdoc">Fill color, gradient or texture.</div><div class="ttdef"><b>Definition</b> Brush.h:151</div></div>
-<div class="ttc" id="aclassPt_1_1Gfx_1_1Color_html"><div class="ttname"><a href="classPt_1_1Gfx_1_1Color.html">Pt::Gfx::Color</a></div><div class="ttdoc">8-bit ARGB color.</div><div class="ttdef"><b>Definition</b> Color.h:65</div></div>
-<div class="ttc" id="aclassPt_1_1Gfx_1_1Painter_html"><div class="ttname"><a href="classPt_1_1Gfx_1_1Painter.html">Pt::Gfx::Painter</a></div><div class="ttdoc">Painter for a surface or a paint context.</div><div class="ttdef"><b>Definition</b> Painter.h:62</div></div>
 </div><!-- fragment -->   <h2 class="doxsection"><a class="anchor" id="Pt-Gfx-Page-PainterBase"></a>
 PainterBase</h2>
 <p>PainterBase is the command API Painter inherits. It holds the current Pen, Brush, Font, CompositionMode, user Transform, and clip, and it forwards draw and fill operations to the Canvas of the bound surface or context.</p>
@@ -209,14 +214,18 @@ Path</h2>
 <p>Path stores moves, lines, quadratic and cubic curves, and close commands. It does not belong to a painter. Build a path, then stroke or fill it with PainterBase::drawPath() and fillPath(), or assign it as the painter's current path.</p>
 <p>moveTo() starts a subpath. lineTo(), quadTo(), cubicTo(), and the arc helpers append to the current subpath. contains() and intersects() test geometry against the filled area using a FillRule, without a surface.</p>
 <p>The example builds a triangle and fills it on a bitmap.</p>
-<div class="fragment"><div class="line">Pt::Gfx::Bitmap bitmap(Pt::Gfx::SizeF(64, 64));</div>
-<div class="line">Pt::Gfx::Painter painter(bitmap);</div>
-<div class="line">Pt::Gfx::Path path;</div>
-<div class="line">path.moveTo(Pt::Gfx::PointF(10, 10));</div>
-<div class="line">path.lineTo(Pt::Gfx::PointF(50, 10));</div>
-<div class="line">path.lineTo(Pt::Gfx::PointF(30, 40));</div>
-<div class="line">path.close();</div>
+<div class="fragment"><div class="line"><a class="code hl_class" href="classPt_1_1Gfx_1_1Bitmap.html">Pt::Gfx::Bitmap</a> bitmap(Pt::Gfx::SizeF(64, 64));</div>
+<div class="line"><a class="code hl_class" href="classPt_1_1Gfx_1_1Painter.html">Pt::Gfx::Painter</a> painter(bitmap);</div>
+<div class="line"><a class="code hl_class" href="classPt_1_1Gfx_1_1Path.html">Pt::Gfx::Path</a> path;</div>
+<div class="line">path.<a class="code hl_function" href="classPt_1_1Gfx_1_1Path.html#aeca187f09ddccfd8c8967af0c88f200a">moveTo</a>(Pt::Gfx::PointF(10, 10));</div>
+<div class="line">path.<a class="code hl_function" href="classPt_1_1Gfx_1_1Path.html#a609bd37eade2d3ec45dd05c7ff1a6725">lineTo</a>(Pt::Gfx::PointF(50, 10));</div>
+<div class="line">path.<a class="code hl_function" href="classPt_1_1Gfx_1_1Path.html#a609bd37eade2d3ec45dd05c7ff1a6725">lineTo</a>(Pt::Gfx::PointF(30, 40));</div>
+<div class="line">path.<a class="code hl_function" href="classPt_1_1Gfx_1_1Path.html#a5ae591df94fc66ccb85cbb6565368bca">close</a>();</div>
 <div class="line">painter.fillPath(path);</div>
+<div class="ttc" id="aclassPt_1_1Gfx_1_1Path_html"><div class="ttname"><a href="classPt_1_1Gfx_1_1Path.html">Pt::Gfx::Path</a></div><div class="ttdoc">Sequence of lines and curves.</div><div class="ttdef"><b>Definition</b> Path.h:81</div></div>
+<div class="ttc" id="aclassPt_1_1Gfx_1_1Path_html_a5ae591df94fc66ccb85cbb6565368bca"><div class="ttname"><a href="classPt_1_1Gfx_1_1Path.html#a5ae591df94fc66ccb85cbb6565368bca">Pt::Gfx::Path::close</a></div><div class="ttdeci">void close()</div><div class="ttdoc">Closes the current subpath.</div></div>
+<div class="ttc" id="aclassPt_1_1Gfx_1_1Path_html_a609bd37eade2d3ec45dd05c7ff1a6725"><div class="ttname"><a href="classPt_1_1Gfx_1_1Path.html#a609bd37eade2d3ec45dd05c7ff1a6725">Pt::Gfx::Path::lineTo</a></div><div class="ttdeci">void lineTo(const PointF &amp;p)</div><div class="ttdoc">Adds a straight line to the given point.</div></div>
+<div class="ttc" id="aclassPt_1_1Gfx_1_1Path_html_aeca187f09ddccfd8c8967af0c88f200a"><div class="ttname"><a href="classPt_1_1Gfx_1_1Path.html#aeca187f09ddccfd8c8967af0c88f200a">Pt::Gfx::Path::moveTo</a></div><div class="ttdeci">void moveTo(const PointF &amp;p)</div><div class="ttdoc">Starts a new subpath at the given point.</div></div>
 </div><!-- fragment -->   <h2 class="doxsection"><a class="anchor" id="Pt-Gfx-Page-Transform"></a>
 Transform</h2>
 <p>Transform maps logical drawing coordinates. The default is identity. Translate, scale, rotate, and shear compose on the left. A painter's setTransform() applies this mapping before the surface scaling. drawText() can take an extra transform for a single run.</p>

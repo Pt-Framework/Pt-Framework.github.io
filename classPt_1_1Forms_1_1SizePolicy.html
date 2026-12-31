@@ -72,6 +72,7 @@ document.addEventListener('DOMContentLoaded', codefold.init);
   <div class="summary">
 <a href="#pub-types">Public Types</a> &#124;
 <a href="#pub-methods">Public Member Functions</a> &#124;
+<a href="#pub-static-methods">Static Public Member Functions</a> &#124;
 <a href="classPt_1_1Forms_1_1SizePolicy-members.html">List of all members</a>  </div>
   <div class="headertitle"><div class="title">SizePolicy Class Reference<div class="ingroups"><a class="el" href="group__Pt-Forms.html">Graphical User Interfaces</a> &raquo; <a class="el" href="group__Pt-Forms-Updating.html">Layouting and Painting</a></div></div></div>
 </div><!--header-->
@@ -79,76 +80,104 @@ document.addEventListener('DOMContentLoaded', codefold.init);
 
 <p><code>#include &lt;<a class="el" href="SizePolicy_8h_source.html">Pt/Forms/SizePolicy.h</a>&gt;</code></p>
 
-<p>Constraint used when measuring a control.  
+<p>Per-axis sizing intent of a control.  
  <a href="#details">More...</a></p>
 <table class="memberdecls">
 <tr class="heading"><td colspan="2"><h2 id="header-pub-types" class="groupheader"><a id="pub-types" name="pub-types"></a>
 Public Types</h2></td></tr>
 <tr class="memitem:a46c8a310cf4c094f8c80e1cb8dc1f911" id="r_a46c8a310cf4c094f8c80e1cb8dc1f911"><td class="memItemLeft">enum &#160;</td><td class="memItemRight"><a class="el" href="#a46c8a310cf4c094f8c80e1cb8dc1f911">Mode</a> { <br />
-&#160;&#160;<a class="el" href="#a46c8a310cf4c094f8c80e1cb8dc1f911a9e9c76d7349af6fa36f24efbb7e001d7">Any</a> = 0
+&#160;&#160;<a class="el" href="#a46c8a310cf4c094f8c80e1cb8dc1f911a71538626343dfb517a80453f42943e8a">Preferred</a> = 0
 , <br />
-&#160;&#160;<a class="el" href="#a46c8a310cf4c094f8c80e1cb8dc1f911a71538626343dfb517a80453f42943e8a">Preferred</a> = 1
+&#160;&#160;<a class="el" href="#a46c8a310cf4c094f8c80e1cb8dc1f911a8da0283267b1c9960b792a579407ff02">Fixed</a> = 1
 , <br />
-&#160;&#160;<a class="el" href="#a46c8a310cf4c094f8c80e1cb8dc1f911aed03f7fc78161f2338e73f1c92a5cdf5">Maximum</a> = 2
-, <br />
-&#160;&#160;<a class="el" href="#a46c8a310cf4c094f8c80e1cb8dc1f911a8da0283267b1c9960b792a579407ff02">Fixed</a> = 3
+&#160;&#160;<a class="el" href="#a46c8a310cf4c094f8c80e1cb8dc1f911a09da1e90dad0e3ab24a83e66bac15da6">Fill</a> = 2
 <br />
  }</td></tr>
-<tr class="memdesc:a46c8a310cf4c094f8c80e1cb8dc1f911"><td class="mdescLeft">&#160;</td><td class="mdescRight">Constraint applied to one axis.  <a href="#a46c8a310cf4c094f8c80e1cb8dc1f911">More...</a><br /></td></tr>
+<tr class="memdesc:a46c8a310cf4c094f8c80e1cb8dc1f911"><td class="mdescLeft">&#160;</td><td class="mdescRight">Sizing intent applied to one axis.  <a href="#a46c8a310cf4c094f8c80e1cb8dc1f911">More...</a><br /></td></tr>
 </table><table class="memberdecls">
 <tr class="heading"><td colspan="2"><h2 id="header-pub-methods" class="groupheader"><a id="pub-methods" name="pub-methods"></a>
 Public Member Functions</h2></td></tr>
 <tr class="memitem:a9275a415fd7619d7a9508faf9cd7fc18" id="r_a9275a415fd7619d7a9508faf9cd7fc18"><td class="memItemLeft"><a id="a9275a415fd7619d7a9508faf9cd7fc18" name="a9275a415fd7619d7a9508faf9cd7fc18"></a>
 &#160;</td><td class="memItemRight"><b>SizePolicy</b> ()</td></tr>
-<tr class="memdesc:a9275a415fd7619d7a9508faf9cd7fc18"><td class="mdescLeft">&#160;</td><td class="mdescRight">Creates a policy with unconstrained axes. <br /></td></tr>
+<tr class="memdesc:a9275a415fd7619d7a9508faf9cd7fc18"><td class="mdescLeft">&#160;</td><td class="mdescRight">Creates a policy with Fill on both axes and zero size. <br /></td></tr>
 <tr class="memitem:a2d40e4b18f812ca5225cc7c1672c114d" id="r_a2d40e4b18f812ca5225cc7c1672c114d"><td class="memItemLeft"><a id="a2d40e4b18f812ca5225cc7c1672c114d" name="a2d40e4b18f812ca5225cc7c1672c114d"></a>
 &#160;</td><td class="memItemRight"><b>SizePolicy</b> (<a class="el" href="#a46c8a310cf4c094f8c80e1cb8dc1f911">Mode</a> horizontal, <a class="el" href="#a46c8a310cf4c094f8c80e1cb8dc1f911">Mode</a> vertical)</td></tr>
 <tr class="memdesc:a2d40e4b18f812ca5225cc7c1672c114d"><td class="mdescLeft">&#160;</td><td class="mdescRight">Creates a policy with <em class="arg">horizontal</em> and <em class="arg">vertical</em> modes. <br /></td></tr>
+<tr class="memitem:afa8b323211d080f2c46e9aec308406e4" id="r_afa8b323211d080f2c46e9aec308406e4"><td class="memItemLeft"><a id="afa8b323211d080f2c46e9aec308406e4" name="afa8b323211d080f2c46e9aec308406e4"></a>
+&#160;</td><td class="memItemRight"><b>SizePolicy</b> (<a class="el" href="#a46c8a310cf4c094f8c80e1cb8dc1f911">Mode</a> horizontal, <a class="el" href="#a46c8a310cf4c094f8c80e1cb8dc1f911">Mode</a> vertical, const Gfx::SizeF &amp;size)</td></tr>
+<tr class="memdesc:afa8b323211d080f2c46e9aec308406e4"><td class="mdescLeft">&#160;</td><td class="mdescRight">Creates a policy with modes and stored logical <em class="arg">size</em>. <br /></td></tr>
 <tr class="memitem:a21d0cec46b94be03342433c6eaf531d0" id="r_a21d0cec46b94be03342433c6eaf531d0"><td class="memItemLeft"><a id="a21d0cec46b94be03342433c6eaf531d0" name="a21d0cec46b94be03342433c6eaf531d0"></a>
 <a class="el" href="#a46c8a310cf4c094f8c80e1cb8dc1f911">Mode</a>&#160;</td><td class="memItemRight"><b>horizontal</b> () const</td></tr>
-<tr class="memdesc:a21d0cec46b94be03342433c6eaf531d0"><td class="mdescLeft">&#160;</td><td class="mdescRight">Returns the horizontal mode. <br /></td></tr>
-<tr class="memitem:a84d44dc196149522f5feb7c9ee2fc216" id="r_a84d44dc196149522f5feb7c9ee2fc216"><td class="memItemLeft"><a id="a84d44dc196149522f5feb7c9ee2fc216" name="a84d44dc196149522f5feb7c9ee2fc216"></a>
-void&#160;</td><td class="memItemRight"><b>setHorizontal</b> (<a class="el" href="#a46c8a310cf4c094f8c80e1cb8dc1f911">Mode</a> m)</td></tr>
-<tr class="memdesc:a84d44dc196149522f5feb7c9ee2fc216"><td class="mdescLeft">&#160;</td><td class="mdescRight">Sets the horizontal mode to <em class="arg">m</em>. <br /></td></tr>
+<tr class="memdesc:a21d0cec46b94be03342433c6eaf531d0"><td class="mdescLeft">&#160;</td><td class="mdescRight">Returns the horizontal sizing mode. <br /></td></tr>
+<tr class="memitem:ab97d8918868870229a16fa10676d4028" id="r_ab97d8918868870229a16fa10676d4028"><td class="memItemLeft"><a id="ab97d8918868870229a16fa10676d4028" name="ab97d8918868870229a16fa10676d4028"></a>
+void&#160;</td><td class="memItemRight"><b>setHorizontal</b> (<a class="el" href="#a46c8a310cf4c094f8c80e1cb8dc1f911">Mode</a> mode)</td></tr>
+<tr class="memdesc:ab97d8918868870229a16fa10676d4028"><td class="mdescLeft">&#160;</td><td class="mdescRight">Sets the horizontal mode to <em class="arg">mode</em> without altering stored size. <br /></td></tr>
+<tr class="memitem:a6ecc16de44f84cf5ac17d1f724c69102" id="r_a6ecc16de44f84cf5ac17d1f724c69102"><td class="memItemLeft"><a id="a6ecc16de44f84cf5ac17d1f724c69102" name="a6ecc16de44f84cf5ac17d1f724c69102"></a>
+void&#160;</td><td class="memItemRight"><b>setHorizontal</b> (<a class="el" href="#a46c8a310cf4c094f8c80e1cb8dc1f911">Mode</a> mode, double width)</td></tr>
+<tr class="memdesc:a6ecc16de44f84cf5ac17d1f724c69102"><td class="mdescLeft">&#160;</td><td class="mdescRight">Sets the horizontal mode to <em class="arg">mode</em> and stored width to <em class="arg">width</em>. <br /></td></tr>
 <tr class="memitem:a42d44e8ad8528f8fbf1d71c58c2129a3" id="r_a42d44e8ad8528f8fbf1d71c58c2129a3"><td class="memItemLeft"><a id="a42d44e8ad8528f8fbf1d71c58c2129a3" name="a42d44e8ad8528f8fbf1d71c58c2129a3"></a>
 <a class="el" href="#a46c8a310cf4c094f8c80e1cb8dc1f911">Mode</a>&#160;</td><td class="memItemRight"><b>vertical</b> () const</td></tr>
-<tr class="memdesc:a42d44e8ad8528f8fbf1d71c58c2129a3"><td class="mdescLeft">&#160;</td><td class="mdescRight">Returns the vertical mode. <br /></td></tr>
-<tr class="memitem:afce0feca5ce89a35dad1345c04d46925" id="r_afce0feca5ce89a35dad1345c04d46925"><td class="memItemLeft"><a id="afce0feca5ce89a35dad1345c04d46925" name="afce0feca5ce89a35dad1345c04d46925"></a>
-void&#160;</td><td class="memItemRight"><b>setVertical</b> (<a class="el" href="#a46c8a310cf4c094f8c80e1cb8dc1f911">Mode</a> m)</td></tr>
-<tr class="memdesc:afce0feca5ce89a35dad1345c04d46925"><td class="mdescLeft">&#160;</td><td class="mdescRight">Sets the vertical mode to <em class="arg">m</em>. <br /></td></tr>
+<tr class="memdesc:a42d44e8ad8528f8fbf1d71c58c2129a3"><td class="mdescLeft">&#160;</td><td class="mdescRight">Returns the vertical sizing mode. <br /></td></tr>
+<tr class="memitem:ade3130853bf4084d003dee3c6d1df4e2" id="r_ade3130853bf4084d003dee3c6d1df4e2"><td class="memItemLeft"><a id="ade3130853bf4084d003dee3c6d1df4e2" name="ade3130853bf4084d003dee3c6d1df4e2"></a>
+void&#160;</td><td class="memItemRight"><b>setVertical</b> (<a class="el" href="#a46c8a310cf4c094f8c80e1cb8dc1f911">Mode</a> mode)</td></tr>
+<tr class="memdesc:ade3130853bf4084d003dee3c6d1df4e2"><td class="mdescLeft">&#160;</td><td class="mdescRight">Sets the vertical mode to <em class="arg">mode</em> without altering stored size. <br /></td></tr>
+<tr class="memitem:ab9062f41c03a5cf8ae8d4cef939a2bf5" id="r_ab9062f41c03a5cf8ae8d4cef939a2bf5"><td class="memItemLeft"><a id="ab9062f41c03a5cf8ae8d4cef939a2bf5" name="ab9062f41c03a5cf8ae8d4cef939a2bf5"></a>
+void&#160;</td><td class="memItemRight"><b>setVertical</b> (<a class="el" href="#a46c8a310cf4c094f8c80e1cb8dc1f911">Mode</a> mode, double height)</td></tr>
+<tr class="memdesc:ab9062f41c03a5cf8ae8d4cef939a2bf5"><td class="mdescLeft">&#160;</td><td class="mdescRight">Sets the vertical mode to <em class="arg">mode</em> and stored height to <em class="arg">height</em>. <br /></td></tr>
 <tr class="memitem:af50cce37ccd33dcc5b7b39db889b4820" id="r_af50cce37ccd33dcc5b7b39db889b4820"><td class="memItemLeft"><a id="af50cce37ccd33dcc5b7b39db889b4820" name="af50cce37ccd33dcc5b7b39db889b4820"></a>
 void&#160;</td><td class="memItemRight"><b>setMode</b> (<a class="el" href="#a46c8a310cf4c094f8c80e1cb8dc1f911">Mode</a> horizontal, <a class="el" href="#a46c8a310cf4c094f8c80e1cb8dc1f911">Mode</a> vertical)</td></tr>
-<tr class="memdesc:af50cce37ccd33dcc5b7b39db889b4820"><td class="mdescLeft">&#160;</td><td class="mdescRight">Sets both modes to <em class="arg">horizontal</em> and <em class="arg">vertical</em>. <br /></td></tr>
+<tr class="memdesc:af50cce37ccd33dcc5b7b39db889b4820"><td class="mdescLeft">&#160;</td><td class="mdescRight">Sets both modes without altering stored size. <br /></td></tr>
 <tr class="memitem:aa7a3e307c09d2bca02f31f6824874f1d" id="r_aa7a3e307c09d2bca02f31f6824874f1d"><td class="memItemLeft"><a id="aa7a3e307c09d2bca02f31f6824874f1d" name="aa7a3e307c09d2bca02f31f6824874f1d"></a>
 const Gfx::SizeF &amp;&#160;</td><td class="memItemRight"><b>size</b> () const</td></tr>
-<tr class="memdesc:aa7a3e307c09d2bca02f31f6824874f1d"><td class="mdescLeft">&#160;</td><td class="mdescRight">Returns the size hint. <br /></td></tr>
-<tr class="memitem:a8706b1c518eac66d20b17a495ba942a8" id="r_a8706b1c518eac66d20b17a495ba942a8"><td class="memItemLeft"><a id="a8706b1c518eac66d20b17a495ba942a8" name="a8706b1c518eac66d20b17a495ba942a8"></a>
-void&#160;</td><td class="memItemRight"><b>setSize</b> (const Gfx::SizeF &amp;hint)</td></tr>
-<tr class="memdesc:a8706b1c518eac66d20b17a495ba942a8"><td class="mdescLeft">&#160;</td><td class="mdescRight">Sets the size hint to <em class="arg">hint</em>. <br /></td></tr>
-<tr class="memitem:a7b7fc22a52f570e1e6ea1d709e5e4eaa" id="r_a7b7fc22a52f570e1e6ea1d709e5e4eaa"><td class="memItemLeft"><a id="a7b7fc22a52f570e1e6ea1d709e5e4eaa" name="a7b7fc22a52f570e1e6ea1d709e5e4eaa"></a>
-void&#160;</td><td class="memItemRight"><b>setSize</b> (double w, double h)</td></tr>
-<tr class="memdesc:a7b7fc22a52f570e1e6ea1d709e5e4eaa"><td class="mdescLeft">&#160;</td><td class="mdescRight">Sets the size hint to <em class="arg">w</em> by <em class="arg">h</em>. <br /></td></tr>
+<tr class="memdesc:aa7a3e307c09d2bca02f31f6824874f1d"><td class="mdescLeft">&#160;</td><td class="mdescRight">Returns the stored logical size. <br /></td></tr>
+<tr class="memitem:ad727e35074ec1fb04b3c4c37ab412a6a" id="r_ad727e35074ec1fb04b3c4c37ab412a6a"><td class="memItemLeft"><a id="ad727e35074ec1fb04b3c4c37ab412a6a" name="ad727e35074ec1fb04b3c4c37ab412a6a"></a>
+void&#160;</td><td class="memItemRight"><b>setSize</b> (const Gfx::SizeF &amp;size)</td></tr>
+<tr class="memdesc:ad727e35074ec1fb04b3c4c37ab412a6a"><td class="mdescLeft">&#160;</td><td class="mdescRight">Sets the stored logical size, clamping negative values to <span class="tt">0.0</span>. <br /></td></tr>
+<tr class="memitem:aca25d49481f9bf5fc8f7df4c086c4ce7" id="r_aca25d49481f9bf5fc8f7df4c086c4ce7"><td class="memItemLeft"><a id="aca25d49481f9bf5fc8f7df4c086c4ce7" name="aca25d49481f9bf5fc8f7df4c086c4ce7"></a>
+void&#160;</td><td class="memItemRight"><b>setSize</b> (double width, double height)</td></tr>
+<tr class="memdesc:aca25d49481f9bf5fc8f7df4c086c4ce7"><td class="mdescLeft">&#160;</td><td class="mdescRight">Sets the stored logical width and height, clamping negative values to <span class="tt">0.0</span>. <br /></td></tr>
 <tr class="memitem:a1efc0a0dcb559bb39e916e5d06dea3b7" id="r_a1efc0a0dcb559bb39e916e5d06dea3b7"><td class="memItemLeft"><a id="a1efc0a0dcb559bb39e916e5d06dea3b7" name="a1efc0a0dcb559bb39e916e5d06dea3b7"></a>
 double&#160;</td><td class="memItemRight"><b>width</b> () const</td></tr>
-<tr class="memdesc:a1efc0a0dcb559bb39e916e5d06dea3b7"><td class="mdescLeft">&#160;</td><td class="mdescRight">Returns the width hint. <br /></td></tr>
-<tr class="memitem:a6fce102a419153428be6620da22d1035" id="r_a6fce102a419153428be6620da22d1035"><td class="memItemLeft"><a id="a6fce102a419153428be6620da22d1035" name="a6fce102a419153428be6620da22d1035"></a>
-void&#160;</td><td class="memItemRight"><b>setWidth</b> (double w)</td></tr>
-<tr class="memdesc:a6fce102a419153428be6620da22d1035"><td class="mdescLeft">&#160;</td><td class="mdescRight">Sets the width hint to <em class="arg">w</em>. <br /></td></tr>
+<tr class="memdesc:a1efc0a0dcb559bb39e916e5d06dea3b7"><td class="mdescLeft">&#160;</td><td class="mdescRight">Returns the stored logical width. <br /></td></tr>
+<tr class="memitem:aa3f3fba4cb131baa8696ba01e3bceca1" id="r_aa3f3fba4cb131baa8696ba01e3bceca1"><td class="memItemLeft"><a id="aa3f3fba4cb131baa8696ba01e3bceca1" name="aa3f3fba4cb131baa8696ba01e3bceca1"></a>
+void&#160;</td><td class="memItemRight"><b>setWidth</b> (double width)</td></tr>
+<tr class="memdesc:aa3f3fba4cb131baa8696ba01e3bceca1"><td class="mdescLeft">&#160;</td><td class="mdescRight">Sets the stored logical width, clamping negative values to <span class="tt">0.0</span>. <br /></td></tr>
 <tr class="memitem:a4a7b88988ccd08949b9be2e7de101e8c" id="r_a4a7b88988ccd08949b9be2e7de101e8c"><td class="memItemLeft"><a id="a4a7b88988ccd08949b9be2e7de101e8c" name="a4a7b88988ccd08949b9be2e7de101e8c"></a>
 double&#160;</td><td class="memItemRight"><b>height</b> () const</td></tr>
-<tr class="memdesc:a4a7b88988ccd08949b9be2e7de101e8c"><td class="mdescLeft">&#160;</td><td class="mdescRight">Returns the height hint. <br /></td></tr>
-<tr class="memitem:ac51dbff71886ce61e6bd1c4e80053d00" id="r_ac51dbff71886ce61e6bd1c4e80053d00"><td class="memItemLeft"><a id="ac51dbff71886ce61e6bd1c4e80053d00" name="ac51dbff71886ce61e6bd1c4e80053d00"></a>
-void&#160;</td><td class="memItemRight"><b>setHeight</b> (double h)</td></tr>
-<tr class="memdesc:ac51dbff71886ce61e6bd1c4e80053d00"><td class="mdescLeft">&#160;</td><td class="mdescRight">Sets the height hint to <em class="arg">h</em>. <br /></td></tr>
-<tr class="memitem:a827cbae1039c9872e49ce229d5705093" id="r_a827cbae1039c9872e49ce229d5705093"><td class="memItemLeft"><a id="a827cbae1039c9872e49ce229d5705093" name="a827cbae1039c9872e49ce229d5705093"></a>
-bool&#160;</td><td class="memItemRight"><b>operator==</b> (const <a class="el" href="#a9275a415fd7619d7a9508faf9cd7fc18">SizePolicy</a> &amp;s) const</td></tr>
-<tr class="memdesc:a827cbae1039c9872e49ce229d5705093"><td class="mdescLeft">&#160;</td><td class="mdescRight">Returns true when both policies compare equal. <br /></td></tr>
-<tr class="memitem:aed480fe5fd83d4055f926ac3c8069965" id="r_aed480fe5fd83d4055f926ac3c8069965"><td class="memItemLeft"><a id="aed480fe5fd83d4055f926ac3c8069965" name="aed480fe5fd83d4055f926ac3c8069965"></a>
-bool&#160;</td><td class="memItemRight"><b>operator!=</b> (const <a class="el" href="#a9275a415fd7619d7a9508faf9cd7fc18">SizePolicy</a> &amp;s) const</td></tr>
-<tr class="memdesc:aed480fe5fd83d4055f926ac3c8069965"><td class="mdescLeft">&#160;</td><td class="mdescRight">Returns true when the policies differ. <br /></td></tr>
+<tr class="memdesc:a4a7b88988ccd08949b9be2e7de101e8c"><td class="mdescLeft">&#160;</td><td class="mdescRight">Returns the stored logical height. <br /></td></tr>
+<tr class="memitem:a9e280bfc4544dfaf8e4376c4e1a74357" id="r_a9e280bfc4544dfaf8e4376c4e1a74357"><td class="memItemLeft"><a id="a9e280bfc4544dfaf8e4376c4e1a74357" name="a9e280bfc4544dfaf8e4376c4e1a74357"></a>
+void&#160;</td><td class="memItemRight"><b>setHeight</b> (double height)</td></tr>
+<tr class="memdesc:a9e280bfc4544dfaf8e4376c4e1a74357"><td class="mdescLeft">&#160;</td><td class="mdescRight">Sets the stored logical height, clamping negative values to <span class="tt">0.0</span>. <br /></td></tr>
+<tr class="memitem:ac57bd3f9cc65f86af9baa2e61b09db1b" id="r_ac57bd3f9cc65f86af9baa2e61b09db1b"><td class="memItemLeft"><a id="ac57bd3f9cc65f86af9baa2e61b09db1b" name="ac57bd3f9cc65f86af9baa2e61b09db1b"></a>
+bool&#160;</td><td class="memItemRight"><b>operator==</b> (const <a class="el" href="#a9275a415fd7619d7a9508faf9cd7fc18">SizePolicy</a> &amp;other) const</td></tr>
+<tr class="memdesc:ac57bd3f9cc65f86af9baa2e61b09db1b"><td class="mdescLeft">&#160;</td><td class="mdescRight">Returns true when modes and all Fixed dimensions compare equal. <br /></td></tr>
+<tr class="memitem:aa082b3db617b69e594dfba4971c9611f" id="r_aa082b3db617b69e594dfba4971c9611f"><td class="memItemLeft"><a id="aa082b3db617b69e594dfba4971c9611f" name="aa082b3db617b69e594dfba4971c9611f"></a>
+bool&#160;</td><td class="memItemRight"><b>operator!=</b> (const <a class="el" href="#a9275a415fd7619d7a9508faf9cd7fc18">SizePolicy</a> &amp;other) const</td></tr>
+<tr class="memdesc:aa082b3db617b69e594dfba4971c9611f"><td class="mdescLeft">&#160;</td><td class="mdescRight">Returns true when the policies differ. <br /></td></tr>
+</table><table class="memberdecls">
+<tr class="heading"><td colspan="2"><h2 id="header-pub-static-methods" class="groupheader"><a id="pub-static-methods" name="pub-static-methods"></a>
+Static Public Member Functions</h2></td></tr>
+<tr class="memitem:a224cf8ed1ad2bf5374e405497e10270d" id="r_a224cf8ed1ad2bf5374e405497e10270d"><td class="memItemLeft"><a id="a224cf8ed1ad2bf5374e405497e10270d" name="a224cf8ed1ad2bf5374e405497e10270d"></a>
+static <a class="el" href="#a9275a415fd7619d7a9508faf9cd7fc18">SizePolicy</a>&#160;</td><td class="memItemRight"><b>fill</b> ()</td></tr>
+<tr class="memdesc:a224cf8ed1ad2bf5374e405497e10270d"><td class="mdescLeft">&#160;</td><td class="mdescRight">Creates a policy with Fill on both axes. <br /></td></tr>
+<tr class="memitem:a9fd542c50ab3158878faf2e6b93826ce" id="r_a9fd542c50ab3158878faf2e6b93826ce"><td class="memItemLeft"><a id="a9fd542c50ab3158878faf2e6b93826ce" name="a9fd542c50ab3158878faf2e6b93826ce"></a>
+static <a class="el" href="#a9275a415fd7619d7a9508faf9cd7fc18">SizePolicy</a>&#160;</td><td class="memItemRight"><b>preferred</b> ()</td></tr>
+<tr class="memdesc:a9fd542c50ab3158878faf2e6b93826ce"><td class="mdescLeft">&#160;</td><td class="mdescRight">Creates a policy with Preferred on both axes. <br /></td></tr>
+<tr class="memitem:a03fc78e4cddaf72ed45460654b60ddfa" id="r_a03fc78e4cddaf72ed45460654b60ddfa"><td class="memItemLeft"><a id="a03fc78e4cddaf72ed45460654b60ddfa" name="a03fc78e4cddaf72ed45460654b60ddfa"></a>
+static <a class="el" href="#a9275a415fd7619d7a9508faf9cd7fc18">SizePolicy</a>&#160;</td><td class="memItemRight"><b>fixed</b> (const Gfx::SizeF &amp;size)</td></tr>
+<tr class="memdesc:a03fc78e4cddaf72ed45460654b60ddfa"><td class="mdescLeft">&#160;</td><td class="mdescRight">Creates a policy with Fixed on both axes using <em class="arg">size</em>. <br /></td></tr>
+<tr class="memitem:acc10516de929aeb5b281393e22e376d9" id="r_acc10516de929aeb5b281393e22e376d9"><td class="memItemLeft"><a id="acc10516de929aeb5b281393e22e376d9" name="acc10516de929aeb5b281393e22e376d9"></a>
+static <a class="el" href="#a9275a415fd7619d7a9508faf9cd7fc18">SizePolicy</a>&#160;</td><td class="memItemRight"><b>fixed</b> (double width, double height)</td></tr>
+<tr class="memdesc:acc10516de929aeb5b281393e22e376d9"><td class="mdescLeft">&#160;</td><td class="mdescRight">Creates a policy with Fixed on both axes using <em class="arg">width</em> and <em class="arg">height</em>. <br /></td></tr>
 </table>
 <a name="details" id="details"></a><h2 id="header-details" class="groupheader">Detailed Description</h2>
-<div class="textblock"><p>A SizePolicy has a horizontal mode, a vertical mode, and an optional size hint. Control::measure() combines the parent policy with the control's own policy. </p>
+<div class="textblock"><p>A SizePolicy declares how a Control sizes itself along the horizontal and vertical axes within the SizeLimit offered by its parent. Each axis selects Preferred, Fixed, or Fill independently:</p>
+<ul>
+<li>Fixed keeps the stored logical dimension regardless of parent bounds.</li>
+<li>Preferred takes the intrinsic content size, ignores any parent lower bound, and caps at the parent upper bound when bounded.</li>
+<li>Fill clamps the intrinsic content size into the full parent interval: it matches SizeLimit::exactly(), satisfies SizeLimit::atLeast() while growing with content, stays within SizeLimit::bounded(), caps at SizeLimit::atMost() without inflating, and uses intrinsic size under SizeLimit::unbounded().</li>
+</ul>
+<p>The default policy is <span class="tt">(Fill, Fill)</span> with size <span class="tt">(0, 0)</span>. Changing a mode via setHorizontal(), setVertical(), or setMode() preserves the stored logical dimensions. Dimensions stay in unaligned logical units across DPI scale changes, and operator== compares stored dimensions only on axes whose mode is Fixed. </p>
 </div><a name="doc-enum-members" id="doc-enum-members"></a><h2 id="header-doc-enum-members" class="groupheader">Member Enumeration Documentation</h2>
 <a id="a46c8a310cf4c094f8c80e1cb8dc1f911" name="a46c8a310cf4c094f8c80e1cb8dc1f911"></a>
 <h2 class="memtitle"><span class="permalink"><a href="#a46c8a310cf4c094f8c80e1cb8dc1f911">&#9670;&#160;</a></span>Mode</h2>
@@ -162,13 +191,11 @@ bool&#160;</td><td class="memItemRight"><b>operator!=</b> (const <a class="el" h
       </table>
 </div><div class="memdoc">
 <table class="fieldtable">
-<tr><th colspan="2">Enumerator</th></tr><tr><td class="fieldname"><a id="a46c8a310cf4c094f8c80e1cb8dc1f911a9e9c76d7349af6fa36f24efbb7e001d7" name="a46c8a310cf4c094f8c80e1cb8dc1f911a9e9c76d7349af6fa36f24efbb7e001d7"></a>Any&#160;</td><td class="fielddoc"><p>The axis is not constrained by this policy. </p>
+<tr><th colspan="2">Enumerator</th></tr><tr><td class="fieldname"><a id="a46c8a310cf4c094f8c80e1cb8dc1f911a71538626343dfb517a80453f42943e8a" name="a46c8a310cf4c094f8c80e1cb8dc1f911a71538626343dfb517a80453f42943e8a"></a>Preferred&#160;</td><td class="fielddoc"><p>Uses intrinsic content size capped by the parent upper bound. </p>
 </td></tr>
-<tr><td class="fieldname"><a id="a46c8a310cf4c094f8c80e1cb8dc1f911a71538626343dfb517a80453f42943e8a" name="a46c8a310cf4c094f8c80e1cb8dc1f911a71538626343dfb517a80453f42943e8a"></a>Preferred&#160;</td><td class="fielddoc"><p>The axis uses the preferred size. </p>
+<tr><td class="fieldname"><a id="a46c8a310cf4c094f8c80e1cb8dc1f911a8da0283267b1c9960b792a579407ff02" name="a46c8a310cf4c094f8c80e1cb8dc1f911a8da0283267b1c9960b792a579407ff02"></a>Fixed&#160;</td><td class="fielddoc"><p>Uses the stored logical dimension regardless of parent bounds. </p>
 </td></tr>
-<tr><td class="fieldname"><a id="a46c8a310cf4c094f8c80e1cb8dc1f911aed03f7fc78161f2338e73f1c92a5cdf5" name="a46c8a310cf4c094f8c80e1cb8dc1f911aed03f7fc78161f2338e73f1c92a5cdf5"></a>Maximum&#160;</td><td class="fielddoc"><p>The axis is capped by the policy size. </p>
-</td></tr>
-<tr><td class="fieldname"><a id="a46c8a310cf4c094f8c80e1cb8dc1f911a8da0283267b1c9960b792a579407ff02" name="a46c8a310cf4c094f8c80e1cb8dc1f911a8da0283267b1c9960b792a579407ff02"></a>Fixed&#160;</td><td class="fielddoc"><p>The axis uses the policy size. </p>
+<tr><td class="fieldname"><a id="a46c8a310cf4c094f8c80e1cb8dc1f911a09da1e90dad0e3ab24a83e66bac15da6" name="a46c8a310cf4c094f8c80e1cb8dc1f911a09da1e90dad0e3ab24a83e66bac15da6"></a>Fill&#160;</td><td class="fielddoc"><p>Fills within the parent interval from min to max. </p>
 </td></tr>
 </table>
 
