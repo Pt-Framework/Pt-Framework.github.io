@@ -116,7 +116,7 @@ document.addEventListener('DOMContentLoaded', codefold.init);
 <div class="line"><a id="l00042" name="l00042"></a><span class="lineno">   42</span><span class="keyword">class </span><a class="code hl_class" href="classPt_1_1Http_1_1Request.html">Request</a>;</div>
 <div class="line"><a id="l00043" name="l00043"></a><span class="lineno">   43</span><span class="keyword">class </span><a class="code hl_class" href="classPt_1_1Http_1_1Reply.html">Reply</a>;</div>
 <div class="line"><a id="l00044" name="l00044"></a><span class="lineno">   44</span><span class="keyword">class </span><a class="code hl_class" href="classPt_1_1Http_1_1Service.html">Service</a>;</div>
-<div class="line"><a id="l00045" name="l00045"></a><span class="lineno">   45</span><span class="keyword">class </span>Acceptor;</div>
+<div class="line"><a id="l00045" name="l00045"></a><span class="lineno">   45</span><span class="keyword">class </span>ServerSession;</div>
 <div class="line"><a id="l00046" name="l00046"></a><span class="lineno">   46</span></div>
 <div class="foldopen" id="foldopen00108" data-start="{" data-end="};">
 <div class="line"><a id="l00108" name="l00108"></a><span class="lineno"><a class="line" href="classPt_1_1Http_1_1Responder.html">  108</a></span><span class="keyword">class </span>PT_HTTP_API <a class="code hl_function" href="classPt_1_1Http_1_1Responder.html#a63d50035309ce5e9d88850cc910d8255">Responder</a></div>
@@ -136,8 +136,8 @@ document.addEventListener('DOMContentLoaded', codefold.init);
 <div class="line"><a id="l00127" name="l00127"></a><span class="lineno">  127</span><span class="keyword">        </span>{ <span class="keywordflow">return</span> _service; }</div>
 </div>
 <div class="line"><a id="l00128" name="l00128"></a><span class="lineno">  128</span></div>
-<div class="line"><a id="l00130" name="l00130"></a><span class="lineno">  130</span>        <span class="keywordtype">void</span> setAcceptor(Acceptor&amp; a)</div>
-<div class="line"><a id="l00131" name="l00131"></a><span class="lineno">  131</span>        { _acceptor = &amp;a; }</div>
+<div class="line"><a id="l00130" name="l00130"></a><span class="lineno">  130</span>        <span class="keywordtype">void</span> setSession(ServerSession&amp; s)</div>
+<div class="line"><a id="l00131" name="l00131"></a><span class="lineno">  131</span>        { _session = &amp;s; }</div>
 <div class="line"><a id="l00132" name="l00132"></a><span class="lineno">  132</span></div>
 <div class="line"><a id="l00135" name="l00135"></a><span class="lineno"><a class="line" href="classPt_1_1Http_1_1Responder.html#a97056dc7df3e5bc37d10603d28101713">  135</a></span>        <span class="keywordtype">void</span> <a class="code hl_function" href="classPt_1_1Http_1_1Responder.html#a97056dc7df3e5bc37d10603d28101713">beginRequest</a>(<a class="code hl_class" href="classPt_1_1Http_1_1Request.html">Request</a>&amp; request, <a class="code hl_class" href="classPt_1_1Http_1_1Reply.html">Reply</a>&amp; reply, </div>
 <div class="line"><a id="l00136" name="l00136"></a><span class="lineno">  136</span>                          <a class="code hl_class" href="classPt_1_1System_1_1EventLoop.html">System::EventLoop</a>&amp; loop);</div>
@@ -171,8 +171,8 @@ document.addEventListener('DOMContentLoaded', codefold.init);
 <div class="line"><a id="l00182" name="l00182"></a><span class="lineno"><a class="line" href="classPt_1_1Http_1_1Responder.html#a52cabd84243d606a36fcd993a7350c83">  182</a></span>        <span class="keywordtype">void</span> <a class="code hl_function" href="classPt_1_1Http_1_1Responder.html#a52cabd84243d606a36fcd993a7350c83">setFinished</a>(<span class="keywordtype">bool</span> isFinished);</div>
 <div class="line"><a id="l00183" name="l00183"></a><span class="lineno">  183</span> </div>
 <div class="line"><a id="l00184" name="l00184"></a><span class="lineno">  184</span>    <span class="keyword">private</span>:</div>
-<div class="line"><a id="l00185" name="l00185"></a><span class="lineno">  185</span>        <a class="code hl_class" href="classPt_1_1Http_1_1Service.html">Service</a>&amp;  _service;</div>
-<div class="line"><a id="l00186" name="l00186"></a><span class="lineno">  186</span>        Acceptor* _acceptor;</div>
+<div class="line"><a id="l00185" name="l00185"></a><span class="lineno">  185</span>        <a class="code hl_class" href="classPt_1_1Http_1_1Service.html">Service</a>&amp;       _service;</div>
+<div class="line"><a id="l00186" name="l00186"></a><span class="lineno">  186</span>        ServerSession* _session;</div>
 <div class="line"><a id="l00187" name="l00187"></a><span class="lineno">  187</span>};</div>
 </div>
 <div class="line"><a id="l00188" name="l00188"></a><span class="lineno">  188</span> </div>
@@ -197,7 +197,7 @@ document.addEventListener('DOMContentLoaded', codefold.init);
 <div class="ttc" id="aclassPt_1_1Http_1_1Responder_html_ac342e5bc02e45945c5116cb43d3eb557"><div class="ttname"><a href="classPt_1_1Http_1_1Responder.html#ac342e5bc02e45945c5116cb43d3eb557">Pt::Http::Responder::service</a></div><div class="ttdeci">const Service &amp; service() const</div><div class="ttdoc">Returns the service for which to respond.</div><div class="ttdef"><b>Definition</b> Responder.h:126</div></div>
 <div class="ttc" id="aclassPt_1_1Http_1_1Responder_html_ac42e9083a591870e368f493985579698"><div class="ttname"><a href="classPt_1_1Http_1_1Responder.html#ac42e9083a591870e368f493985579698">Pt::Http::Responder::onBeginRequest</a></div><div class="ttdeci">virtual void onBeginRequest(Request &amp;request, Reply &amp;reply, System::EventLoop &amp;loop)=0</div><div class="ttdoc">Called when the request header was received.</div></div>
 <div class="ttc" id="aclassPt_1_1Http_1_1Responder_html_aef52340b29d6530411dad468ada8efee"><div class="ttname"><a href="classPt_1_1Http_1_1Responder.html#aef52340b29d6530411dad468ada8efee">Pt::Http::Responder::readRequest</a></div><div class="ttdeci">void readRequest(Request &amp;request, Reply &amp;reply, System::EventLoop &amp;loop)</div><div class="ttdoc">Called when request body data was received.</div></div>
-<div class="ttc" id="aclassPt_1_1Http_1_1Service_html"><div class="ttname"><a href="classPt_1_1Http_1_1Service.html">Pt::Http::Service</a></div><div class="ttdoc">Factory for request responders.</div><div class="ttdef"><b>Definition</b> Service.h:84</div></div>
+<div class="ttc" id="aclassPt_1_1Http_1_1Service_html"><div class="ttname"><a href="classPt_1_1Http_1_1Service.html">Pt::Http::Service</a></div><div class="ttdoc">Factory for request responders and upgraded channels.</div><div class="ttdef"><b>Definition</b> Service.h:88</div></div>
 <div class="ttc" id="aclassPt_1_1System_1_1EventLoop_html"><div class="ttname"><a href="classPt_1_1System_1_1EventLoop.html">Pt::System::EventLoop</a></div><div class="ttdoc">Event loop of a thread or process.</div><div class="ttdef"><b>Definition</b> EventLoop.h:83</div></div>
 <div class="ttc" id="anamespacePt_1_1Http_html"><div class="ttname"><a href="namespacePt_1_1Http.html">Pt::Http</a></div><div class="ttdoc">HTTP clients and servers.</div></div>
 <div class="ttc" id="anamespacePt_1_1System_html"><div class="ttname"><a href="namespacePt_1_1System.html">Pt::System</a></div><div class="ttdoc">System programming</div><div class="ttdef"><b>Definition</b> Connection.h:26</div></div>

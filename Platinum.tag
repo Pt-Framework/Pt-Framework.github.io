@@ -5390,6 +5390,20 @@
       <anchor>a16bab97a286c623c9a1aaeabccad8838</anchor>
       <arglist>(Responder *)</arglist>
     </member>
+    <member kind="function">
+      <type>Channel *</type>
+      <name>upgrade</name>
+      <anchorfile>classPt_1_1Http_1_1Service.html</anchorfile>
+      <anchor>a5daa645570fa5d4d0bc56de74cb84ab3</anchor>
+      <arglist>(Stream &amp;stream, const Request &amp;request, const Reply &amp;reply)</arglist>
+    </member>
+    <member kind="function">
+      <type>void</type>
+      <name>releaseChannel</name>
+      <anchorfile>classPt_1_1Http_1_1Service.html</anchorfile>
+      <anchor>a268612d0761744ec39912a79ec957742</anchor>
+      <arglist>(Channel *channel)</arglist>
+    </member>
     <member kind="function" protection="protected" virtualness="virtual">
       <type>virtual Responder *</type>
       <name>onGetResponder</name>
@@ -5405,11 +5419,18 @@
       <arglist>(Responder *r)</arglist>
     </member>
     <member kind="function" protection="protected" virtualness="virtual">
-      <type>virtual bool</type>
+      <type>virtual Channel *</type>
       <name>onUpgrade</name>
       <anchorfile>classPt_1_1Http_1_1Service.html</anchorfile>
-      <anchor>a1d0770be2a0d19c1191fb11e7c8caa07</anchor>
+      <anchor>af500298a768ea5e0d11829524eb70492</anchor>
       <arglist>(Stream &amp;stream, const Request &amp;request, const Reply &amp;reply)</arglist>
+    </member>
+    <member kind="function" protection="protected" virtualness="virtual">
+      <type>virtual void</type>
+      <name>onReleaseChannel</name>
+      <anchorfile>classPt_1_1Http_1_1Service.html</anchorfile>
+      <anchor>a4b1fc1236baffd2b3587d7715d11077c</anchor>
+      <arglist>(Channel *channel)</arglist>
     </member>
   </compound>
   <compound kind="class">
@@ -6473,32 +6494,11 @@
       <arglist>(std::size_t n)</arglist>
     </member>
     <member kind="function">
-      <type>bool</type>
-      <name>hasServlet</name>
-      <anchorfile>classPt_1_1Http_1_1WebSocketService.html</anchorfile>
-      <anchor>a2b2c2f4d3e7f75010c05de4065efc366</anchor>
-      <arglist>() const</arglist>
-    </member>
-    <member kind="function">
       <type>std::size_t</type>
       <name>socketCount</name>
       <anchorfile>classPt_1_1Http_1_1WebSocketService.html</anchorfile>
       <anchor>a55faac7ac75cd86da2de93bb05b3e9de</anchor>
       <arglist>() const</arglist>
-    </member>
-    <member kind="function">
-      <type>WebSocketSession *</type>
-      <name>getSession</name>
-      <anchorfile>classPt_1_1Http_1_1WebSocketService.html</anchorfile>
-      <anchor>afa8c882b88b0a79a9d40da053f190879</anchor>
-      <arglist>(Stream &amp;stream, const Request &amp;request, const Reply &amp;reply)</arglist>
-    </member>
-    <member kind="function">
-      <type>void</type>
-      <name>releaseSession</name>
-      <anchorfile>classPt_1_1Http_1_1WebSocketService.html</anchorfile>
-      <anchor>a241b984ee5c3ca47e85a17f92823bcff</anchor>
-      <arglist>(WebSocketSession *session)</arglist>
     </member>
     <member kind="function">
       <type>Responder *</type>
@@ -6514,19 +6514,33 @@
       <anchor>a16bab97a286c623c9a1aaeabccad8838</anchor>
       <arglist>(Responder *)</arglist>
     </member>
+    <member kind="function">
+      <type>Channel *</type>
+      <name>upgrade</name>
+      <anchorfile>classPt_1_1Http_1_1Service.html</anchorfile>
+      <anchor>a5daa645570fa5d4d0bc56de74cb84ab3</anchor>
+      <arglist>(Stream &amp;stream, const Request &amp;request, const Reply &amp;reply)</arglist>
+    </member>
+    <member kind="function">
+      <type>void</type>
+      <name>releaseChannel</name>
+      <anchorfile>classPt_1_1Http_1_1Service.html</anchorfile>
+      <anchor>a268612d0761744ec39912a79ec957742</anchor>
+      <arglist>(Channel *channel)</arglist>
+    </member>
     <member kind="function" protection="protected" virtualness="virtual">
       <type>virtual WebSocketSession *</type>
-      <name>onGetSession</name>
+      <name>onUpgrade</name>
       <anchorfile>classPt_1_1Http_1_1BasicWebSocketService.html</anchorfile>
-      <anchor>a4988ad3f42920b0b1c66cfbe6ad64f5d</anchor>
+      <anchor>a6fe1400db8cbefb3d6fe2d4c18cb0406</anchor>
       <arglist>(Stream &amp;stream, const Request &amp;, const Reply &amp;reply)</arglist>
     </member>
     <member kind="function" protection="protected" virtualness="virtual">
       <type>virtual void</type>
-      <name>onReleaseSession</name>
+      <name>onReleaseChannel</name>
       <anchorfile>classPt_1_1Http_1_1BasicWebSocketService.html</anchorfile>
-      <anchor>a91995c7bf23931b13fb06f7bc13bbba6</anchor>
-      <arglist>(WebSocketSession *session)</arglist>
+      <anchor>a4b1fc1236baffd2b3587d7715d11077c</anchor>
+      <arglist>(Channel *channel)</arglist>
     </member>
     <member kind="function" protection="protected" virtualness="virtual">
       <type>virtual Responder *</type>
@@ -6541,13 +6555,6 @@
       <anchorfile>classPt_1_1Http_1_1WebSocketService.html</anchorfile>
       <anchor>a162ab2a3150e1ae39ce92f4059402f95</anchor>
       <arglist>(Responder *responder)</arglist>
-    </member>
-    <member kind="function" protection="protected" virtualness="virtual">
-      <type>virtual bool</type>
-      <name>onUpgrade</name>
-      <anchorfile>classPt_1_1Http_1_1WebSocketService.html</anchorfile>
-      <anchor>a89b76c90e4c21284e1e083aa2c326b9b</anchor>
-      <arglist>(Stream &amp;stream, const Request &amp;request, const Reply &amp;reply) final</arglist>
     </member>
     <member kind="function" protection="protected" virtualness="virtual">
       <type>virtual bool</type>
@@ -11127,6 +11134,13 @@
     <name>Pt::Http::Channel</name>
     <filename>classPt_1_1Http_1_1Channel.html</filename>
     <base protection="private">NonCopyable</base>
+    <member kind="function" virtualness="virtual">
+      <type>virtual</type>
+      <name>~Channel</name>
+      <anchorfile>classPt_1_1Http_1_1Channel.html</anchorfile>
+      <anchor>ac8917ded4599c304977c2842014de6a6</anchor>
+      <arglist>()</arglist>
+    </member>
     <member kind="function">
       <type>bool</type>
       <name>isOpen</name>
@@ -11156,17 +11170,10 @@
       <arglist>(Stream &amp;stream)</arglist>
     </member>
     <member kind="function" protection="protected">
-      <type></type>
-      <name>~Channel</name>
-      <anchorfile>classPt_1_1Http_1_1Channel.html</anchorfile>
-      <anchor>aad279ec58dddf879ac20651fceffd4cf</anchor>
-      <arglist>()</arglist>
-    </member>
-    <member kind="function" protection="protected">
       <type>void</type>
-      <name>open</name>
+      <name>openStream</name>
       <anchorfile>classPt_1_1Http_1_1Channel.html</anchorfile>
-      <anchor>aae8e8b036b9e44bde5bf8a198e5464dd</anchor>
+      <anchor>a7b08880836cf0b9bed3f8cbc2062a0b5</anchor>
       <arglist>(Stream &amp;stream)</arglist>
     </member>
     <member kind="function" protection="protected">
@@ -11178,16 +11185,9 @@
     </member>
     <member kind="function" protection="protected" virtualness="virtual">
       <type>virtual void</type>
-      <name>onClose</name>
+      <name>onCloseStream</name>
       <anchorfile>classPt_1_1Http_1_1Channel.html</anchorfile>
-      <anchor>ac7bcbc359b4c4681377d2376fd60298f</anchor>
-      <arglist>()</arglist>
-    </member>
-    <member kind="function" protection="protected" virtualness="virtual">
-      <type>virtual void</type>
-      <name>onRelease</name>
-      <anchorfile>classPt_1_1Http_1_1Channel.html</anchorfile>
-      <anchor>af6c503311da0e4d99e829f4ea2451d66</anchor>
+      <anchor>aa443067900c970fff563057ced50e41b</anchor>
       <arglist>()</arglist>
     </member>
   </compound>
@@ -33639,6 +33639,20 @@
       <anchor>a16bab97a286c623c9a1aaeabccad8838</anchor>
       <arglist>(Responder *)</arglist>
     </member>
+    <member kind="function">
+      <type>Channel *</type>
+      <name>upgrade</name>
+      <anchorfile>classPt_1_1Http_1_1Service.html</anchorfile>
+      <anchor>a5daa645570fa5d4d0bc56de74cb84ab3</anchor>
+      <arglist>(Stream &amp;stream, const Request &amp;request, const Reply &amp;reply)</arglist>
+    </member>
+    <member kind="function">
+      <type>void</type>
+      <name>releaseChannel</name>
+      <anchorfile>classPt_1_1Http_1_1Service.html</anchorfile>
+      <anchor>a268612d0761744ec39912a79ec957742</anchor>
+      <arglist>(Channel *channel)</arglist>
+    </member>
     <member kind="function" protection="protected" virtualness="virtual">
       <type>virtual Http::Responder *</type>
       <name>onGetResponder</name>
@@ -33654,11 +33668,18 @@
       <arglist>(Http::Responder *resp)</arglist>
     </member>
     <member kind="function" protection="protected" virtualness="virtual">
-      <type>virtual bool</type>
+      <type>virtual Channel *</type>
       <name>onUpgrade</name>
       <anchorfile>classPt_1_1Http_1_1Service.html</anchorfile>
-      <anchor>a1d0770be2a0d19c1191fb11e7c8caa07</anchor>
+      <anchor>af500298a768ea5e0d11829524eb70492</anchor>
       <arglist>(Stream &amp;stream, const Request &amp;request, const Reply &amp;reply)</arglist>
+    </member>
+    <member kind="function" protection="protected" virtualness="virtual">
+      <type>virtual void</type>
+      <name>onReleaseChannel</name>
+      <anchorfile>classPt_1_1Http_1_1Service.html</anchorfile>
+      <anchor>a4b1fc1236baffd2b3587d7715d11077c</anchor>
+      <arglist>(Channel *channel)</arglist>
     </member>
   </compound>
   <compound kind="class">
@@ -33693,6 +33714,20 @@
       <anchor>a16bab97a286c623c9a1aaeabccad8838</anchor>
       <arglist>(Responder *)</arglist>
     </member>
+    <member kind="function">
+      <type>Channel *</type>
+      <name>upgrade</name>
+      <anchorfile>classPt_1_1Http_1_1Service.html</anchorfile>
+      <anchor>a5daa645570fa5d4d0bc56de74cb84ab3</anchor>
+      <arglist>(Stream &amp;stream, const Request &amp;request, const Reply &amp;reply)</arglist>
+    </member>
+    <member kind="function">
+      <type>void</type>
+      <name>releaseChannel</name>
+      <anchorfile>classPt_1_1Http_1_1Service.html</anchorfile>
+      <anchor>a268612d0761744ec39912a79ec957742</anchor>
+      <arglist>(Channel *channel)</arglist>
+    </member>
     <member kind="function" protection="protected" virtualness="virtual">
       <type>virtual Http::Responder *</type>
       <name>onGetResponder</name>
@@ -33708,11 +33743,18 @@
       <arglist>(Http::Responder *resp)</arglist>
     </member>
     <member kind="function" protection="protected" virtualness="virtual">
-      <type>virtual bool</type>
+      <type>virtual Channel *</type>
       <name>onUpgrade</name>
       <anchorfile>classPt_1_1Http_1_1Service.html</anchorfile>
-      <anchor>a1d0770be2a0d19c1191fb11e7c8caa07</anchor>
+      <anchor>af500298a768ea5e0d11829524eb70492</anchor>
       <arglist>(Stream &amp;stream, const Request &amp;request, const Reply &amp;reply)</arglist>
+    </member>
+    <member kind="function" protection="protected" virtualness="virtual">
+      <type>virtual void</type>
+      <name>onReleaseChannel</name>
+      <anchorfile>classPt_1_1Http_1_1Service.html</anchorfile>
+      <anchor>a4b1fc1236baffd2b3587d7715d11077c</anchor>
+      <arglist>(Channel *channel)</arglist>
     </member>
   </compound>
   <compound kind="class">
@@ -33747,6 +33789,20 @@
       <anchor>a16bab97a286c623c9a1aaeabccad8838</anchor>
       <arglist>(Responder *)</arglist>
     </member>
+    <member kind="function">
+      <type>Channel *</type>
+      <name>upgrade</name>
+      <anchorfile>classPt_1_1Http_1_1Service.html</anchorfile>
+      <anchor>a5daa645570fa5d4d0bc56de74cb84ab3</anchor>
+      <arglist>(Stream &amp;stream, const Request &amp;request, const Reply &amp;reply)</arglist>
+    </member>
+    <member kind="function">
+      <type>void</type>
+      <name>releaseChannel</name>
+      <anchorfile>classPt_1_1Http_1_1Service.html</anchorfile>
+      <anchor>a268612d0761744ec39912a79ec957742</anchor>
+      <arglist>(Channel *channel)</arglist>
+    </member>
     <member kind="function" protection="protected" virtualness="virtual">
       <type>virtual Http::Responder *</type>
       <name>onGetResponder</name>
@@ -33762,11 +33818,18 @@
       <arglist>(Http::Responder *resp)</arglist>
     </member>
     <member kind="function" protection="protected" virtualness="virtual">
-      <type>virtual bool</type>
+      <type>virtual Channel *</type>
       <name>onUpgrade</name>
       <anchorfile>classPt_1_1Http_1_1Service.html</anchorfile>
-      <anchor>a1d0770be2a0d19c1191fb11e7c8caa07</anchor>
+      <anchor>af500298a768ea5e0d11829524eb70492</anchor>
       <arglist>(Stream &amp;stream, const Request &amp;request, const Reply &amp;reply)</arglist>
+    </member>
+    <member kind="function" protection="protected" virtualness="virtual">
+      <type>virtual void</type>
+      <name>onReleaseChannel</name>
+      <anchorfile>classPt_1_1Http_1_1Service.html</anchorfile>
+      <anchor>a4b1fc1236baffd2b3587d7715d11077c</anchor>
+      <arglist>(Channel *channel)</arglist>
     </member>
   </compound>
   <compound kind="class">
@@ -84230,6 +84293,20 @@
       <anchor>a16bab97a286c623c9a1aaeabccad8838</anchor>
       <arglist>(Responder *)</arglist>
     </member>
+    <member kind="function">
+      <type>Channel *</type>
+      <name>upgrade</name>
+      <anchorfile>classPt_1_1Http_1_1Service.html</anchorfile>
+      <anchor>a5daa645570fa5d4d0bc56de74cb84ab3</anchor>
+      <arglist>(Stream &amp;stream, const Request &amp;request, const Reply &amp;reply)</arglist>
+    </member>
+    <member kind="function">
+      <type>void</type>
+      <name>releaseChannel</name>
+      <anchorfile>classPt_1_1Http_1_1Service.html</anchorfile>
+      <anchor>a268612d0761744ec39912a79ec957742</anchor>
+      <arglist>(Channel *channel)</arglist>
+    </member>
     <member kind="function" protection="protected" virtualness="pure">
       <type>virtual Responder *</type>
       <name>onGetResponder</name>
@@ -84245,11 +84322,18 @@
       <arglist>(Responder *)=0</arglist>
     </member>
     <member kind="function" protection="protected" virtualness="virtual">
-      <type>virtual bool</type>
+      <type>virtual Channel *</type>
       <name>onUpgrade</name>
       <anchorfile>classPt_1_1Http_1_1Service.html</anchorfile>
-      <anchor>a1d0770be2a0d19c1191fb11e7c8caa07</anchor>
+      <anchor>af500298a768ea5e0d11829524eb70492</anchor>
       <arglist>(Stream &amp;stream, const Request &amp;request, const Reply &amp;reply)</arglist>
+    </member>
+    <member kind="function" protection="protected" virtualness="virtual">
+      <type>virtual void</type>
+      <name>onReleaseChannel</name>
+      <anchorfile>classPt_1_1Http_1_1Service.html</anchorfile>
+      <anchor>a4b1fc1236baffd2b3587d7715d11077c</anchor>
+      <arglist>(Channel *channel)</arglist>
     </member>
   </compound>
   <compound kind="class">
@@ -105209,6 +105293,7 @@
   <compound kind="class">
     <name>Pt::Http::WebSocket</name>
     <filename>classPt_1_1Http_1_1WebSocket.html</filename>
+    <base>Channel</base>
     <base>Connectable</base>
     <member kind="function">
       <type></type>
@@ -105358,13 +105443,6 @@
       <arglist>()</arglist>
     </member>
     <member kind="function">
-      <type>void</type>
-      <name>close</name>
-      <anchorfile>classPt_1_1Http_1_1WebSocket.html</anchorfile>
-      <anchor>a5ae591df94fc66ccb85cbb6565368bca</anchor>
-      <arglist>()</arglist>
-    </member>
-    <member kind="function">
       <type>unsigned</type>
       <name>closeCode</name>
       <anchorfile>classPt_1_1Http_1_1WebSocket.html</anchorfile>
@@ -105408,9 +105486,9 @@
     </member>
     <member kind="function">
       <type>Pt::Signal&lt; WebSocket &amp; &gt; &amp;</type>
-      <name>closed</name>
+      <name>peerClosed</name>
       <anchorfile>classPt_1_1Http_1_1WebSocket.html</anchorfile>
-      <anchor>afb6d8384785b0d7c48620bb119eea7aa</anchor>
+      <anchor>aa16361a2291d89f285ff64123aa0443d</anchor>
       <arglist>()</arglist>
     </member>
     <member kind="function">
@@ -105454,6 +105532,34 @@
       <anchorfile>classPt_1_1Http_1_1WebSocket.html</anchorfile>
       <anchor>a658e25d7400ba5f8abc8f02a6cc1f56a</anchor>
       <arglist>(std::size_t ms)</arglist>
+    </member>
+    <member kind="function">
+      <type>bool</type>
+      <name>isOpen</name>
+      <anchorfile>classPt_1_1Http_1_1Channel.html</anchorfile>
+      <anchor>a002ed331862370f434b7befe331b5a0b</anchor>
+      <arglist>() const</arglist>
+    </member>
+    <member kind="function">
+      <type>void</type>
+      <name>close</name>
+      <anchorfile>classPt_1_1Http_1_1Channel.html</anchorfile>
+      <anchor>a5ae591df94fc66ccb85cbb6565368bca</anchor>
+      <arglist>()</arglist>
+    </member>
+    <member kind="function" protection="protected">
+      <type>void</type>
+      <name>openStream</name>
+      <anchorfile>classPt_1_1Http_1_1Channel.html</anchorfile>
+      <anchor>a7b08880836cf0b9bed3f8cbc2062a0b5</anchor>
+      <arglist>(Stream &amp;stream)</arglist>
+    </member>
+    <member kind="function" protection="protected">
+      <type>Stream *</type>
+      <name>stream</name>
+      <anchorfile>classPt_1_1Http_1_1Channel.html</anchorfile>
+      <anchor>a138a100bf8e1447c19358265e35b8366</anchor>
+      <arglist>() const</arglist>
     </member>
   </compound>
   <compound kind="class">
@@ -105757,32 +105863,11 @@
       <arglist>(std::size_t n)</arglist>
     </member>
     <member kind="function">
-      <type>bool</type>
-      <name>hasServlet</name>
-      <anchorfile>classPt_1_1Http_1_1WebSocketService.html</anchorfile>
-      <anchor>a2b2c2f4d3e7f75010c05de4065efc366</anchor>
-      <arglist>() const</arglist>
-    </member>
-    <member kind="function">
       <type>std::size_t</type>
       <name>socketCount</name>
       <anchorfile>classPt_1_1Http_1_1WebSocketService.html</anchorfile>
       <anchor>a55faac7ac75cd86da2de93bb05b3e9de</anchor>
       <arglist>() const</arglist>
-    </member>
-    <member kind="function">
-      <type>WebSocketSession *</type>
-      <name>getSession</name>
-      <anchorfile>classPt_1_1Http_1_1WebSocketService.html</anchorfile>
-      <anchor>afa8c882b88b0a79a9d40da053f190879</anchor>
-      <arglist>(Stream &amp;stream, const Request &amp;request, const Reply &amp;reply)</arglist>
-    </member>
-    <member kind="function">
-      <type>void</type>
-      <name>releaseSession</name>
-      <anchorfile>classPt_1_1Http_1_1WebSocketService.html</anchorfile>
-      <anchor>a241b984ee5c3ca47e85a17f92823bcff</anchor>
-      <arglist>(WebSocketSession *session)</arglist>
     </member>
     <member kind="function">
       <type>Responder *</type>
@@ -105797,6 +105882,20 @@
       <anchorfile>classPt_1_1Http_1_1Service.html</anchorfile>
       <anchor>a16bab97a286c623c9a1aaeabccad8838</anchor>
       <arglist>(Responder *)</arglist>
+    </member>
+    <member kind="function">
+      <type>Channel *</type>
+      <name>upgrade</name>
+      <anchorfile>classPt_1_1Http_1_1Service.html</anchorfile>
+      <anchor>a5daa645570fa5d4d0bc56de74cb84ab3</anchor>
+      <arglist>(Stream &amp;stream, const Request &amp;request, const Reply &amp;reply)</arglist>
+    </member>
+    <member kind="function">
+      <type>void</type>
+      <name>releaseChannel</name>
+      <anchorfile>classPt_1_1Http_1_1Service.html</anchorfile>
+      <anchor>a268612d0761744ec39912a79ec957742</anchor>
+      <arglist>(Channel *channel)</arglist>
     </member>
     <member kind="function" protection="protected" virtualness="virtual">
       <type>virtual Responder *</type>
@@ -105814,13 +105913,6 @@
     </member>
     <member kind="function" protection="protected" virtualness="virtual">
       <type>virtual bool</type>
-      <name>onUpgrade</name>
-      <anchorfile>classPt_1_1Http_1_1WebSocketService.html</anchorfile>
-      <anchor>a89b76c90e4c21284e1e083aa2c326b9b</anchor>
-      <arglist>(Stream &amp;stream, const Request &amp;request, const Reply &amp;reply) final</arglist>
-    </member>
-    <member kind="function" protection="protected" virtualness="virtual">
-      <type>virtual bool</type>
       <name>onHandshake</name>
       <anchorfile>classPt_1_1Http_1_1WebSocketService.html</anchorfile>
       <anchor>ae478ea635e5acbfb6c5f50d18cb6545e</anchor>
@@ -105828,77 +105920,23 @@
     </member>
     <member kind="function" protection="protected" virtualness="pure">
       <type>virtual WebSocketSession *</type>
-      <name>onGetSession</name>
+      <name>onUpgrade</name>
       <anchorfile>classPt_1_1Http_1_1WebSocketService.html</anchorfile>
-      <anchor>af8aebeb45f4870e0e8e9aff579b49ecc</anchor>
+      <anchor>ad51ec386bb83b055f08dedc14065069e</anchor>
       <arglist>(Stream &amp;stream, const Request &amp;request, const Reply &amp;reply)=0</arglist>
     </member>
     <member kind="function" protection="protected" virtualness="pure">
       <type>virtual void</type>
-      <name>onReleaseSession</name>
+      <name>onReleaseChannel</name>
       <anchorfile>classPt_1_1Http_1_1WebSocketService.html</anchorfile>
-      <anchor>a668418855ec719f6781ca978d5ea4a1c</anchor>
-      <arglist>(WebSocketSession *session)=0</arglist>
-    </member>
-  </compound>
-  <compound kind="class">
-    <name>Pt::Http::WebSocketServlet</name>
-    <filename>classPt_1_1Http_1_1WebSocketServlet.html</filename>
-    <base>Connectable</base>
-    <base protection="private">NonCopyable</base>
-    <member kind="function">
-      <type></type>
-      <name>WebSocketServlet</name>
-      <anchorfile>classPt_1_1Http_1_1WebSocketServlet.html</anchorfile>
-      <anchor>ad94a3bb1ff1e8ae3fd3b08df563c9fb9</anchor>
-      <arglist>(WebSocketService &amp;service)</arglist>
-    </member>
-    <member kind="function">
-      <type></type>
-      <name>~WebSocketServlet</name>
-      <anchorfile>classPt_1_1Http_1_1WebSocketServlet.html</anchorfile>
-      <anchor>ad01f9c02d8fcbe46b7767be75b3b11b0</anchor>
-      <arglist>()</arglist>
-    </member>
-    <member kind="function">
-      <type>System::EventLoop *</type>
-      <name>loop</name>
-      <anchorfile>classPt_1_1Http_1_1WebSocketServlet.html</anchorfile>
-      <anchor>a94ed638fd522d2c066da74e1d2e61927</anchor>
-      <arglist>() const</arglist>
-    </member>
-    <member kind="function">
-      <type>void</type>
-      <name>detach</name>
-      <anchorfile>classPt_1_1Http_1_1WebSocketServlet.html</anchorfile>
-      <anchor>ac295bade8aee589f6718dfa79edc2a34</anchor>
-      <arglist>()</arglist>
-    </member>
-    <member kind="function">
-      <type>WebSocketService &amp;</type>
-      <name>service</name>
-      <anchorfile>classPt_1_1Http_1_1WebSocketServlet.html</anchorfile>
-      <anchor>a5c51b70a02c05b5702b11fc1bddb4689</anchor>
-      <arglist>()</arglist>
-    </member>
-    <member kind="function">
-      <type>const WebSocketService &amp;</type>
-      <name>service</name>
-      <anchorfile>classPt_1_1Http_1_1WebSocketServlet.html</anchorfile>
-      <anchor>a5902b666abc2ab0ef6dbc0847010aa21</anchor>
-      <arglist>() const</arglist>
-    </member>
-    <member kind="function">
-      <type>std::size_t</type>
-      <name>size</name>
-      <anchorfile>classPt_1_1Http_1_1WebSocketServlet.html</anchorfile>
-      <anchor>ade1601ccf1fa3bcf050867f0852ca4e5</anchor>
-      <arglist>() const</arglist>
+      <anchor>a6f9e5f9f9b29d79d525f41c8e6daa86f</anchor>
+      <arglist>(Channel *channel)=0</arglist>
     </member>
   </compound>
   <compound kind="class">
     <name>Pt::Http::WebSocketSession</name>
     <filename>classPt_1_1Http_1_1WebSocketSession.html</filename>
+    <base>Channel</base>
     <base>Connectable</base>
     <member kind="function">
       <type></type>
@@ -105926,6 +105964,13 @@
       <name>service</name>
       <anchorfile>classPt_1_1Http_1_1WebSocketSession.html</anchorfile>
       <anchor>a5902b666abc2ab0ef6dbc0847010aa21</anchor>
+      <arglist>() const</arglist>
+    </member>
+    <member kind="function">
+      <type>System::EventLoop *</type>
+      <name>loop</name>
+      <anchorfile>classPt_1_1Http_1_1WebSocketSession.html</anchorfile>
+      <anchor>a94ed638fd522d2c066da74e1d2e61927</anchor>
       <arglist>() const</arglist>
     </member>
     <member kind="function">
@@ -106006,13 +106051,6 @@
       <arglist>()</arglist>
     </member>
     <member kind="function">
-      <type>void</type>
-      <name>close</name>
-      <anchorfile>classPt_1_1Http_1_1WebSocketSession.html</anchorfile>
-      <anchor>a5ae591df94fc66ccb85cbb6565368bca</anchor>
-      <arglist>()</arglist>
-    </member>
-    <member kind="function">
       <type>unsigned</type>
       <name>closeCode</name>
       <anchorfile>classPt_1_1Http_1_1WebSocketSession.html</anchorfile>
@@ -106024,13 +106062,6 @@
       <name>closeReason</name>
       <anchorfile>classPt_1_1Http_1_1WebSocketSession.html</anchorfile>
       <anchor>a3c61b036c223386231c6e9acdea5664e</anchor>
-      <arglist>() const</arglist>
-    </member>
-    <member kind="function">
-      <type>bool</type>
-      <name>isOpen</name>
-      <anchorfile>classPt_1_1Http_1_1WebSocketSession.html</anchorfile>
-      <anchor>a002ed331862370f434b7befe331b5a0b</anchor>
       <arglist>() const</arglist>
     </member>
     <member kind="function">
@@ -106070,9 +106101,9 @@
     </member>
     <member kind="function">
       <type>Pt::Signal&lt; WebSocketSession &amp; &gt; &amp;</type>
-      <name>released</name>
+      <name>closed</name>
       <anchorfile>classPt_1_1Http_1_1WebSocketSession.html</anchorfile>
-      <anchor>a7b7603fe5a3534fb9cb61e1ee88de9bb</anchor>
+      <anchor>ab044d3648ec56122a0b45416642db127</anchor>
       <arglist>()</arglist>
     </member>
     <member kind="function">
@@ -106081,6 +106112,34 @@
       <anchorfile>classPt_1_1Http_1_1WebSocketSession.html</anchorfile>
       <anchor>ac0e135d7540a8084d2e8f662bd7a3f31</anchor>
       <arglist>()</arglist>
+    </member>
+    <member kind="function">
+      <type>bool</type>
+      <name>isOpen</name>
+      <anchorfile>classPt_1_1Http_1_1Channel.html</anchorfile>
+      <anchor>a002ed331862370f434b7befe331b5a0b</anchor>
+      <arglist>() const</arglist>
+    </member>
+    <member kind="function">
+      <type>void</type>
+      <name>close</name>
+      <anchorfile>classPt_1_1Http_1_1Channel.html</anchorfile>
+      <anchor>a5ae591df94fc66ccb85cbb6565368bca</anchor>
+      <arglist>()</arglist>
+    </member>
+    <member kind="function" protection="protected">
+      <type>void</type>
+      <name>openStream</name>
+      <anchorfile>classPt_1_1Http_1_1Channel.html</anchorfile>
+      <anchor>a7b08880836cf0b9bed3f8cbc2062a0b5</anchor>
+      <arglist>(Stream &amp;stream)</arglist>
+    </member>
+    <member kind="function" protection="protected">
+      <type>Stream *</type>
+      <name>stream</name>
+      <anchorfile>classPt_1_1Http_1_1Channel.html</anchorfile>
+      <anchor>a138a100bf8e1447c19358265e35b8366</anchor>
+      <arglist>() const</arglist>
     </member>
   </compound>
   <compound kind="class">
@@ -114954,7 +115013,6 @@
     <class kind="class">Pt::Http::WebSocketMessage</class>
     <class kind="class">Pt::Http::WebSocketProgress</class>
     <class kind="class">Pt::Http::WebSocketService</class>
-    <class kind="class">Pt::Http::WebSocketServlet</class>
     <class kind="class">Pt::Http::WebSocketSession</class>
   </compound>
   <compound kind="namespace">
@@ -116271,7 +116329,6 @@
     <filename>group__Pt-Http-WebSocket-Server.html</filename>
     <class kind="class">Pt::Http::WebSocketService</class>
     <class kind="class">Pt::Http::BasicWebSocketService</class>
-    <class kind="class">Pt::Http::WebSocketServlet</class>
     <class kind="class">Pt::Http::WebSocketSession</class>
   </compound>
   <compound kind="group">
@@ -117165,7 +117222,6 @@
     <docanchor file="Pt-Http-Page.html" title="WebSocket Server">Pt-Http-Page-WebSocket-Server</docanchor>
     <docanchor file="Pt-Http-Page.html" title="WebSocket Session">Pt-Http-Page-WebSocketSession</docanchor>
     <docanchor file="Pt-Http-Page.html" title="WebSocket Service">Pt-Http-Page-WebSocketService</docanchor>
-    <docanchor file="Pt-Http-Page.html" title="WebSocket Servlet">Pt-Http-Page-WebSocketServlet</docanchor>
   </compound>
   <compound kind="page">
     <name>Pt-Lua-Page</name>
